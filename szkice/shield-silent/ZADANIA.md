@@ -77,9 +77,6 @@ termin: 2026-11-29
   materiał: meta-ads/Styl-reklam-i-zasady.md
   materiał: posty/2026-11-29-publikacja/post.md
   wynik: posty/2026-11-29-reklama-b1/scenariusz-zdjecia.md: ustawienia telefonu, kadr w pionie z miejscem na napis i logo, 5 ujęć (główne: koperta za klamką pod odbiciem heksów), światło, rekwizyty (bon bez kwoty, bez rabatów i nazw producentów mat), lista kontrolna przed wgraniem do Media; nic nie opublikowane; decyzja o bonie bez kwoty w DECYZJE.md
-- [ ] Zrób zdjęcia koperty z bonem przy drzwiach auta do reklamy B1 | kto: ty | kiedy: 2026-11-29 | czas: 15 | po: Uzupełnij scenariusz zdjęcia do reklamy B1
-  cel: 3–5 zdjęć koperty z bonem przy drzwiach auta według scenariusza, wgranych do Media (projekt Shield & Silent – marketing); z nich powstanie grafika reklamy B1
-  materiał: posty/2026-11-29-reklama-b1/scenariusz-zdjecia.md
   materiał: DECYZJE.md
 
 ## Etap: Tydzień 30 lis – 6 gru: kontrola 1

@@ -44,9 +44,15 @@ Cena na wierzchu i prawdziwe zdjęcia z wnętrza drzwi: „Wygłuszanie drzwi od
 - [ ] Wgraj S1, S4, S5 do kampanii „Wiadomości – Cisza” | kto: ty | kanał: meta ads | kiedy: 2026-11-28 | czas: 20 | po: Zatwierdź grafiki i teksty S1
   cel: 12 zł/dzień, pojedynczy obraz, przycisk „Wyślij wiadomość”, ulepszenia Advantage+ wyłączone, nazwa reklamy z kodem
   materiał: meta-ads/Reklamy-statyczne-Meta.md#4
-- [ ] Przygotuj reklamę B1: Bon na ciszę | kto: codex | kiedy: 2026-11-28 | czas: 15 | po: Popraw szablon grafik reklam
-  cel: potrzebne zdjęcie koperty z bonem przy drzwiach auta; bez zdjęcia czeka
+- [ ] Zrób zdjęcia koperty z bonem przy drzwiach auta do reklamy B1 | kto: ty | kiedy: 2026-11-29 | czas: 15 | po: Uzupełnij scenariusz zdjęcia do reklamy B1
+  cel: 3–5 zdjęć koperty z bonem przy drzwiach auta według scenariusza, wgranych do Media (projekt Shield & Silent – marketing); z nich powstanie grafika reklamy B1
+  materiał: posty/2026-11-29-reklama-b1/scenariusz-zdjecia.md
+- [ ] Przygotuj reklamę B1: Bon na ciszę | kto: codex | kiedy: 2026-11-30 | czas: 15 | po: Popraw szablon grafik reklam, Zrób zdjęcia koperty z bonem
+  cel: tryb „Zachowaj zdjęcie” (bez $imagegen); grafika.png 1080×1350 i grafika-story.png 1080×1920 ze zdjęcia koperty z bonem przy drzwiach auta, teksty z posty/2026-11-29-publikacja/post.md („Bon na ciszę”), bez rabatów i gratisów
+  gotowe gdy: w posty/2026-11-29-reklama-b1/ są grafika.png i grafika-story.png zgodne z regułami 1-4 z meta-ads/Styl-reklam-i-zasady.md#5, a teksty słowo w słowo z post.md
   materiał: meta-ads/Reklamy-statyczne-Meta.md#2
+  materiał: meta-ads/Styl-reklam-i-zasady.md
+  materiał: posty/2026-11-29-publikacja/post.md
 - [ ] Wgraj B1 do kampanii „Wiadomości – Bon” (koniec 21.12 23:59) | kto: ty | kanał: meta ads | kiedy: 2026-11-29 | czas: 10 | po: Przygotuj reklamę B1
 - [ ] Sprawdź, czy reklamy S1, S4, S5 się wyświetlają | kto: ty | kiedy: 2026-11-30 | czas: 5
   cel: żadna nie jest „Odrzucona” ani „Ograniczone wyświetlanie”
