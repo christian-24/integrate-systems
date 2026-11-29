@@ -186,35 +186,48 @@
   cel: surowa opinia klienta 02 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/02.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#2
-- [ ] Opinia klienta 03 (runda 1): dyrektor finansowy dystrybutora | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+- [x] Opinia klienta 03 (runda 1): dyrektor finansowy dystrybutora | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/03.md — 3/10, dyrektor nie podpisze umowy z jednoosobową firmą, która nie pisze, jak łączy się z Comarch ERP XL i kto odpowiada za szkody w danych.
+  zostało: nie sprawdzono godziny zbudowania podglądu; opinia oparta na podglądzie PL z 2026-11-29.
   cel: surowa opinia klienta 03 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/03.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#3
-- [ ] Opinia klienta 04 (runda 1): właścicielka biura rachunkowego | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+- [x] Opinia klienta 04 (runda 1): właścicielka biura rachunkowego | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/04.md — 3/10, właścicielka biura nie da dostępu do danych 90 klientów, bo strona o KSeF mówi jednym słowem, a o bezpieczeństwie danych nic.
+  zostało: nie sprawdzono godziny zbudowania podglądu; opinia oparta na podglądzie PL z 2026-11-29, tylko strona główna (bez podstron ofert).
   cel: surowa opinia klienta 04 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/04.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#4
-- [ ] Opinia klienta 05 (runda 1): właściciel hurtowni budowlanej | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+- [x] Opinia klienta 05 (runda 1): właściciel hurtowni budowlanej | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 05 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/05.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#5
-- [ ] Opinia klienta 06 (runda 1): kierownik IT | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/05.md: ocena 3/10, nie zapytałby o wycenę; najważniejszy zarzut: brak adresu i twarzy z nazwiskami („Gdzie wy siedzicie?”), do tego telefon w tygodniu odbierany dopiero od 15:00.
+  zostało: tekst strony przeczytany wprost z pliku podglądu, bo skrypt tekst.py nie dostał zgody na uruchomienie; treść ta sama, data wersji bez godziny.
+- [x] Opinia klienta 06 (runda 1): kierownik IT | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 06 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/06.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#6
-- [ ] Opinia klienta 07 (runda 1): właściciel agencji e-commerce | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/06.md: ocena 2/10, nie zapytałby o wycenę; najważniejszy zarzut: „korzystasz na licencji”, czyli kod zostaje u Oprogramowanych, a strona nie mówi, gdzie działa program, kto robi kopie i jak łączy się z Subiektem/Optimą.
+  zostało: tekst strony przeczytany wprost z pliku podglądu, bo skrypt tekst.py nie dostał zgody na uruchomienie; treść ta sama, data wersji bez godziny; oceniona tylko strona główna PL (bez podstron „IT i sprzęt” i „Prywatność”).
+- [x] Opinia klienta 07 (runda 1): właściciel agencji e-commerce | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 07 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/07.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#7
-- [ ] Opinia klienta 08 (runda 1): właścicielka sieci salonów | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/07.md: ocena 3/10, nie zapytałby o wycenę; najważniejszy zarzut: ani słowa o Make, Zapierze i n8n, więc nie wiadomo, za co dopłacić ponad no-code, a na stronie nie ma żadnej kwoty.
+  zostało: tekst strony przeczytany wprost z pliku podglądu, bo skrypt tekst.py nie dostał zgody na uruchomienie; treść ta sama, data wersji bez godziny; oceniona strona główna PL i podstrona „Integracje” (bez pozostałych podstron).
+- [x] Opinia klienta 08 (runda 1): właścicielka sieci salonów | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/08.md — 4/10, brak przykładu z firmy usługowej pokazującego wspólny grafik i rozliczanie godzin.
   cel: surowa opinia klienta 08 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/08.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#8
-- [ ] Opinia klienta 09 (runda 1): kierownik spedycji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+- [x] Opinia klienta 09 (runda 1): kierownik spedycji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 09 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/09.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#9
-- [ ] Opinia klienta 10 (runda 1): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/09.md: ocena 2/10, nie zapytałby o wycenę; najważniejszy zarzut: awarie przyjmowane tylko w dni robocze, z czasem reakcji liczonym w dniach, a nie ma dyżuru w nocy ani w weekend; do tego na stronie nie ma ani słowa o transporcie.
+  zostało: tekst strony przeczytany wprost z pliku podglądu, bo skrypt tekst.py nie dostał zgody na uruchomienie; treść jest ta sama, ale nie znam godziny zbudowania podglądu; oceniona tylko strona główna PL.
+- [~] Opinia klienta 10 (runda 1): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 10 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/10.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#10
@@ -245,6 +258,13 @@
   materiał: DECYZJE.md
   materiał: opinie-klientow/runda-1/01.md
   materiał: opinie-klientow/runda-1/02.md
+  materiał: opinie-klientow/runda-1/03.md
+  materiał: opinie-klientow/runda-1/04.md
+  materiał: opinie-klientow/runda-1/05.md
+  materiał: opinie-klientow/runda-1/06.md
+  materiał: opinie-klientow/runda-1/07.md
+  materiał: opinie-klientow/runda-1/08.md
+  materiał: opinie-klientow/runda-1/09.md
 
 - [ ] Opinia klienta 01 (runda 2): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
   cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/01.md

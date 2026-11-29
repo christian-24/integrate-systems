@@ -18,8 +18,9 @@ Dla zadań „Opinia klienta NN (runda N)”:
 5. Runda 2 i 3: najpierw przeczytaj pierwszy wiersz pliku `opinie-klientow/wnioski-runda-<N-1>.md`.
    Jeśli zaczyna się od „STOP”, zamknij zadanie `[x]` z `wynik: pominięte, STOP w rundzie <N-1>` i niczego więcej nie czytaj.
    W przeciwnym razie przeczytaj swoją poprzednią opinię (`runda-<N-1>/NN.md`) i napisz, które zarzuty zniknęły.
-6. Zapisz opinię w `/home/panel/projekty/oprogramowani-onepager/opinie-klientow/runda-N/NN.md`
-   (NN dwiema cyframi), najwyżej 300 słów, w układzie:
+6. Zapisz opinię dokładnie w `/home/panel/IntegrateSystems/szkice/oprogramowani-onepager/opinie-klientow/runda-N/NN.md`
+   (NN dwiema cyframi; folder już jest). Nie zapisuj jej w katalogu roboczym gałęzi (`.agent/…`) ani w repozytorium
+   strony: tam nikt jej nie przeczyta. Najwyżej 300 słów, w układzie:
 
 ```
 # NN. <kto> — runda N
