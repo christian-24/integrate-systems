@@ -271,8 +271,11 @@ termin: 2026-11-30
   wynik: powstał marketing/formy-grudzien.md (folder karty): 5 form (darmowy przegląd opisu, karuzela „przed i po”, grupy sprzedawców na Facebooku, maile aktywacyjne, poradnik z filmem), każda z kanałem, odbiorcą, przykładem tematu, częstotliwością, nakładem pracy i filmem ze studia (pokaz albo objaśnienie); rekomendacja na start: przegląd opisu, grupy na Facebooku, maile aktywacyjne; 4 warianty z kosztem i oś czasu 30.11–23.12; pytanie 14 w KARTA.md
   decyzja: wybór form na grudzień (pytanie 14 w KARTA.md; propozycja: wariant 2, 0 zł, ok. 2 h tygodniowo ponad stały rytm)
   zostało: nazw i regulaminów grup na Facebooku oraz przepisów o mailach marketingowych nie sprawdziłem w sieci (brak uprawnienia do wyszukiwania); szacunki kont to założenia, nie pomiary; plik leży w folderze karty, więc w repozytorium nie ma commita
-- [ ] Przygotuj ogłoszenie, przypomnienie i szablony darmowego przeglądu opisu | kto: claude | gdzie: chmura | kiedy: 2026-11-30
+- [~] Przygotuj ogłoszenie, przypomnienie i szablony darmowego przeglądu opisu | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
   z pytania 14, 2026-11-21
+  wynik: ogłoszenie na 1.12 (Facebook, LinkedIn, grafika): posty/2026-12-01-darmowy-przeglad-opisu/post.md i grafika.svg; przypomnienie na 8.12 z miejscem na liczbę wolnych miejsc i wersją „miejsca zajęte”: posty/2026-12-08-przeglad-opisu-przypomnienie/post.md i grafika.svg; zasady, 6 szablonów odpowiedzi (potwierdzenie, wynik, przypomnienie, brak miejsc, spoza zakresu, cena), szablon 3 uwag (8 punktów z przykładami), kontrola opisu, RODO i rejestr 10 zgłoszeń bez danych osobowych: marketing/przeglad-opisu.md; zasady zgłoszeń w DECYZJE.md (2026-11-30)
+  zostało: nie sprawdziłem, czy limit Twojego konta w Opisarni wystarczy na ok. 20 generacji (10 przeglądów po polsku i niemiecku); wiersza publikacji w kampanie/staly-rytm.md nie dodałem (poza zakresem zadania); publikacja czeka na „Potwierdź DPA…”, bo post kieruje do rejestracji
+  następne: Opublikuj ogłoszenie darmowego przeglądu opisu (Facebook, LinkedIn) | kto: ty | kiedy: 2026-12-01
 - [ ] Wybierz 3–5 grup sprzedawców na Facebooku i przeczytaj regulaminy | kto: claude | gdzie: chmura | kiedy: 2026-12-01
   z pytania 14, 2026-11-21
   cel: lista 3–5 grup sprzedawców (meble, Allegro, eksport do DE) z zasadami o promocji, gotowa do dołączenia przez właściciela

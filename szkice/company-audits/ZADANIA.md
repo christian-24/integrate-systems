@@ -130,7 +130,7 @@ termin: 2026-12-18
   decyzja: czy film (5 plansz) i opis A4 w tej postaci idą do publikacji 4.12 i do drugiej wiadomości do firm; zwłaszcza obietnica „nie chcesz dalej, nie płacisz” z warunkiem „opisane zlecenie z potwierdzonymi widełkami” i lista programów (Allegro, BaseLinker, Subiekt, Optima, enova, KSeF), z którymi integracji nie pokazaliśmy jeszcze na działającym demo
   zostało: filmu nie złożyłem i nie obejrzałem: składa go panel ze scenariusza; plansza końcowa studia mówi jeszcze „Na początek audyt procesów”, a nie „Najpierw demo”, więc zachęta na końcu filmu różni się od opisu; działającego demo nie ma, więc to objaśnienie, a nie nagranie pokazu; opis złożony krojem zastępczym (krojów strony nie ma na serwerze)
   następne: Zmień planszę końcową studia na obietnicę „Najpierw demo. Potem płacisz.” ze strategii z 26.11 | kto: agent | kiedy: 2026-12-01
-- [ ] Przygotuj 3 wpisy serii „Gdzie ginie zamówienie” (1–8.12) i scenariusz filmu objaśniającego | kto: claude | gdzie: chmura | kiedy: 2026-11-30
+- [~] Przygotuj 3 wpisy serii „Gdzie ginie zamówienie” (1–8.12) i scenariusz filmu objaśniającego | kto: claude | gdzie: chmura | kiedy: 2026-11-30
   z pytania 6, 2026-11-21
 - [ ] Przyjmij film i opis pokazu integracji | kto: ty | kiedy: 2026-12-02 | czas: 45
   z pytania 6, 2026-11-21

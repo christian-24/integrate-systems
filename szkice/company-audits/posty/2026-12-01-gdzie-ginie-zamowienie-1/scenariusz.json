@@ -1,0 +1,12 @@
+{
+ "szablon": "objasnienie-integracji",
+ "parametry": {
+  "problem": "Klient zmienił kolor, hala *nie wie*",
+  "skutek": "Front wycięty w *starym* kolorze",
+  "podpis_skutek": "Poprawka została w biurze, kartka na hali jest stara",
+  "rozwiazanie": "Zmiana w zamówieniu od razu na *tablicy* hali",
+  "podpis_rozwiazanie": "Biuro poprawia w jednym miejscu, hala widzi to samo",
+  "pierwszy_krok": "Najpierw *demo* na przykładowych zleceniach",
+  "podpis_krok": "Płacisz dopiero, gdy chcesz iść dalej"
+ }
+}

@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Szkic z kopii na Macu; źródła: decyzje/decyzje.json i docs/adr/ (ADR 0001–0030). Uzupełnione danymi z PC (audyt 2026-11-14).
 
+## 2026-11-30: Darmowy przegląd opisu: zasady zgłoszeń i rejestr bez danych osobowych
+- Kontekst: forma A z marketing/formy-grudzien.md (przyjęta w pytaniu 14) potrzebuje ogłoszenia, przypomnienia i szablonów. Do ustalenia zostały szczegóły: jak przyjmować zgłoszenia, co zapisywać, jak długo i czy przypomnienie wychodzi, gdy miejsca się skończą.
+- Decyzja: 10 miejsc, jedna oferta na osobę, zgłoszenia do pt. 11.12 (link w komentarzu albo w wiadomości prywatnej), odpowiedź w 48 h, ostatnie do 13.12; jedno przypomnienie do osoby, która nie odpisała na wynik. Rejestr zgłoszeń w marketing/przeglad-opisu.md bez imion, nazwisk i nazw firm; link do oferty tylko do wysłania wyniku, wiersze usuwane po go/no-go 23.12 (zostają sumy). Bez zbierania e-maili; link do rejestracji tylko w wiadomości z wynikiem. Przy 10 zgłoszeniach przed 8.12 zamiast posta z przypomnieniem idzie komentarz „miejsca zajęte”. Ogłoszenie i przypomnienie jako posty w folderach posty/ według STYL.md (Facebook i LinkedIn, grafika z szablonu).
+- Skutki: przegląd nie tworzy listy kontaktów, więc nie wymaga osobnej zgody marketingowej. Pomiar 14.12 liczy konta po dacie rejestracji, bez łączenia ich z osobą. Odwracalne do publikacji 1.12: daty i limit zmienia się w post.md i przeglad-opisu.md.
+- Kto: agent
+
 ## 2026-11-26: Film A w wersji AI: ekran z filmu z 20.11, polecenia AI po angielsku
 - Kontekst: zadanie zleciło scenariusz filmu A (publikacja 27.11) do zrobienia w narzędziu AI, a ten sam film panel nagrał już 20.11 jako nagranie ekranu (posty/2026-11-20-film-a-opis-pl-de/film.mp4, obejrzane przez właściciela). AI nie może pokazać prawdziwej Opisarni, a udawanie ekranu jest zakazane.
 - Decyzja: wersja AI ma 8 scen po 5 s: 3 sceny AI (hak, problem, efekt) z ilustracyjną komodą bez ludzi, napisów i logo; 4 sceny ekranu wycięte z filmu z 20.11 (oznaczone „zrzut ekranu”); plansza końcowa w edytorze w kolorach studio/marka.json. Polecenia dla AI po angielsku (narzędzia wideo rozumieją je dokładniej), napisy i lektor po polsku. Opis pod filmem zostaje z post.md z 20.11.

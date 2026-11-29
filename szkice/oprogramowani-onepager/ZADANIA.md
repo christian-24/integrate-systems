@@ -374,7 +374,7 @@
   materiał: opinie-klientow/ZASADY.md#15
   wynik: opinie-klientow/runda-2/15.md: ocena 4/10 (runda 1: 3/10), wycena tak, zlecenie nie; najważniejszy zarzut: strona dalej nie mówi, czy klient dostanie kod i dokumentację programu ani kto przejmie sprawy, gdy jednoosobowa firma zniknie albo Krystian zachoruje. Plus za warunki płatności i odbiór etapami.
   zostało: tekst strony przeczytany wprost z podglądu PL, bo skrypt tekst.py nie dostał zgody, więc w opinii jest sama data bez godziny; oceniona tylko strona główna PL.
-- [~] Strona: wnioski z opinii klientów (runda 2) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 2), Opinia klienta 02 (runda 2), Opinia klienta 03 (runda 2), Opinia klienta 04 (runda 2), Opinia klienta 05 (runda 2), Opinia klienta 06 (runda 2), Opinia klienta 07 (runda 2), Opinia klienta 08 (runda 2), Opinia klienta 09 (runda 2), Opinia klienta 10 (runda 2), Opinia klienta 11 (runda 2), Opinia klienta 12 (runda 2), Opinia klienta 13 (runda 2), Opinia klienta 14 (runda 2), Opinia klienta 15 (runda 2)
+- [x] Strona: wnioski z opinii klientów (runda 2) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 2), Opinia klienta 02 (runda 2), Opinia klienta 03 (runda 2), Opinia klienta 04 (runda 2), Opinia klienta 05 (runda 2), Opinia klienta 06 (runda 2), Opinia klienta 07 (runda 2), Opinia klienta 08 (runda 2), Opinia klienta 09 (runda 2), Opinia klienta 10 (runda 2), Opinia klienta 11 (runda 2), Opinia klienta 12 (runda 2), Opinia klienta 13 (runda 2), Opinia klienta 14 (runda 2), Opinia klienta 15 (runda 2)
   cel: strategia i wygląd strony według 15 opinii z rundy 2, wdrożone w stronę
   gotowe gdy: opinie-klientow/wnioski-runda-2.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
   materiał: opinie-klientow/ZASADY.md#Zasady
@@ -394,31 +394,43 @@
   materiał: opinie-klientow/runda-2/13.md
   materiał: opinie-klientow/runda-2/14.md
   materiał: opinie-klientow/runda-2/15.md
+  wynik: opinie-klientow/wnioski-runda-2.md: DALEJ, średnia 4,0 (runda 1: 3,1), wycena 4/15, zlecenie 0/15. Wdrożone w PL, DE, IT, EN (site/src/jezyki/tresc-*.js, site/src/Strona.jsx, site/src/strona.css): lista „dla kogo” jako przykłady („np.”), tytuł ilustracji bez kwoty („Program kupiony. Zero logowań.”), karta „Wystarczy Make albo Zapier?” w „Dokładamy, nie wymieniamy”, na telefonie pasek „Napisz” + „Zadzwoń”, niższe ilustracje cudzego wdrożenia bez wykresu. Zrzuty 390 i 1440 px PL obejrzane: pasek mieści się, nowa karta na całą szerokość; w DE pasek bez numeru (z +48 nie mieścił się), „Schreiben” otwiera okno wiadomości. Dane firmy i [UZUPEŁNIJ] bez zmian. 9 pytań do właściciela we wnioskach (najważniejsze: czas reakcji na awarię i sobota, klienci-referencje, zastępstwo i nazwisko Pawła, kod źródłowy, kwoty „od”); do karty nie dopisane, bo czeka pytanie o ryczałt.
+  zostało: większość zarzutów (awarie, klienci, zastępstwo, kod, adres, kwoty) zniknie dopiero po danych od właściciela, więc runda 3 bez nich raczej nie podniesie ocen.
 
-- [ ] Opinia klienta 01 (runda 3): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+- [x] Opinia klienta 01 (runda 3): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/01.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#1
-- [ ] Opinia klienta 02 (runda 3): kierowniczka produkcji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  materiał: opinie-klientow/wnioski-runda-2.md
+  wynik: opinie-klientow/runda-3/01.md — 6/10, brak kwoty za integrację i opiekę do porównania z wtyczką.
+- [x] Opinia klienta 02 (runda 3): kierowniczka produkcji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 02 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/02.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#2
-- [ ] Opinia klienta 03 (runda 3): dyrektor finansowy dystrybutora | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/02.md — 5/10 (jak w rundzie 2), wycena tak, zlecenie nie; najważniejszy zarzut: brak planu pierwszego tygodnia na hali i informacji, kto szkoli ludzi.
+  zostało: nie odczytano godziny zbudowania podglądu strony; opinia oparta na tym samym podglądzie PL po ostatnim scaleniu.
+- [x] Opinia klienta 03 (runda 3): dyrektor finansowy dystrybutora | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 03 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/03.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#3
-- [ ] Opinia klienta 04 (runda 3): właścicielka biura rachunkowego | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/03.md — 4/10, bez wyceny i zlecenia z powodu braku konkretów o integracji z Comarch ERP XL i odpowiedzialności za przestój.
+- [x] Opinia klienta 04 (runda 3): właścicielka biura rachunkowego | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 04 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/04.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#4
-- [ ] Opinia klienta 05 (runda 3): właściciel hurtowni budowlanej | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/04.md — 4/10, bez zapytania o wycenę i bez zlecenia z powodu braku przykładu obsługi błędów KSeF w Optimie i zasad dostępu do faktur.
+- [x] Opinia klienta 05 (runda 3): właściciel hurtowni budowlanej | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 05 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/05.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#5
-- [ ] Opinia klienta 06 (runda 3): kierownik IT | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/05.md: ocena 4/10 (runda 2: 4/10), wycena nie, zlecenie nie; najważniejszy zarzut: trzecią rundę nie ma adresu firmy, a do tego brak nazwiska Pawła, zdjęć i jednego prawdziwego klienta z handlu (plus za rozmowy w sobotę 8–16)
+  zostało: tekst.py nie dostał zgody na uruchomienie, więc tekst przeczytałem wprost ze zbudowanego podglądu PL; w opinii sama data 2026-11-29, bez godziny; oceniona tylko strona główna
+- [x] Opinia klienta 06 (runda 3): kierownik IT | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 06 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/06.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#6
+  wynik: opinie-klientow/runda-3/06.md — 3/10 (jak w rundzie 2), wycena nie, zlecenie nie; najważniejszy zarzut: program na licencji zamiast kodu u klienta, a do tego ani słowa o hostingu, kopiach, sposobie integracji z ERP i dokumentacji.
+  zostało: tekst.py nie dostał zgody na uruchomienie, więc tekst przeczytałem wprost ze zbudowanego podglądu PL; w opinii sama data 2026-11-29, bez godziny; oceniona tylko strona główna
 - [ ] Opinia klienta 07 (runda 3): właściciel agencji e-commerce | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 07 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/07.md
   materiał: opinie-klientow/ZASADY.md#Zasady
@@ -460,6 +472,12 @@
   gotowe gdy: opinie-klientow/wnioski-runda-3.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: DECYZJE.md
+  materiał: opinie-klientow/runda-3/01.md
+  materiał: opinie-klientow/runda-3/02.md
+  materiał: opinie-klientow/runda-3/03.md
+  materiał: opinie-klientow/runda-3/04.md
+  materiał: opinie-klientow/runda-3/05.md
+  materiał: opinie-klientow/runda-3/06.md
 
 ## Do rozplanowania
 - [x] Przygotuj wizytówkę Oprogramowani dla Krystiana | kto: claude | gdzie: chmura | kiedy: 2026-11-23 | wymaga: odbiór

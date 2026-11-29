@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:02,520
+Klient zmienił kolor, hala nie wie
+
+2
+00:00:02,670 --> 00:00:08,190
+Front wycięty w starym kolorze
+Poprawka została w biurze, kartka na hali jest stara
+
+3
+00:00:08,340 --> 00:00:14,570
+Zmiana w zamówieniu od razu na tablicy hali
+Biuro poprawia w jednym miejscu, hala widzi to samo
+
+4
+00:00:14,720 --> 00:00:20,010
+Najpierw demo na przykładowych zleceniach
+Płacisz dopiero, gdy chcesz iść dalej
+
+5
+00:00:20,060 --> 00:00:24,010
+Porozmawiajmy o Twoim procesie
+Na początek audyt procesów
+oprogramowani.com

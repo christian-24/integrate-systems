@@ -2,6 +2,13 @@
 
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 
+## 2026-11-29: Opinie klientów, runda 2: lista „dla kogo” jako przykłady, karta o Make/Zapier, pasek „Napisz” na telefonie
+
+Kontekst: 15 opinii z rundy 2 (opinie-klientow/wnioski-runda-2.md): średnia 4,0, wycena 4/15, zlecenie 0/15. 9 z 10 głównych zarzutów to dane, które może podać tylko właściciel (czas reakcji na awarię, klienci, zastępstwo, kod, kwoty, adres i umowa, serwer). W KARTA.md czeka pytanie o ryczałt, więc nowego pytania nie wolno dodać. Zamknięta lista branż w hero wprost wykluczała salony i transport (08, 09).
+Decyzja: linia „dla kogo” z „np.” (lista to przykłady; nowych branż nie dopisuję, bo tego nie wiemy). Tytuł ilustracji bez kwoty („Program kupiony. Zero logowań.”). W „Dokładamy, nie wymieniamy” trzecia karta „Wystarczy Make albo Zapier?” (powiemy na wycenie, gdy gotowe narzędzie wystarczy; ta sama obietnica szczerości co w pierwszej karcie). Na telefonie pasek na dole: „Napisz” (okno wiadomości) i „Zadzwoń”; w DE/IT/EN bez numeru na pasku, bo z +48 nie mieści się na 390 px. Ilustracje cudzego wdrożenia na telefonie niższe, bez wykresu. To samo w DE, IT, EN. 9 pytań do właściciela zapisane we wnioskach, nie w karcie.
+Skutki: gdy właściciel potwierdzi usługi albo transport, dopisać je w hero.dla (tresc-*.js). Karta o Make/Zapier to obietnica rozmowy przy wycenie; jeśli właściciel jej nie chce, wystarczy usunąć jeden wpis w pewnosc.punkty w 4 językach. Pytania z wniosków przenieść do karty po zamknięciu pytania o ryczałt.
+- Kto: agent
+
 ## 2026-11-29: Opinie klientów, runda 1: „dla kogo” bez zmiany nagłówka, pytania do właściciela tylko we wnioskach
 
 Kontekst: 15 opinii z rundy 1 (opinie-klientow/wnioski-runda-1.md): średnia 3,1, wycena 0/15. 11 klientów nie wie, czy strona jest dla nich („Po co Ci wielki ERP?”), ale ten nagłówek i karty „Brzmi znajomo?” wybrał właściciel (uwagi 27.11). Większość zarzutów to brakujące dane (godziny awarii, czas reakcji, klienci, zastępstwo, kod, adres, ceny). W KARTA.md czeka pytanie o ryczałt, więc nowego pytania nie wolno dodać.
