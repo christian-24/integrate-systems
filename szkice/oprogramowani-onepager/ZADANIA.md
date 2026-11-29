@@ -431,35 +431,48 @@
   materiał: opinie-klientow/ZASADY.md#6
   wynik: opinie-klientow/runda-3/06.md — 3/10 (jak w rundzie 2), wycena nie, zlecenie nie; najważniejszy zarzut: program na licencji zamiast kodu u klienta, a do tego ani słowa o hostingu, kopiach, sposobie integracji z ERP i dokumentacji.
   zostało: tekst.py nie dostał zgody na uruchomienie, więc tekst przeczytałem wprost ze zbudowanego podglądu PL; w opinii sama data 2026-11-29, bez godziny; oceniona tylko strona główna
-- [ ] Opinia klienta 07 (runda 3): właściciel agencji e-commerce | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+- [x] Opinia klienta 07 (runda 3): właściciel agencji e-commerce | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 07 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/07.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#7
-- [ ] Opinia klienta 08 (runda 3): właścicielka sieci salonów | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/07.md — ocena 4/10 (runda 2: 3/10), wycena nie, zlecenie nie; najważniejszy zarzut: w cenniku nadal żadnej kwoty („Stała cena”, „Miesięczny ryczałt”), więc nie ma z czym porównać Make i Useme.
+- [x] Opinia klienta 08 (runda 3): właścicielka sieci salonów | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 08 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/08.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#8
-- [ ] Opinia klienta 09 (runda 3): kierownik spedycji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/08.md — ocena 4/10 (runda 2: 4/10), wycena nie, zlecenie nie; najważniejszy zarzut: na stronie nadal nie ma usług ani salonów, a do tego żadnego przykładu z grafikiem pracowników i żadnej kwoty „od” (plus: „np.” w zdaniu „dla kogo” już jej nie wyklucza)
+  zostało: tekst.py nie dostał zgody na uruchomienie, więc tekst przeczytałem wprost ze zbudowanego podglądu PL; w opinii sama data odczytu 2026-11-30, bez godziny budowania; oceniona tylko strona główna
+- [x] Opinia klienta 09 (runda 3): kierownik spedycji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 09 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/09.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#9
-- [ ] Opinia klienta 10 (runda 3): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/09.md: ocena 3/10 (bez zmian), wycena nie, zlecenie nie; główny zarzut: awarie tylko w dni robocze, bez dyżuru nocnego i weekendowego i bez czasu reakcji w godzinach
+  zostało: nie sprawdzono godziny zbudowania podglądu strony, więc w opinii jest tylko data
+- [x] Opinia klienta 10 (runda 3): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 10 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/10.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#10
-- [ ] Opinia klienta 11 (runda 3): właściciel po złym wdrożeniu | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/10.md: ocena 4/10 (runda 2: 4/10), wycena nie, zlecenie nie; najważniejszy zarzut: trzecią rundę z rzędu brak adresu siedziby i linku do CEIDG, a do tego NDA, OC, referencji i wzoru umowy z protokołem odbioru (plus: nazwisko osoby, która oddzwania)
+  zostało: tekst.py nie dostał zgody na uruchomienie, więc tekst przeczytałem wprost ze zbudowanego podglądu PL; w opinii sama data, bez godziny budowania; oceniona tylko strona główna
+- [x] Opinia klienta 11 (runda 3): właściciel po złym wdrożeniu | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 11 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/11.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#11
-- [ ] Opinia klienta 12 (runda 3): niemiecki przedsiębiorca (DE) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/11.md – 4/10, bez wyceny i zlecenia przede wszystkim z powodu braku sprawdzalnych referencji po podobnym wdrożeniu.
+  zostało: narzędzie update_plan było niedostępne.
+- [x] Opinia klienta 12 (runda 3): niemiecki przedsiębiorca (DE) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 12 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/12.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#12
-- [ ] Opinia klienta 13 (runda 3): włoski producent (IT) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/12.md – 3/10, bez zapytania i zlecenia przede wszystkim z powodu braku potwierdzenia obsługi po niemiecku oraz warunków współpracy z niemiecką firmą.
+  zostało: narzędzie update_plan było niedostępne.
+- [x] Opinia klienta 13 (runda 3): włoski producent (IT) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 13 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/13.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#13
-- [ ] Opinia klienta 14 (runda 3): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/13.md – 4/10, bez zapytania i zlecenia przede wszystkim przez brak potwierdzenia obsługi awarii po włosku.
+  zostało: narzędzie update_plan było niedostępne.
+- [~] Opinia klienta 14 (runda 3): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 14 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/14.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#14
@@ -478,6 +491,13 @@
   materiał: opinie-klientow/runda-3/04.md
   materiał: opinie-klientow/runda-3/05.md
   materiał: opinie-klientow/runda-3/06.md
+  materiał: opinie-klientow/runda-3/07.md
+  materiał: opinie-klientow/runda-3/08.md
+  materiał: opinie-klientow/runda-3/09.md
+  materiał: opinie-klientow/runda-3/10.md
+  materiał: opinie-klientow/runda-3/11.md
+  materiał: opinie-klientow/runda-3/12.md
+  materiał: opinie-klientow/runda-3/13.md
 
 ## Do rozplanowania
 - [x] Przygotuj wizytówkę Oprogramowani dla Krystiana | kto: claude | gdzie: chmura | kiedy: 2026-11-23 | wymaga: odbiór
