@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-29: Zdjęcie do reklamy B1: bon bez kwoty, koperta w górnej połowie kadru
+
+- Kontekst: reklama B1 mówi „bon na wygłuszenie albo dowolną kwotę”; ceny na grafice muszą zgadzać się z post.md, a dolne 45% grafiki 4:5 zajmuje napis.
+- Decyzja: na zdjęciu bon bez widocznej kwoty i ceny; koperta w górnej połowie kadru, dolna połowa ciemna i spokojna; ujęcie główne to koperta za klamką zamkniętych drzwi, pod odbiciem heksów.
+- Skutki: grafika B1 nie wymaga dopisywania ceny; scenariusz w posty/2026-11-29-reklama-b1/scenariusz-zdjecia.md.
+- Kto: agent
+
 ## 2026-11-27: Terminy serii „Luźno o wygłuszaniu i audio”
 
 - Kontekst: kampania potrzebuje sześciu dodatkowych krótkich filmów z edukacją i humorem.
