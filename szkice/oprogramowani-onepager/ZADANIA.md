@@ -472,15 +472,19 @@
   materiał: opinie-klientow/ZASADY.md#13
   wynik: opinie-klientow/runda-3/13.md – 4/10, bez zapytania i zlecenia przede wszystkim przez brak potwierdzenia obsługi awarii po włosku.
   zostało: narzędzie update_plan było niedostępne.
-- [~] Opinia klienta 14 (runda 3): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+- [x] Opinia klienta 14 (runda 3): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 14 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/14.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#14
-- [ ] Opinia klienta 15 (runda 3): właściciel szukający partnera na lata | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  wynik: opinie-klientow/runda-3/14.md – 7/10, Ola zapytałaby o wycenę, ale nie poleciłaby zlecenia bez przykładu działającej integracji widocznego na początku strony.
+  zostało: narzędzie update_plan było niedostępne, a ocenę oparto na tekstowym podglądzie PL bez pomiaru układu na telefonie.
+- [x] Opinia klienta 15 (runda 3): właściciel szukający partnera na lata | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 15 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/15.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#15
-- [ ] Strona: wnioski z opinii klientów (runda 3) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 3), Opinia klienta 02 (runda 3), Opinia klienta 03 (runda 3), Opinia klienta 04 (runda 3), Opinia klienta 05 (runda 3), Opinia klienta 06 (runda 3), Opinia klienta 07 (runda 3), Opinia klienta 08 (runda 3), Opinia klienta 09 (runda 3), Opinia klienta 10 (runda 3), Opinia klienta 11 (runda 3), Opinia klienta 12 (runda 3), Opinia klienta 13 (runda 3), Opinia klienta 14 (runda 3), Opinia klienta 15 (runda 3)
+  wynik: opinie-klientow/runda-3/15.md – 5/10, Andrzej zapytałby o wycenę, ale bez zasad przejęcia programu przez innego wykonawcę nie zleciłby pracy.
+  zostało: narzędzie update_plan było niedostępne.
+- [x] Strona: wnioski z opinii klientów (runda 3) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 3), Opinia klienta 02 (runda 3), Opinia klienta 03 (runda 3), Opinia klienta 04 (runda 3), Opinia klienta 05 (runda 3), Opinia klienta 06 (runda 3), Opinia klienta 07 (runda 3), Opinia klienta 08 (runda 3), Opinia klienta 09 (runda 3), Opinia klienta 10 (runda 3), Opinia klienta 11 (runda 3), Opinia klienta 12 (runda 3), Opinia klienta 13 (runda 3), Opinia klienta 14 (runda 3), Opinia klienta 15 (runda 3)
   cel: strategia i wygląd strony według 15 opinii z rundy 3, wdrożone w stronę; ostatnia runda: tabela rund 1–3
   gotowe gdy: opinie-klientow/wnioski-runda-3.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
   materiał: opinie-klientow/ZASADY.md#Zasady
@@ -498,6 +502,10 @@
   materiał: opinie-klientow/runda-3/11.md
   materiał: opinie-klientow/runda-3/12.md
   materiał: opinie-klientow/runda-3/13.md
+  materiał: opinie-klientow/runda-3/14.md
+  materiał: opinie-klientow/runda-3/15.md
+  wynik: opinie-klientow/wnioski-runda-3.md – DALEJ, 4,27/10, wycena 4/15, zlecenie 0/15, tabela rund 1–3. W site/src/Strona.jsx i site/src/jezyki/tresc-{pl,de,it,en}.js skrót do integracji, krótszy wstęp i ilustracje za cennikiem oraz warunkami. Zrzuty PL 390 i 1440 px pokazują tę kolejność, skrót na pierwszym ekranie i pasek kontaktowy na telefonie.
+  zostało: skrypt zrzutów zablokował dostęp do lokalnego gniazda, więc zrzuty wykonano i obejrzano z podglądu panelu. Podgląd zwraca 404 dla terminów rozmów.
 
 ## Do rozplanowania
 - [x] Przygotuj wizytówkę Oprogramowani dla Krystiana | kto: claude | gdzie: chmura | kiedy: 2026-11-23 | wymaga: odbiór

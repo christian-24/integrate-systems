@@ -2,6 +2,16 @@
 
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 
+## 2026-11-30: Opinie klientów, runda 3 — skrót do integracji i cennik przed ilustracjami
+
+Kontekst: średnia 4,27/10, 4/15 zapytań, 0/15 deklaracji zlecenia. Opinia 14 wskazuje, że na telefonie trudno szybko trafić na integracje. Opinie 05 i 08 wskazują, że ilustracje utrudniają dotarcie do konkretów.
+
+Decyzja: na pierwszym ekranie PL, DE, IT i EN dodać tekstowy skrót do lokalnej podstrony integracji, skrócić otwarcie „Brzmi znajomo?” i pokazać ilustracje po cenniku oraz warunkach współpracy.
+
+Skutki: klient może od razu przejść do opisu Allegro–Subiekt. Braki wymagające potwierdzenia właściciela pozostają we wnioskach rundy 3. W karcie nadal czeka pytanie o ryczałt.
+
+- Kto: agent
+
 ## 2026-11-29: Opinie klientów, runda 2: lista „dla kogo” jako przykłady, karta o Make/Zapier, pasek „Napisz” na telefonie
 
 Kontekst: 15 opinii z rundy 2 (opinie-klientow/wnioski-runda-2.md): średnia 4,0, wycena 4/15, zlecenie 0/15. 9 z 10 głównych zarzutów to dane, które może podać tylko właściciel (czas reakcji na awarię, klienci, zastępstwo, kod, kwoty, adres i umowa, serwer). W KARTA.md czeka pytanie o ryczałt, więc nowego pytania nie wolno dodać. Zamknięta lista branż w hero wprost wykluczała salony i transport (08, 09).
