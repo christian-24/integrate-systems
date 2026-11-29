@@ -157,7 +157,8 @@
   materiał: site/src/jezyki/tresc-pl.js
   wynik: zmiany w site/src/jezyki/tresc-pl.js, tresc-de.js, tresc-it.js, tresc-en.js (każda w 4 językach): 1) pod „Brzmi znajomo?” nowe zdanie „A może u Ciebie wygląda to tak: … ręcznie?”; 2) cennik, Demo: dopisane „Dotyczy programów, integracji i Excela.”; 3) cennik, Wdrożenie: „Licencje i opłaty innych firm (np. abonament BaseLinkera albo moduł integracyjny Subiekta) …”; 4) podstrony, cena: „zwykle w ciągu dnia roboczego”; 5) zdanie o pokazie na podstronach planowania, integracji i Excela zaczyna się od „Gdy widełki ceny Ci pasują, w 1–2 dni”, tak jak karta 02 na głównej (Excel: nowy szyk zdania ze specyfikacji). Build przechodzi, w dist/pl/index.html „demo” pada 1 raz. Zrzuty 390 i 1440 px PL i EN obejrzane: nowe zdania widać, układ się nie rozjechał. dane.js i [UZUPEŁNIJ] bez zmian
   zostało: podstron DE i IT nie oglądałem na zrzutach, zmiany sprawdziłem tylko w zbudowanym tekście
-- [!] Strona: dodaj sekcję o bólu klientów z animacjami wyglądającymi jak prawdziwe ekrany | kto: agent | gdzie: chmura | kiedy: 2026-11-27 | blokada: npm ci kończy się błędem uprawnień esbuild (EPERM)
+- [ ] Strona: dodaj sekcję o bólu klientów z animacjami wyglądającymi jak prawdziwe ekrany | kto: agent | gdzie: chmura | kiedy: 2026-11-27
+  poprawka: Dokończ od swojej gałęzi agent/2026-11-27-strona-dodaj-sekcje-o-bolu-klientow-z-an: kod sekcji jest gotowy. Zależności strony instaluje teraz panel przed startem (błąd EPERM naprawiony 27.11). Scal bieżącą nowa-koncepcja, zbuduj, zrób zrzuty 390 i 1440 px, obejrzyj i dokończ krok 3.
   wynik: Bezpośrednio po wstępie, przed „Brzmi znajomo?” i ofertą, dodano dwa animowane przykłady w PL, DE, IT i EN: rozmowę z wdrożeniowcem bez odpowiedzi oraz panel z zerem logowań i zamówieniami wpisywanymi ręcznie. Sekcja linkuje do oferty. Pliki: site/src/Strona.jsx, site/src/strona.css, site/src/jezyki/tresc-pl.js, site/src/jezyki/tresc-de.js, site/src/jezyki/tresc-it.js, site/src/jezyki/tresc-en.js.
   zostało: Budowa strony, oględziny zrzutów przy 390 i 1440 px oraz sprawdzenie animacji i ograniczenia ruchu w przeglądarce. npm ci zgłasza EPERM, a npm run build:panel nie znajduje Vite.
   cel: nowa sekcja pokazuje ból firm, które już coś wdrożyły (np. wydane 30 tys. zł na program, z którego załoga nie korzysta; wdrożeniowiec przestaje odpisywać), w animowanych scenach wyglądających jak prawdziwe ekrany, a nie jak kolorowe klocki: robią wrażenie i są czytelne na telefonie
@@ -168,6 +169,209 @@
   - [x] Wybierz miejsce sekcji (po wstępie, przed ofertą) i napisz teksty bólu bez wymyślonych opinii, liczb i klientów: kwoty i sytuacje to przykłady, oznaczone jako „przykład”
   - [x] Zbuduj sceny z kodu (HTML, CSS, SVG), bez gotowych obrazków i bez nazw prawdziwych firm i programów
   - [ ] Przetłumacz na DE, IT i EN, zbuduj, zrób zrzuty, obejrzyj, popraw
+
+## Etap: Opinie klientów
+
+> 15 surowych klientów ocenia stronę, agent wdraża wnioski, ci sami klienci oceniają ponownie; najwyżej 3 rundy.
+> Zasady, postacie i układ opinii: opinie-klientow/ZASADY.md. Opinie: kto: codex (osobny limit), krótkie, tylko tekst strony.
+
+- [ ] Opinia klienta 01 (runda 1): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/01.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#1
+- [ ] Opinia klienta 02 (runda 1): kierowniczka produkcji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 02 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/02.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#2
+- [ ] Opinia klienta 03 (runda 1): dyrektor finansowy dystrybutora | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 03 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/03.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#3
+- [ ] Opinia klienta 04 (runda 1): właścicielka biura rachunkowego | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 04 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/04.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#4
+- [ ] Opinia klienta 05 (runda 1): właściciel hurtowni budowlanej | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 05 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/05.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#5
+- [ ] Opinia klienta 06 (runda 1): kierownik IT | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 06 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/06.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#6
+- [ ] Opinia klienta 07 (runda 1): właściciel agencji e-commerce | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 07 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/07.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#7
+- [ ] Opinia klienta 08 (runda 1): właścicielka sieci salonów | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 08 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/08.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#8
+- [ ] Opinia klienta 09 (runda 1): kierownik spedycji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 09 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/09.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#9
+- [ ] Opinia klienta 10 (runda 1): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 10 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/10.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#10
+- [ ] Opinia klienta 11 (runda 1): właściciel po złym wdrożeniu | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 11 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/11.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#11
+- [ ] Opinia klienta 12 (runda 1): niemiecki przedsiębiorca (DE) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 12 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/12.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#12
+- [ ] Opinia klienta 13 (runda 1): włoski producent (IT) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 13 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/13.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#13
+- [ ] Opinia klienta 14 (runda 1): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 14 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/14.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#14
+- [ ] Opinia klienta 15 (runda 1): właściciel szukający partnera na lata | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  cel: surowa opinia klienta 15 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/15.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#15
+- [ ] Strona: wnioski z opinii klientów (runda 1) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 1), Opinia klienta 02 (runda 1), Opinia klienta 03 (runda 1), Opinia klienta 04 (runda 1), Opinia klienta 05 (runda 1), Opinia klienta 06 (runda 1), Opinia klienta 07 (runda 1), Opinia klienta 08 (runda 1), Opinia klienta 09 (runda 1), Opinia klienta 10 (runda 1), Opinia klienta 11 (runda 1), Opinia klienta 12 (runda 1), Opinia klienta 13 (runda 1), Opinia klienta 14 (runda 1), Opinia klienta 15 (runda 1)
+  cel: strategia i wygląd strony według 15 opinii z rundy 1, wdrożone w stronę
+  gotowe gdy: opinie-klientow/wnioski-runda-1.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: DECYZJE.md
+
+- [ ] Opinia klienta 01 (runda 2): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/01.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#1
+- [ ] Opinia klienta 02 (runda 2): kierowniczka produkcji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 02 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/02.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#2
+- [ ] Opinia klienta 03 (runda 2): dyrektor finansowy dystrybutora | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 03 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/03.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#3
+- [ ] Opinia klienta 04 (runda 2): właścicielka biura rachunkowego | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 04 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/04.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#4
+- [ ] Opinia klienta 05 (runda 2): właściciel hurtowni budowlanej | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 05 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/05.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#5
+- [ ] Opinia klienta 06 (runda 2): kierownik IT | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 06 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/06.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#6
+- [ ] Opinia klienta 07 (runda 2): właściciel agencji e-commerce | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 07 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/07.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#7
+- [ ] Opinia klienta 08 (runda 2): właścicielka sieci salonów | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 08 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/08.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#8
+- [ ] Opinia klienta 09 (runda 2): kierownik spedycji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 09 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/09.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#9
+- [ ] Opinia klienta 10 (runda 2): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 10 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/10.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#10
+- [ ] Opinia klienta 11 (runda 2): właściciel po złym wdrożeniu | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 11 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/11.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#11
+- [ ] Opinia klienta 12 (runda 2): niemiecki przedsiębiorca (DE) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 12 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/12.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#12
+- [ ] Opinia klienta 13 (runda 2): włoski producent (IT) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 13 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/13.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#13
+- [ ] Opinia klienta 14 (runda 2): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 14 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/14.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#14
+- [ ] Opinia klienta 15 (runda 2): właściciel szukający partnera na lata | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+  cel: surowa opinia klienta 15 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/15.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#15
+- [ ] Strona: wnioski z opinii klientów (runda 2) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 2), Opinia klienta 02 (runda 2), Opinia klienta 03 (runda 2), Opinia klienta 04 (runda 2), Opinia klienta 05 (runda 2), Opinia klienta 06 (runda 2), Opinia klienta 07 (runda 2), Opinia klienta 08 (runda 2), Opinia klienta 09 (runda 2), Opinia klienta 10 (runda 2), Opinia klienta 11 (runda 2), Opinia klienta 12 (runda 2), Opinia klienta 13 (runda 2), Opinia klienta 14 (runda 2), Opinia klienta 15 (runda 2)
+  cel: strategia i wygląd strony według 15 opinii z rundy 2, wdrożone w stronę
+  gotowe gdy: opinie-klientow/wnioski-runda-2.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: DECYZJE.md
+
+- [ ] Opinia klienta 01 (runda 3): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/01.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#1
+- [ ] Opinia klienta 02 (runda 3): kierowniczka produkcji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 02 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/02.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#2
+- [ ] Opinia klienta 03 (runda 3): dyrektor finansowy dystrybutora | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 03 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/03.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#3
+- [ ] Opinia klienta 04 (runda 3): właścicielka biura rachunkowego | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 04 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/04.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#4
+- [ ] Opinia klienta 05 (runda 3): właściciel hurtowni budowlanej | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 05 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/05.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#5
+- [ ] Opinia klienta 06 (runda 3): kierownik IT | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 06 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/06.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#6
+- [ ] Opinia klienta 07 (runda 3): właściciel agencji e-commerce | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 07 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/07.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#7
+- [ ] Opinia klienta 08 (runda 3): właścicielka sieci salonów | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 08 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/08.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#8
+- [ ] Opinia klienta 09 (runda 3): kierownik spedycji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 09 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/09.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#9
+- [ ] Opinia klienta 10 (runda 3): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 10 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/10.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#10
+- [ ] Opinia klienta 11 (runda 3): właściciel po złym wdrożeniu | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 11 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/11.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#11
+- [ ] Opinia klienta 12 (runda 3): niemiecki przedsiębiorca (DE) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 12 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/12.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#12
+- [ ] Opinia klienta 13 (runda 3): włoski producent (IT) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 13 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/13.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#13
+- [ ] Opinia klienta 14 (runda 3): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 14 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/14.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#14
+- [ ] Opinia klienta 15 (runda 3): właściciel szukający partnera na lata | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
+  cel: surowa opinia klienta 15 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/15.md
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: opinie-klientow/ZASADY.md#15
+- [ ] Strona: wnioski z opinii klientów (runda 3) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 3), Opinia klienta 02 (runda 3), Opinia klienta 03 (runda 3), Opinia klienta 04 (runda 3), Opinia klienta 05 (runda 3), Opinia klienta 06 (runda 3), Opinia klienta 07 (runda 3), Opinia klienta 08 (runda 3), Opinia klienta 09 (runda 3), Opinia klienta 10 (runda 3), Opinia klienta 11 (runda 3), Opinia klienta 12 (runda 3), Opinia klienta 13 (runda 3), Opinia klienta 14 (runda 3), Opinia klienta 15 (runda 3)
+  cel: strategia i wygląd strony według 15 opinii z rundy 3, wdrożone w stronę; ostatnia runda: tabela rund 1–3
+  gotowe gdy: opinie-klientow/wnioski-runda-3.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
+  materiał: opinie-klientow/ZASADY.md#Zasady
+  materiał: DECYZJE.md
 
 ## Do rozplanowania
 - [x] Przygotuj wizytówkę Oprogramowani dla Krystiana | kto: claude | gdzie: chmura | kiedy: 2026-11-23 | wymaga: odbiór
