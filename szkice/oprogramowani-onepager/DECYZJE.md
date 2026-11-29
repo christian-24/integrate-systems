@@ -2,6 +2,13 @@
 
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 
+## 2026-11-29: Opinie klientów, runda 1: „dla kogo” bez zmiany nagłówka, pytania do właściciela tylko we wnioskach
+
+Kontekst: 15 opinii z rundy 1 (opinie-klientow/wnioski-runda-1.md): średnia 3,1, wycena 0/15. 11 klientów nie wie, czy strona jest dla nich („Po co Ci wielki ERP?”), ale ten nagłówek i karty „Brzmi znajomo?” wybrał właściciel (uwagi 27.11). Większość zarzutów to brakujące dane (godziny awarii, czas reakcji, klienci, zastępstwo, kod, adres, ceny). W KARTA.md czeka pytanie o ryczałt, więc nowego pytania nie wolno dodać.
+Decyzja: nagłówek bez zmian; nad nim linia „Dla małych firm: sklepów internetowych, hurtowni, zakładów produkcyjnych i biur.” (branże, o których strona już pisze). Pod przyciskiem: co się dzieje po kliknięciu, pełne nazwisko Krystiana (jak w informacji RODO w formularzu) i link „Napisz wiadomość”. Ilustracja cudzego wdrożenia przeniesiona pod „Brzmi znajomo?” i kafelki, z podpisem „Ilustracja: cudze wdrożenie, nie nasz program”. DE i IT: naturalniejsze tytuły kart, DE jednolicie „Sie”. 8 pytań do właściciela (godziny awarii, klienci-referencje, zastępstwo, kod, adres/umowa/NDA/OC, kwoty „od”, serwer i dane, obsługa po DE/IT) zapisane we wnioskach, nie w karcie.
+Skutki: linię „dla kogo” zmienia jeden klucz hero.dla w tresc-*.js; gdy właściciel obsługuje też usługi (salony, transport), wystarczy dopisać je tam. Pytania z wniosków trzeba przenieść do karty, gdy obecne pytanie o ryczałt zostanie zamknięte.
+- Kto: agent
+
 ## 2026-11-27: Poprawki po audycie strony na jednej gałęzi agenta
 
 Kontekst: zadanie „Strona: zacznij od problemu klienta…” skończyło się [x], ale jego gałąź (agent/2026-11-27-strona-zacznij-od-problemu-klienta-kazda) czeka na „Scal” w panelu, a nowe zadania panel zaczyna od nowa-koncepcja. Rundy audytu (audyt-strony-2026-11-27.md) muszą budować na tej pracy.

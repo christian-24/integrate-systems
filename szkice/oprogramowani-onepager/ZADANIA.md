@@ -227,31 +227,41 @@
   materiał: opinie-klientow/ZASADY.md#9
   wynik: opinie-klientow/runda-1/09.md: ocena 2/10, nie zapytałby o wycenę; najważniejszy zarzut: awarie przyjmowane tylko w dni robocze, z czasem reakcji liczonym w dniach, a nie ma dyżuru w nocy ani w weekend; do tego na stronie nie ma ani słowa o transporcie.
   zostało: tekst strony przeczytany wprost z pliku podglądu, bo skrypt tekst.py nie dostał zgody na uruchomienie; treść jest ta sama, ale nie znam godziny zbudowania podglądu; oceniona tylko strona główna PL.
-- [~] Opinia klienta 10 (runda 1): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+- [x] Opinia klienta 10 (runda 1): kupiec z dużej firmy | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 10 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/10.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#10
-- [ ] Opinia klienta 11 (runda 1): właściciel po złym wdrożeniu | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/10.md: ocena 3/10, nie zapytałaby o wycenę; główny zarzut: brak danych do weryfikacji dostawcy (adres, NDA, OC, referencje, wzór umowy i protokołu odbioru)
+- [x] Opinia klienta 11 (runda 1): właściciel po złym wdrożeniu | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 11 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/11.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#11
-- [ ] Opinia klienta 12 (runda 1): niemiecki przedsiębiorca (DE) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/11.md: ocena 3/10, nie zapytałby o wycenę. Najważniejszy zarzut: na stronie nie ma żadnego prawdziwego klienta ani opinii (stopka mówi „przykłady są ilustracją”), a wszystkie zabezpieczenia (zaliczka, obniżka ceny za opóźnienie, odstąpienie od umowy, dni poprawek, czas reakcji) są puste. Do tego nie ma kodu źródłowego w umowie.
+  zostało: tekst strony przeczytany wprost z pliku podglądu, bo skrypt tekst.py nie dostał zgody na uruchomienie; treść jest ta sama, ale nie znam godziny zbudowania podglądu; oceniona tylko strona główna PL.
+- [x] Opinia klienta 12 (runda 1): niemiecki przedsiębiorca (DE) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 12 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/12.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#12
-- [ ] Opinia klienta 13 (runda 1): włoski producent (IT) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/12.md: ocena 2/10, nie zapytałby o wycenę. Najważniejszy zarzut: wersja DE to polska strona tylko przetłumaczona na niemiecki: polskie programy i złotówki, a do tego nie ma Impressum (adresu, numeru VAT-UE), faktury w euro, umowy powierzenia danych (AVV) ani zapewnienia, że obsługa będzie po niemiecku.
+  zostało: tekst strony przeczytany wprost z pliku podglądu DE, bo skrypt tekst.py nie dostał zgody na uruchomienie; treść jest ta sama, ale nie znam godziny zbudowania podglądu; oceniona tylko strona główna DE (bez podstron i polityk).
+- [x] Opinia klienta 13 (runda 1): włoski producent (IT) | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 13 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/13.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#13
-- [ ] Opinia klienta 14 (runda 1): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/13.md — 3/10, bez zapytania o wycenę, przede wszystkim z powodu braku potwierdzenia obsługi awarii po włosku oraz godzin i czasu reakcji.
+- [x] Opinia klienta 14 (runda 1): osoba, która ma 30 sekund | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 14 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/14.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#14
-- [ ] Opinia klienta 15 (runda 1): właściciel szukający partnera na lata | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/14.md: ocena 5/10, bez wyceny i zlecenia; najważniejszy zarzut: zaraz pod pierwszym ekranem „30 000 zł za program. Zero logowań.” wygląda jak porażka samej firmy, a na górze brakuje zdania, dla kogo jest oferta
+  zostało: w opinii jest tylko data podglądu (2026-11-29), bez godziny zbudowania
+- [x] Opinia klienta 15 (runda 1): właściciel szukający partnera na lata | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
   cel: surowa opinia klienta 15 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/15.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#15
-- [ ] Strona: wnioski z opinii klientów (runda 1) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 1), Opinia klienta 02 (runda 1), Opinia klienta 03 (runda 1), Opinia klienta 04 (runda 1), Opinia klienta 05 (runda 1), Opinia klienta 06 (runda 1), Opinia klienta 07 (runda 1), Opinia klienta 08 (runda 1), Opinia klienta 09 (runda 1), Opinia klienta 10 (runda 1), Opinia klienta 11 (runda 1), Opinia klienta 12 (runda 1), Opinia klienta 13 (runda 1), Opinia klienta 14 (runda 1), Opinia klienta 15 (runda 1)
+  wynik: opinie-klientow/runda-1/15.md: ocena 3/10, nie zapytałby o wycenę; najważniejszy zarzut: firma to jedna osoba z podwykonawcą bez nazwiska, nic nie mówi o zastępstwie, a program jest tylko „na licencji”, bez kodu i dokumentacji, więc po latach syn zostanie z czymś, czego nikt nie poprawi
+  zostało: tekst strony przeczytany wprost z pliku podglądu, bo skrypt tekst.py nie dostał zgody na uruchomienie; treść jest ta sama, ale nie znam godziny zbudowania podglądu; oceniona tylko strona główna PL.
+- [x] Strona: wnioski z opinii klientów (runda 1) | kto: agent | gdzie: chmura | kiedy: 2026-11-29 | po: Opinia klienta 01 (runda 1), Opinia klienta 02 (runda 1), Opinia klienta 03 (runda 1), Opinia klienta 04 (runda 1), Opinia klienta 05 (runda 1), Opinia klienta 06 (runda 1), Opinia klienta 07 (runda 1), Opinia klienta 08 (runda 1), Opinia klienta 09 (runda 1), Opinia klienta 10 (runda 1), Opinia klienta 11 (runda 1), Opinia klienta 12 (runda 1), Opinia klienta 13 (runda 1), Opinia klienta 14 (runda 1), Opinia klienta 15 (runda 1)
   cel: strategia i wygląd strony według 15 opinii z rundy 1, wdrożone w stronę
   gotowe gdy: opinie-klientow/wnioski-runda-1.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
   materiał: opinie-klientow/ZASADY.md#Zasady
@@ -265,11 +275,21 @@
   materiał: opinie-klientow/runda-1/07.md
   materiał: opinie-klientow/runda-1/08.md
   materiał: opinie-klientow/runda-1/09.md
+  materiał: opinie-klientow/runda-1/10.md
+  materiał: opinie-klientow/runda-1/11.md
+  materiał: opinie-klientow/runda-1/12.md
+  materiał: opinie-klientow/runda-1/13.md
+  materiał: opinie-klientow/runda-1/14.md
+  materiał: opinie-klientow/runda-1/15.md
+  wynik: opinie-klientow/wnioski-runda-1.md: DALEJ, średnia 3,1, wycena 0/15, zlecenie 0/15. Wdrożone w PL, DE, IT, EN (site/src/Strona.jsx, site/src/strona.css, site/src/jezyki/tresc-*.js): nad nagłówkiem linia „dla kogo” (sklepy, hurtownie, produkcja, biura); pod przyciskiem: co dzieje się po kliknięciu, „Krystian Stryjakiewicz, nie handlowiec” i link „Napisz wiadomość”; ekrany „30 000 zł… Zero logowań” przeniesione pod „Brzmi znajomo?” i kafelki, z podpisem „Ilustracja: cudze wdrożenie, nie nasz program”; DE i IT: naturalniejsze tytuły kart, DE jednolicie „Sie”. Na zrzutach PL 390 i 1440 px pierwszy ekran ma „dla kogo”, nagłówek, przycisk i zdanie o tym, kto się odezwie; po problemach są kafelki oferty, potem ilustracja. Dane firmy i [UZUPEŁNIJ] bez zmian. Pytania do właściciela (we wnioskach, bo karta ma już otwarte pytanie): godziny awarii i czas reakcji, klienci do referencji, kto zastępuje Krystiana i nazwisko Pawła, kod źródłowy albo depozyt, adres, wzór umowy, NDA i OC, kwoty „od”, serwer i dostęp do danych, obsługa po niemiecku i włosku.
+  zostało: najczęstsze zarzuty (godziny 15–19 i awarie, brak prawdziwych klientów, jedna osoba, licencja zamiast kodu) zostaną, dopóki właściciel nie poda danych z listy pytań; nagłówka „Po co Ci wielki ERP?” nie zmieniałem, bo wybrał go właściciel.
 
-- [ ] Opinia klienta 01 (runda 2): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
+- [x] Opinia klienta 01 (runda 2): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
   cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/01.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#1
+  materiał: opinie-klientow/wnioski-runda-1.md
+  wynik: opinie-klientow/runda-2/01.md — 5/10 (było 4/10). Klient zapytałby o wycenę, ale nie zleci pracy bez żadnej kwoty do porównania z wtyczką za 50 zł i bez czasu reakcji na awarię, także w sobotę.
 - [ ] Opinia klienta 02 (runda 2): kierowniczka produkcji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
   cel: surowa opinia klienta 02 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/02.md
   materiał: opinie-klientow/ZASADY.md#Zasady
@@ -331,6 +351,7 @@
   gotowe gdy: opinie-klientow/wnioski-runda-2.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: DECYZJE.md
+  materiał: opinie-klientow/runda-2/01.md
 
 - [ ] Opinia klienta 01 (runda 3): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 2)
   cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-3/01.md
