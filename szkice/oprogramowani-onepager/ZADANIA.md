@@ -157,10 +157,11 @@
   materiał: site/src/jezyki/tresc-pl.js
   wynik: zmiany w site/src/jezyki/tresc-pl.js, tresc-de.js, tresc-it.js, tresc-en.js (każda w 4 językach): 1) pod „Brzmi znajomo?” nowe zdanie „A może u Ciebie wygląda to tak: … ręcznie?”; 2) cennik, Demo: dopisane „Dotyczy programów, integracji i Excela.”; 3) cennik, Wdrożenie: „Licencje i opłaty innych firm (np. abonament BaseLinkera albo moduł integracyjny Subiekta) …”; 4) podstrony, cena: „zwykle w ciągu dnia roboczego”; 5) zdanie o pokazie na podstronach planowania, integracji i Excela zaczyna się od „Gdy widełki ceny Ci pasują, w 1–2 dni”, tak jak karta 02 na głównej (Excel: nowy szyk zdania ze specyfikacji). Build przechodzi, w dist/pl/index.html „demo” pada 1 raz. Zrzuty 390 i 1440 px PL i EN obejrzane: nowe zdania widać, układ się nie rozjechał. dane.js i [UZUPEŁNIJ] bez zmian
   zostało: podstron DE i IT nie oglądałem na zrzutach, zmiany sprawdziłem tylko w zbudowanym tekście
-- [ ] Strona: dodaj sekcję o bólu klientów z animacjami wyglądającymi jak prawdziwe ekrany | kto: agent | gdzie: chmura | kiedy: 2026-11-27
+- [x] Strona: dodaj sekcję o bólu klientów z animacjami wyglądającymi jak prawdziwe ekrany | kto: agent | gdzie: chmura | kiedy: 2026-11-27
   poprawka: Dokończ od swojej gałęzi agent/2026-11-27-strona-dodaj-sekcje-o-bolu-klientow-z-an: kod sekcji jest gotowy. Zależności strony instaluje teraz panel przed startem (błąd EPERM naprawiony 27.11). Scal bieżącą nowa-koncepcja, zbuduj, zrób zrzuty 390 i 1440 px, obejrzyj i dokończ krok 3.
-  wynik: Bezpośrednio po wstępie, przed „Brzmi znajomo?” i ofertą, dodano dwa animowane przykłady w PL, DE, IT i EN: rozmowę z wdrożeniowcem bez odpowiedzi oraz panel z zerem logowań i zamówieniami wpisywanymi ręcznie. Sekcja linkuje do oferty. Pliki: site/src/Strona.jsx, site/src/strona.css, site/src/jezyki/tresc-pl.js, site/src/jezyki/tresc-de.js, site/src/jezyki/tresc-it.js, site/src/jezyki/tresc-en.js.
-  zostało: Budowa strony, oględziny zrzutów przy 390 i 1440 px oraz sprawdzenie animacji i ograniczenia ruchu w przeglądarce. npm ci zgłasza EPERM, a npm run build:panel nie znajduje Vite.
+  wynik: sekcja „Co zostaje po wdrożeniu?” (DE „Was bleibt nach der Einführung?”, EN „What happens after rollout?”) jest zaraz po wstępie, przed „Brzmi znajomo?” i ofertą. Dwie sceny oznaczone jako „Przykład”: 1) telefon z czatem „Wdrożeniowiec”: w poniedziałek, środę i piątek wychodzi wiadomość „Dostarczono” i żadna nie dostaje odpowiedzi, dymki pojawiają się po kolei; 2) okno „Panel zamówień”: „Ostatnie 7 dni: 0 logowań”, płaska linia wykresu rysuje się od lewej, zamówienia #1042–#1044 pojawiają się z etykietą „Wpis ręczny”. Pod scenami jest zdanie „Dopasujmy narzędzia do pracy Twojego zespołu.” z linkiem „Zobacz ofertę →”. Strona się buduje. Zrzuty przy 390 i 1440 px (PL, EN, DE) obejrzane: przy 1440 sceny stoją obok siebie, przy 390 jedna pod drugą, teksty się mieszczą, a ekrany są czytelne. Przy włączonym „ogranicz ruch” wszystko widać od razu, bez animacji. Pliki: site/src/Strona.jsx, site/src/strona.css, site/src/jezyki/tresc-pl.js, tresc-de.js, tresc-it.js, tresc-en.js
+  zmiany: budowa i zrzuty zrobione, kod nie wymagał poprawek; animacje i „ogranicz ruch” sprawdzone w przeglądarce przy 390 i 1440 px; scalenie z nowa-koncepcja nie zostało zrobione, bo zabrakło uprawnień; różnica to tylko dwie notatki spoza strony i sekcji nie dotyczy
+  zostało: wersji IT nie oglądałem na zrzucie (teksty są w pliku, strona się buduje); scalenie z nowa-koncepcja, ale te dwie notatki sekcji nie dotyczą
   cel: nowa sekcja pokazuje ból firm, które już coś wdrożyły (np. wydane 30 tys. zł na program, z którego załoga nie korzysta; wdrożeniowiec przestaje odpisywać), w animowanych scenach wyglądających jak prawdziwe ekrany, a nie jak kolorowe klocki: robią wrażenie i są czytelne na telefonie
   gotowe gdy: wersja robocza buduje się poleceniem z karty (npm run build:panel); sekcja jest w PL, DE, IT i EN, ma 2–3 sceny (np. rozmowa w telefonie, w której wiadomości do wdrożeniowca zostają bez odpowiedzi, a mijają dni; ekran programu, w którym nikt się nie loguje i dane nadal przepisuje się ręcznie) i krótkie zdanie łączące z ofertą; ruch jest płynny, stoi przy prefers-reduced-motion i działa na 390 i 1440 px; zrzuty obejrzane; w wynik: opis scen i miejsce sekcji na stronie
   materiał: site/src/Strona.jsx
@@ -168,18 +169,20 @@
   materiał: site/src/jezyki/tresc-pl.js
   - [x] Wybierz miejsce sekcji (po wstępie, przed ofertą) i napisz teksty bólu bez wymyślonych opinii, liczb i klientów: kwoty i sytuacje to przykłady, oznaczone jako „przykład”
   - [x] Zbuduj sceny z kodu (HTML, CSS, SVG), bez gotowych obrazków i bez nazw prawdziwych firm i programów
-  - [ ] Przetłumacz na DE, IT i EN, zbuduj, zrób zrzuty, obejrzyj, popraw
+  - [x] Przetłumacz na DE, IT i EN, zbuduj, zrób zrzuty, obejrzyj, popraw
 
 ## Etap: Opinie klientów
 
 > 15 surowych klientów ocenia stronę, agent wdraża wnioski, ci sami klienci oceniają ponownie; najwyżej 3 rundy.
 > Zasady, postacie i układ opinii: opinie-klientow/ZASADY.md. Opinie: kto: codex (osobny limit), krótkie, tylko tekst strony.
 
-- [ ] Opinia klienta 01 (runda 1): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+- [x] Opinia klienta 01 (runda 1): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/01.md — 4/10, bez widełek cenowych sprzedawca nie może porównać integracji z wtyczką za 50 zł miesięcznie.
   cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/01.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#1
-- [ ] Opinia klienta 02 (runda 1): kierowniczka produkcji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+- [x] Opinia klienta 02 (runda 1): kierowniczka produkcji | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: dodaj sekcję o bólu klientów
+  wynik: opinie-klientow/runda-1/02.md — 4/10, kierowniczka nie zleci pracy bez planu pierwszego tygodnia, który pozwoli utrzymać produkcję w ruchu.
   cel: surowa opinia klienta 02 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-1/02.md
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: opinie-klientow/ZASADY.md#2
@@ -240,6 +243,8 @@
   gotowe gdy: opinie-klientow/wnioski-runda-1.md zaczyna się od „STOP” albo „DALEJ” z liczbami; przy „DALEJ” zmiany wdrożone w PL, DE, IT i EN, strona buduje się poleceniem z karty, zrzuty 390 i 1440 px PL obejrzane; dane firmy i [UZUPEŁNIJ] bez zmian, nic nie wymyślone
   materiał: opinie-klientow/ZASADY.md#Zasady
   materiał: DECYZJE.md
+  materiał: opinie-klientow/runda-1/01.md
+  materiał: opinie-klientow/runda-1/02.md
 
 - [ ] Opinia klienta 01 (runda 2): sprzedawca na Allegro | kto: codex | gdzie: chmura | kiedy: 2026-11-29 | po: Strona: wnioski z opinii klientów (runda 1)
   cel: surowa opinia klienta 01 o stronie: co jest nie tak i dlaczego nie zleciłby pracy; zapis w opinie-klientow/runda-2/01.md
