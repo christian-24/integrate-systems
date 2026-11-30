@@ -17,6 +17,7 @@ import kontrola  # noqa: E402
 import wyniki  # noqa: E402
 
 HTML = open(os.path.join(TESTY, "..", "panel.html"), encoding="utf-8").read()
+DATY = ("pad", "key", "fromKey", "addDays", "addK")           # daty panelu (addK: dzień + n) do pubDef
 NODE = shutil.which("node")
 W_REVIEW = {"id": "777", "name": "S4 · Lepsze audio", "effective_status": "PENDING_REVIEW"}   # bez insights: brak wyświetleń
 
@@ -201,12 +202,12 @@ class Okno(unittest.TestCase):
     def test_wyslij_jedno_potwierdzenie_i_ostrzezenie(self):
         t = {"id": "a", "project": "p", "title": "Opublikuj post S1", "kind": "publikacja", "channel": "instagram, facebook",
              "date": "2026-12-01", "detail": {}}
-        names = ("osTyp", "okpChans", "okpWhen", "okpOn", "okpHow", "okpWarn", "okpSendBox")
+        names = DATY + ("osTyp", "okpChans", "pubDef", "okpWhen", "okpAct", "okpOn", "okpHow", "okpWarn", "okpSendBox")
         base = "const OKP={send:'a',step:%d,sel:{},when:{},more:{},edv:{}};D.tasks=[T];"
         h = self.js(("const T=%s;" % json.dumps(t)) + (base % 1) + "console.log(JSON.stringify(okpSendBox(T)))", *names)
         self.assertIn("data-okpnext", h)
         self.assertNotIn("data-okpgo", h)                 # krok 1: lista, bez wysyłki
-        self.assertIn("zaplanuj na 2026-12-01, 09:00", h)
+        self.assertIn("zaplanuj na 2026-12-01, 08:00", h)
         h = self.js(("const T=%s;" % json.dumps(t)) + (base % 2) + "console.log(JSON.stringify(okpSendBox(T)))", *names)
         self.assertIn("Potwierdź i wyślij", h)
         self.assertIn("data-okpgo", h)
@@ -226,7 +227,7 @@ class Okno(unittest.TestCase):
         self.assertIn("data-okpmore", m)
         self.assertIn("OKP.more[t.id]", m)
         self.assertIn("okp-stpost", m)                    # Story bez wersji story: cały obraz na tle
-        self.assertIn("okpFit(this)", m)
+        self.assertIn('data-okpfit="1"', m)
         self.assertIn("object-fit:contain", HTML[HTML.index(".okp-stpost img{"):][:200])
         self.assertIn("data-okpsave", m)                  # opis posta z zapisem do post.md
         self.assertIn("'/api/post/tekst'", HTML)
@@ -252,6 +253,90 @@ def picture(path, size=(1080, 1350), blur=0):
     if blur:
         im = im.filter(ImageFilter.GaussianBlur(blur))
     im.save(path)
+
+
+class WyslijPlan(unittest.TestCase):
+    """Zlecenie wyslij-plan: Facebook w „Wyślij” planuje jak Instagram (Zaplanuj, Teraz) i ma dodatkowo Szkic;
+    domyślnie dzień publikacji o 8:00 albo jutro 8:00; bez atrybutu onload z funkcją panelu; kolumny okna się nie nakładają."""
+    T = {"id": "a", "project": "p", "title": "Opublikuj post S1", "kind": "publikacja", "channel": "facebook, instagram",
+         "date": "2026-12-01", "detail": {}}
+    NAMES = DATY + ("osTyp", "okpChans", "pubDef", "okpWhen", "okpAct", "okpOn", "okpHow", "okpWarn", "okpSendBox")
+
+    def js(self, body, *names):
+        return run_js(JS_BASE + "".join(js_fn(n) for n in names) + body)
+
+    def box(self, t, pre="", step=1):
+        return self.js(("const T=%s;const OKP={send:'a',step:%d,sel:{},when:{},more:{},edv:{}};D.tasks=[T];CONNECTED=['facebook','instagram'];"
+                        % (json.dumps(t), step)) + pre + "console.log(JSON.stringify(okpSendBox(T)))", *self.NAMES)
+
+    def test_facebook_zaplanuj_teraz_i_szkic(self):
+        L = self.js("CONNECTED=['facebook','instagram'];console.log(JSON.stringify(okpChans(%s)))" % json.dumps(self.T),
+                    "osTyp", "okpChans")
+        self.assertEqual([(c["k"], c["how"]) for c in L], [("facebook", "plan"), ("instagram", "plan")])
+        self.assertTrue(L[0].get("draft"))
+        self.assertFalse(L[1].get("draft"))
+        h = self.box(self.T)
+        for b in ('data-okpmode="plan"', 'data-okpmode="now"', 'data-okpmode="draft"'):
+            self.assertIn(b, h)
+        self.assertIn(">Zaplanuj<", h)
+        self.assertIn(">Teraz<", h)
+        self.assertIn(">Szkic<", h)
+        self.assertEqual(h.count("zaplanuj na 2026-12-01, 08:00"), 2)       # Facebook i Instagram
+        self.assertNotIn("Meta Business Suite", h)
+        h = self.box(self.T, "okpWhen(T).mode='now';")
+        self.assertEqual(h.count("opublikuj teraz"), 2)
+        # Szkic: tylko Facebook (szkic w Meta Business Suite), Instagram pominięty
+        h = self.box(self.T, "okpWhen(T).mode='draft';", step=2)
+        self.assertIn("szkic w Meta Business Suite", h)
+        self.assertNotIn("<b>Instagram</b>", h)
+        act = self.js("const W={mode:'draft'},P={mode:'plan'};console.log(JSON.stringify([okpAct({how:'plan',draft:true},W),"
+                      "okpAct({how:'plan'},W),okpAct({how:'plan',draft:true},P),okpAct({how:'draft'},P),okpAct({how:'manual'},P)]))", "okpAct")
+        self.assertEqual(act, ["draft", "", "plan", "draft", ""])
+
+    def test_facebook_niepolaczony_i_reklama_zostaja_szkicem(self):
+        L = self.js("CONNECTED=[];console.log(JSON.stringify(okpChans(%s)))" % json.dumps(self.T), "osTyp", "okpChans")
+        self.assertEqual(L[0]["how"], "draft")
+        ad = dict(self.T, kind="reklama", channel="meta ads")
+        L = self.js("CONNECTED=['facebook'];console.log(JSON.stringify(okpChans(%s)))" % json.dumps(ad), "osTyp", "okpChans")
+        self.assertEqual([(c["k"], c["how"]) for c in L], [("facebook", "draft"), ("meta", "manual")])
+
+    def test_wyslij_facebook_przez_plan(self):
+        go = js_fn("okpGo")
+        self.assertIn("okpAct(c,W)==='plan'", go)
+        self.assertIn("okpAct(c,W)==='draft'", go)
+        self.assertIn("'/api/publikacja/plan'", go)
+        self.assertIn("Ta godzina już minęła", go)
+
+    def test_domyslna_data_i_godzina(self):
+        out = self.js("console.log(JSON.stringify([pubDef('2026-11-30'),pubDef('2026-11-20'),pubDef('2026-12-05'),pubDef(''),pubDef('2026-12-31')]))",
+                      *DATY, "pubDef")
+        self.assertEqual(out, [{"day": "2026-12-01", "time": "08:00"}, {"day": "2026-12-01", "time": "08:00"},
+                               {"day": "2026-12-05", "time": "08:00"}, {"day": "2026-12-01", "time": "08:00"},
+                               {"day": "2026-12-31", "time": "08:00"}])
+        # koniec miesiąca i roku
+        out = self.js("D.todayKey='2026-12-31';console.log(JSON.stringify(pubDef('2026-12-31')))", *DATY, "pubDef")
+        self.assertEqual(out, {"day": "2027-01-01", "time": "08:00"})
+        for d, want in (("2026-11-30", "2026-12-01"), ("2026-11-29", "2026-12-01"), ("2026-12-03", "2026-12-03")):
+            h = self.box(dict(self.T, date=d))
+            self.assertIn('data-okpday value="%s"' % want, h)
+            self.assertIn('data-okptime value="08:00"', h)
+        # zapisany plan (zaplanowane:) ma pierwszeństwo
+        h = self.box(dict(self.T, detail={"scheduled": "2026-12-04 10:30; facebook"}))
+        self.assertIn('data-okpday value="2026-12-04"', h)
+        self.assertIn('data-okptime value="10:30"', h)
+        self.assertNotIn("'09:00'", HTML)            # stara domyślna godzina także w planie publikacji zadania
+
+    def test_bez_onload_z_funkcja_panelu(self):
+        self.assertNotIn('onload="okpFit', HTML)
+        self.assertNotIn("onload=\\\"okpFit", HTML)
+        self.assertIn("document.addEventListener('load',", HTML)
+        self.assertIn("dataset.okpfit)okpFit(el)},true)", HTML)
+
+    def test_kolumny_nie_nachodza(self):
+        css = HTML[HTML.index(".okp-cols{"):][:1500]
+        self.assertIn("grid-template-columns:minmax(0,380px) minmax(0,1fr)", css)
+        self.assertIn(".okp-l>*,.okp-r>*{min-width:0;max-width:100%}", css)
+        self.assertIn("@media (max-width:900px){.okp-cols{grid-template-columns:minmax(0,1fr)}", HTML)
 
 
 class Kontrola(unittest.TestCase):
