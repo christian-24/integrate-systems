@@ -957,6 +957,9 @@ class Manager:
             self._state["sessionKey"] = key if isinstance(key, str) and re.match(r"^[0-9a-f]{32,128}$", key) else ""
             done = saved.get("rytmDone")
             self._state["rytmDone"] = [x for x in done if isinstance(x, str)][-RYTM_KEEP:] if isinstance(done, list) else []
+            daily = saved.get("postyDnia")
+            self._state["postyDnia"] = {k: v for k, v in daily.items() if isinstance(k, str) and isinstance(v, str)} \
+                if isinstance(daily, dict) else {}
             ways = saved.get("filmWays")
             self._state["filmWays"] = {k: v for k, v in list(ways.items())[-400:] if isinstance(k, str)
                                        and v in scenariusz.WAYS} if isinstance(ways, dict) else {}
@@ -4229,6 +4232,78 @@ class Manager:
                 log("Rytm postów (%s): %s" % (pid, e))
         return added
 
+    # ---------- posty dnia N dni do przodu (pole karty `posty dnia:`) ----------
+    def _plan_daily_posts(self, data, index, today):
+        """Projekt z polem karty `posty dnia: N dni, M wariantów`: najwyżej raz dziennie jedno zadanie agenta
+        „Przygotuj posty dnia na <dni> (po M wariantów)” na dni od jutra do N dni do przodu bez kompletu
+        w posty/<dzień>-post-dnia/ (wariant-1…M.png i post.md). Dni, które ma już otwarte zadanie agenta o postach
+        dnia (nie czekające na odbiór albo z poprawką), pomija. Tylko węzeł domyślny (serwer). True, gdy coś dodano."""
+        if not self.default_node:
+            return False
+        added = False
+        stamp = today.isoformat()
+        with self._lock:
+            last = dict(self._state.get("postyDnia") or {})
+        for p in data["projects"]:
+            pid, cfg = p["id"], p.get("dailyPosts")
+            folder = index.get(pid)
+            if not cfg or not folder or p.get("state") in self.projekt.QUIET_STATES or last.get(pid) == stamp:
+                continue
+            cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+            tasks = [t for t in data["tasks"] if t["project"] == pid]
+            covered = set()
+            for t in tasks:
+                if t.get("kind", "zadanie") == "zadanie" and t.get("executor") in AGENT_EXECUTORS \
+                        and t["state"] not in self.projekt.CLOSED_TASK_STATES \
+                        and (self.projekt.task_status(t) != "review" or (t.get("detail") or {}).get("fix")):
+                    covered |= daily_days(t, today)     # do odbioru bez poprawki: agent skończył, braki są brakami
+            days = [today + datetime.timedelta(days=i) for i in range(1, cfg["days"] + 1)]
+            missing = [d for d in days if d not in covered and not daily_ready(cards, d, cfg["variants"])]
+            if not missing:
+                continue
+            title = self.projekt._clean("%s%s (po %s)" % (DAILY_TASK, ", ".join(short_day(d) for d in missing),
+                                                          variants_word(cfg["variants"])), 150)
+            if title in {t["title"] for t in tasks}:
+                title = "%s, ponownie %s" % (title, short_day(today))
+            try:
+                with self.write_lock:
+                    self._add_task(folder, pid, title, {"executor": "agent", "machine": self.machine, "date": stamp},
+                                   self.daily_detail(folder, missing, cfg))
+                added = True
+                last[pid] = stamp
+            except (ValueError, OSError, StopIteration) as e:
+                log("Posty dnia (%s): %s" % (pid, e))
+        if added:
+            with self._lock:
+                self._state["postyDnia"] = last
+                self._save_state()
+        return added
+
+    def daily_detail(self, folder, days, cfg):
+        """Szczegóły zadania „Przygotuj posty dnia na …”: cel, gotowe gdy (format dnia), materiał projektu."""
+        n = cfg["variants"]
+        cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+        refs = ["KARTA.md"]
+        if os.path.isfile(os.path.join(cards, "DECYZJE.md")):
+            refs.append("DECYZJE.md")
+        for pattern in ("marketing/research*.md", "marketing/wyglad*.md"):
+            hits = sorted(glob.glob(os.path.join(cards, pattern)))
+            if hits:
+                refs.append(os.path.relpath(hits[-1], cards).replace(os.sep, "/"))     # najnowszy (data w nazwie)
+        refs += [r for r in self.marketing_refs(folder) if r not in refs]
+        folders = ", ".join("posty/%s-post-dnia/" % d.isoformat() for d in days)
+        return {"cel": "posty dnia na %s: po %s na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem "
+                       "(Automat pilnuje, żeby posty dnia były gotowe %d dni do przodu, pole karty „posty dnia”); "
+                       "grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale"
+                       % (", ".join(short_day(d) for d in days), variants_word(n), cfg["days"]),
+                "gotowe gdy": "na każdy z tych dni jest folder (%s) z wariant-1…%d.png (1080×1350), wariant-N-story.png "
+                              "(1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” "
+                              "(podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); "
+                              "w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj "
+                              "post „Post dnia”: wybierz 1 z %d” (jeśli go nie ma); nic nie opublikowano"
+                              % (folders, n, n),
+                "materiał": refs}
+
     def marketing_refs(self, folder):
         """Istniejące materiały marketingu projektu: STYL.md i plan (folder projektu albo folder karty)."""
         bases = [folder]
@@ -6016,6 +6091,7 @@ class Manager:
             added = self._plan_posts(data, index, now.date())
             added = self._plan_rhythm(data, index, now.date()) or added
             added = self._plan_scripts(data, index, now.date()) or added
+            added = self._plan_daily_posts(data, index, now.date()) or added
             if added:
                 data, index = self.load_projects()
         projects = {p["id"]: p for p in data["projects"]}
@@ -6056,6 +6132,73 @@ def with_answers(task, tasks):
 
 
 POST_TASK = "Przygotować post na "
+DAILY_TASK = "Przygotuj posty dnia na "     # Automat: pole karty `posty dnia:` (_plan_daily_posts)
+DAILY_MARK = re.compile(r"posty? dnia|post-dnia", re.I)
+DAILY_ISO = re.compile(r"posty/(\d{4}-\d\d-\d\d)-post-dnia(?:/?\s*(?:…|\.\.\.|–|—|-|do)\s*(?:posty/)?(\d{4}-\d\d-\d\d))?")
+DAILY_PL = re.compile(r"(?<![\d.])(\d{1,2})(?:\.(\d{1,2}))?\.?\s*[–—-]\s*(\d{1,2})\.(\d{1,2})(?![\d])"
+                      r"|(?<![\d.])(\d{1,2})\.(\d{1,2})(?![\d])")
+DAILY_SPAN = 62     # dni: dłuższy zakres w tytule to nie posty dnia
+
+
+def short_day(d):
+    return "%d.%d" % (d.day, d.month)
+
+
+def variants_word(n):
+    if n == 1:
+        return "1 wariant"
+    return "%d %s" % (n, "warianty" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "wariantów")
+
+
+def near_day(day, month, today):
+    """Dzień „d.m” bez roku: data najbliższa dziś (rok wcześniej, ten albo następny) albo None."""
+    best = None
+    for year in (today.year - 1, today.year, today.year + 1):
+        try:
+            d = datetime.date(year, int(month), int(day))
+        except ValueError:
+            continue
+        if best is None or abs((d - today).days) < abs((best - today).days):
+            best = d
+    return best
+
+
+def _day_span(start, end):
+    if not start or not end or end < start or (end - start).days > DAILY_SPAN:
+        return set()
+    return {start + datetime.timedelta(days=i) for i in range((end - start).days + 1)}
+
+
+def daily_days(task, today):
+    """Dni postów dnia, które obejmuje zadanie: foldery posty/<RRRR-MM-DD>-post-dnia (także zakres „… posty/<…>”)
+    w tytule i szczegółach oraz daty „d.m” i zakresy „d.m–d.m”, „d–d.m” w tytule. Pusty zbiór, gdy zadanie nie mówi
+    o postach dnia."""
+    detail = task.get("detail") or {}
+    text = " ".join([task.get("title") or ""] + [v for v in detail.values() if isinstance(v, str)])
+    if not DAILY_MARK.search(text):
+        return set()
+    out = set()
+    for m in DAILY_ISO.finditer(text):
+        try:
+            start = datetime.date.fromisoformat(m.group(1))
+            out |= _day_span(start, datetime.date.fromisoformat(m.group(2))) if m.group(2) else {start}
+        except ValueError:
+            continue
+    for m in DAILY_PL.finditer(task.get("title") or ""):
+        if m.group(5):
+            d = near_day(m.group(5), m.group(6), today)
+            out |= {d} if d else set()
+        else:
+            end = near_day(m.group(3), m.group(4), today)
+            out |= _day_span(near_day(m.group(1), m.group(2) or m.group(4), today), end)
+    return out
+
+
+def daily_ready(cards, day, variants):
+    """Czy dzień ma komplet postów dnia: posty/<dzień>-post-dnia/ z post.md i wariant-1…N.png."""
+    base = os.path.join(cards, "posty", "%s-post-dnia" % day.isoformat())
+    return os.path.isfile(os.path.join(base, "post.md")) and all(
+        os.path.isfile(os.path.join(base, "wariant-%d.png" % i)) for i in range(1, variants + 1))
 FIX_POST_TASK = "Popraw post na "   # zadanie z „Co poprawić” w poście (server.fix_post)
 FILM_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "film.py")   # sprawdzanie scenariusza
 STUDIO_DIR = "studio"               # studio filmów obok KARTA.md (film.py): marka.json i szablony/

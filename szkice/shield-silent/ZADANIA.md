@@ -209,7 +209,7 @@ termin: 2027-01-28
   materiał: DECYZJE.md#2026-11-30: Grafiki postów generujemy AI
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
-- [ ] Dorabiaj brakujące dni, żeby posty były gotowe 7 dni do przodu | kto: agent | kiedy: 2026-12-03 | po: Przygotuj posty dnia na 3.12–7.12
+- [-] Dorabiaj brakujące dni, żeby posty były gotowe 7 dni do przodu | kto: agent | kiedy: 2026-12-03 | po: Przygotuj posty dnia na 3.12–7.12 | anulowano: 2026-11-30 | powód: robi to Automat panelu (pole karty „posty dnia: 7 dni, 4 warianty”)
   cel: zadanie powtarzane codziennie od 3.12: sprawdź, czy na najbliższe 7 dni są gotowe 4 warianty grafik na dzień, podpisy, scenariusze filmów i media; dorób brakujące dni według decyzji z DECYZJE.md z 2026-11-30
   gotowe gdy: na każdy z najbliższych 7 dni jest posty/<data>-post-dnia/ z kompletem w formacie z zadania na 30.11–2.12 (wariant-1…4.png, wariant-N-story.png, post.md z „## Post” i „### Wariant N · <temat>”; grafiki AI i hooki z researchu) i wpis „Opublikuj post „Post dnia”: wybierz 1 z 4” w harmonogramie kampanii; scenariusze filmów z tego okna istnieją; nic nie opublikowano
   materiał: marketing/research-instagram-2026-11-30.md

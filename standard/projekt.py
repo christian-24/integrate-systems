@@ -1072,6 +1072,7 @@ def read_project(path, pid=None, decision=None):
                "client": fields["client"], "threshold": fields["threshold"], "alias": fields["alias"],
                "priority": fields["priority"], "instagram": fields["instagram"], "facebook": fields["facebook"],
                "linkedin": fields["linkedin"], "tiktok": fields["tiktok"], "filmOwner": fields["filmOwner"], "filmMix": fields["filmMix"],
+               "dailyPosts": fields["dailyPosts"],
                "site": fields["site"], "github": fields["github"], "githubBranch": fields["githubBranch"],
                "questions": questions, "partOfRaw": fields["partOf"]}
     link_after(tasks)
@@ -1264,6 +1265,10 @@ def card_fields(meta, decision=None):
     if raw and not film_mix:
         errors.append("nagrywa: %s (ty, ai, panel albo podział, np. „panel 50, ai 40, ty 10”)" % meta["nagrywa"])
     film_owner = bool(film_mix.get("ty") or film_mix.get("ai"))     # właściciel robi część filmów: scenariusze
+    raw = meta.get("posty dnia", "").strip()          # posty dnia gotowe N dni do przodu, po M wariantów (Automat)
+    daily_posts = daily_posts_of(raw)
+    if raw and not daily_posts:
+        errors.append("posty dnia: %s (np. „7 dni, 4 warianty”)" % raw[:40])
     site = site_fields(meta, errors)
     raw = meta.get("github", "").strip()             # repozytorium projektu na GitHubie: właściciel/repozytorium
     github = github_repo(raw)
@@ -1279,7 +1284,7 @@ def card_fields(meta, decision=None):
         errors.append("część projektu: %s (folder projektu głównego, np. company-audits)" % raw[:60])
     return {"partOf": part_of, "github": github, "githubBranch": github_branch, "state": state, "phase": phase, "client": client, "threshold": threshold, "alias": alias,
             "priority": priority, "instagram": instagram.lower(), "facebook": pages["facebook"],
-            "linkedin": pages["linkedin"], "tiktok": tiktok.lower(), "filmOwner": film_owner, "filmMix": film_mix, "site": site, "errors": errors}
+            "linkedin": pages["linkedin"], "tiktok": tiktok.lower(), "filmOwner": film_owner, "filmMix": film_mix, "dailyPosts": daily_posts, "site": site, "errors": errors}
 
 
 GITHUB_REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9_.-]{1,100}$")
@@ -1432,6 +1437,23 @@ def owner_counts(projects, stages, tasks, today):
 
 FILM_WAYS = ("ty", "ai", "panel")
 FILM_ALIAS = {"właściciel": "ty", "wlasciciel": "ty", "agent": "panel", "studio": "panel"}
+
+
+DAILY_DAYS = range(1, 32)       # posty dnia: ile dni do przodu
+DAILY_VARIANTS = range(1, 11)   # posty dnia: ile wariantów na dzień
+
+
+def daily_posts_of(raw):
+    """Pole karty `posty dnia:` -> {"days": N, "variants": M} albo {} przy błędzie lub braku.
+    „7 dni, 4 warianty” = folder posty/<dzień>-post-dnia/ z wariant-1…4.png na 7 dni do przodu; „7” = 7 dni, 4 warianty."""
+    raw = str(raw or "").strip().lower()
+    m = re.match(r"^(\d{1,2})(?:\s*dni)?(?:\s*(?:,|po|i)?\s*(\d{1,2})\s*warian\w*)?\s*\.?$", raw)
+    if not m:
+        return {}
+    days, variants = int(m.group(1)), int(m.group(2) or 4)
+    if days not in DAILY_DAYS or variants not in DAILY_VARIANTS:
+        return {}
+    return {"days": days, "variants": variants}
 
 
 def film_mix_of(raw):

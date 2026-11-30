@@ -30,6 +30,11 @@ Rozszerzenie Chrome sprawdza je przy „Udostępnij na …” (`facebook`, `link
 robi właściciel w narzędziu AI według gotowych poleceń. Podział, np. `- nagrywa: panel 50, ai 40, ty 10`: Automat
 przydziela każdemu filmowi sposób tak, żeby trzymać ten podział (`filmMix` w danych projektu; wybór zapisany w panelu).
 Film „panel” robi studio panelu, filmy „ty” i „ai” dostają scenariusz.
+`- posty dnia: 7 dni, 4 warianty`: posty dnia gotowe 7 dni do przodu, po 4 warianty do wyboru (`dailyPosts` w danych
+projektu; samo `7` = 4 warianty; 1–31 dni, 1–10 wariantów). Dzień jest gotowy, gdy obok `KARTA.md` jest
+`posty/<RRRR-MM-DD>-post-dnia/` z `post.md` i `wariant-1.png` … `wariant-4.png`. Automat raz dziennie zakłada jedno
+zadanie agenta „Przygotuj posty dnia na <dni> (po 4 warianty)” na brakujące dni od jutra, których nie obejmuje inne
+otwarte zadanie agenta o postach dnia (`dashboard/AGENCI.md`, „Automat”). Nic nie publikuje.
 `- grafiki: tylko zdjęcia`: agenci (Codex) nie generują obrazów ($imagegen), tylko obrabiają prawdziwe zdjęcia z projektu (kadr,
 tekst, logo). To samo w jednym zadaniu daje zapis „bez $imagegen” albo „Zachowaj zdjęcie” w tytule lub szczegółach.
 
