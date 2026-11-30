@@ -416,20 +416,14 @@ class RytmMarketingu(Wspolne):
                 if t["title"].startswith((agents.POST_TASK, agents.RESULT_TASK))]
 
     def test_posty_i_wyniki(self):
+        # marketing bez odbioru (30.11): bez zadania „Wpisz wynik publikacji …”, wyniki idą z API
         self.assertTrue(self.plan())
         tasks = {t["title"]: t for t in self.titles()}
-        self.assertEqual(sorted(tasks), ["Przygotować post na %s: Post jutro" % day(1), "Wpisz wynik publikacji Post stary"])
+        self.assertEqual(sorted(tasks), ["Przygotować post na %s: Post jutro" % day(1)])
         post = tasks["Przygotować post na %s: Post jutro" % day(1)]
         self.assertEqual((post["executor"], post["machine"], post["date"]), ("claude", "cloud", day(0)))
         self.assertEqual(post["detail"]["refs"], [{"path": "kampanie/staly-rytm.md", "anchor": ""}])
-        res = tasks["Wpisz wynik publikacji Post stary"]
-        self.assertEqual((res["executor"], res["date"], res["minutes"]), ("ty", day(0), 3))
         self.assertFalse(self.plan())                                          # nic drugi raz
-        row = self.row("Wpisz wynik publikacji Post stary")                   # właściciel usuwa zadanie: nie wraca
-        self.write("ZADANIA.md", self.text().replace(row + "\n", ""))
-        self.assertFalse(self.plan())
-        self.assertNotIn("Wpisz wynik publikacji Post stary", [x["title"] for x in self.titles()])
-        self.assertIn("projekt-testowy|%s|Post stary" % day(-3), self.new_manager()._state["rytmDone"])
 
     def test_wstrzymany_projekt_bez_rytmu(self):
         self.set_card_state("wstrzymany")
