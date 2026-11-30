@@ -1,5 +1,18 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Zawsze 7 dni do przodu: po 4 warianty posta na dzień
+
+**Kontekst**  
+Właściciel chce mieć posty gotowe z wyprzedzeniem i wybierać z kilku wariantów, zamiast dostawać jedną grafikę w dniu publikacji.
+
+**Decyzja**  
+Zawsze 7 dni do przodu: grafiki (4 warianty na dzień, 1080×1350, każdy z innym tematem), podpisy (z „Napisz model auta”), scenariusze filmów i media są gotowe. Każdy dzień ma folder posty/<data>-post-dnia/ z wariant-1…4.png, grafika.png (= wariant 1), grafika-story.png (1080×1920 z wariantu 1) i post.md („## Post”, „## Warianty”). Zasady: prawdziwe zdjęcia z media/ i posty/, wygląd według marketing/wyglad-grafik.md, ceny tylko z KARTA.md, twarze i tablice rozmyte, bez rabatu grudniowego, dopóki właściciel nie zatwierdzi rabatu i kodu. 6.12 (Mikołajki) wszystkie 4 warianty mikołajkowe (bon na wyciszenie jako prezent, bony do 21.12, „Napisz BON”). Kolejność: 30.11–2.12, potem 3.12–7.12, potem plan świąteczny 8–24.12 (grafiki i podpisy do 14.12). Codziennie dorabia brakujące dni zadanie powtarzane agenta. Nic nie jest publikowane bez właściciela.
+
+**Skutki**  
+Właściciel codziennie wybiera 1 z 4 wariantów (10 min) i publikuje sam.
+
+- Kto: właściciel
+
 ## 2026-11-30: Długość rolki „Radio kontra szum”
 
 **Kontekst**  

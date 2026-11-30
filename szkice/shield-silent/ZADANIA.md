@@ -184,6 +184,28 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
+- [~] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30
+  cel: na każdy z 3 dni folder posty/<data>-post-dnia/ z 4 gotowymi wariantami zwykłego posta (bez filmów), każdy z innym tematem (wygłuszanie, detailing albo ceramika, realizacja z media/, porada zimowa albo mem); oddaj te dni najpierw, bez czekania na resztę
+  gotowe gdy: w posty/2026-11-30-post-dnia/, posty/2026-12-01-post-dnia/ i posty/2026-12-02-post-dnia/ jest wariant-1.png … wariant-4.png (1080×1350), grafika.png (= wariant-1), grafika-story.png (1080×1920 z wariantu 1) i post.md z „# …”, „## Post” (podpis wariantu 1) i „## Warianty” (4 podpisy, po jednym na wariant, z „Napisz model auta”); w kampanie/zima-bez-kompromisow.md jest na każdy dzień wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” | kto: ty | kanał: instagram, facebook | czas: 10 z materiałem posty/<folder>/post.md; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: KARTA.md
+  materiał: DECYZJE.md#2026-11-30: Zawsze 7 dni do przodu: po 4 warianty posta na dzień
+  Zasady: prawdziwe zdjęcia z media/ i posty/, ceny tylko z KARTA.md, bez rabatu grudniowego dopóki właściciel nie zatwierdzi rabatu i kodu, twarze i tablice rozmyte.
+- [ ] Przygotuj posty dnia na 3.12–7.12 (po 4 warianty, 6.12 Mikołajki) | kto: agent | kiedy: 2026-12-01 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
+  cel: to samo co dla 30.11–2.12, dla dni 3, 4, 5, 6 i 7 grudnia; 6.12 (Mikołajki) wszystkie 4 warianty mikołajkowe: bon na wyciszenie jako prezent, bony do 21.12, „Napisz BON”
+  gotowe gdy: foldery posty/2026-12-03-post-dnia/ … posty/2026-12-07-post-dnia/ mają komplet jak w zadaniu na 30.11–2.12 (6.12 wszystkie warianty mikołajkowe), a w kampanie/zima-bez-kompromisow.md jest wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” na każdy z tych dni; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: KARTA.md
+- [ ] Zaplanuj publikacje 8.12–24.12 i przygotuj posty dnia do 14.12 | kto: agent | kiedy: 2026-12-02 | po: Przygotuj posty dnia na 3.12–7.12
+  cel: plan świąteczny 8–24.12 w harmonogramie kampanii (bony do 21.12, przerwa świąteczna według KARTA.md, pytanie 1) oraz grafiki i podpisy po 4 warianty na dzień do 14.12
+  gotowe gdy: w kampanie/zima-bez-kompromisow.md jest wpis na każdy dzień 8–24.12 (przerwa świąteczna i bony do 21.12 uwzględnione); foldery posty/<data>-post-dnia/ na 8–14.12 mają komplet jak w zadaniu na 30.11–2.12; bez rabatu grudniowego do zatwierdzenia przez właściciela; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: KARTA.md
+- [ ] Dorabiaj brakujące dni, żeby posty były gotowe 7 dni do przodu | kto: agent | kiedy: 2026-12-03 | po: Przygotuj posty dnia na 3.12–7.12
+  cel: zadanie powtarzane codziennie od 3.12: sprawdź, czy na najbliższe 7 dni są gotowe 4 warianty grafik na dzień, podpisy, scenariusze filmów i media; dorób brakujące dni według decyzji z DECYZJE.md z 2026-11-30
+  gotowe gdy: na każdy z najbliższych 7 dni jest posty/<data>-post-dnia/ z kompletem (wariant-1…4.png, grafika.png, grafika-story.png, post.md) i wpis w harmonogramie kampanii; scenariusze filmów z tego okna istnieją; nic nie opublikowano
+  materiał: DECYZJE.md#2026-11-30: Zawsze 7 dni do przodu: po 4 warianty posta na dzień
+  materiał: marketing/wyglad-grafik.md
 - [x] Przygotuj osobne foldery postów z memami i podepnij je w osi czasu | kto: agent | gdzie: chmura | kiedy: 2026-11-30
   cel: podgląd wpisów serii memów w kampanie/zima-bez-kompromisow.md pokazuje grafiki, bo każdy wpis ma własny folder posta z grafika.png, grafika-story.png i post.md; pliki KOPIUJ, oryginały w posty/2026-12-01-luzne-memy-i-story/ i posty/2026-11-25-grand-silent-auto/ zostają; nic nie publikuj, nie zmieniaj grafik ani treści podpisów
   gotowe gdy: istnieją foldery posty/2026-11-30-mem-balet-z-drapaczka/ (grafika.png = wariant-6, grafika-story.png = wariant-1), posty/2026-12-01-mem-kod-wkrotce/ (grafika.png = wariant-8, grafika-story.png = wariant-5), posty/2026-12-08-mem-podglos-radio/ (oba pliki = wariant-2), posty/2026-12-17-mem-szept-opon/ (oba = wariant-3), posty/2026-12-19-mem-tryb-komfort/ (grafika.png = wariant-7, grafika-story.png = wariant-4), posty/2026-12-06-grand-silent-auto/ (grafika.png = wariant-1, zdjecie-2.png = wariant-2, zdjecie-3.png = wariant-3); każdy ma post.md z tytułem „# …” i sekcją „## Post” z podpisem przepisanym z opis.md (bez nowych treści; przy 6.12 podpis wariantu 1); w kampanie/zima-bez-kompromisow.md folder posta (ścieżka do post.md) jest pierwszym materiałem odpowiedniego wpisu (30.11, 1.12, 6.12, 8.12, 17.12, 19.12), a scenariusze.md zostaje przy wpisach z filmami; podgląd wpisów z 30.11 i 6.12 pokazuje grafikę (jeśli agent nie może otworzyć podglądu, pisze to w „zostało:”)
