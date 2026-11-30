@@ -184,6 +184,21 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
+- [ ] Przerób 8 memów na wygląd marki | kto: claude | gdzie: chmura | kiedy: 2026-11-30
+  cel: memy z posty/2026-12-01-luzne-memy-i-story/ wyglądają jak reszta grafik Shield & Silent: prawdziwe zdjęcie, logo, kolory i kroje marki; dziś to same napisy na jaskrawych tłach, niezgodne z KARTA.md (grafiki: tylko zdjęcia)
+  gotowe gdy: 8 nowych PNG w tym samym folderze (wariant-1…8.png, poprzednie przeniesione do podfolderu stare/) według marketing/wyglad-grafik.md, z tymi samymi puentami i formatami (1–5 story 1080×1920, 6–8 post 1080×1350); każdy obejrzany obok wzoru z wyglad-grafik.md; opis.md bez zmian treści; nic nie publikowane
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
+  materiał: posty/2026-11-26-reklama-s1/grafika.png
+  materiał: posty/2026-11-25-grand-silent-auto/wariant-1.png
+  materiał: media
+- [ ] Zrób grafiki grudniowej promocji G1: post i story (warianty 20% i 30%) | kto: claude | gdzie: chmura | kiedy: 2026-11-30
+  cel: gotowe do wrzucenia grafiki reklamy i posta G1 oraz 4 story z planu kampanii, w wyglądzie marki; właściciel wybiera wariant rabatu przy odbiorze planu
+  gotowe gdy: w posty/2026-12-02-grudzien-kod/ są grafika-20.png i grafika-30.png (1080×1350) oraz grafika-story-20.png i grafika-story-30.png (1080×1920) z napisami z sekcji „Reklama Meta G1” planu (dla 30% ceny przeliczone z sekcji „Warianty 20% i 30%”), story-2.png, story-3.png i story-4.png (1080×1920) z napisami z sekcji „Post i story z ogłoszeniem”, oraz post.md z tekstem posta z planu; zdjęcie wskazane w planie (media/2026-11-22-wygluszenie-od-srodka-3.jpg) albo inne prawdziwe; wszystko według marketing/wyglad-grafik.md i obejrzane obok wzoru; nic nie publikowane
+  materiał: kampanie/grudzien-rabat-na-wygluszenia.md
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-11-26-reklama-s1/grafika.png
+  materiał: posty/2026-11-26-reklama-s5/grafika-story.png
 - [~] Przygotuj plan kampanii „Grudzień: rabat na wygłuszenia z kodem” | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
   cel: rabat 20 albo 30% na wszystkie wygłuszenia przez cały grudzień (decyzja 2026-11-30 w DECYZJE.md): kod świąteczny dostaje tylko ten, kto zostawi kontakt (wiadomość z modelem auta), a osoby z Google Ads widzą ogólną promocję; plan gotowy do odbioru przez właściciela
   gotowe gdy: kampanie/grudzien-rabat-na-wygluszenia.md w formacie kampanii ze standard/STANDARD.md, a w nim: zasady kodu (kto i kiedy go dostaje, ważność, czy łączy się z bonami), warianty 20% i 30% policzone na cenach z KARTA.md (drzwi przód 1 590 zł, drzwi i nadkola 2 790 zł) i średnim zleceniu 2 000 zł, 2–3 propozycje nazwy kodu, teksty reklam Google Ads i Meta, gotowa odpowiedź na wiadomość z kodem, post i story z ogłoszeniem, harmonogram zadań kto: ty zgodny z grudniem w ZADANIA.md (bony do 21.12, wstrzymanie reklam 23.12) oraz ryzyka (np. rabat po 23.12 bez reklam); decyzja: wysokość rabatu i nazwa kodu; nic nie publikowane i nic nie zmienione w reklamach
