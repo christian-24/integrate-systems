@@ -3388,6 +3388,10 @@ function normalize(raw){
     resources:normRes(raw.resources),
     deploy:raw.deploy&&typeof raw.deploy==='object'&&!Array.isArray(raw.deploy)?raw.deploy:null,
     publish:normPublish(raw.publish),
+    /* „Dziś do publikacji” (agents.today_publications): id, project, projectName, title, type, date, channels, state */
+    publishToday:(Array.isArray(raw.publishToday)?raw.publishToday:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string').map(x=>({
+      id:x.id,project:String(x.project||''),projectName:String(x.projectName||x.project||''),title:x.title,type:String(x.type||'post'),
+      date:String(x.date||'').slice(0,10),channels:Array.isArray(x.channels)?x.channels.map(String):[],state:String(x.state||'')})),
     wyniki:raw.wyniki&&typeof raw.wyniki==='object'?raw.wyniki:null,   /* wyniki.py: połączenia, uprawnienia, miesiąc (bez tokenów) */
     film:raw.film&&typeof raw.film==='object'?{available:!!raw.film.available,explainer:!!raw.film.explainer,account:String(raw.film.account||'')}:null,
     studio:raw.studio&&typeof raw.studio==='object'&&!Array.isArray(raw.studio)?raw.studio:{},

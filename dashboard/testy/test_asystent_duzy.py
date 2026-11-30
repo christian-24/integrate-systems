@@ -95,7 +95,9 @@ with sync_playwright() as p:
             r = out["%d-%s" % (w, theme)] = {}
             pg.goto(U + "#asystent"); pg.wait_for_selector(".as-today"); pg.wait_for_timeout(400)
             r["start"] = pg.locator(".as-start").inner_text()
-            r["startLists"] = pg.locator(".as-home ul, .as-home .ap-card, .as-home .rows").count()
+            # „Dziś do publikacji” (.as-pub, zlecenie 30.11) to jedyna krótka lista na starcie; poza nią bez list
+            r["startLists"] = pg.locator(".as-home :not(.as-pub) ul:not(.pt-l), .as-home .ap-card, .as-home .rows").count()
+            r["pubToday"] = pg.locator(".as-pub .pt-r").count()
             r["chips"] = pg.locator(".as-chips .as-sug").count()
             r["chipTops"] = pg.evaluate("[...new Set([...document.querySelectorAll('.as-chips .as-sug')].map(e=>Math.round(e.getBoundingClientRect().top)))].length")
             r["sw0"] = pg.evaluate("document.documentElement.scrollWidth")
@@ -146,6 +148,7 @@ class Przegladarka(Duzy):
             self.assertEqual(re.search(r"\d+", o["badge"]).group(0), str(data["youToday"]), k)   # menu = fakty
             self.assertIn("37", o["start"]); self.assertIn("30 po terminie", o["start"])
             self.assertEqual(o["startLists"], 0, k)                              # start scen bez listy
+            self.assertEqual(o["pubToday"], len(data["publishToday"]), k)        # poza „Dziś do publikacji”
             self.assertLessEqual(o["chips"], 4, k)
             if w >= 1440:
                 self.assertEqual(o["chipTops"], 1, k)                            # podpowiedzi w jednym rzędzie
