@@ -32,6 +32,7 @@ GOOGLE_LIMITS = (150.0, None, 20.0)  # „- google progi: 150; 4; 20”: zł bez
 LI_REMIND_DAYS = 7          # przypomnienie o tokenie LinkedIn tyle dni przed wygaśnięciem
 LI_STATES = ("nie złożony", "złożony", "przyznany")
 AD_CACHE_HOURS = 6         # połączona reklama bez dziennych wierszy: odczyt z API najwyżej co 6 h
+AD_ERROR_MIN = 30          # błąd odczytu takiej reklamy: ponowna próba najwcześniej po 30 min
 AD_LIST = 50               # tyle ostatnich reklam konta w wyborze „Połącz z reklamą”
 
 
@@ -836,7 +837,8 @@ class Wyniki:
         d = self._read_json(path, {})
         return (d.get(key) if key else d) or {}
 
-    def organic_tick(self, data, index):
+    def organic_tick(self, data, index, only=""):
+        """Odczyt postów połączonych z API; only: id jednej publikacji (od razu po połączeniu, bez czekania na pętlę)."""
         pub = self._pub()
         if not pub:
             return
@@ -848,6 +850,8 @@ class Wyniki:
         bad = set(st.get("badMetrics") or [])
         perm = dict(st.get("perm") or {})
         for t, day, links in self.organic_targets(data):
+            if only and t.get("id") != only:
+                continue
             page = pub._page(t["project"])
             lic = (conns.get(t["project"]) or {}).get("linkedin") or {}
             li_ok = bool(li.get("token") and lic.get("rodzaj") == "organizacja" and lic.get("organizacja")
@@ -981,9 +985,21 @@ class Wyniki:
                 t["auto"] = {ch: {"at": r.get("at", ""), "error": r.get("error", "")} for ch, r in rec.items()}
 
     # ---------- API ----------
-    def timeline(self, pid, data, index):
+    def timeline(self, pid, data, index, fresh=""):
         """Oś publikacji (widok Marketing): odczyty postów z API po kanałach i wyniki reklam po kodzie.
-        {"posty": {id zadania: {kanał: {link, error, liczby, odczyty}}}, "reklamy": {kod małymi: {sumy, dni}}}"""
+        {"posty": {id zadania: {kanał: {link, error, liczby, odczyty}}}, "reklamy": {kod małymi: {sumy, dni}}}
+        fresh: id pozycji właśnie połączonej z postem albo reklamą: jej wyniki panel czyta z API od razu (tylko odczyt)."""
+        force = ""
+        if fresh:
+            t = next((x for x in data.get("tasks") or [] if x.get("id") == fresh and x.get("project") == pid), None)
+            aid = meta.ad_link_id((t.get("detail") or {}).get("link")) if t else ""
+            if aid:
+                force = aid
+            elif t and index is not None:
+                try:
+                    self.organic_tick(data, index, only=fresh)
+                except ApiError:
+                    pass
         posts = {}
         for t in data.get("tasks") or []:
             if t.get("project") != pid or t.get("kind") != "publikacja" or t.get("state") == "cancelled":
@@ -1016,7 +1032,7 @@ class Wyniki:
         for k, a in out.items():
             a["wydano"] = round(a["wydano"], 2)
             a["dni"] = [{"data": d["data"], "wyswietlenia": d.get("wyswietlenia", 0)} for d in self.history(pid, k)]
-        return {"posty": posts, "reklamy": out, "reklamyId": self.linked_stats(pid, data, ads)}
+        return {"posty": posts, "reklamy": out, "reklamyId": self.linked_stats(pid, data, ads, force)}
 
     # ---------- połączenie pozycji osi z istniejącą reklamą Meta (link Menedżera reklam w polu link:) ----------
     def linked_ads(self, pid, data):
@@ -1040,7 +1056,7 @@ class Wyniki:
         token = (self.konta.token_for("meta", conn.get("metaLogin"), act) if self.konta else None) or m.get("token")
         return act, token
 
-    def linked_stats(self, pid, data, ads=None):
+    def linked_stats(self, pid, data, ads=None, force=""):
         """{id reklamy: {nazwa, wyświetlenia, zasięg, wydano, rozmowy, kliknięcia, dni}} dla połączonych reklam.
         Z dziennych wierszy odczytu Meta; bez wierszy: jeden odczyt reklamy z API (cache AD_CACHE_HOURS)."""
         linked = self.linked_ads(pid, data)
@@ -1061,21 +1077,28 @@ class Wyniki:
         for a in out.values():
             a["wydano"] = round(a["wydano"], 2)
             a["dni"] = [{"data": d, "wyswietlenia": v} for d, v in sorted(a["dni"].items())]
-        missing = [aid for aid in linked if aid not in out]
+        missing = [aid for aid in linked if aid not in out or aid == force]
         if missing:
-            out.update(self._ad_cache(pid, missing))
+            extra = self._ad_cache(pid, missing, force)
+            for aid, a in extra.items():
+                if aid in out:                      # dzienne wiersze zostają; z odczytu tylko stan reklamy
+                    out[aid]["stan"] = a.get("stan", "")
+                else:
+                    out[aid] = a
         return out
 
-    def _ad_cache(self, pid, ids):
-        """Wyniki reklam bez dziennych wierszy: odczyt GET /<id reklamy> z insights, zapamiętany na AD_CACHE_HOURS."""
+    def _ad_cache(self, pid, ids, force=""):
+        """Wyniki reklam bez dziennych wierszy: odczyt GET /<id reklamy> z insights, zapamiętany na AD_CACHE_HOURS
+        (błąd na AD_ERROR_MIN). force: id reklamy czytanej od razu, bez pamięci (zaraz po połączeniu)."""
         path = self._ads_path("reklamy-polaczone.json")
         cache, now, changed, out = self._read_json(path, {}), self.now(), False, {}
         act, token = None, None
         for aid in ids:
             c = cache.get(aid) or {}
             fresh = False
+            keep = datetime.timedelta(minutes=AD_ERROR_MIN) if c.get("error") else datetime.timedelta(hours=AD_CACHE_HOURS)
             try:
-                fresh = now - datetime.datetime.fromisoformat(c.get("at", "")) < datetime.timedelta(hours=AD_CACHE_HOURS)
+                fresh = aid != force and now - datetime.datetime.fromisoformat(c.get("at", "")) < keep
             except ValueError:
                 pass
             if not fresh:
@@ -1185,7 +1208,7 @@ class Wyniki:
             if path == "/api/wyniki/reklamy-api":
                 return self.api_ads(p["id"])
             data, index = self.load_projects(resolve=False)
-            return 200, dict(self.timeline(p["id"], data, index), ok=True)
+            return 200, dict(self.timeline(p["id"], data, index, one("odswiez")), ok=True)
         if path in ("/api/wyniki", "/api/wyniki/historia"):
             p, _ = self._project(one("project"))
             if not p:
