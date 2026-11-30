@@ -3147,11 +3147,11 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 .os-dots{margin-left:auto;color:var(--mx-mute);font-weight:700}
 .os-txt{margin:0;padding:0 12px 10px;white-space:normal;overflow-wrap:anywhere}.os-more{color:var(--mx-mute);font-weight:600}
 .os-media{display:block;width:100%;height:auto;background:var(--mx-sunk)}
-.os-vars{margin:0 0 10px}.os-vars .note{margin:0 0 6px}
-.os-vrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.os-v{flex:0 0 78px;display:flex;flex-direction:column;gap:3px;padding:3px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer;font:inherit;font-size:12px}
-.os-v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--mx-sunk)}
-.os-v[aria-pressed="true"]{border-color:var(--accent)}.os-v:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.os-wyb{margin:0 0 10px}.os-wyb .note{margin:0 0 6px}
+.os-wybrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.os-wybv{flex:0 0 78px;display:flex;flex-direction:column;gap:3px;padding:3px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer;font:inherit;font-size:12px}
+.os-wybv img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--mx-sunk)}
+.os-wybv[aria-pressed="true"]{border-color:var(--accent)}.os-wybv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .os-nomedia{display:grid;place-items:center;aspect-ratio:4/5;color:var(--mx-mute);font-size:13px}
 .os-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mx-sunk);padding:10px 12px}
 .os-cta small{display:block;color:var(--mx-mute);font-size:12px}.os-cta b{display:block;font-size:15px}
@@ -6933,8 +6933,8 @@ function osModal(){
   if(!ad&&typ!=='film'&&OS.vr[t.id]===undefined&&LIVE){OS.vr[t.id]=null;fetch('/api/post/warianty?'+postQ(t.project,day,t.id),{cache:'no-store'})
     .then(r=>r.json()).then(j=>{OS.vr[t.id]=j&&j.ok!==false&&j.variants?j:{variants:[]};render(true)}).catch(()=>{OS.vr[t.id]={variants:[]}})}
   const VV=OS.vr[t.id],vs=VV&&VV.variants||[];
-  const vh=vs.length>1?'<div class="os-vars"><p class="note">Wybierz wariant. Grafika, tekst i story posta zmienią się od razu.</p><div class="os-vrow" role="group" aria-label="Warianty posta">'+
-    vs.map(v=>{const n=v.name.replace(/\.\w+$/,'').replace('-',' ');return '<button type="button" class="os-v" data-osvar="'+esc(v.name)+'" data-osvid="'+esc(t.id)+'" aria-pressed="'+(OS.vsel[t.id]===v.name)+'" aria-label="'+esc(n)+'">'+
+  const vh=vs.length>1?'<div class="os-wyb"><p class="note">Wybierz wariant. Grafika, tekst i story posta zmienią się od razu.</p><div class="os-wybrow" role="group" aria-label="Warianty posta">'+
+    vs.map(v=>{const n=v.name.replace(/\.\w+$/,'').replace('-',' ');return '<button type="button" class="os-wybv" data-osvar="'+esc(v.name)+'" data-osvid="'+esc(t.id)+'" aria-pressed="'+(OS.vsel[t.id]===v.name)+'" aria-label="'+esc(n)+'">'+
       '<img src="/api/media/plik?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent('posty/'+VV.folder+'/'+v.name)+'&v='+v.at+'" alt="" loading="lazy"><span>'+esc(n)+'</span></button>'}).join('')+'</div></div>':'';
   const noFilm=typ==='film'&&X&&!X.film;
   const media=noFilm?osStory(t,X,nm,ini):typ==='film'?'<video class="os-media" src="/api/post/film?'+postQ(t.project,day,t.id)+'" controls playsinline preload="metadata"></video>':
