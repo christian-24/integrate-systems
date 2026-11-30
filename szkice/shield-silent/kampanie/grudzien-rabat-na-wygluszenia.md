@@ -1,9 +1,9 @@
 # Kampania: Grudzień: rabat na wygłuszenia z kodem
 
 - stan: plan
-- cel: więcej umówionych wygłuszeń w grudniu przy tym samym budżecie reklam: kod świąteczny dla każdego, kto napisze model auta, ogólna promocja w Google Ads (decyzja 2026-11-30 w DECYZJE.md)
+- cel: więcej umówionych wygłuszeń w grudniu przy tym samym budżecie reklam: rabat 10% z publicznym kodem ŚWIĘTA (decyzja 2026-11-30 w DECYZJE.md)
 - miernik: oferty
-- cel liczbowy: 13
+- cel liczbowy: 12
 - wynik: 0
 - kanały: google ads, meta ads, instagram, facebook
 - start: 2026-12-01
@@ -11,177 +11,142 @@
 - budżet: bez dodatkowego budżetu, w ramach 1 500 zł/mies. (Google Wygłuszanie 18 zł/dzień, Meta „Wiadomości – Cisza” 12 zł/dzień)
 - rodzaj: grafiki statyczne
 
-Licznik „oferty” w tej kampanii to zlecenia umówione z kodem (termin w kalendarzu studia). Cel 13 to próg, przy którym rabat 20% daje ten sam przychód co 10 zleceń bez rabatu (wyliczenie niżej); przy rabacie 30% próg to 15.
-Plan czeka na odbiór. Do zatwierdzenia nic nie jest publikowane, a w Google Ads i Meta nic się nie zmienia. Reklamy bonów („Wiadomości – Bon”, koniec 21.12) zostają bez zmian i bez rabatu.
-W tekstach poniżej `20%` i `ZIMOWACISZA` to wersja proponowana; po wyborze 30% albo innej nazwy podmieniasz liczby z tabeli w „Warianty 20% i 30%”.
+Licznik „oferty” obejmuje rezerwacje z kodem. Cel 12 rezerwacji to minimalna liczba średnich zleceń potrzebna do osiągnięcia przychodu 20 000 zł.
 
 ## Grupa docelowa
-Kierowcy z Wrocławia i okolic (Google: Wrocław + 50 km, Meta: Wrocław + 40 km), 25–60 lat, którym przeszkadza szum opon, hałas z drzwi albo słabe audio, i którzy odkładali wygłuszenie na później. Osobno: osoby, które szukają w Google „wygłuszanie auta wrocław” (widzą ogólną promocję) i osoby z Instagrama i Facebooka, które piszą model auta (dostają kod).
+Kierowcy z Wrocławia i okolic (Google: Wrocław + 50 km, Meta: Wrocław + 40 km), 25–60 lat, którym przeszkadza szum opon, hałas z drzwi albo słabe audio, i którzy odkładali wygłuszenie na później. Osobno: osoby, które szukają w Google „wygłuszanie auta wrocław” (widzą ogólną promocję) i osoby z Instagrama i Facebooka, które mogą poprosić o wycenę, podając model auta.
 
 ## Przekaz
-Cały grudzień -20% na wszystkie wygłuszenia. Kod świąteczny dostajesz w wiadomości po podaniu modelu auta. Ceny jawne przed i po rabacie: drzwi przód 1 590 zł, z kodem 1 272 zł; drzwi + nadkola przód 2 790 zł, z kodem 2 232 zł. Wezwanie bez zmian: „Napisz model auta”.
+
+W grudniu wygłuszysz auto o 10% taniej z kodem ŚWIĘTA. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł.
+
+Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł.
+
+Najniższe ceny z 30 dni przed obniżką: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł.
+
+Napisz model auta, a podamy wolne terminy.
 
 ## Zasady kodu
 
-| Zasada | Propozycja (domyślna, do zatwierdzenia) |
-|---|---|
-| Kto dostaje kod | Każdy, kto zostawi kontakt: napisze wiadomość z modelem auta (Instagram, Facebook, Messenger, WhatsApp, formularz na stronie) albo zadzwoni i poda model. Kod wysyłasz w odpowiedzi, po modelu auta, nie wcześniej. |
-| Osoby z Google Ads | Widzą ogólną promocję w reklamie („Grudzień: -20% na wygłuszanie”), bez kodu. Kod dostają tak samo jak wszyscy: przy telefonie albo wiadomości z modelem auta. Dzięki temu każdy rabat ma za sobą kontakt zapisany w dzienniku klientów. |
-| Kiedy | Kod wydajesz od zatwierdzenia planu (najwcześniej 1.12) do 31.12.2026 do 23:59. Wiadomości z przerwy świątecznej (24–26.12) dostają kod w odpowiedzi 27.12. |
-| Ważność | Rabat obowiązuje, gdy termin zlecenia zostanie umówiony do 31.12.2026. Samo wykonanie może być później, do daty, którą wybierzesz przy odbiorze (propozycja: 31.01.2027). |
-| Na co | Wszystkie wygłuszenia z cennika: drzwi, nadkola, podszybie, bagażnik i pakiety (np. drzwi + nadkola). Rabat liczony od ceny usługi; odbiór auta z Wrocławia (99 zł) bez rabatu. |
-| Ile razy | Jeden kod na jedno auto i jedno zlecenie. Nie łączy się z innymi rabatami. Zlecenia umówione przed startem promocji zostają w starej cenie (chyba że zdecydujesz inaczej). |
-| Bony | Kod nie obniża ceny bonu: bony sprzedajesz do 21.12 po pełnej wartości, jak w reklamie B1 („bez rabatów”). Bonem można zapłacić za zlecenie z kodem: najpierw rabat od ceny usługi, potem bon jako płatność. |
-| Zapis | Każdy wydany kod wpisujesz do dziennika klientów: data, źródło (Google, Meta, Instagram, polecenie), model auta, czy umówiony. Dane klientów poza repozytorium. |
-| Najniższa cena z 30 dni | Przy ogłoszeniu obniżki podajesz najniższą cenę z 30 dni przed obniżką (wymóg ustawy o informowaniu o cenach towarów i usług). Ceny wygłuszeń nie zmieniały się, więc to cena z cennika: „Najniższa cena z 30 dni przed obniżką: 1 590 zł / 2 790 zł”. W tekstach niżej to zdanie już jest. |
+Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł.
 
-### Propozycje nazwy kodu
-Nazwa bez liczby, żeby pasowała do 20% i do 30% i nie mówiła o kwocie, gdy ktoś przekaże kod dalej. Bez polskich liter, żeby dało się ją wpisać w każdym telefonie.
+Termin wykonania ustalamy indywidualnie. Bony do 21.12 sprzedajemy po pełnej wartości. W dzienniku klientów zapisujemy datę, źródło, model auta i status rezerwacji. Dane klientów przechowujemy poza repozytorium.
 
-1. **ZIMOWACISZA** (propozycja): pasuje do całego grudnia, także po świętach (27–31.12), i do nazwy kampanii „Wiadomości – Cisza”.
-2. **CICHESWIETA**: mocniej świąteczna, ale po 26.12 brzmi nieaktualnie.
-3. **SILENT26**: krótka, od nazwy studia; mniej mówi klientowi, za co jest rabat.
+## Cennik z kodem i opłacalność
 
-## Warianty 20% i 30%
+Ceny końcowe pochodzą z tabeli decyzji właściciela z 30.11.2026. Kwoty rabatu w tabeli są różnicą między ceną z cennika a zatwierdzoną ceną z kodem.
 
-Ceny z KARTA.md i strony (drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł), średnie zlecenie 2 000 zł (DECYZJE.md, 2026-11-15).
+| Usługa | Cena z cennika | Obniżka | Cena z kodem ŚWIĘTA |
+|---|---:|---:|---:|
+| Drzwi przód | 1 590 zł | 160 zł | 1 430 zł |
+| Nadkola przód | 1 290 zł | 130 zł | 1 160 zł |
+| Podszybie | 890 zł | 90 zł | 800 zł |
+| Bagażnik | 990 zł | 100 zł | 890 zł |
+| Drzwi + nadkola | 2 790 zł | 280 zł | 2 510 zł |
+| Drzwi + nadkola + podszybie | 3 490 zł | 350 zł | 3 140 zł |
+| Wygłuszenie rozszerzone | 5 290 zł | 530 zł | 4 760 zł |
+| Redukcja rezonansów | 300 zł | 30 zł | 270 zł |
+| Rozszerzenie akustyczne | 700 zł | 70 zł | 630 zł |
 
-| Usługa | Cena | Rabat 20% | Cena z kodem 20% | Rabat 30% | Cena z kodem 30% |
-|---|---|---|---|---|---|
-| Drzwi przód | 1 590 zł | 318 zł | **1 272 zł** | 477 zł | **1 113 zł** |
-| Drzwi + nadkola przód | 2 790 zł | 558 zł | **2 232 zł** | 837 zł | **1 953 zł** |
-| Średnie zlecenie | 2 000 zł | 400 zł | **1 600 zł** | 600 zł | **1 400 zł** |
+| Miernik | Cena standardowa | Rabat 10% |
+|---|---:|---:|
+| Średnie zlecenie | 2 000 zł | 1 800 zł |
+| Przychód z 10 średnich zleceń | 20 000 zł | 18 000 zł |
+| Rezerwacje potrzebne do osiągnięcia 20 000 zł | 10 | 12 (21 600 zł, przy 11 byłoby 19 800 zł) |
+| Szacowany przychód na godzinę pracy | 175–230 zł/h | 157,50–207 zł/h |
+| Wykorzystanie ok. 24 terminów w grudniu | ok. 42% | ok. 50% |
 
-Pozostałe wygłuszenia z cennika, który ma być na /wygluszanie.html (kampanie/meta-statyczne.md; sprawdź, czy ceny są już na stronie): nadkola przód 1 290 zł (20%: 1 032 zł, 30%: 903 zł), podszybie 890 zł (20%: 712 zł, 30%: 623 zł), bagażnik 990 zł (20%: 792 zł, 30%: 693 zł).
-
-Co to znaczy dla grudnia (cel KONTROLI 2: 10 klientów z marketingu):
-
-| | Bez rabatu | Rabat 20% | Rabat 30% |
-|---|---|---|---|
-| Przychód z 10 średnich zleceń | 20 000 zł | 16 000 zł | 14 000 zł |
-| Zleceń potrzebnych do 20 000 zł | 10 | 12,5, czyli **13** (+3) | 14,3, czyli **15** (+5) |
-| Przychód na godzinę przy wygłuszaniu (Strategia-zysku.md: 175–230 zł/h) | 175–230 zł/h | 140–184 zł/h | 123–161 zł/h |
-| Mieści się w 7 zleceniach tygodniowo (ok. 3,5 tygodnia pracy w grudniu, ok. 24 terminy) | tak | tak | tak, ale zajmuje większość kalendarza |
-
-Liczby to przychód, nie zysk: koszt mat i czas pracy zna tylko właściciel. Przy 30% studio musi umówić o połowę więcej zleceń niż zwykle, żeby nie stracić, a przychód na godzinę spada poniżej celu 180 zł/h nawet przy najlepiej płatnych zleceniach. **Propozycja: 20%.** 30% ma sens tylko wtedy, gdy grudzień ma dużo pustych terminów, których i tak nie da się sprzedać.
+Szacunek godzinowy przyjmuje ten sam czas wykonania i stawkę bazową ze Strategia-zysku.md. Przy dolnym krańcu przychód na godzinę spada poniżej celu 180 zł/h. Rentowność zależy też od kosztu materiałów i robocizny.
 
 ## Reklamy Google Ads
 
-Kampania `SNS – Wygłuszanie` jest w nauce do ok. 9.12, a zasada z marketing/google-ads-wdrozenie.md (pkt 5) mówi: w nauce nie zmieniamy tekstów. Dlatego promocja wchodzi bez przepisywania reklamy: **rozszerzenie promocji**, jedno objaśnienie i 3 dodatkowe nagłówki (bez przypinania). Budżet, stawki, słowa kluczowe i wykluczenia bez zmian. Bez długich myślników.
+Zapis wdrożenia z 30.11 według decyzji właściciela: komponent Promocja w kampanii Wygłuszanie, rabat 10%, kod ŚWIĘTA, koniec 31.12.2026, URL https://www.shieldnsilent.pl/wygluszanie. Ceny z kodem na stronie: Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Wdrożenie obejmowało sam komponent.
 
-**Rozszerzenie promocji** (Zasoby → Promocje):
-- Okazja: brak (nie „Boże Narodzenie”: Google pokazuje je tylko w części grudnia)
-- Rodzaj promocji: Rabat procentowy, 20%
-- Element: Wygłuszanie auta
-- Kod promocyjny: puste (kod tylko po kontakcie)
-- Data rozpoczęcia i zakończenia: 1.12.2026 do 31.12.2026 (wyłączy się samo)
-- Końcowy URL: https://www.shieldnsilent.pl/wygluszanie
+**Teksty robocze do akceptacji właściciela**
 
-**Objaśnienie** (do 25 znaków): `Rabat grudniowy -20%` (20 znaków), z datą końca 31.12.2026.
+- Nagłówek: `Wygłuszanie -10% • Kod ŚWIĘTA`
+- Nagłówek: `Drzwi przód z kodem 1 430 zł`
+- Objaśnienie: `ŚWIĘTA: -10% do 31.12`
+- Opis: `Kod ŚWIĘTA: -10% na wygłuszanie. Drzwi przód 1 430 zł. Rezerwuj do 31.12.`
+- Opis: `Drzwi + nadkola z kodem ŚWIĘTA: 2 510 zł. Działa też SWIETA. Rezerwuj do 31.12.`
 
-**Nagłówki** (do 30 znaków; dodaj do reklamy z datą końca 31.12 albo usuń 31.12 wieczorem):
-
-| Nagłówek | Znaki |
-|---|---|
-| Grudzień: -20% na wygłuszanie | 29 |
-| Wygłuszanie -20% do 31.12 | 25 |
-| Kod na wygłuszenie w grudniu | 28 |
-
-Nagłówki z ceną po rabacie (`Drzwi przód od 1 272 zł`, 23 znaki; `Drzwi + nadkola 2 232 zł`, 24 znaki) tylko wtedy, gdy na /wygluszanie jest ta sama informacja o promocji. Inaczej cena w reklamie nie zgadza się ze stroną.
-
-**Opisy** (do 90 znaków; opcjonalnie zamiast dwóch najsłabszych opisów, dopiero po nauce, od 10.12):
-- `Cały grudzień -20% na wszystkie wygłuszenia: drzwi, nadkola, podszybie, bagażnik.` (81)
-- `Zadzwoń albo napisz model auta. Podamy cenę po rabacie i wolny termin.` (70)
-- `Stała cena po oględzinach. Rabat dla umówionych do 31.12. Studio pod Wrocławiem.` (80)
-
-**Przy telefonie z reklamy** (osoba widziała promocję): „Tak, w grudniu wygłuszenia są 20% taniej. Jaki ma Pan/Pani model auta? … Pana/Pani kod to ZIMOWACISZA, zapiszę go przy terminie. Drzwi przód wychodzą 1 272 zł zamiast 1 590 zł.”
+**Przy telefonie:** „Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Jaki to model auta?”
 
 ## Reklama Meta G1: Kod na wygłuszenie
 
-Druga reklama w istniejącej kampanii „Wiadomości – Cisza” (12 zł/dzień, bez zmiany budżetu i grupy), obok S1, S4, S5. Grafika ze zdjęcia drzwi z matą (media/2026-11-22-wygluszenie-od-srodka-3.jpg) w trybie „Zachowaj zdjęcie”, bez $imagegen. Kod reklamy: G1. Wyłączyć 31.12 wieczorem.
+Szkic do kampanii „Wiadomości – Cisza” obok S1, S4 i S5. Według decyzji właściciela G1 ma zostać wyłączona 1.01.
 
-- **Tekst główny:** Cały grudzień -20% na wszystkie wygłuszenia. Kod świąteczny dostajesz w wiadomości: napisz model auta, a odpiszemy z kodem, ceną po rabacie i wolnymi terminami. Drzwi przód 1 272 zł zamiast 1 590 zł. Drzwi + nadkola przód 2 232 zł zamiast 2 790 zł. Rabat dla terminów umówionych do 31.12. Najniższa cena z 30 dni przed obniżką: 1 590 zł / 2 790 zł.
-- **Nagłówek:** -20% na wygłuszanie z kodem
-- **Opis:** Kod w wiadomości. Do 31.12
+- **Tekst główny:** W grudniu wygłuszysz auto o 10% taniej z kodem ŚWIĘTA. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł. Najniższe ceny z 30 dni przed obniżką: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł. Napisz model auta, a podamy wolne terminy.
+- **Nagłówek:** -10% na wygłuszanie z kodem ŚWIĘTA
+- **Opis:** Drzwi przód 1 430 zł z kodem. Rezerwacje do 31.12.
 - **Przycisk:** Wyślij wiadomość
-- **Szablon wiadomości, powitanie:** Dzień dobry! Napisz model auta, a odeślemy kod świąteczny i cenę po rabacie.
-- **Szybkie odpowiedzi:** Chcę kod · Wygłuszanie drzwi · Drzwi + nadkola
-- **Napisy na grafice:** mały napis „GRUDZIEŃ”; nagłówek „-20% na ciszę”; pod spodem „Drzwi przód 1 272 zł zamiast 1 590 zł”; na dole „Kod w wiadomości. Napisz model auta”.
+- **Powitanie:** Dzień dobry! Z kodem ŚWIĘTA (także SWIETA) wygłuszanie z cennika kosztuje 10% mniej. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Jaki to model auta?
+- **Szybkie odpowiedzi:** Jak podać kod? · Wygłuszanie drzwi · Drzwi + nadkola
+- **Grafika:** „Grudzień”, „-10% na ciszę”, „Kod ŚWIĘTA”, „Drzwi przód 1 430 zł”, „Najniższa cena z 30 dni przed obniżką: 1 590 zł”.
+- **Źródła HTML:** `posty/2026-12-02-grudzien-kod/zrodla/wariant-1.html` (4:5) i `wariant-2.html` (9:16).
 - **Nazwa reklamy:** G1 · Kod na wygłuszenie · 2026-12-02
 
 ## Odpowiedź na wiadomość z kodem
 
-Gotowa do wklejenia (Instagram, Messenger, WhatsApp, SMS). W nawiasach to, co uzupełniasz.
+> Dzień dobry! Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Dla [model auta] mamy wolne terminy [dzień i godzina] oraz [dzień i godzina]. Który pasuje?
 
-> Dzień dobry! Dziękujemy za wiadomość. Kod świąteczny dla [model auta]: **ZIMOWACISZA**.
-> Daje 20% rabatu na każde wygłuszenie, jeśli termin umówimy do 31 grudnia:
-> • drzwi przód: 1 272 zł zamiast 1 590 zł,
-> • drzwi + nadkola przód: 2 232 zł zamiast 2 790 zł.
-> Cenę potwierdzamy po oględzinach i potem już się nie zmienia. Najbliższe wolne terminy: [dzień i godzina], [dzień i godzina]. Który pasuje? Możemy też odebrać auto z Wrocławia (99 zł).
+**Bez modelu auta**
 
-Gdy ktoś pisze bez modelu auta („chcę kod”, „ile to kosztuje”):
+> Z kodem ŚWIĘTA (także SWIETA) jest 10% rabatu przy rezerwacji do 31.12. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Jaki to model auta i który hałas najbardziej przeszkadza?
 
-> Dzień dobry! Jasne, kod jest dla Pana/Pani. Jaki to model auta i co najbardziej przeszkadza: szum opon, hałas z drzwi czy dźwięk audio? Po odpowiedzi wyślę kod i cenę po rabacie.
+**Pytanie o bon**
 
-Gdy pyta o bon z rabatem:
+> Bony sprzedajemy po pełnej wartości. Rabat 10% z kodem ŚWIĘTA (także SWIETA) dotyczy wygłuszania z cennika przy rezerwacji do 31.12. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł.
 
-> Bon sprzedajemy po pełnej wartości, rabatu na sam bon nie ma. Za to bonem można zapłacić za wygłuszenie z kodem: najpierw odejmujemy 20%, a bon pokrywa resztę.
+**Po 31.12**
 
-Gdy pisze po 31.12:
-
-> Promocja z kodem skończyła się 31 grudnia, ale chętnie przygotujemy wycenę w cenach z cennika. Jaki to model auta?
+> Rezerwacje z kodem ŚWIĘTA zakończyły się 31 grudnia. Podaj model auta, a przygotujemy wycenę według cennika.
 
 ## Post i story z ogłoszeniem
 
-**Post (Instagram i Facebook), 2.12 ok. 12:00** (wieczór 18–20 zostaje dla filmu „Auto klienta (archiwum 2)”). Grafika: ta sama co G1, format 4:5.
+**Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA** · 2.12 ok. 12:00 · Instagram i Facebook
 
-> Grudzień w Shield & Silent: -20% na wszystkie wygłuszenia.
->
-> Drzwi, nadkola, podszybie, bagażnik. Wystarczy kod świąteczny.
->
-> Jak go dostać? Napisz do nas model auta. W odpowiedzi dostaniesz kod, cenę po rabacie i najbliższe wolne terminy.
->
-> Drzwi przód: 1 272 zł zamiast 1 590 zł
-> Drzwi + nadkola przód: 2 232 zł zamiast 2 790 zł
->
-> Rabat dla terminów umówionych do 31.12. Terminy zapisujemy po kolei, od 24 do 26.12 studio nieczynne.
-> Najniższa cena z 30 dni przed obniżką: 1 590 zł / 2 790 zł.
->
-> Napisz model auta 👇
+W grudniu wygłuszysz auto o 10% taniej z kodem ŚWIĘTA. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł.
 
-Alt: Drzwi auta od środka z położoną matą tłumiącą drgania, na zdjęciu napis „-20% na ciszę” i ceny po rabacie.
+Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł.
 
-**Story 1 (ogłoszenie), 2.12:** grafika-story G1. Napisy: „Grudzień: -20% na wygłuszenia” / „Kod dostajesz w wiadomości” / naklejka „Wyślij wiadomość” albo pole pytania „Napisz model auta”. Na dole drobno: „Najniższa cena z 30 dni: 1 590 zł”.
+Najniższe ceny z 30 dni przed obniżką: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł.
 
-**Story 2 (przypomnienie), 15.12:** „Bon na prezent do 21.12, kod na wygłuszenie do 31.12. Co wybierasz?” Ankieta: „Bon dla kogoś” / „Kod dla siebie”. Odpowiedziom na ankietę odpisujesz szablonem.
+Napisz model auta, a podamy wolne terminy.
 
-**Story 3 (przerwa), 22.12:** „Od 24 do 26.12 odpoczywamy. Wiadomości z tych dni dostaną kod 27.12. Kod ważny do 31.12.”
+**Ogłoszenie · 2.12:** Grudzień: -10% z kodem ŚWIĘTA. Rezerwuj do 31.12. Napisz model auta. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Najniższe ceny z 30 dni przed obniżką: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł. Podpis: Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł.
 
-**Story 4 (ostatnie dni), 29.12:** „Ostatnie 3 dni kodu ZIMOWACISZA. Napisz model auta, zarezerwuj termin w styczniu w cenie z rabatem.”
+**Przypomnienie · 15.12:** Bon na prezent kupisz do 21.12. Kod ŚWIĘTA daje -10% na wygłuszanie przy rezerwacji do 31.12. Ankieta: „Bon dla kogoś” / „Wygłuszenie dla siebie”. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Najniższe ceny z 30 dni przed obniżką: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł. Podpis: Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł.
+
+**Przerwa · 22.12:** Studio nieczynne od 24 do 26.12. Odpiszemy 27.12. Kod ŚWIĘTA daje -10% przy rezerwacji do 31.12. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Najniższe ceny z 30 dni przed obniżką: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł. Podpis: Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł.
+
+**Ostatnie dni · 29.12:** Ostatnie 3 dni na rezerwację z kodem ŚWIĘTA i rabatem 10%. Napisz model auta. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł. Najniższe ceny z 30 dni przed obniżką: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł. Podpis: Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł.
 
 ## Harmonogram
-- [ ] Zatwierdź rabat, nazwę kodu i zasady promocji grudniowej | kto: ty | kiedy: 2026-12-01 | czas: 10
-  cel: wybrana wysokość rabatu, nazwa kodu i termin wykonania zleceń z kodem; zasady z sekcji „Zasady kodu” przyjęte albo poprawione
-  pyta: Wysokość rabatu [wybór: 20% | 30%]; Nazwa kodu [wybór: ZIMOWACISZA | CICHESWIETA | SILENT26]; Zlecenia z kodem wykonane do [data]
+- [x] Zatwierdź rabat, nazwę kodu i zasady promocji grudniowej | kto: ty | kiedy: 2026-12-01 | czas: 10
+  cel: potwierdzenie rabatu 10%, kodu ŚWIĘTA i zasad rezerwacji
   materiał: kampanie/grudzien-rabat-na-wygluszenia.md#Zasady kodu
-- [ ] Dopisz promocję grudniową na /wygluszanie | kto: ty | kiedy: 2026-12-01 | czas: 15 | po: Zatwierdź rabat, nazwę kodu
-  cel: jedno zdanie nad cennikiem: „Grudzień: -20% na wszystkie wygłuszenia z kodem świątecznym (terminy umówione do 31.12). Najniższa cena z 30 dni przed obniżką: jak w cenniku.”; usuwasz 1.01
-- [ ] Dodaj promocję grudniową w Google Ads (rozszerzenie promocji, objaśnienie, 3 nagłówki) | kto: ty | kanał: google ads | kiedy: 2026-12-01 | czas: 15 | po: Zatwierdź rabat, nazwę kodu
+  wynik: decyzja właściciela 30.11 (sesja Claude na Macu, wdrożona): rabat 10%, kod ŚWIĘTA (strona przyjmuje też SWIETA), tylko wygłuszanie z cennika, nie łączy się z pakietami, rezerwacje do 31.12.2026; terminu wykonania nie ustalono; kod w formularzu na stronie albo przez telefon; odbiór auta: gratis od 1 000 zł, poniżej 99 zł. Szczegóły i ceny: DECYZJE.md, 2026-11-30
+- [x] Dopisz promocję grudniową na /wygluszanie | kto: ty | kiedy: 2026-12-01 | czas: 15 | po: Zatwierdź rabat, nazwę kodu
+  cel: pokazać ceny z kodem ŚWIĘTA przy rabacie 10% i rezerwacji do 31.12
+  wynik: zrobione 30.11 inaczej niż w planie: sekcja „Zima w ciszy” na stronie głównej i w /cennik, kolumna „Z kodem ŚWIĘTA” na /wygluszanie, pole na kod w /kontakt (/kontakt?kod=SWIETA wpisuje kod sam); po 31.12 oferta chowa się sama, więc nie trzeba jej usuwać 1.01
+- [x] Dodaj promocję grudniową w Google Ads (rozszerzenie promocji, objaśnienie, 3 nagłówki) | kto: ty | kanał: google ads | kiedy: 2026-12-01 | czas: 15 | po: Zatwierdź rabat, nazwę kodu
   cel: teksty z sekcji „Reklamy Google Ads”, wszystkie z datą końca 31.12.2026; budżet, stawki i słowa kluczowe bez zmian
   materiał: kampanie/grudzien-rabat-na-wygluszenia.md#Reklamy Google Ads
-- [ ] Przygotuj reklamę G1: Kod na wygłuszenie | kto: codex | kiedy: 2026-12-01 | czas: 15 | po: Zatwierdź rabat, nazwę kodu
-  cel: tryb „Zachowaj zdjęcie” (bez $imagegen); grafika.png 1080×1350 i grafika-story.png 1080×1920 ze zdjęcia media/2026-11-22-wygluszenie-od-srodka-3.jpg, napisy z sekcji „Reklama Meta G1” z wybraną wysokością rabatu
-  gotowe gdy: w posty/2026-12-01-reklama-g1/ są grafika.png i grafika-story.png zgodne z regułami 1-4 z meta-ads/Styl-reklam-i-zasady.md#5, ceny po rabacie zgodne z tabelą „Warianty 20% i 30%”
+  wynik: zrobione 30.11 w mniejszym zakresie: w kampanii Wygłuszanie jest komponent Promocja (10%, kod ŚWIĘTA, do 31.12, link /wygluszanie, wyłącza się sam); objaśnień i nagłówków z kodem nie dodano
+- [ ] Przygotuj reklamę G1: Kod na wygłuszenie | kto: codex | kiedy: 2026-12-01 | czas: 15 | po: Zatwierdź rabat, nazwę kodu, Przerób plan promocji grudniowej
+  cel: tryb „Zachowaj zdjęcie” (bez $imagegen); grafika.png 1080×1350 i grafika-story.png 1080×1920 ze zdjęcia media/2026-11-22-wygluszenie-od-srodka-3.jpg, napisy z sekcji „Reklama Meta G1” (rabat 10%, kod ŚWIĘTA, ceny z kodem z DECYZJE.md, 2026-11-30)
+  gotowe gdy: w posty/2026-12-01-reklama-g1/ są grafika.png i grafika-story.png zgodne z regułami 1-4 z meta-ads/Styl-reklam-i-zasady.md#5, ceny z kodem zgodne z tabelą cen w DECYZJE.md z 2026-11-30 (drzwi przód 1 430 zł, drzwi + nadkola 2 510 zł)
   materiał: meta-ads/Styl-reklam-i-zasady.md
 - [ ] Wgraj G1 do kampanii „Wiadomości – Cisza” | kto: ty | kanał: meta ads | kiedy: 2026-12-02 | czas: 10 | po: Przygotuj reklamę G1
   cel: druga reklama obok S1, S4, S5, budżet 12 zł/dzień bez zmian, teksty z sekcji „Reklama Meta G1”, ulepszenia Advantage+ wyłączone
-- [ ] Opublikuj post „Grudzień: -20% na wygłuszenia z kodem” | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10 | po: Przygotuj reklamę G1
+- [ ] Opublikuj post „Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA” | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10 | po: Przygotuj reklamę G1
   materiał: kampanie/grudzien-rabat-na-wygluszenia.md#Post i story z ogłoszeniem
   Publikacja ok. 12:00; 18:00–20:00 zostaje dla filmu „Auto klienta (archiwum 2)”.
 - [ ] Opublikuj story z ogłoszeniem kodu | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 5 | po: Przygotuj reklamę G1
   materiał: kampanie/grudzien-rabat-na-wygluszenia.md#Post i story z ogłoszeniem
 - [ ] Przegląd kodów za tydzień do 7.12 | kto: ty | kiedy: 2026-12-07 | czas: 10 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
-  cel: ile kodów wydanych i ile zleceń umówionych z kodem (licznik), z jakiego źródła; jeśli 0 kodów przy rozmowach z reklam, sprawdzasz, czy odpowiadasz szablonem z kodem
+  cel: ile zapytań o promocję i ile zleceń umówionych z kodem (licznik), z jakiego źródła; sprawdź, czy w odpowiedziach podajesz kod i cenę
 - [ ] Przegląd kodów za tydzień do 14.12 | kto: ty | kiedy: 2026-12-14 | czas: 10 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
 - [ ] Opublikuj story „Bon do 21.12, kod do 31.12” | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 5
 - [ ] Przegląd kodów za tydzień do 21.12 | kto: ty | kiedy: 2026-12-21 | czas: 10 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
@@ -189,28 +154,27 @@ Alt: Drzwi auta od środka z położoną matą tłumiącą drgania, na zdjęciu 
 - [ ] Opublikuj story o przerwie świątecznej i ważności kodu | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-22 | czas: 5
   23.12 wieczorem wstrzymujesz wszystkie reklamy (zadanie „Wstrzymać wszystkie reklamy” w ZADANIA.md); promocja Google i G1 zostają w kampaniach, wracają z nimi 27.12.
 - [ ] Odpowiedz z kodem na wiadomości z przerwy świątecznej | kto: ty | kiedy: 2026-12-27 | czas: 15
-  cel: każda wiadomość z 24–26.12 z modelem auta ma odpowiedź z kodem; razem z włączeniem reklam 27.12 (zadanie „Włączyć z powrotem Google i Meta” w ZADANIA.md) sprawdzasz, czy promocja Google i G1 znów się wyświetlają
+  cel: każda wiadomość z 24–26.12 z modelem auta ma odpowiedź z kodem i wyceną; razem z włączeniem reklam 27.12 (zadanie „Włączyć z powrotem Google i Meta” w ZADANIA.md) sprawdzasz, czy promocja Google i G1 znów się wyświetlają
 - [ ] Przegląd kodów za tydzień do 28.12 | kto: ty | kiedy: 2026-12-28 | czas: 10 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
 - [ ] Opublikuj story „Ostatnie 3 dni kodu” | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-29 | czas: 5
-- [ ] Wyłącz promocję grudniową w Google Ads i reklamę G1 | kto: ty | kanał: google ads, meta ads | kiedy: 2026-12-31 | czas: 10
-  cel: 31.12 wieczorem: G1 wyłączona w Meta, nagłówki z „-20%” usunięte, jeśli nie miały daty końca; rozszerzenie promocji i objaśnienie kończą się same (sprawdź)
+- [ ] Sprawdź, czy promocja grudniowa w Google Ads kończy się sama | kto: ty | kanał: google ads | kiedy: 2026-12-31 | czas: 5
+  cel: 31.12 wieczorem: komponent Promocja (10%, kod ŚWIĘTA) kończy się sam; G1 i dopiski z kodem wyłączasz 1.01 (zadanie niżej)
+- [ ] Usuń dopisek z kodem z reklam S1, S4 i S5 oraz wyłącz G1 | kto: ty | kanał: meta ads | kiedy: 2027-01-01 | czas: 15
+  cel: 1.01: z tekstów S1, S4 i S5 usunięta linia z kodem ŚWIĘTA i ceną z kodem (w S5 także 2 510 zł), reklama G1 wyłączona w Meta
+  gotowe gdy: S1, S4 i S5 w Menedżerze reklam nie mają linii z kodem ŚWIĘTA, G1 ma stan wyłączona
 - [ ] Podsumuj promocję grudniową przed KONTROLĄ 2 | kto: ty | kiedy: 2027-01-03 | czas: 15 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
-  cel: ile kodów wydanych, ile zleceń z kodem, przychód z tych zleceń, ile z Google, ile z Meta i Instagrama; zdanie zapisujesz w „Wyniki i wnioski”; liczby idą do KONTROLI 2 (3.01)
+  cel: ile zapytań o promocję, ile zleceń z kodem, przychód z tych zleceń, ile z Google, ile z Meta i Instagrama; zdanie zapisujesz w „Wyniki i wnioski”; liczby idą do KONTROLI 2 (3.01)
 
 ## Ryzyka
 
-| Ryzyko | Co się stanie | Co robimy |
-|---|---|---|
-| Rabat po 23.12 bez reklam | Od 23.12 wieczorem do 27.12 rano reklamy stoją, a kod jest ważny do 31.12; z ostatnich 9 dni promocji reklamy działają tylko 5 (27–31.12). | Story 22.12 i 29.12, odpowiedzi z przerwy 27.12, „Ostatnie 3 dni” na Instagramie. Nie przedłużamy kodu w styczniu bez Twojej decyzji. |
-| Strata przychodu | Klient, który i tak by przyszedł, płaci 400 zł (20%) albo 600 zł (30%) mniej przy średnim zleceniu. Bez dodatkowych zleceń grudzień daje mniej niż bez promocji. | Kod tylko po kontakcie i zapis źródła w dzienniku. Przeglądy co tydzień: jeśli do 14.12 zleceń z kodem nie przybywa, rozważ wyłączenie G1 i powrót do „bez rabatów”. Propozycja 20%, nie 30%. |
-| Kalendarz w styczniu | Terminy umówione w grudniu z rabatem zapełniają styczeń, który ma być miesiącem klientów po pełnej cenie (KONTROLA 3: 11 klientów w styczniu). | Termin wykonania zleceń z kodem wybierasz przy zatwierdzeniu (propozycja 31.01.2027). Rabatowe zlecenia liczysz osobno przy KONTROLI 3. |
-| Google w nauce | Zmiana reklamy przed ok. 9.12 może wydłużyć naukę kampanii. | Bez przepisywania reklamy: rozszerzenie promocji, objaśnienie i 3 nagłówki; nowe opisy dopiero od 10.12. |
-| Cena w reklamie inna niż na stronie | Google może ograniczyć reklamę, a klient widzi na stronie wyższą cenę. | Zdanie o promocji na /wygluszanie przed zmianą w Google; nagłówki z ceną po rabacie tylko, gdy strona ma promocję. |
-| Najniższa cena z 30 dni | Ogłoszenie obniżki bez najniższej ceny z 30 dni przed obniżką narusza ustawę o informowaniu o cenach. | Zdanie o najniższej cenie w reklamie Meta, poście, story i na stronie. To nie jest porada prawna; przy wątpliwościach zapytaj księgową. |
-| Bony i kod się mieszają | Klient chce bon ze zniżką albo bon + kod na bon. | Zasada „kod nie na bon, bon jako płatność” i gotowa odpowiedź. Reklama B1 bez zmian. |
-| Kod krąży dalej | Kod trafia do osób, które nie pisały. | Bez znaczenia dla ceny (promocja jest i tak publiczna w Google); przy rezerwacji i tak zapisujesz model auta i źródło. |
-| Późny start | Zatwierdzenie po 1.12 skraca promocję „na cały grudzień”. | Wszystkie teksty gotowe; po zatwierdzeniu Google i post da się uruchomić tego samego dnia. |
-| Klienci z listopada | Osoby umówione przed 1.12 proszą o rabat. | Domyślnie bez rabatu dla zleceń umówionych wcześniej; zmienisz przy zatwierdzeniu. |
+| Ryzyko | Działanie |
+|---|---|
+| Przerwa w reklamach od 23.12 wieczorem do 27.12 rano | Story 22.12 i 29.12 oraz odpowiedzi 27.12. |
+| Mniej niż 12 średnich rezerwacji | Porównuj rzeczywisty przychód i liczbę rezerwacji przy cotygodniowym przeglądzie. |
+| Zajęcie styczniowych terminów | Przy KONTROLI 3 licz osobno zlecenia umówione z kodem w grudniu. |
+| Różnice między szkicem i cennikiem | Przed użyciem materiału porównaj cenę z kodem i najniższą cenę z 30 dni z danymi dla tej samej usługi. |
+| Pomylenie bonu, pakietu i usługi z cennika | W odpowiedzi podaj cenę wybranej usługi i zakres stosowania kodu. |
 
 ## Wyniki i wnioski
-_Do uzupełnienia po zakończeniu: ile kodów, ile zleceń z kodem, przychód, źródła, czy powtarzać promocję._
+
+_Do uzupełnienia po zakończeniu: zapytania, rezerwacje z kodem, przychód i źródła._

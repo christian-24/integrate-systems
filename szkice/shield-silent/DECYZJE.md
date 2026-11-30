@@ -1,5 +1,13 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Promocja grudniowa: rabat 10%, kod ŚWIĘTA
+
+- Kontekst: wybór wysokości rabatu i nazwy kodu z planu kampanii „Grudzień: rabat na wygłuszenia z kodem” (wcześniej 20% albo 30%, kod do wyboru).
+- Decyzja: rabat 10% (nie 20% ani 30%), kod ŚWIĘTA (strona przyjmuje też SWIETA), tylko wygłuszanie z cennika, nie łączy się z pakietami, rezerwacje do 31.12.2026. Termin wykonania zleceń z kodem nie był ustalany, na stronie jest tylko rezerwacja do 31.12. Kod można podać w formularzu na stronie albo przez telefon. Odbiór auta: gratis od 1 000 zł, poniżej 99 zł. Ceny z kodem (zwykła cena): drzwi przód 1 430 zł (1 590), nadkola przód 1 160 zł (1 290), podszybie 800 zł (890), bagażnik 890 zł (990), drzwi + nadkola 2 510 zł (2 790), drzwi + nadkola + podszybie 3 140 zł (3 490), wygłuszenie rozszerzone 4 760 zł (5 290), redukcja rezonansów 270 zł (300), rozszerzenie akustyczne 630 zł (700).
+- Już wdrożone 30.11: strona (sekcja „Zima w ciszy” na stronie głównej i w /cennik, kolumna „Z kodem ŚWIĘTA” na /wygluszanie, pole na kod w /kontakt, link /kontakt?kod=SWIETA; oferta chowa się sama po 31.12); Google Ads (komponent Promocja w kampanii Wygłuszanie: 10%, kod ŚWIĘTA, do 31.12, link /wygluszanie, bez objaśnień i nagłówków z kodem); Meta (teksty S1, S4 i S5 z linią o kodzie ŚWIĘTA i ceną 1 430 zł, w S5 także 2 510 zł).
+- Skutki: grafika G1 oraz wszystkie posty i story o kodzie do przerobienia na 10% i kod ŚWIĘTA z cenami z tabeli; warianty 20% i 30% odpadają; post z 2.12 ma tytuł „Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA”. 1.01: usunąć dopisek z kodem z S1, S4 i S5 i wyłączyć G1. Bez rabatu pozostają bony (reklama B1).
+- Kto: właściciel
+
 ## 2026-11-30: Grafiki postów generujemy AI (zmiana „grafiki tylko zdjęcia”)
 
 **Kontekst**  
