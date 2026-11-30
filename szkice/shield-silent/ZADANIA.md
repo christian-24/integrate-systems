@@ -184,12 +184,14 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
-- [~] Usuń słowo „ilustracja” i napis „Ilustracja AI” z materiałów marketingowych | kto: agent | gdzie: chmura | kiedy: 2026-11-30
+- [!] Usuń słowo „ilustracja” i napis „Ilustracja AI” z materiałów marketingowych | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | blokada: aktywne grafiki wymagają wyboru wariantu, a instrukcja ogranicza edycję KARTA.md do pytania
   cel: w materiałach dla odbiorców (grafiki, podpisy, post.md, opisy alt, teksty reklam, wpisy w harmonogramach) nie ma słowa „ilustracja” ani napisu „Ilustracja AI”; grafiki AI zostają, ale bez tego napisu; zostaje zasada, że grafiki AI nie są podpisane jako realizacja ani nasze auto
   gotowe gdy: w posty/ (post.md, opis.md, wariant-N*.png, grafika*.png) i w kampanie/ nie ma „ilustracja”, „ilustracji”, „ilustracje” ani napisu „Ilustracja AI” na grafikach (grafiki z takim napisem przerobione bez niego, stare wersje w stare/); w KARTA.md, marketing/wyglad-grafik.md i marketing/research-instagram-2026-11-30.md zasada brzmi „grafika AI nie jest realizacją ani naszym autem” bez słowa „ilustracja”; nic nie opublikowano
   materiał: DECYZJE.md#2026-11-30: Bez słowa „ilustracja” w marketingu
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
+  wynik: Poprawione podpisy: posty/{2026-11-26-reklama-s1,2026-11-26-reklama-s4,2026-11-26-reklama-s5,2026-11-30-post-dnia,2026-12-01-post-dnia,2026-12-02-post-dnia}/post.md. W posty/{2026-11-30-post-dnia,2026-12-01-post-dnia,2026-12-02-post-dnia}/ są warianty 5–8 (wariant-N.png i wariant-N-story.png), poprawione dotychczasowe warianty i archiwum stare/przed-usunieciem-etykiety/. Zasada jest w marketing/wyglad-grafik.md i marketing/research-instagram-2026-11-30.md. Sprawdzono wzrokowo 24 nowe PNG. Nic nie opublikowano.
+  zostało: Wybrać czysty wariant w edytorze każdego z trzech postów dnia, aby podmienić aktywną grafikę i relację. Ujednolicić zasadę w KARTA.md po dopuszczeniu zmiany istniejącego wpisu.
 - [~] Przerób mem z wariantu 4 (30.11) i grafiki Grand Silent Auto (6.12) na jasny układ marki | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12 | wymaga: odbiór
   cel: wszystkie grafiki w jednym jasnym układzie marki (spójna siatka profilu); ciemny układ (grafitowe tło, biały pogrubiony tytuł, pomarańczowy akcent) nie jest używany; wolno tylko przesunąć blok tekstu (wyżej, niżej, lewa, prawa, pasek albo jasna karta), logo, kroje, kolory i proporcje jak we wzorze posty/2026-11-30-post-dnia/wariant-1.png … wariant-3.png
   gotowe gdy: posty/2026-11-30-post-dnia/wariant-4.png i wariant-4-story.png (mem „Ja: kupuję nowe auto. Drzwi: brzęęęk.”, to samo zdjęcie i ten sam tekst) oraz posty/2026-12-06-grand-silent-auto/ (grafika.png, zdjecie-2.png, zdjecie-3.png: te same prawdziwe zdjęcia przed i po i ten sam żart „Grand Silent Auto V / VI”) są w jasnym układzie marki; stare wersje w podfolderze stare/ każdego folderu; każda nowa grafika porównana obok wzoru (wynik porównania w „wynik:”); nic nie opublikowano
