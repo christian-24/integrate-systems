@@ -64,6 +64,7 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/session/logout-all  unieważnia wszystkie sesje (nowy klucz sesji w ../uruchomienia/stan.json)
   GET  /api/plik              tekst pliku .md/.txt z folderu projektu albo jego karty (?project=&path=&anchor=)
   GET  /api/informacje        pliki opisowe repozytorium dla widoku Informacje: lista albo ?plik=<id> z treścią
+  GET  /api/wersje            wersje panelu (wdrożenia) z listą zmian, najnowsza pierwsza (wersje.py)
   GET  /terminy.ics           terminy etapów i publikacje jako kalendarz do subskrypcji (?k=klucz spoza komputera)
 
 Projekty pochodzą z rejestru ../projekty.json (python3 ../standard/projekt.py dodaj <folder>)
@@ -138,6 +139,7 @@ import wyniki  # noqa: E402  (wyniki marketingu: klienci, posty, reklamy; wyniki
 import konta  # noqa: E402  (logowanie Meta, Google Ads, LinkedIn przez OAuth; konta.py)
 import film  # noqa: E402  (nagrywanie filmów ze scenariusza)
 import scenariusz  # noqa: E402  (scenariusz nagrania filmu właściciela: scenariusz.md w folderze posta)
+import wersje  # noqa: E402  (wersje panelu: numer i zmiany wdrożeń z historii git)
 import pola  # noqa: E402  (pola formularza zadań właściciela: propozycja modelu, przejście)
 import zasoby  # noqa: E402  (pamięć, dysk i rozmiary folderów serwera)
 import drive  # noqa: E402  (Google Drive projektu tylko do odczytu, rclone)
@@ -2394,6 +2396,20 @@ def get_fields():
         return _fields
 
 
+_versions = None
+_versions_lock = threading.Lock()
+
+
+def get_versions():
+    """Wersje panelu (wersje.py): z historii git produkcji, listy zmian w wersje.json obok stanu uruchomień."""
+    global _versions
+    with _versions_lock:
+        if _versions is None:
+            repo = os.environ.get("PANEL_WERSJE_REPO", "").strip() or PROD_REPO   # inne repozytorium: podgląd, testy
+            _versions = wersje.Versions(repo, os.path.join(get_agents().runs_dir, "wersje.json"))
+        return _versions
+
+
 def cached_counts():
     """Liczby spraw z ostatniej odpowiedzi /api/data (te same, które widzi panel) albo None, gdy jeszcze jej nie ma."""
     with _data_lock:
@@ -3435,6 +3451,7 @@ def build_data():
     part("wyniki", lambda: get_wyniki().annotate(out), None)
     out["resources"] = part("zasoby", resources_state, None)
     out["deploy"] = part("wdrożenie", deploy_state, None)
+    out["version"] = part("wersja", lambda: get_versions().current(), None)
     out["fieldsMigration"] = part("pola zadań", lambda: get_fields().summary(), {})
     out["film"] = part("nagrywarka", lambda: {"available": get_recorder().available(), "account": film.account_email(),
                                               "explainer": get_recorder().available("objasnienie")},
@@ -4597,6 +4614,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, SHELL % page_html(preview_data()), "text/html; charset=utf-8")
         if path == "/api/data":
             return self._send(200, data_cached(), "application/json; charset=utf-8")
+        if path == "/api/wersje":                  # wersje panelu z listą zmian (wersje.py), najnowsza pierwsza
+            return self._send(200, json.dumps({"items": get_versions().list()}, ensure_ascii=False),
+                              "application/json; charset=utf-8", [("Cache-Control", "no-store")])
         if path == "/terminy.ics":
             return self._send(200, build_ics(), "text/calendar; charset=utf-8")
         if path == "/api/agent/zlecenie-wynik":
@@ -5143,6 +5163,7 @@ if __name__ == "__main__":
     get_agents().start()                        # dopiero po zajęciu portu: drugi egzemplarz nie rusza rekordów
     get_publisher().start()
     get_wyniki().start()
+    get_versions().start()                      # numer wersji i zmiany z historii git, w tle
     try:
         mark_interrupted_films(load_projects(resolve=False)[1])
     except Exception:  # noqa: BLE001  (stan filmów nie może zatrzymać startu panelu)

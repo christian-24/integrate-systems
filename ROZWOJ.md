@@ -57,6 +57,17 @@ Instalacja i aktualizacja skryptów: `sudo bash uruchom/serwer/zainstaluj-rozwoj
    Zmiana skryptu działa po instalacji: `sudo install -m 755 uruchom/serwer/wdroz-panel.sh /usr/local/bin/wdroz-panel`
    (albo cały `zainstaluj-rozwoj.sh`).
 
+## Wersje panelu
+
+Numer wersji to kolejny numer commitu „Wdrożenie z gałęzi rozwoj (<sha>)” na gałęzi produkcji (pierwszy rodzic),
+z datą commitu, np. „v44 · 30.11 19:27”. Panel liczy go przy starcie (`dashboard/wersje.py`) i trzyma w pamięci;
+bez gita albo bez wdrożeń: „nieznana”. Zmiany wersji to tematy commitów, które weszły tym wdrożeniem, bez scaleń,
+bez „Panel: zmiany z serwera”, „WIP” i commitów tylko w `szkice/` albo `raporty/`; grupa z „Obszar:” na początku
+tematu albo z plików (panel.html, agents.py, server.py, standard/). Listy zmian 30 ostatnich wdrożeń są w
+`uruchomienia/wersje.json` (liczone raz, potem z pliku). Widok: Serwer → Wersje (`#koszty?k=wersje`, `GET /api/wersje`),
+numer w stopce menu, po wdrożeniu komunikat „Nowa wersja vN: K zmian”. Temat commita pisz więc „Obszar: co się
+zmieniło”, po polsku; dopiski w nawiasach na końcu tematu lista pomija.
+
 ## Kontekst
 
 Pamięć z rozmów na Macu: `~/.claude/projects/-home-agent-rozwoj-IntegrateSystems/memory/` (użytkownik `agent`).
