@@ -325,3 +325,37 @@ termin: 2026-11-30
   wynik: scenariusz w posty/2026-11-27-film-a-opis-mebla-po-polsku-i-niemiecku/scenariusz.md: 8 scen po 5 s (40 s, pion 9:16); 3 sceny AI z gotowymi poleceniami (ilustracyjna komoda, bez ludzi, napisów i logo), 4 sceny „zrzut ekranu” wycięte z filmu panelu z 20.11 (posty/2026-11-20-film-a-opis-pl-de/film.mp4, czasy podane), plansza końcowa w kolorach marki; lektor i napisy w tabeli, muzyka i narzędzia (Kling albo Runway + CapCut); opis pod filmem zostaje z post.md z 20.11 (bez zmian); wpis w DECYZJE.md
   decyzja: który film publikujesz 27.11: gotowy film panelu z 20.11 czy wersję AI według scenariusza (propozycja: wersja AI na Reels, bo ma hak w pierwszej sekundzie; film z 20.11 na LinkedIn)
   zostało: nie sprawdzałem aktualnych limitów darmowych kredytów w Kling, Runway i CapCut ani tego, czy kadry z filmu z 20.11 są czytelne po przycięciu do pionu (scenariusz podaje zastępstwo: zrzut ekranu z telefonu)
+- [~] Przygotować post na 2026-12-02: Opublikuj mem „Wymiary? Proszę pytać w wiadomości” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
+  cel: post na 2026-12-02 (facebook, linkedin): Opublikuj mem „Wymiary? Proszę pytać w wiadomości”, do zatwierdzenia przez właściciela
+  gotowe gdy: obok KARTA.md jest folder posty/2026-12-02-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png (mem: grafika z krótkim, lekkim tekstem dla grupy docelowej z kampanii, bez prawdziwych osób i bez cudzych znaków towarowych; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md bez grafiki to za mało; przy filmie także scenariusz.json z szablonu studia: {"szablon": "<nazwa>", "parametry": {…}} (szablony: lista-kontrolna (objasnienie; parametry: hak, lista, podpis_lista, liczba, podpis_liczba) wymagane: hak, lista; objasnienie-bledy (objasnienie; parametry: hak, blad_1, podpis_1, blad_2, podpis_2, blad_3, podpis_3, rozwiazanie, podpis_rozwiazanie) wymagane: hak, blad_1, blad_2, blad_3; opinia-klienta (objasnienie; parametry: hak, cytat, autor, rozwiazanie, liczba) wymagane: cytat, autor; pokaz-generatora (pokaz; parametry: hak, napis_start, napis_typ
+  materiał: kampanie/staly-rytm.md
+  materiał: STYL.md
+  materiał: marketing/plan-10-kont.md
+  materiał: studio/szablony/lista-kontrolna.json
+  materiał: studio/szablony/objasnienie-bledy.json
+  materiał: studio/szablony/opinia-klienta.json
+  materiał: studio/szablony/pokaz-generatora.json
+  materiał: studio/szablony/pokaz-problem-de.json
+  materiał: studio/szablony/zdjecie-i-opis.json
+  materiał: studio/marka.json
+  wynik: posty/2026-12-02-wymiary/post.md, posty/2026-12-02-wymiary/grafika.png i posty/2026-12-02-wymiary/wariant-1.png. Podpisy na Facebooka i LinkedIna, alt i mem 1080 × 1080.
+  decyzja: zatwierdź podpisy i mem do publikacji 2 grudnia na Facebooku i LinkedInie.
+  zostało: publikacja po zgodzie właściciela.
+- [~] Przygotować post na 2026-12-04: Opublikuj przeróbkę „Komoda: opis z jednego zdania przed i po (PL i DE)” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
+  cel: post na 2026-12-04 (facebook, linkedin): Opublikuj przeróbkę „Komoda: opis z jednego zdania przed i po (PL i DE)”, do zatwierdzenia przez właściciela
+  wynik: posty/2026-12-04-komoda/post.md i posty/2026-12-04-komoda/wariant-1.png. Podpisy na Facebook i LinkedIn, alt oraz grafika przed i po (PL i DE).
+  decyzja: zatwierdź przykładowe opisy, podpisy i grafikę do publikacji 4 grudnia na Facebooku i LinkedInie.
+  zostało: publikacja po zgodzie właściciela. Wersje po to redakcja na podstawie danych demonstracyjnych, bez potwierdzenia wyniku w produkcyjnym generatorze.
+- [ ] Przygotować post na 2026-12-06: Opublikuj mem „Kupujący z Niemiec czyta opis tylko po polsku” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
+  cel: post na 2026-12-06 (facebook, linkedin): Opublikuj mem „Kupujący z Niemiec czyta opis tylko po polsku”, do zatwierdzenia przez właściciela
+  gotowe gdy: obok KARTA.md jest folder posty/2026-12-06-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png (mem: grafika z krótkim, lekkim tekstem dla grupy docelowej z kampanii, bez prawdziwych osób i bez cudzych znaków towarowych; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md bez grafiki to za mało; przy filmie także scenariusz.json z szablonu studia: {"szablon": "<nazwa>", "parametry": {…}} (szablony: lista-kontrolna (objasnienie; parametry: hak, lista, podpis_lista, liczba, podpis_liczba) wymagane: hak, lista; objasnienie-bledy (objasnienie; parametry: hak, blad_1, podpis_1, blad_2, podpis_2, blad_3, podpis_3, rozwiazanie, podpis_rozwiazanie) wymagane: hak, blad_1, blad_2, blad_3; opinia-klienta (objasnienie; parametry: hak, cytat, autor, rozwiazanie, liczba) wymagane: cytat, autor; pokaz-generatora (pokaz; parametry: hak, napis_start, napis_typ
+  materiał: kampanie/staly-rytm.md
+  materiał: STYL.md
+  materiał: marketing/plan-10-kont.md
+  materiał: studio/szablony/lista-kontrolna.json
+  materiał: studio/szablony/objasnienie-bledy.json
+  materiał: studio/szablony/opinia-klienta.json
+  materiał: studio/szablony/pokaz-generatora.json
+  materiał: studio/szablony/pokaz-problem-de.json
+  materiał: studio/szablony/zdjecie-i-opis.json
+  materiał: studio/marka.json

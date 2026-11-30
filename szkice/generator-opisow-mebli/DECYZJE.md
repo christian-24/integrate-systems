@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Szkic z kopii na Macu; źródła: decyzje/decyzje.json i docs/adr/ (ADR 0001–0030). Uzupełnione danymi z PC (audyt 2026-11-14).
 
+## 2026-11-30: Przykładowa komoda do posta na 4 grudnia
+- Kontekst: post pokazuje przeróbkę jednego zdania w PL i DE dla sprzedawców mebli.
+- Decyzja: użyć danych demonstracyjnych białej matowej komody z lakierowanego MDF, o wymiarach 120 × 80 × 40 cm i z trzema szufladami otwieranymi na nacisk. Oba opisy zredagować z tych samych atrybutów.
+- Skutki: przykład jest gotowy do oceny właściciela. Przed publikacją właściciel zatwierdza tekst i ilustrację.
+- Kto: agent
+
 ## 2026-11-30: Darmowy przegląd opisu: zasady zgłoszeń i rejestr bez danych osobowych
 - Kontekst: forma A z marketing/formy-grudzien.md (przyjęta w pytaniu 14) potrzebuje ogłoszenia, przypomnienia i szablonów. Do ustalenia zostały szczegóły: jak przyjmować zgłoszenia, co zapisywać, jak długo i czy przypomnienie wychodzi, gdy miejsca się skończą.
 - Decyzja: 10 miejsc, jedna oferta na osobę, zgłoszenia do pt. 11.12 (link w komentarzu albo w wiadomości prywatnej), odpowiedź w 48 h, ostatnie do 13.12; jedno przypomnienie do osoby, która nie odpisała na wynik. Rejestr zgłoszeń w marketing/przeglad-opisu.md bez imion, nazwisk i nazw firm; link do oferty tylko do wysłania wyniku, wiersze usuwane po go/no-go 23.12 (zostają sumy). Bez zbierania e-maili; link do rejestracji tylko w wiadomości z wynikiem. Przy 10 zgłoszeniach przed 8.12 zamiast posta z przypomnieniem idzie komentarz „miejsca zajęte”. Ogłoszenie i przypomnienie jako posty w folderach posty/ według STYL.md (Facebook i LinkedIn, grafika z szablonu).

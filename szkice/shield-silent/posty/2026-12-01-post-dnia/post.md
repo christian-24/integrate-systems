@@ -2,22 +2,32 @@
 
 ## Post
 
-Na gładkim asfalcie jest spokojnie, a na chropowatym rozmowa od razu robi się głośniejsza? Opowiedz nam, kiedy słyszysz największy szum. Napisz model auta i dodaj, przy jakiej prędkości zwykle go zauważasz.
+Prezent dla kogoś, kto ma wszystko… oprócz ciszy w aucie. Bony na wygłuszenie są dostępne do 21 grudnia. Napisz model auta i dodaj BON, jeśli chcesz poznać szczegóły.
+
+#prezentdlakierowcy #wygłuszanie
 
 ## Warianty
 
-### Wariant 1 · Wygłuszanie · hałas w trasie
+### Wariant 1 · Bon na wygłuszenie
 
-Na gładkim asfalcie jest spokojnie, a na chropowatym rozmowa od razu robi się głośniejsza? Opowiedz nam, kiedy słyszysz największy szum. Napisz model auta i dodaj, przy jakiej prędkości zwykle go zauważasz.
+Prezent dla kogoś, kto ma wszystko… oprócz ciszy w aucie. Bony na wygłuszenie są dostępne do 21 grudnia. Napisz model auta i dodaj BON, jeśli chcesz poznać szczegóły.
 
-### Wariant 2 · Ceramika · pielęgnacja lakieru
+#prezentdlakierowcy #wygłuszanie
 
-Jeśli rozważasz ceramikę, porozmawiajmy najpierw o stanie lakieru i o tym, jak często myjesz samochód. Te informacje pomagają dobrać zakres przygotowania. Napisz model auta i powiedz, czy najczęściej stoi pod dachem, czy na zewnątrz.
+### Wariant 2 · Ceramika
 
-### Wariant 3 · Realizacja · Honda
+Widzisz, jak woda układa się w krople? To jeden z efektów, których szukamy przy pielęgnacji lakieru z powłoką ceramiczną. Napisz model auta, jeśli chcesz pogadać o ceramice.
 
-Dwa ujęcia tego samego wnętrza Hondy przed pracą i po niej. Przyjrzyj się powierzchniom wokół foteli i konsoli. Napisz model auta i wskaż miejsce, od którego zaczęlibyśmy u Ciebie.
+#ceramika #detailingwrocław
 
-### Wariant 4 · Porada zimowa · dywaniki
+### Wariant 3 · Proces wygłuszania
 
-Po śnieżnym dniu sprawdź, czy na dywanikach nie stoi woda. Wyjmij mokre dywaniki, osusz je i zamocuj ponownie, zanim ruszysz. Napisz model auta, jeśli chcesz omówić pielęgnację wnętrza zimą.
+Cisza ma kolor: matowa czerń. Ilustracja pokazuje jeden etap pracy z drzwiami, czyli dociskanie maty wałkiem. Napisz model auta, jeśli ciekawi Cię, jak wygląda cały proces.
+
+#wygłuszaniesamochodu #caraudio
+
+### Wariant 4 · Zimowa porada
+
+Gdzie po jeździe w solance widzisz największy nalot: na progach czy w nadkolach? Przy najbliższym myciu sprawdź oba miejsca. Napisz model auta i daj znać w komentarzu, gdzie sól zostaje u Ciebie.
+
+#zimowapielęgnacja #detailingwrocław

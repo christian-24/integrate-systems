@@ -25,3 +25,7 @@ i porównaj.
 - **Memy:** puenta w tym samym układzie (zdjęcie i karta albo ciemny układ), nie osobny styl. Humor w tekście,
   nie w kolorach.
 - Twarze i tablice rejestracyjne klientów rozmyte, jak na wzorach.
+
+## Decyzja z 30.11.2026 o grafikach postów
+
+Do postów i story tworzymy fotorealistyczne ilustracje aut i części w Codexie przez `$imagegen`. Obraz generujemy bez napisów, logo marek samochodowych, tablic i twarzy. Napisy oraz znak Shield & Silent Studio nakładamy później w układzie marki. Proces można zilustrować grafiką AI. Realizacje i auta klientów pokazujemy wyłącznie na prawdziwych zdjęciach.
