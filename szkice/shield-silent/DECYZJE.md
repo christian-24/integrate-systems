@@ -1,5 +1,31 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Grafiki postów generujemy AI (zmiana „grafiki tylko zdjęcia”)
+
+**Kontekst**  
+Posty dnia z 30.11–2.12 były nudne: ten sam szablon, stare zdjęcia z wizytówki, podpisy jak instrukcja. Karta mówiła „grafiki: tylko zdjęcia”.
+
+**Decyzja**  
+Grafiki postów generujemy AI (Codex $imagegen, nowa grafika): fotorealistyczne auta i części aut (drzwi bez tapicerki, mata, nadkola, głośniki, lakier z bliska, felgi, studio, zimowa droga), bez logo marek, tablic i twarzy. Napisy nakładamy w układzie marki z marketing/wyglad-grafik.md, nie generujemy ich w AI. Grafika AI to ilustracja: nigdy nie podpisujemy jej jako realizacja ani nasze auto; realizacje tylko z prawdziwych zdjęć. Pomysły i zasady z marketing/research-instagram-2026-11-30.md. Format dnia: wariant-1…4.png 1080×1350 i wariant-N-story.png 1080×1920, każdy wariant z innym hookiem z researchu, co najmniej jeden na komentarze albo wysłania; w post.md „## Post” = podpis wariantu 1 oraz „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów). Stare pliki w podfolderze stare/.
+
+**Skutki**  
+Pole „grafiki” w KARTA.md i zasady w marketing/wyglad-grafik.md wymagają dopisania tej decyzji (zadanie agenta). Posty dnia 30.11–2.12 są robione od nowa; zadania na kolejne dni korzystają z researchu i grafik AI. Nic nie jest publikowane bez właściciela.
+
+- Kto: właściciel
+
+## 2026-11-30: Zawsze 7 dni do przodu: po 4 warianty posta na dzień
+
+**Kontekst**  
+Właściciel chce mieć posty gotowe z wyprzedzeniem i wybierać z kilku wariantów, zamiast dostawać jedną grafikę w dniu publikacji.
+
+**Decyzja**  
+Zawsze 7 dni do przodu: grafiki (4 warianty na dzień, 1080×1350, każdy z innym tematem), podpisy (z „Napisz model auta”), scenariusze filmów i media są gotowe. Każdy dzień ma folder posty/<data>-post-dnia/ z wariant-1…4.png, grafika.png (= wariant 1), grafika-story.png (1080×1920 z wariantu 1) i post.md („## Post”, „## Warianty”). Zasady: prawdziwe zdjęcia z media/ i posty/, wygląd według marketing/wyglad-grafik.md, ceny tylko z KARTA.md, twarze i tablice rozmyte, bez rabatu grudniowego, dopóki właściciel nie zatwierdzi rabatu i kodu. 6.12 (Mikołajki) wszystkie 4 warianty mikołajkowe (bon na wyciszenie jako prezent, bony do 21.12, „Napisz BON”). Kolejność: 30.11–2.12, potem 3.12–7.12, potem plan świąteczny 8–24.12 (grafiki i podpisy do 14.12). Codziennie dorabia brakujące dni zadanie powtarzane agenta. Nic nie jest publikowane bez właściciela.
+
+**Skutki**  
+Właściciel codziennie wybiera 1 z 4 wariantów (10 min) i publikuje sam.
+
+- Kto: właściciel
+
 ## 2026-11-30: Długość rolki „Radio kontra szum”
 
 **Kontekst**  

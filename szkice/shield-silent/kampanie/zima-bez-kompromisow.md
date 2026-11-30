@@ -81,6 +81,15 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
 - [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2027-01-27 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
 
+### Posty dnia · 30 listopada – 2 grudnia
+
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-11-30 | czas: 10
+  materiał: posty/2026-11-30-post-dnia/post.md
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-01 | czas: 10
+  materiał: posty/2026-12-01-post-dnia/post.md
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10
+  materiał: posty/2026-12-02-post-dnia/post.md
+
 ### Story, posty i krótkie filmy · luźna seria grudniowa
 
 - [ ] Opublikuj post „Balet z drapaczką” i story „Sól na drodze” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-11-30 | czas: 10
