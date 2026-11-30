@@ -21,3 +21,4 @@ Strona marki Oprogramowani (oprogramowani.com). Nowa wersja według koncepcji w 
    opcja: podaję jedną kwotę „od … zł / mies.”
    opcja: na razie bez kwoty, „cena w wycenie”
    propozycja: na razie bez kwoty, „cena w wycenie”
+   Odpowiedź: na razie bez kwoty, „cena w wycenie”

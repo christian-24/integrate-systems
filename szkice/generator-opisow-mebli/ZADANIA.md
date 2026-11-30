@@ -163,7 +163,7 @@ termin: 2026-11-30
   Firma bez draftu w marketing/outreach/drafts/: zdanie z punktu 5 planu (kolumna „Dlaczego te”) i dopisek „bez draftu” w sekcji.
   wynik: wiadomosci/wiadomosc-1-partie-1-3.md (folder karty): 24 sekcje (firma, partia, draft, wiadomość 1 według szablonu z punktu 5 planu ze zdaniem z pierwszego akapitu draftu); wszystkie 24 firmy miały draft; bez nazwisk, adresów i linków; nic nie wysłane
   Rozstrzygnięte przy porządkach 2026-11-21 (agent, DECYZJE.md): STIPA pominięta (ma niemiecką wersję sklepu, reguła z punktu 5 planu); Ramaro dostaje zaproszenie, a wiadomość 1 tylko wtedy, gdy opisy produktów nie są po niemiecku; Alan Meble, Meble North, Miloni i VERYSIMPL zostają z szablonem. Fakty pochodzą z researchu z czerwca i lipca, bez ponownego sprawdzenia.
-- [ ] Wyślij zaproszenia LinkedIn do 24 firm z partii 1–3 | kto: ty | kiedy: 2026-11-27 | czas: 45 | licznik: zaproszenia
+- [x] Wyślij zaproszenia LinkedIn do 24 firm z partii 1–3 | kto: ty | kiedy: 2026-11-27 | czas: 45 | licznik: zaproszenia
   cel: 24 zaproszenia do osób decyzyjnych w firmach z partii 1–3, bez oferty
   gotowe gdy: przy każdej firmie krok zaznaczony: zaproszenie wysłane albo pominięta (nie działa, ma już opisy po niemiecku)
   materiał: marketing/plan-10-kont.md#5
@@ -271,7 +271,7 @@ termin: 2026-11-30
   wynik: powstał marketing/formy-grudzien.md (folder karty): 5 form (darmowy przegląd opisu, karuzela „przed i po”, grupy sprzedawców na Facebooku, maile aktywacyjne, poradnik z filmem), każda z kanałem, odbiorcą, przykładem tematu, częstotliwością, nakładem pracy i filmem ze studia (pokaz albo objaśnienie); rekomendacja na start: przegląd opisu, grupy na Facebooku, maile aktywacyjne; 4 warianty z kosztem i oś czasu 30.11–23.12; pytanie 14 w KARTA.md
   decyzja: wybór form na grudzień (pytanie 14 w KARTA.md; propozycja: wariant 2, 0 zł, ok. 2 h tygodniowo ponad stały rytm)
   zostało: nazw i regulaminów grup na Facebooku oraz przepisów o mailach marketingowych nie sprawdziłem w sieci (brak uprawnienia do wyszukiwania); szacunki kont to założenia, nie pomiary; plik leży w folderze karty, więc w repozytorium nie ma commita
-- [~] Przygotuj ogłoszenie, przypomnienie i szablony darmowego przeglądu opisu | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
+- [x] Przygotuj ogłoszenie, przypomnienie i szablony darmowego przeglądu opisu | kto: claude | gdzie: chmura | kiedy: 2026-11-30
   z pytania 14, 2026-11-21
   wynik: ogłoszenie na 1.12 (Facebook, LinkedIn, grafika): posty/2026-12-01-darmowy-przeglad-opisu/post.md i grafika.svg; przypomnienie na 8.12 z miejscem na liczbę wolnych miejsc i wersją „miejsca zajęte”: posty/2026-12-08-przeglad-opisu-przypomnienie/post.md i grafika.svg; zasady, 6 szablonów odpowiedzi (potwierdzenie, wynik, przypomnienie, brak miejsc, spoza zakresu, cena), szablon 3 uwag (8 punktów z przykładami), kontrola opisu, RODO i rejestr 10 zgłoszeń bez danych osobowych: marketing/przeglad-opisu.md; zasady zgłoszeń w DECYZJE.md (2026-11-30)
   zostało: nie sprawdziłem, czy limit Twojego konta w Opisarni wystarczy na ok. 20 generacji (10 przeglądów po polsku i niemiecku); wiersza publikacji w kampanie/staly-rytm.md nie dodałem (poza zakresem zadania); publikacja czeka na „Potwierdź DPA…”, bo post kieruje do rejestracji

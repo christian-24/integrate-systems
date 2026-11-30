@@ -106,3 +106,4 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
 ## Wyniki i wnioski
 Liczniki z zadań w ZADANIA.md (zaproszenia, przyjęte, rozmowy, linki, konta) dopisuje panel przy zamknięciu zadania.
 - 2026-11-26 · linki 2 · Wyślij wiadomość do 10–15 znajomych z branży (wariant B)
+- 2026-11-30 · zaproszenia 3 · Wyślij zaproszenia LinkedIn do 24 firm z partii 1–3
