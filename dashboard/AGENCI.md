@@ -376,6 +376,18 @@ Przy `PANEL_NTFY_URL` serwer wysyła wiadomość po każdym uruchomieniu (poza t
 bez tytułu zadania: `Zadanie w projekcie <alias albo nazwa>: stan`. Gdy Claude zaczyna wymagać logowania
 (`needsLogin` po uruchomieniu albo odczyt narzędzi: polecenie jest, ale niezalogowane), jedna wiadomość
 „Claude wymaga logowania…”; kolejna dopiero po zalogowaniu i ponownej utracie logowania.
+Rano (od 7:00 do 12:00 czasu polskiego, raz na dzień, dzień w `stan.json` jako `morningNotice`) jedna wiadomość
+„Dziś do publikacji: N” z typem i tytułem każdej dzisiejszej publikacji (projekt kliencki pod aliasem), link `#asystent`;
+bez dzisiejszych publikacji nic (`_morning_notice`, lista z `today_publications`, ta sama co `publishToday` w /api/data).
+
+### Plan tygodnia postów
+
+`kampanie/staly-rytm.md` aktywnego projektu (kampania w toku): zadanie „Przygotować post na …” powstaje 7 dni przed
+publikacją (`RYTM_AHEAD`). Gdy od dziś do dziś + 7 jest mniej publikacji, niż mówi pole `- rytm:` kampanii (domyślnie
+memy 2, przeróbki 1, produkt 2), i któryś dzień nie ma wiersza, `_plan_week` zakłada zadanie agenta „Zaplanuj
+publikacje na <od>–<do>” (raz na zakres; kolejny zakres, gdy poprzedni kończy się przed dziś + 4 dni i nie ma otwartego
+zadania planu; stan `weekPlans` w `stan.json`). Agent dopisuje wiersze „Opublikuj mem/przeróbkę/post …”. Zadanie posta
+dla mema i przeróbki wymaga `grafika.png`; bez niej publikacja ma `missingMaterial: plik grafiki`.
 
 ### Plan dnia
 

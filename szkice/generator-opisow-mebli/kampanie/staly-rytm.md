@@ -8,6 +8,7 @@
 - kanały: facebook, linkedin, reels
 - start: 2026-11-19
 - koniec: 2026-12-23
+- rytm: memy 2, przeróbki 1, produkt 2
 
 Post co 2 dni. Agent przygotowuje post według STYL.md; publikujesz Ty, w kanałach i w dniu z wiersza.
 Film do posta nagrywa panel ze scenariusza posta (studio filmów), najpóźniej w dniu publikacji; wiersz „Obejrzyj film” to obejrzenie filmu nagranego przez panel i zamknięcie zadania (nie nagrywasz ekranu ręcznie). `po:` wskazuje wiersz, który musi być zrobiony wcześniej.
@@ -102,6 +103,24 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: marketing/linkedin/drafts/2026-07-08-opis-od-dostawcy-kopiuj-wklej.md
   materiał: marketing/linkedin/drafts/2026-07-20-cechy-vs-korzysci-ten-sam-mebel.md
   Film 6 z 6. Proponowany sposób: panel (nagranie ekranu strony: te same atrybuty i przełączenie PL/DE). Opis „od dostawcy” to przykład własny, nie cudza oferta. Ostatni film przed decyzją go/no-go 23.12.
+- [ ] Opublikuj post „Przejrzę opis jednego Twojego mebla. Za darmo, 10 miejsc” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-01 | czas: 15
+  cel: produkt: ogłosić 10 darmowych przeglądów opisu mebla (3 uwagi i opis PL i DE) i zebrać zgłoszenia do 11.12
+  gotowe gdy: post opublikowany w kanałach z wiersza, na LinkedInie link opisarnia.pl w pierwszym komentarzu
+  materiał: posty/2026-12-01-darmowy-przeglad-opisu/post.md
+  materiał: marketing/przeglad-opisu.md
+  Post przygotowany w zadaniu „Przygotuj ogłoszenie, przypomnienie i szablony darmowego przeglądu opisu” (ZADANIA.md, 30.11). Zgłoszenia obsługujesz według marketing/przeglad-opisu.md.
+- [ ] Opublikuj mem „Wymiary? Proszę pytać w wiadomości” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-02 | czas: 10
+  cel: lekki mem dla sprzedawców mebli o opisie bez wymiarów, po którym kupujący pisze dziesięć pytań albo odsyła mebel
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
+  Mem bez prawdziwych osób i cudzych znaków towarowych (bez logo Allegro). Grafika z krótkim tekstem, krótki podpis.
+- [ ] Opublikuj przeróbkę „Komoda: opis z jednego zdania przed i po (PL i DE)” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-04 | czas: 10
+  cel: przed i po: słaby opis komody („Ładna komoda, polecam”) przerobiony na dobry opis po polsku i po niemiecku z wymiarami, materiałem i pierwszym zdaniem dla kupującego
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
+  Przykład własny, nie cudza oferta. Inny mebel niż w filmie z 17.12 („Ten sam mebel, trzy opisy”). Opis „po” z Opisarni dla tych samych atrybutów, bez dopisanych cech.
+- [ ] Opublikuj mem „Kupujący z Niemiec czyta opis tylko po polsku” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-06 | czas: 10
+  cel: lekki mem o sprzedawcy, który wystawia mebel w Niemczech z opisem tylko po polsku; podpis kieruje do opisu DE w Opisarni
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
+  Mem bez prawdziwych osób i cudzych znaków towarowych. Bez kwot zwrotów, których nie ma w materiałach.
 
 ## Wyniki i wnioski
 Liczniki z zadań w ZADANIA.md (zaproszenia, przyjęte, rozmowy, linki, konta) dopisuje panel przy zamknięciu zadania.

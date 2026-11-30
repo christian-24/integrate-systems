@@ -2461,6 +2461,21 @@ body.ap-on.as-sc-on .content{padding-bottom:0}
 .as-start:empty{display:none}
 .as-today{min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink-3);font:inherit;font-size:var(--fs-md);cursor:pointer;border-radius:var(--r-pill)}
 .as-today b{color:var(--ink-2);font-weight:600}
+/* „Dziś do publikacji” na górze strony Asystent (ptHtml): krótka lista, klik otwiera podgląd posta (osModal) */
+.pt{width:min(560px,100%);margin:0 auto;text-align:left}
+.as-home .pt{flex:0 1 auto;max-height:34vh;overflow:auto}
+.pt-h{margin:0 0 4px;font-size:var(--fs-md);font-weight:700;color:var(--ink-2);letter-spacing:0}
+.as-home .pt-h{font-size:var(--fs-md)}
+.pt-l{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pt-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;min-height:44px;text-align:left;background:none;border:0;border-radius:var(--r);padding:6px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.pt-r:hover{background:var(--hover)}.pt-r:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pt-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.pt-m{grid-column:1;font-size:var(--fs-xs);color:var(--ink-3);overflow-wrap:anywhere}
+.pt-r .lz{grid-column:2;grid-row:1/span 2}
+.pt-none{margin:0;color:var(--ink-3);font-size:var(--fs-md)}
+.as-home .pt-none{font-size:var(--fs-md)}
+.pt-more{margin:2px 0 0 8px;font-size:var(--fs-xs)}
+.as-kh+.pt{margin:0 0 16px;width:auto}
 .as-today .as-late{color:var(--l-red)}
 .as-today:hover{color:var(--ink-2);background:var(--hover)}
 .ap-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
@@ -3149,9 +3164,9 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 .os-media{display:block;width:100%;height:auto;background:var(--mx-sunk)}
 .os-vars{margin:0 0 10px}.os-vars .note{margin:0 0 6px}
 .os-vrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.os-v{flex:0 0 78px;display:flex;flex-direction:column;gap:3px;padding:3px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer;font:inherit;font-size:12px}
-.os-v img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--mx-sunk)}
-.os-v[aria-pressed="true"]{border-color:var(--accent)}.os-v:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.os-var{flex:0 0 78px;display:flex;flex-direction:column;gap:3px;padding:3px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer;font:inherit;font-size:12px}
+.os-var img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--mx-sunk)}
+.os-var[aria-pressed="true"]{border-color:var(--accent)}.os-var:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .os-nomedia{display:grid;place-items:center;aspect-ratio:4/5;color:var(--mx-mute);font-size:13px}
 .os-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mx-sunk);padding:10px 12px}
 .os-cta small{display:block;color:var(--mx-mute);font-size:12px}.os-cta b{display:block;font-size:15px}
@@ -6934,7 +6949,7 @@ function osModal(){
     .then(r=>r.json()).then(j=>{OS.vr[t.id]=j&&j.ok!==false&&j.variants?j:{variants:[]};render(true)}).catch(()=>{OS.vr[t.id]={variants:[]}})}
   const VV=OS.vr[t.id],vs=VV&&VV.variants||[];
   const vh=vs.length>1?'<div class="os-vars"><p class="note">Wybierz wariant. Grafika, tekst i story posta zmienią się od razu.</p><div class="os-vrow" role="group" aria-label="Warianty posta">'+
-    vs.map(v=>{const n=v.name.replace(/\.\w+$/,'').replace('-',' ');return '<button type="button" class="os-v" data-osvar="'+esc(v.name)+'" data-osvid="'+esc(t.id)+'" aria-pressed="'+(OS.vsel[t.id]===v.name)+'" aria-label="'+esc(n)+'">'+
+    vs.map(v=>{const n=v.name.replace(/\.\w+$/,'').replace('-',' ');return '<button type="button" class="os-var" data-osvar="'+esc(v.name)+'" data-osvid="'+esc(t.id)+'" aria-pressed="'+(OS.vsel[t.id]===v.name)+'" aria-label="'+esc(n)+'">'+
       '<img src="/api/media/plik?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent('posty/'+VV.folder+'/'+v.name)+'&v='+v.at+'" alt="" loading="lazy"><span>'+esc(n)+'</span></button>'}).join('')+'</div></div>':'';
   const noFilm=typ==='film'&&X&&!X.film;
   const media=noFilm?osStory(t,X,nm,ini):typ==='film'?'<video class="os-media" src="/api/post/film?'+postQ(t.project,day,t.id)+'" controls playsinline preload="metadata"></video>':
@@ -10724,6 +10739,7 @@ function voiceButton(pid){
 }
 function asRender(){
   const h0=$('#asys');if(!h0||!D)return;
+  ptModalSync(asPage());
   if(LIVE&&!AS.boot){AS.boot=true;asLoad();apLibLoad()}
   const page=asPage(),sc=page&&asMode()==='sceny';
   document.body.classList.toggle('ap-on',page);
@@ -11186,10 +11202,29 @@ function apCard(x){const c=x.c;let body;
     '<button type="button" class="ap-ib" data-appin="'+esc(c.id)+'" aria-pressed="'+x.pin+'" title="'+(x.pin?'Odepnij':'Przypnij: karta zostanie na płótnie')+'" aria-label="'+(x.pin?'Odepnij':'Przypnij')+' kartę '+esc(c.tytul)+'">'+AP_PIN+'</button>'+
     '<button type="button" class="ap-ib" data-apx="'+esc(c.id)+'" title="Zdejmij z płótna" aria-label="Zdejmij kartę '+esc(c.tytul)+'">'+AP_X+'</button></div>'+
     body+'</article>'}
+/* „Dziś do publikacji”: publikacje z dzisiejszą datą ze wszystkich aktywnych projektów i otwarte po terminie z ostatnich
+   7 dni (D.publishToday, server.build_data → agents.today_publications). Klik: podgląd posta z osi czasu (osModal,
+   Kopiuj tekst i Kopiuj obraz), nad stroną Asystent w #ptov. */
+const PT_ST={'gotowy':['green','gotowy post'],'do przygotowania':['grey','czeka na przygotowanie'],'po terminie':['red','po terminie'],'opublikowane':['blue','opublikowane']};
+const PT_MAX=6;
+function ptHtml(){
+  const L=(D&&D.publishToday)||[];
+  if(!L.length)return '<section class="pt" aria-label="Dziś do publikacji"><p class="pt-none">Dziś nic do publikacji</p></section>';
+  const row=x=>{const s=PT_ST[x.state]||['grey',x.state],p=P(x.project);
+    return '<li><button type="button" class="pt-r" data-osopen="'+esc(x.id)+'" data-k="pt:'+esc(x.id)+'" title="Podgląd posta: '+esc(x.title)+'">'+
+      '<span class="pt-t">'+esc(x.title)+'</span><span class="pt-m">'+esc([p?pShort(p):x.projectName,x.type,(x.channels||[]).join(', '),x.date!==D.todayKey?dd(x.date):''].filter(Boolean).join(' · '))+'</span>'+
+      '<span class="lz '+s[0]+'">'+esc(s[1])+'</span></button></li>'};
+  return '<section class="pt" aria-labelledby="pth"><h2 id="pth" class="pt-h">Dziś do publikacji</h2><ul class="pt-l">'+L.slice(0,PT_MAX).map(row).join('')+'</ul>'+
+    (L.length>PT_MAX?'<p class="pt-more"><a href="#marketing">i '+(L.length-PT_MAX)+' więcej w Marketingu</a></p>':'')+'</section>'}
+function ptModalSync(on){
+  let ov=document.getElementById('ptov');
+  if(!ov){if(!on)return;ov=document.createElement('div');ov.id='ptov';document.body.appendChild(ov)}
+  const h=on&&OS.open&&D.tasks.some(t=>t.id===OS.open)?osModal():'';
+  if(ov._h!==h){ov._h=h;ov.innerHTML=h}}
 function vAsystent(){
   if(asMode()==='sceny')return ASC.shell();
   const L=apCards(),lib=AS.lib.karty;
-  let h='<div class="as-kh"><h1 class="as-kt">Asystent</h1>'+apAdd(L.map(x=>x.c.id))+asModeSw('karty')+'</div><div class="ap-cv">'+L.map(apCard).join('')+'</div>';
+  let h='<div class="as-kh"><h1 class="as-kt">Asystent</h1>'+apAdd(L.map(x=>x.c.id))+asModeSw('karty')+'</div>'+ptHtml()+'<div class="ap-cv">'+L.map(apCard).join('')+'</div>';
   if(!L.length)h+='<p class="ap-empty">Płótno jest puste. Zapytaj asystenta, a odpowie kartami.</p>';
   if(lib.length)h+='<details class="ap-lib" data-pvdet="ap-lib"'+(PF.more['ap-lib']?' open':'')+'><summary>Zapisane karty ('+lib.length+')</summary><ul>'+
     lib.map(c=>{const on=AS.lib.przypiete.indexOf(c.id)>=0;return '<li><span class="ap-rt">'+esc(c.tytul)+'<small>'+esc(c.opis||c.typ)+'</small></span>'+
@@ -11674,7 +11709,8 @@ function startHtml(){const c=youCnt();
   if(!c.today)return '<button type="button" class="as-today" data-asc="today">Na dziś nic nie czeka po Twojej stronie</button>';
   return '<button type="button" class="as-today" data-asc="today" title="Pokaż plan na dziś">Dziś dla Ciebie: <b class="num">'+c.today+'</b> '+pl(c.today,'sprawa','sprawy','spraw')+
     (c.late?' · <span class="as-late">w tym <b class="num">'+c.late+'</b> po terminie</span>':'')+'</button>'}
-function startSync(){const b=E.root&&E.root.querySelector('.as-start');if(b&&!playing())setHtml(b,startHtml())}
+function startSync(){const b=E.root&&E.root.querySelector('.as-start');if(b&&!playing())setHtml(b,startHtml());
+  const u=E.root&&E.root.querySelector('.as-pub');if(u&&!playing())setHtml(u,ptHtml())}
 /* stan rozmowy z modelem (wołane z asRender): wysłane pytanie → oczekiwanie, koniec → scena odpowiedzi */
 function sync(){
   if(!E.root)return;
@@ -11694,7 +11730,7 @@ function shell(){
     '<header class="as-top"><h1 class="as-badge">'+ORB+'<span>Asystent</span></h1><span class="as-sp"></span>'+asModeSw('sceny')+
     '<button type="button" class="as-ib" data-asc="close" aria-label="Zamknij odpowiedź" title="Zamknij (Esc)">'+I.x+'</button></header>'+
     '<div class="as-stage"></div>'+
-    '<section class="as-home" aria-labelledby="ashello">'+ORB+'<h2 id="ashello">O co chcesz zapytać?</h2><p class="as-day"></p><div class="as-start"></div></section>'+
+    '<section class="as-home" aria-labelledby="ashello"><div class="as-pub"></div>'+ORB+'<h2 id="ashello">O co chcesz zapytać?</h2><p class="as-day"></p><div class="as-start"></div></section>'+
     '<div class="as-cap">'+ORB+'<div class="as-capt" aria-hidden="true"></div></div><div class="sr-only" aria-live="polite" data-aslive="1"></div>'+
     '<div class="as-dk"><div class="as-ctrl"><button type="button" class="as-cb" data-asc="prev" aria-label="Poprzednia scena" title="Poprzednia (←)">'+I.prev+'</button>'+
     '<div class="as-segs"></div><button type="button" class="as-cb" data-asc="pause" aria-label="Pauza"></button>'+

@@ -32,6 +32,15 @@ Zadanie „Przygotować post na RRRR-MM-DD (stały rytm)” wykonujesz według t
 - Bez nazw firm, klientów i osób. Bez liczb, których nie ma w repozytorium.
 - Język: polski, rzeczowo, bez wykrzykników i emotek (najwyżej jedna).
 
+## Typy postów (pole „rytm:” w kampanii)
+- **Mem** („Opublikuj mem …”): grafika z krótkim, lekkim tekstem dla sprzedawcy mebli (do ok. 12 słów), bez prawdziwych
+  osób i cudzych znaków towarowych (bez logo Allegro); krótki podpis z opisarnia.pl.
+- **Przeróbka** („Opublikuj przeróbkę …”): przed i po na jednej grafice: słaby opis mebla przerobiony na dobry, po polsku
+  i po niemiecku (opis „po” z Opisarni dla tych samych atrybutów); albo znany format memu przerobiony na temat opisów.
+- **Produkt** („Opublikuj post …” albo film): jedna funkcja albo korzyść Opisarni, film z panelu.
+- Mem i przeróbka mają `grafika.png`: zrób `grafika.svg` (przy memie możesz odejść od układu szablonu) i zamień ją:
+  `rsvg-convert -w 1080 grafika.svg -o grafika.png`.
+
 ## Filmy
 Film powstaje ze studia (`studio/szablony/`, `studio/marka.json`) jako `posty/…/scenariusz.json`; nagrywa go panel.
 - Post z kanałem reels ma zawsze film. Post tylko na facebook albo linkedin ma film, gdy plan na ten dzień go przewiduje.

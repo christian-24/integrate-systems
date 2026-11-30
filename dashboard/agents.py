@@ -139,6 +139,62 @@ def material_row(task):
     return task.get("row", "publikacja") in ("reklama", "publikacja", "")
 
 
+def post_kind(title, channel=""):
+    """Typ publikacji z tytułu wiersza: mem („Opublikuj mem …”), przeróbka („… przeróbkę …”), film (tytuł albo kanał
+    filmowy) albo post (produkt)."""
+    t = str(title or "").lower()
+    if re.search(r"\bmem(y|a|ów|ow)?\b", t):
+        return "mem"
+    if re.search(r"\bprzer[oó]b", t):
+        return "przeróbka"
+    if re.search(r"\bfilm", t) or re.search(r"reels|tiktok|shorts|youtube", str(channel or "").lower()):
+        return "film"
+    return "post"
+
+
+def today_publications(data, today, quiet=("paused", "backlog"), days_late=7):
+    """Publikacje do pokazania rano („Dziś do publikacji”): wiersze publikacji (bez reklam i kroków właściciela)
+    z aktywnych projektów z datą dziś oraz otwarte z ostatnich days_late dni (po terminie).
+    Stan: „opublikowane” (zrobione), „po terminie”, „do przygotowania” (missingMaterial z server.publication_jobs)
+    albo „gotowy”. Kolejność: po terminie, dziś; w dniu według projektu i tytułu."""
+    day = today.isoformat() if hasattr(today, "isoformat") else str(today)[:10]
+    first = (datetime.date.fromisoformat(day) - datetime.timedelta(days=days_late)).isoformat()
+    projects = {p["id"]: p for p in data.get("projects") or []}
+    out = []
+    for t in data.get("tasks") or []:
+        d = str(t.get("date") or "")[:10]
+        p = projects.get(t.get("project")) or {}
+        if t.get("kind") != "publikacja" or t.get("row", "publikacja") not in ("publikacja", "") \
+                or t.get("state") == "cancelled" or p.get("state") in quiet or p.get("state") == "done" \
+                or not re.match(r"^\d{4}-\d\d-\d\d$", d):
+            continue
+        if d == day:
+            state = "opublikowane" if t.get("state") == "done" else \
+                "do przygotowania" if t.get("missingMaterial") else "gotowy"
+        elif first <= d < day and t.get("state") != "done":
+            state = "po terminie"
+        else:
+            continue
+        out.append({"id": t["id"], "project": t["project"], "projectName": p.get("name") or t["project"],
+                    "title": t["title"], "type": post_kind(t["title"], t.get("channel")), "date": d,
+                    "channels": [c.strip() for c in str(t.get("channel") or "").split(",") if c.strip()],
+                    "state": state, "client": p.get("client") is True,
+                    "label": p.get("alias") or p.get("name") or t["project"]})
+    out.sort(key=lambda x: (x["date"], x["projectName"], x["title"]))
+    return out
+
+
+def morning_text(items):
+    """Treść powiadomienia o dzisiejszych publikacjach: tytuł publikacji (treść do publikacji) i projekt; projekt
+    kliencki pod aliasem (label), jak w _notify."""
+    lines = ["Dziś do publikacji: %d" % len(items)]
+    for x in items[:8]:
+        lines.append("- %s: %s (%s)" % (x["type"], x["title"], x["label"] if x["client"] else x["projectName"]))
+    if len(items) > 8:
+        lines.append("i %d więcej" % (len(items) - 8))
+    return "\n".join(lines)
+
+
 def publication_task_title(pub, projekt):
     """Stały tytuł zadania z Marketingu, niezależny od numeru wiersza w kampanii."""
     day = str(pub["date"])[:10]
@@ -957,6 +1013,12 @@ class Manager:
             self._state["sessionKey"] = key if isinstance(key, str) and re.match(r"^[0-9a-f]{32,128}$", key) else ""
             done = saved.get("rytmDone")
             self._state["rytmDone"] = [x for x in done if isinstance(x, str)][-RYTM_KEEP:] if isinstance(done, list) else []
+            plans = saved.get("weekPlans")
+            self._state["weekPlans"] = {k: {"od": v["od"], "do": v["do"]} for k, v in plans.items()
+                                        if isinstance(k, str) and isinstance(v, dict) and isinstance(v.get("od"), str)
+                                        and isinstance(v.get("do"), str)} if isinstance(plans, dict) else {}
+            morning = saved.get("morningNotice")
+            self._state["morningNotice"] = morning if isinstance(morning, str) else ""
             ways = saved.get("filmWays")
             self._state["filmWays"] = {k: v for k, v in list(ways.items())[-400:] if isinstance(k, str)
                                        and v in scenariusz.WAYS} if isinstance(ways, dict) else {}
@@ -4282,10 +4344,21 @@ class Manager:
             film = ("przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json "
                     "albo objaśnienie {\"typ\": \"objasnienie\", \"plansze\": [{\"tekst\", \"podpis\", \"czas\"}]}), "
                     "film nagrywa panel sam")
+        kind = post_kind(title, channel)
+        if kind in ("mem", "przeróbka"):
+            what = ("mem: grafika z krótkim, lekkim tekstem dla grupy docelowej z kampanii, bez prawdziwych osób "
+                    "i bez cudzych znaków towarowych" if kind == "mem" else
+                    "przeróbka: przed i po na jednej grafice (np. słaby opis albo ręczna praca przed, dobre rozwiązanie "
+                    "po) albo znany format memu przerobiony na temat projektu, bez prawdziwych osób i cudzych znaków")
+            image = ("grafika.png (%s; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem "
+                     "rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md "
+                     "bez grafiki to za mało" % what)
+        else:
+            image = "grafika.svg albo grafika.png"
         return {"cel": "post na %s%s: %s, do zatwierdzenia przez właściciela"
                        % (day, " (%s)" % channel if channel else "", title),
                 "gotowe gdy": "obok KARTA.md jest folder posty/%s-<krótka-nazwa>/ z post.md (sekcje ## Facebook, "
-                              "## LinkedIn, ## Alt) i grafika.svg albo grafika.png; %s" % (day, film),
+                              "## LinkedIn, ## Alt) i %s; %s" % (day, image, film),
                 "materiał": [RYTM_FILE] + self.marketing_refs(folder) + studio}
 
     def result_detail(self, folder, day, channel, title):
@@ -4489,6 +4562,90 @@ class Manager:
                 self._state["rytmDone"] = sorted(done_keys)[-RYTM_KEEP:]
                 self._save_state()
         return added
+
+    def _plan_week(self, data, index, today):
+        """Plan tygodnia (kampanie/staly-rytm.md aktywnego projektu, kampania w toku): gdy od dziś do dziś + 7 jest mniej
+        publikacji, niż mówi pole „rytm:”, i któryś dzień nie ma wiersza, zadanie agenta „Zaplanuj publikacje na
+        <od>–<do>”. Raz na zakres; następny zakres dopiero, gdy poprzedni kończy się przed dziś + WEEK_GAP i nie ma
+        otwartego zadania planu. True, gdy coś dodano."""
+        added = False
+        od = today.isoformat()
+        quiet = {p["id"] for p in data["projects"] if p.get("state") in self.projekt.QUIET_STATES
+                 or p.get("state") == "done"}
+        with self._lock:
+            plans = dict(self._state.get("weekPlans") or {})
+        for pid, folder in sorted(index.items()):
+            if pid in quiet or not os.path.isfile(os.path.join(folder, RYTM_FILE)):
+                continue
+            camp = next((c for c in data.get("campaigns") or [] if c["project"] == pid and c["file"] == RYTM_FILE), None)
+            if not camp or camp.get("state") != "active" or (camp.get("end") and camp["end"] < od):
+                continue
+            end = today + datetime.timedelta(days=WEEK_DAYS)
+            if camp.get("end") and camp["end"] < end.isoformat():
+                end = datetime.date.fromisoformat(camp["end"])
+            do = end.isoformat()
+            rhythm = camp.get("rhythm") or self.projekt.RHYTHM_DEFAULT
+            need = sum(rhythm.values())
+            tasks = [t for t in data["tasks"] if t["project"] == pid]
+            days = {str(t.get("date") or "")[:10] for t in tasks
+                    if t.get("kind") == "publikacja" and t.get("file") == RYTM_FILE and material_row(t)
+                    and t["state"] != "cancelled" and od <= str(t.get("date") or "")[:10] <= do}
+            count = sum(1 for t in tasks if t.get("kind") == "publikacja" and t.get("file") == RYTM_FILE
+                        and material_row(t) and t["state"] != "cancelled" and od <= str(t.get("date") or "")[:10] <= do)
+            span = (end - today).days + 1
+            if count >= need or len(days) >= span or need == 0:
+                continue                        # tydzień pełny według rytmu (albo każdy dzień ma wiersz)
+            if any(t["title"].startswith(WEEK_TASK) and t["state"] not in self.projekt.CLOSED_TASK_STATES for t in tasks):
+                continue                        # poprzedni plan jeszcze otwarty
+            last = plans.get(pid) or {}
+            if last.get("od") == od or (last.get("do") or "") >= (today + datetime.timedelta(days=WEEK_GAP)).isoformat():
+                continue                        # ten zakres już zaplanowany albo poprzedni plan jeszcze wystarcza
+            title = "%s%s–%s" % (WEEK_TASK, od, do)
+            if any(t["title"] == title for t in tasks):
+                continue
+            try:
+                with self.write_lock:
+                    self._add_task(folder, pid, title, {"executor": "claude", "machine": self.machine, "date": od},
+                                   self.week_detail(folder, od, do, rhythm, count, camp.get("channels") or []))
+                plans[pid] = {"od": od, "do": do}
+                added = True
+            except (ValueError, OSError, StopIteration) as e:
+                log("Plan tygodnia (%s): %s" % (pid, e))
+        if added:
+            with self._lock:
+                self._state["weekPlans"] = plans
+                self._save_state()
+        return added
+
+    def week_detail(self, folder, od, do, rhythm, count, channels):
+        """Szczegóły zadania „Zaplanuj publikacje na <od>–<do>”: cel, gotowe gdy, materiał."""
+        mix = ", ".join("%s %d" % (k, v) for k, v in rhythm.items())
+        refs = [RYTM_FILE]
+        cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+        for name in ("KARTA.md", "STYL.md", "DECYZJE.md"):
+            if os.path.isfile(os.path.join(cards, name)) or os.path.isfile(os.path.join(folder, name)):
+                refs.append(name)
+        refs += [r for r in self.marketing_refs(folder) if r not in refs]
+        if os.path.isdir(os.path.join(cards, "marketing")):
+            refs.append("marketing/")
+        if os.path.isdir(os.path.join(cards, "posty")):
+            refs.append("posty/")
+        return {"cel": "plan publikacji na %s–%s w %s według pola „rytm:” (%s w tygodniu; w zakresie jest już %d): "
+                       "dopisz brakujące wiersze w sekcji Harmonogram tak, żeby w zakresie było tyle postów każdego typu, "
+                       "ile mówi rytm; najpierw dni bez publikacji; istniejących wierszy nie zmieniaj. Typ w tytule: "
+                       "„Opublikuj mem „…””, „Opublikuj przeróbkę „…”” albo „Opublikuj post „…”” (produkt). Mem: grafika "
+                       "z krótkim, lekkim tekstem dla grupy docelowej, bez prawdziwych osób i bez cudzych znaków "
+                       "towarowych. Przeróbka: przed i po (słaby stan przerobiony na dobry według przekazu kampanii) "
+                       "albo znany format memu przerobiony na temat projektu. Produkt: konkretna funkcja, korzyść albo "
+                       "film z panelu. Tematy bierz z KARTA.md, STYL.md, DECYZJE.md, marketing/ i wcześniejszych postów "
+                       "(posty/), bez powtórek. Bez wymyślonych cen, liczb klientów i opinii. Nie publikuj."
+                       % (od, do, RYTM_FILE, mix, count),
+                "gotowe gdy": "w %s każdy nowy wiersz ma format „- [ ] Opublikuj <typ> „<tytuł>” | kto: ty | kanał: %s | "
+                              "kiedy: RRRR-MM-DD | czas: 10” (kanały z nagłówka kampanii, po: tylko gdy wiersz czeka na "
+                              "inny), a pod nim wcięte cel: i gotowe gdy:; daty od %s do %s; liczba postów każdego typu "
+                              "w zakresie zgadza się z rytmem" % (RYTM_FILE, ", ".join(channels) or "facebook, linkedin",
+                                                                  od, do),
+                "materiał": refs}
 
     # ---------- plan dnia ----------
     def plan_candidates(self):
@@ -5931,6 +6088,31 @@ class Manager:
                 pass
         threading.Thread(target=send, daemon=True).start()
 
+    def _morning_notice(self, now=None):
+        """Raz na dzień od 7:00 (czas polski, do 12:00): powiadomienie ntfy z liczbą i tytułami dzisiejszych publikacji
+        (link #asystent), tylko gdy coś jest. Dzień wysłania w stan.json (morningNotice). True, gdy wysłano."""
+        if not self.ntfy_url:
+            return False
+        now = now or warsaw_now()
+        day = now.date().isoformat()
+        if not (MORNING_HOUR[0] <= now.hour < MORNING_HOUR[1]):
+            return False
+        with self._lock:
+            if self._state.get("morningNotice") == day:
+                return False
+        data, _ = self.load_projects()
+        if data.get("projectsSource") != "registry":
+            return False
+        items = [x for x in today_publications(data, now.date(), self.projekt.QUIET_STATES)
+                 if x["date"] == day and x["state"] != "opublikowane"]
+        with self._lock:
+            self._state["morningNotice"] = day
+            self._save_state()
+        if not items:
+            return False
+        self._send_ntfy(morning_text(items), "#asystent")
+        return True
+
     def _login_alert(self):
         """Powiadomienie, gdy Claude zaczyna wymagać logowania: raz na zmianę stanu.
 
@@ -5987,6 +6169,10 @@ class Manager:
         """Jeden obieg Automatu. Zwraca listę id nowych uruchomień."""
         started = []
         self._pump()                            # kolejka po końcu oczekiwania wdrożenia
+        try:
+            self._morning_notice()
+        except Exception as e:  # noqa: BLE001  (powiadomienie nie zatrzymuje Automatu)
+            log("Dziś do publikacji: %s" % e)
         now = now or datetime.datetime.now()
         today = now.date().isoformat()
         with self._lock:
@@ -6015,6 +6201,7 @@ class Manager:
         if not paused:
             added = self._plan_posts(data, index, now.date())
             added = self._plan_rhythm(data, index, now.date()) or added
+            added = self._plan_week(data, index, now.date()) or added
             added = self._plan_scripts(data, index, now.date()) or added
             if added:
                 data, index = self.load_projects()
@@ -6043,6 +6230,15 @@ def projekt_pin_line(pin):
         pct = lambda v: ("%.1f" % float(v)).rstrip("0").rstrip(".")     # noqa: E731
         parts += ["%s%% od lewej" % pct(pin["x"]), "%s%% od góry" % pct(pin["y"])]
     return ("- znacznik %s (%s): %s" % (pin.get("n") or "", ", ".join(parts), pin.get("note") or "")).rstrip()
+
+
+def warsaw_now():
+    """Teraz w czasie polskim (serwer chodzi w UTC); bez bazy stref: czas lokalny."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("Europe/Warsaw"))
+    except Exception:  # noqa: BLE001
+        return datetime.datetime.now()
 
 
 def with_answers(task, tasks):
@@ -6120,7 +6316,12 @@ def film_rules(title):
 SCRIPT_AHEAD = 7            # dni: scenariusz nagrania dla filmów właściciela z publikacją w tym czasie
 RYTM_SUFFIX = " (stały rytm)"
 RYTM_FILE = "kampanie/staly-rytm.md"
-RYTM_AHEAD = 2      # dni: z takim wyprzedzeniem powstaje zadanie na kolejny post
+RYTM_AHEAD = 7      # dni: z takim wyprzedzeniem powstaje zadanie na kolejny post (posty na tydzień naprzód)
+WEEK_TASK = "Zaplanuj publikacje na "   # zadanie agenta: wiersze publikacji na 7 dni według pola „rytm:” kampanii
+WEEK_DAYS = 7               # zakres planu tygodnia: od dziś do dziś + 7
+WEEK_GAP = 4                # nowy plan dopiero, gdy poprzedni kończy się wcześniej niż dziś + 4 dni
+MORNING_HOUR = (7, 12)      # powiadomienie „Dziś do publikacji”: od 7:00 do 12:00 czasu polskiego, raz na dzień
+POST_KINDS = ("mem", "przeróbka", "film", "post")
 RYTM_RESULT_DAYS = 2        # publikacja zrobiona dawniej niż tyle dni (48 h) bez wynik: → zadanie właściciela
 MARKS_KEEP_DAYS = 90        # wpisy zrobionych (doneAt) starsze niż tyle dni znikają ze stan.json
 RYTM_KEEP = 500             # tyle kluczy publikacji z założonym zadaniem wyniku zostaje w stan.json

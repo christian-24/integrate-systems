@@ -392,12 +392,12 @@ RYTM = """# Kampania: Stały rytm
 
 - [ ] Post jutro | kanał: facebook | kiedy: %(t1)s
 - [ ] Post z folderem | kanał: facebook | kiedy: %(t2)s
-- [ ] Post za tydzień | kanał: facebook | kiedy: %(t7)s
+- [ ] Post za osiem dni | kanał: facebook | kiedy: %(t8)s
 - [x] Post stary | kanał: facebook | kiedy: %(m3)s
 - [x] Post stary z wynikiem | kanał: facebook | kiedy: %(m3)s
   wynik: 120 wyświetleń
 - [x] Post przedwczoraj | kanał: facebook | kiedy: %(m2)s
-""" % {"t1": day(1), "t2": day(2), "t7": day(7), "m3": day(-3), "m2": day(-2)}
+""" % {"t1": day(1), "t2": day(2), "t8": day(8), "m3": day(-3), "m2": day(-2)}
 
 
 class RytmMarketingu(Wspolne):

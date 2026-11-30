@@ -256,6 +256,11 @@ Pod tytułem pliku kampanii są pola: `stan` (plan, w toku, zakończona, wstrzym
 Sekcja „Wyniki i wnioski” jest wymagana dopiero po zakończeniu kampanii.
 `- rodzaj: grafiki statyczne` (albo `filmy`, `grafiki statyczne i filmy`): jakie reklamy ma kampania (`format` w danych).
 `budżet` to zwykły tekst (np. `12 zł/dzień` albo `ok. 500 zł/mies. (…)`), panel pokazuje go w przeglądzie kampanii.
+`- rytm: memy 2, przeróbki 1, produkt 2` (w `kampanie/staly-rytm.md`): ile postów każdego typu w tygodniu; bez pola
+memy 2, przeróbki 1, produkt 2 (`rhythm` w danych). Gdy w najbliższych 7 dniach jest mniej publikacji, niż mówi rytm,
+panel zakłada zadanie agenta „Zaplanuj publikacje na <od>–<do>”. Typ posta stoi w tytule wiersza: „Opublikuj mem …”
+(grafika z krótkim, lekkim tekstem), „Opublikuj przeróbkę …” (przed i po), „Opublikuj post …” albo „Opublikuj film …”
+(produkt: funkcja, korzyść, film). Mem i przeróbka mają w folderze posta `grafika.png`.
 
 ### Rodzaje wierszy harmonogramu
 

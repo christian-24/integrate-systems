@@ -883,8 +883,32 @@ def parse_campaign(text, pid, file_rel):
             "start": dates["start"], "end": dates["koniec"],
             "channels": [c.strip() for c in meta.get("kanały", "").split(",") if c.strip()],
             "budget": meta.get("budżet", ""), "format": meta.get("rodzaj", ""), "file": file_rel, "gaps": gaps,
-            "ads": ad_states(tasks)}
+            "ads": ad_states(tasks), "rhythm": parse_rhythm(meta.get("rytm", ""))}
     return camp, tasks
+
+
+RHYTHM_DEFAULT = {"memy": 2, "przeróbki": 1, "produkt": 2}   # posty w tygodniu, pole „- rytm:” kampanii
+RHYTHM_KEYS = (("memy", re.compile(r"^mem")), ("przeróbki", re.compile(r"^przer[oó]b")),
+               ("produkt", re.compile(r"^(produkt|post|film)")))
+
+
+def parse_rhythm(text):
+    """„memy 2, przeróbki 1, produkt 2” -> {"memy": 2, "przeróbki": 1, "produkt": 2}. Brakujący typ: 0;
+    puste pole albo nic rozpoznanego: RHYTHM_DEFAULT. Liczba na typ 0–14."""
+    out, hit = dict.fromkeys(RHYTHM_DEFAULT, 0), False
+    for part in re.split(r"[,;]", str(text or "")):
+        part = part.strip().lower()
+        m = re.match(r"^([^\d:]+?)\s*:?\s*(\d{1,2})$", part)
+        name, num = (m.group(1), m.group(2)) if m else (None, None)
+        if not m:
+            m = re.match(r"^(\d{1,2})\s+(.+)$", part)
+            name, num = (m.group(2), m.group(1)) if m else (None, None)
+        for key, rx in RHYTHM_KEYS if name else ():
+            if rx.match(name.strip()):
+                out[key] = min(int(num), 14)
+                hit = True
+                break
+    return out if hit else dict(RHYTHM_DEFAULT)
 
 
 def row_kind(t):

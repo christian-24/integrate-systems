@@ -1210,7 +1210,8 @@ def publication_material(pub, post, film_owner=False):
             return None
         filename = scenariusz.FILE if film_owner else film.SCENARIO
         return "scenariusz filmu", rel + "/" + filename
-    if re.search(r"\b(?:grafik\w*|infografik\w*|ilustracj\w*|karuzel\w*)\b", pub["title"], re.I):
+    if re.search(r"\b(?:grafik\w*|infografik\w*|ilustracj\w*|karuzel\w*)\b", pub["title"], re.I) \
+            or agents.post_kind(pub["title"]) in ("mem", "przeróbka"):         # mem i przeróbka to grafika
         if post and any(os.path.isfile(os.path.join(post, name)) for name in ("grafika.png", "grafika.svg")):
             return None
         return "plik grafiki", rel + "/grafika.png"
@@ -3406,6 +3407,7 @@ def build_data():
     manager = get_agents()
     manager.annotate(out["tasks"], out["projectsSource"], today)
     publication_jobs(out, index)
+    out["publishToday"] = agents.today_publications(out, today, projekt.QUIET_STATES)   # „Dziś do publikacji”
     campaign_ads(out, index)
     for t in out["tasks"]:
         t["ownerNeeds"] = projekt.owner_needs(t)
