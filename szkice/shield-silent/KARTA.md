@@ -19,7 +19,7 @@ Kampania „Zima bez kompromisów” dla Shield & Silent Studio (detailing i wyg
 - Wizytówka Google, strona (ceny, bez adresu), landing page, kontrole 6.12, 3.01 i 28.01.
 
 ## Poza zakresem
-- Rabaty i gratisy w reklamach (cały okres).
+- Rabaty i gratisy w reklamach (cały okres), poza promocją grudniową z kodem (decyzja 2026-11-30).
 - Zmiany na stronie i w reklamach bez akceptacji właściciela studia.
 - Ekspansja do Kępna (osobny projekt „Detailing Kępno”).
 

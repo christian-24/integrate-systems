@@ -184,6 +184,20 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
+- [ ] Przygotuj plan kampanii „Grudzień: rabat na wygłuszenia z kodem” | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
+  cel: rabat 20 albo 30% na wszystkie wygłuszenia przez cały grudzień (decyzja 2026-11-30 w DECYZJE.md): kod świąteczny dostaje tylko ten, kto zostawi kontakt (wiadomość z modelem auta), a osoby z Google Ads widzą ogólną promocję; plan gotowy do odbioru przez właściciela
+  gotowe gdy: kampanie/grudzien-rabat-na-wygluszenia.md w formacie kampanii ze standard/STANDARD.md, a w nim: zasady kodu (kto i kiedy go dostaje, ważność, czy łączy się z bonami), warianty 20% i 30% policzone na cenach z KARTA.md (drzwi przód 1 590 zł, drzwi i nadkola 2 790 zł) i średnim zleceniu 2 000 zł, 2–3 propozycje nazwy kodu, teksty reklam Google Ads i Meta, gotowa odpowiedź na wiadomość z kodem, post i story z ogłoszeniem, harmonogram zadań kto: ty zgodny z grudniem w ZADANIA.md (bony do 21.12, wstrzymanie reklam 23.12) oraz ryzyka (np. rabat po 23.12 bez reklam); decyzja: wysokość rabatu i nazwa kodu; nic nie publikowane i nic nie zmienione w reklamach
+  materiał: KARTA.md
+  materiał: DECYZJE.md
+  materiał: kampanie/zima-bez-kompromisow.md
+  materiał: marketing/google-ads-wdrozenie.md
+- [ ] Przygotuj serię zabawnych, sarkastycznych filmików i memów na story i Instagram | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
+  cel: luźne treści, które da się wrzucać na story i Instagram bez dużego nagrywania: sarkastyczne krótkie filmiki i memy o hałasie w aucie, mitach wygłuszania i zimowej jeździe; część zapowiada grudniowy kod (bez kwoty rabatu, dopóki właściciel jej nie wybierze)
+  gotowe gdy: w posty/2026-12-01-luzne-memy-i-story/ jest scenariusze.md z co najmniej 6 nowymi scenariuszami filmików 10–30 s (inne niż 6 z serii „Luźno o wygłuszaniu i audio”: ujęcia telefonem, tekst na ekranie, dźwięk, opis do posta) oraz co najmniej 8 memów jako PNG (5 na story 1080×1920, 3 na post 1080×1350) z własnym układem i tekstem, ze zdjęć z media/ albo z samego tekstu, z opis.md (podpis do każdego); żarty z hałasu, mitów i marketingu branży, nie z klientów ani konkurencji z nazwy; bez cudzych logo, kadrów z filmów i szablonów memów z cudzymi zdjęciami; bez cen i obietnic spoza KARTA.md; do kampanii „Zima bez kompromisów” dopisane pozycje story i postów kto: ty z terminami w grudniu, bez kolizji z istniejącymi; nic nie publikowane
+  materiał: KARTA.md
+  materiał: kampanie/zima-bez-kompromisow.md
+  materiał: posty/2026-11-25-grand-silent-auto/opis.md
+  materiał: media
 - [~] Rozszerz scenariusze filmów o luźne filmiki: uczące i dla beki | kto: agent | gdzie: chmura | kiedy: 2026-11-27 | wymaga: odbiór
   cel: dopisać do planu filmów nową serię luźnych, krótkich filmików (reels, tiktok, youtube): część uczy czegoś o wygłuszaniu i audio w aucie, część jest dla beki, lekko kontrowersyjna, ale zabawna; z gotowymi scenariuszami nagrania telefonem (co nagrać, jak, napisy, opis)
   gotowe gdy: w kampanii jest co najmniej 6 nowych pozycji filmów (3 uczące, 3 dla beki) z terminami, a w posty/ dla każdej scenariusz.md; żarty z mitów, marketingu i błędów w branży, nie z klientów ani konkurencji z nazwy; bez obietnic spoza karty i bez cen niezgodnych ze stroną; niczego nie publikuj

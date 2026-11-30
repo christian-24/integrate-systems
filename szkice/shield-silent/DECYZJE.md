@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Promocja grudniowa na wygłuszenia z kodem
+
+- Kontekst: rozmowa właściciela z Adrianem 30.11: „robimy promkę na cały grudzień, 20 albo 30% na wszystkie wygłuszenia”. Dotąd obowiązywało „bez rabatów i gratisów”.
+- Decyzja: w grudniu rabat na wszystkie wygłuszenia. Kod świąteczny dostaje tylko ten, kto zostawi kontakt (lead). Do tego ogólna promocja dla osób z Google Ads. Wysokość rabatu (20 czy 30%) i nazwa kodu do wyboru przy odbiorze planu kampanii.
+- Skutki: wyjątek w KARTA.md, „Poza zakresem”. Kampania „Grudzień: rabat na wygłuszenia z kodem” w ZADANIA.md. Reklamy bonów i reszta grudnia bez zmian, dopóki właściciel nie odbierze planu.
+- Kto: właściciel
+
 ## 2026-11-29: Zdjęcie do reklamy B1: bon bez kwoty, koperta w górnej połowie kadru
 
 - Kontekst: reklama B1 mówi „bon na wygłuszenie albo dowolną kwotę”; ceny na grafice muszą zgadzać się z post.md, a dolne 45% grafiki 4:5 zajmuje napis.
