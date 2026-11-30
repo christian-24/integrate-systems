@@ -101,9 +101,9 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
   materiał: posty/2026-12-01-mem-kod-wkrotce/post.md
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
-  materiał: posty/2026-12-01-luzne-memy-i-story/wariant-5.png
-  materiał: posty/2026-12-01-luzne-memy-i-story/wariant-8.png
-  scenariusze.md – film 6, opis.md – warianty 5 i 8. Użyj po potwierdzeniu startu promocji i przed ogłoszeniem kodu.
+  materiał: posty/2026-12-01-luzne-memy-i-story/zrodla/wariant-9.html
+  materiał: posty/2026-12-01-luzne-memy-i-story/zrodla/wariant-10.html
+  scenariusze.md – film 6, opis.md – warianty 9 i 10. Do publikacji potrzebny jest eksport aktualnych grafik z kodem ŚWIĘTA.
 - [ ] Opublikuj story „Prognoza hałasu” | kto: ty | kanał: instagram story | kiedy: 2026-12-03 | czas: 10
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   scenariusze.md – film 1.
