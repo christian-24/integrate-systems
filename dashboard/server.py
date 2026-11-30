@@ -4635,6 +4635,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/reklama/grafika":         # miniatura reklamy w przeglądzie kampanii; wersja=story: 9:16
             q = parse_qs(url.query)
             folder = ad_folder((q.get("project") or [""])[0], (q.get("date") or [""])[0], (q.get("kod") or [""])[0])
+            post_pub = film_pub_folder((q.get("project") or [""])[0], (q.get("id") or [""])[0])
+            if post_pub is not None:            # post z id: jego folder jak w /api/reklama/tekst, nie inny post z tą datą
+                folder = post_pub or None
             png = post_image(folder) if folder else None
             if folder and (q.get("wersja") or [""])[0] == "story" and os.path.isfile(os.path.join(folder, "grafika-story.png")):
                 png = os.path.join(folder, "grafika-story.png")
