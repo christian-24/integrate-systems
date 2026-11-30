@@ -1,9 +1,10 @@
 # Wygląd grafik Shield & Silent
 
-Każda grafika (post, story, reklama, mem) wygląda jak z jednej marki. Wzór: posty/2026-11-26-reklama-s1/grafika.png,
-posty/2026-11-26-reklama-s4/grafika.png, posty/2026-11-26-reklama-s5/grafika-story.png (jasny układ)
-i posty/2026-11-25-grand-silent-auto/wariant-1.png (ciemny układ). Przed oddaniem połóż swoją grafikę obok wzoru
-i porównaj.
+Każda grafika (post, story, reklama, mem) wygląda jak z jednej marki: profil na Instagramie i Facebooku ma być
+jednolity i ładny w siatce (decyzja właściciela 30.11.2026). **Jest jeden układ: jasny.** Wzór:
+posty/2026-11-26-reklama-s1/grafika.png, posty/2026-11-26-reklama-s4/grafika.png,
+posty/2026-11-26-reklama-s5/grafika-story.png oraz posty/2026-11-30-post-dnia/wariant-1.png … wariant-3.png.
+Przed oddaniem połóż swoją grafikę obok wzoru i porównaj: logo, kroje, kolory i proporcje muszą się zgadzać.
 
 ## Zasady
 
@@ -16,14 +17,17 @@ i porównaj.
   napis wersalikami); zdjęcie; pod nim albo na jasnej karcie z cieniem: nadtytuł wersalikami z rozstrzeleniem
   w złocie (#9A7B4F, np. „DRZWI PRZÓD”), tytuł krojem szeryfowym (Playfair Display), druga część tytułu kursywą
   w złocie, pod spodem jedno zdanie drobnym bezszeryfowym (Inter), grafit #1C1C1C.
-- **Ciemny układ (memy, przed i po):** tło grafit #111318, tytuł biały bezszeryfowy pogrubiony (Inter), akcent ciepły
-  pomarańcz #F2A65A, na dole „Shield & Silent Studio” drobno.
+- **Bez ciemnego układu.** Grafitowe tło z białym pogrubionym tytułem i pomarańczowym akcentem (stary styl memów
+  i „Grand Silent Auto”) nie jest już używane w nowych grafikach.
+- **Dozwolona zmienność:** blok tekstu może stać trochę wyżej albo niżej, na pasku pod zdjęciem albo na jasnej karcie
+  z cieniem, wyrównany do lewej albo do prawej, żeby nie zasłaniał ważnej części zdjęcia. Pasek z logo u góry, kroje,
+  kolory, wielkości liter i marginesy zostają zawsze te same.
 - **Kolory:** tylko te powyżej. Bez neonów, czystych błękitów, żółtych, czerwonych i zielonych teł.
 - **Logo:** media/2026-11-18-wizytowka-logo.jpg (biała tarcza na ciemnym; na jasnym tle w grafitowej wersji).
 - **Story 1080×1920:** górne 250 px i dolne 340 px bez napisów (pasek Instagrama). **Post 1080×1350.**
 - **Tekst:** najwyżej 2 linijki tytułu i 1 zdanie. Cena tylko z KARTA.md albo z zatwierdzonej kampanii.
-- **Memy:** puenta w tym samym układzie (zdjęcie i karta albo ciemny układ), nie osobny styl. Humor w tekście,
-  nie w kolorach.
+- **Memy:** w tym samym jasnym układzie co każdy post (zdjęcie, pasek z logo, nadtytuł, tytuł szeryfowy z kursywą
+  w złocie, jedno zdanie). Humor tylko w tekście i zdjęciu, nie w kolorach ani krojach.
 - Twarze i tablice rejestracyjne klientów rozmyte, jak na wzorach.
 
 ## Decyzja z 30.11.2026 o grafikach postów
