@@ -528,10 +528,53 @@ def update_detail(body):
 
 
 # ---------- draft posta albo reklamy w Meta (Facebook) z podglądu na osi publikacji ----------
+def post_or_ad_folder(pid, day, code="", tid=""):
+    """Folder posta albo reklamy dla podglądu na osi czasu: publikacja z id dostaje swój folder (post_folders, także gdy
+    tego dnia jest kilka folderów posta), reklama i wywołanie bez id: ad_folder po dacie i kodzie."""
+    folder = ad_folder(pid, day, code)
+    pub = film_pub_folder(pid, tid)
+    if pub is not None:
+        folder = pub or None
+    return folder
+
+
+VARIANT_NO = re.compile(r"^wariant-(\d{1,3})\.", re.I)
+
+
+def choose_variant_text(folder, name):
+    """Wybrany wariant posta (grafika z wariant-N): podpis spod „### Wariant N” w post.md trafia do „## Post”, a
+    wariant-N-story.png (jeśli jest) zastępuje grafika-story.png. Bez tych plików i sekcji nic się nie zmienia."""
+    m = VARIANT_NO.match(name or "")
+    if not m:
+        return
+    n = int(m.group(1))
+    story = os.path.join(folder, "wariant-%d-story.png" % n)
+    if os.path.isfile(story) and not os.path.islink(story):
+        with open(story, "rb") as f:
+            data = f.read()
+        tmp = os.path.join(folder, ".grafika-story-nowa.png")
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, os.path.join(folder, "grafika-story.png"))
+    path = os.path.join(folder, "post.md")
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    v = re.search(r"^### Wariant %d\b[^\n]*\n([\s\S]*?)(?=^#{2,3} |\Z)" % n, text, re.M)
+    body = re.search(r"^## Post[ \t]*\n([\s\S]*?)(?=^## |\Z)", text, re.M)
+    if not v or not body or not v.group(1).strip():
+        return
+    new = text[:body.start(1)] + "\n" + v.group(1).strip() + "\n\n" + text[body.end(1):]
+    if new != text:
+        projekt.write_atomic(path, new)
+
+
 def ad_draft(body):
     """{"project", "date", "kod"}: szkic posta na stronie Facebook projektu (Meta Business Suite → Szkice) z grafiką
     albo filmem i tekstem z folderu posta. Nic nie publikuje: właściciel przegląda i publikuje sam."""
-    folder = ad_folder(str(body.get("project") or ""), str(body.get("date") or ""), str(body.get("kod") or ""))
+    folder = post_or_ad_folder(str(body.get("project") or ""), str(body.get("date") or ""), str(body.get("kod") or ""),
+                               str(body.get("id") or ""))
     if not folder:
         return 404, "Nie ma folderu posta na ten dzień."
     import podglad
@@ -2313,7 +2356,10 @@ def graphic_variant(body):
         return 400, "Nieznana akcja."
     with _write_lock:
         try:
-            return do(folder, str(body.get("name") or ""))
+            out = do(folder, str(body.get("name") or ""))
+            if str(body.get("akcja") or "") == "grafika" and out and out[0] == 200:
+                choose_variant_text(folder, str(body.get("name") or ""))
+            return out
         except OSError as e:
             return 500, "Nie zapisano zmiany: %s." % (e.strerror or e)
 
@@ -4607,7 +4653,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/reklama/podglad":         # jeden PNG: Facebook, Instagram i Story obok siebie („Kopiuj obraz”)
             q = parse_qs(url.query)
             one = lambda k: (q.get(k) or [""])[0]
-            folder = ad_folder(one("project"), one("date"), one("kod"))
+            folder = post_or_ad_folder(one("project"), one("date"), one("kod"), one("id"))
             try:
                 import podglad
                 png = podglad.render(folder, one("nazwa")[:80] or "Strona", one("tytul")[:120], one("ad") == "1",
@@ -4617,10 +4663,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, png, "image/png", [("Cache-Control", "no-store")])
         if path == "/api/reklama/tekst":           # treść post.md reklamy albo posta (podgląd jak w aplikacji Meta)
             q = parse_qs(url.query)
-            folder = ad_folder((q.get("project") or [""])[0], (q.get("date") or [""])[0], (q.get("kod") or [""])[0])
-            film_pub = film_pub_folder((q.get("project") or [""])[0], (q.get("id") or [""])[0])
-            if film_pub is not None:            # publikacja z filmem: jej folder, także po zmianie daty
-                folder = film_pub or None
+            folder = post_or_ad_folder((q.get("project") or [""])[0], (q.get("date") or [""])[0],
+                                       (q.get("kod") or [""])[0], (q.get("id") or [""])[0])   # post z id: jego folder
             text, scen = "", ""
             if folder and os.path.isfile(os.path.join(folder, "post.md")):
                 with open(os.path.join(folder, "post.md"), encoding="utf-8", errors="replace") as f:
@@ -4634,7 +4678,8 @@ class Handler(BaseHTTPRequestHandler):
                               ensure_ascii=False), "application/json; charset=utf-8", [("Cache-Control", "no-store")])
         if path == "/api/reklama/grafika":         # miniatura reklamy w przeglądzie kampanii; wersja=story: 9:16
             q = parse_qs(url.query)
-            folder = ad_folder((q.get("project") or [""])[0], (q.get("date") or [""])[0], (q.get("kod") or [""])[0])
+            folder = post_or_ad_folder((q.get("project") or [""])[0], (q.get("date") or [""])[0],
+                                       (q.get("kod") or [""])[0], (q.get("id") or [""])[0])   # nie inny post z tą datą
             png = post_image(folder) if folder else None
             if folder and (q.get("wersja") or [""])[0] == "story" and os.path.isfile(os.path.join(folder, "grafika-story.png")):
                 png = os.path.join(folder, "grafika-story.png")

@@ -3147,6 +3147,11 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 .os-dots{margin-left:auto;color:var(--mx-mute);font-weight:700}
 .os-txt{margin:0;padding:0 12px 10px;white-space:normal;overflow-wrap:anywhere}.os-more{color:var(--mx-mute);font-weight:600}
 .os-media{display:block;width:100%;height:auto;background:var(--mx-sunk)}
+.os-wyb{margin:0 0 10px}.os-wyb .note{margin:0 0 6px}
+.os-wybrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.os-wybv{flex:0 0 78px;display:flex;flex-direction:column;gap:3px;padding:3px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer;font:inherit;font-size:12px}
+.os-wybv img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--mx-sunk)}
+.os-wybv[aria-pressed="true"]{border-color:var(--accent)}.os-wybv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .os-nomedia{display:grid;place-items:center;aspect-ratio:4/5;color:var(--mx-mute);font-size:13px}
 .os-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mx-sunk);padding:10px 12px}
 .os-cta small{display:block;color:var(--mx-mute);font-size:12px}.os-cta b{display:block;font-size:15px}
@@ -6823,7 +6828,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
    Reklama Meta: „Połącz z reklamą” wybiera reklamę z konta reklamowego projektu (GET /api/wyniki/reklamy-api)
    i zapisuje w polu link: link Menedżera reklam (selected_ad_ids); wyniki tej reklamy po id (reklamyId z /api/wyniki/os).
    Kliknięcie otwiera podgląd jak w aplikacji Meta (Facebook, Instagram, Story). ---------- */
-const OS={d:{},busy:{},open:'',tab:'fb',txt:{},pick:'',posts:{},old:{},sub:{},adpick:'',ads:{}};
+const OS={d:{},busy:{},open:'',tab:'fb',txt:{},pick:'',posts:{},old:{},sub:{},adpick:'',ads:{},vr:{},vsel:{},vb:{}};
 /* id połączonej reklamy Meta z pola link: (link Menedżera reklam) albo '' */
 const osAdId=t=>{const m=/^https:\/\/adsmanager\.facebook\.com\/adsmanager\/manage\/ads\?(?:[^#\s]*&)?selected_ad_ids=(\d{1,30})(?:[&#]|$)/.exec(String((t.detail||{}).link||'').trim());return m?m[1]:''};
 const OSTYP={film:['Film','os-film'],post:['Post','os-post'],meta:['Reklama Meta','os-meta'],google:['Reklama Google','os-google']};
@@ -6923,7 +6928,14 @@ function osModal(){
   const X=OS.txt[t.id];if(X===undefined&&LIVE){OS.txt[t.id]=null;fetch('/api/reklama/tekst?'+q,{cache:'no-store'}).then(r=>r.json()).then(j=>{OS.txt[t.id]=j;render(true)}).catch(()=>{OS.txt[t.id]={text:''}})}
   const tx=osParse(X&&X.text),pg=((D.publish||{}).fb||{pages:[]}).pages.find(g=>g.project===t.project),nm=pg?pg.name:pShort(P(t.project));
   const ini=esc(nm.split(/\s+/).filter(w=>/^[A-Za-zĄĆĘŁŃÓŚŹŻ&]/.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase());
-  const img='/api/reklama/grafika?'+q,story=X&&X.story?img+'&wersja=story':img;
+  const vb=OS.vb[t.id]?'&v='+OS.vb[t.id]:'',img='/api/reklama/grafika?'+q+vb,story=X&&X.story?img+'&wersja=story':img;
+  /* warianty posta (wariant-N.png w folderze posta): wybór od razu w podglądzie */
+  if(!ad&&typ!=='film'&&OS.vr[t.id]===undefined&&LIVE){OS.vr[t.id]=null;fetch('/api/post/warianty?'+postQ(t.project,day,t.id),{cache:'no-store'})
+    .then(r=>r.json()).then(j=>{OS.vr[t.id]=j&&j.ok!==false&&j.variants?j:{variants:[]};render(true)}).catch(()=>{OS.vr[t.id]={variants:[]}})}
+  const VV=OS.vr[t.id],vs=VV&&VV.variants||[];
+  const vh=vs.length>1?'<div class="os-wyb"><p class="note">Wybierz wariant. Grafika, tekst i story posta zmienią się od razu.</p><div class="os-wybrow" role="group" aria-label="Warianty posta">'+
+    vs.map(v=>{const n=v.name.replace(/\.\w+$/,'').replace('-',' ');return '<button type="button" class="os-wybv" data-osvar="'+esc(v.name)+'" data-osvid="'+esc(t.id)+'" aria-pressed="'+(OS.vsel[t.id]===v.name)+'" aria-label="'+esc(n)+'">'+
+      '<img src="/api/media/plik?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent('posty/'+VV.folder+'/'+v.name)+'&v='+v.at+'" alt="" loading="lazy"><span>'+esc(n)+'</span></button>'}).join('')+'</div></div>':'';
   const noFilm=typ==='film'&&X&&!X.film;
   const media=noFilm?osStory(t,X,nm,ini):typ==='film'?'<video class="os-media" src="/api/post/film?'+postQ(t.project,day,t.id)+'" controls playsinline preload="metadata"></video>':
     '<img class="os-media" src="'+esc(img)+'" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'os-media os-nomedia\',textContent:\'Grafika jeszcze nie jest gotowa\'}))">';
@@ -6944,7 +6956,7 @@ function osModal(){
     '<div class="os-dh"><b>'+esc(t.title)+'</b><button type="button" class="btn sec sm" data-osclose="1" aria-label="Zamknij">✕</button></div>'+
     '<div class="row os-tabs" role="group">'+tab('fb','Facebook')+tab('ig','Instagram')+tab('st','Story')+'</div>'+
     '<div class="os-phone">'+ph+'</div>'+
-    '<div class="os-info">'+(S&&S.n!=null?'<p><b class="num">'+fmtN(S.n)+'</b> wyświetleń · '+esc(S.src)+(S.extra.length?' · '+esc(S.extra.join(' · ')):'')+'</p>'+osSpark(S.ser):'<p class="muted">Brak wyświetleń z API.</p>')+
+    '<div class="os-info">'+vh+(S&&S.n!=null?'<p><b class="num">'+fmtN(S.n)+'</b> wyświetleń · '+esc(S.src)+(S.extra.length?' · '+esc(S.extra.join(' · ')):'')+'</p>'+osSpark(S.ser):'<p class="muted">Brak wyświetleń z API.</p>')+
     '<div class="row"><button type="button" class="btn sm" data-oscopy="'+esc(t.id)+'" data-k="oscopy">Kopiuj obraz</button>'+
     '<button type="button" class="btn sec sm" data-ostxt="'+esc(t.id)+'" data-k="ostxt">Kopiuj tekst</button>'+
     (X&&X.scenario?'<button type="button" class="btn sec sm" data-osscen="'+esc(t.id)+'" data-k="osscen">Kopiuj scenariusz</button>':'')+
@@ -7048,7 +7060,8 @@ document.addEventListener('click',ev=>{
 function osImgUrl(t){
   const typ=osTyp(t),ad=typ==='meta'||typ==='google',day=t.date.slice(0,10),pg=((D.publish||{}).fb||{pages:[]}).pages.find(g=>g.project===t.project);
   return '/api/reklama/podglad?project='+encodeURIComponent(t.project)+'&date='+day+'&kod='+encodeURIComponent(osCode(t))+
-    '&nazwa='+encodeURIComponent(pg?pg.name:pShort(P(t.project)))+'&tytul='+encodeURIComponent(t.title)+'&ad='+(ad?1:0)+'&kiedy='+encodeURIComponent(ddl(day));
+    '&nazwa='+encodeURIComponent(pg?pg.name:pShort(P(t.project)))+'&tytul='+encodeURIComponent(t.title)+'&ad='+(ad?1:0)+'&kiedy='+encodeURIComponent(ddl(day))+
+    '&id='+encodeURIComponent(t.id)+(OS.vb[t.id]?'&v='+OS.vb[t.id]:'');
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-oscopy]');if(!b)return;
   const t=D.tasks.find(x=>x.id===b.dataset.oscopy);if(!t)return;if(!LIVE){say(PRV);return}
@@ -7083,11 +7096,17 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.targe
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-osdraft]');if(!b)return;
   const t=D.tasks.find(x=>x.id===b.dataset.osdraft);if(!t)return;if(!LIVE){say(PRV);return}
   b.disabled=true;b.textContent='Wysyłam szkic…';
-  post('/api/reklama/draft',{project:t.project,date:t.date.slice(0,10),kod:osCode(t)}).then(r=>{
+  post('/api/reklama/draft',{project:t.project,date:t.date.slice(0,10),kod:osCode(t),id:t.id}).then(r=>{
     if(r.ok){OS.draft=OS.draft||{};OS.draft[t.id]=r.data.link||'';say('Szkic jest w Meta Business Suite'+(r.data.page?' (strona '+r.data.page+')':'')+'. Przejrzyj i opublikuj sam.');render(true)}
     else say(failMsg(r,'Nie udało się utworzyć szkicu.'));
   }).finally(()=>{b.disabled=false;b.textContent='Wyślij jako draft do Meta'});
 });
+/* wybór wariantu w podglądzie: wariant-N.png staje się grafiką, podpis „### Wariant N” tekstem posta */
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-osvar]');if(!b)return;
+  ev.preventDefault();const t=D.tasks.find(x=>x.id===b.dataset.osvid),name=b.dataset.osvar;if(!t)return;if(!LIVE){say(PRV);return}
+  enqueue(async()=>{const x=await post('/api/post/wariant',{project:t.project,date:t.date.slice(0,10),id:t.id,name:name,akcja:'grafika'});
+    if(x.ok){OS.vsel[t.id]=name;OS.vb[t.id]=Date.now();delete OS.txt[t.id];say('Wybrany '+name.replace(/\.\w+$/,'').replace('-',' ')+'. Post ma teraz tę grafikę i tekst.');render(true)}
+    else if(x.status!==401)say(x.error||'Nie zapisano wyboru.')})});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(OS.open||OS.pick||OS.adpick)){if(OS.adpick)OS.adpick='';else{OS.open='';OS.pick=''}render(true)}});
 /* plansze story przełączają się same co 3,5 s (od ostatniego kliknięcia), z powrotem na początek po ostatniej */
 function osTick(){clearTimeout(OS.tm);OS.tm=setTimeout(()=>{if(!OS.open||!document.querySelector('.os-sfilm'))return;
