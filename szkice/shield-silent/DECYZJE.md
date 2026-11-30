@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Zasady wyglądu świątecznych akcentów (promocja ŚWIĘTA do 31.12)
+
+- Kontekst: wygląd promocji ustalony przez właściciela na stronie; ma być taki sam w postach, story i reklamach (w tym G1).
+- Decyzja: **Kolory:** czerwień główna #D7192B jako tło (przejście do #A80F1E i #8F0D1A, jaśniejsza #E11D2E); złoto #F5C542 na ramki, obwódkę kodu i linię pod paskiem; jasne złoto #FFE08A na małe napisy nad nagłówkiem (np. „Świąteczna promocja”); zieleń #1F8A4C na znaczek „-10%” i prążki; biały #FFFFFF tekst na czerwieni, przycisk biały z tekstem #C4142A; kremowa karta z cenami #FFFAF2 z tekstem #2A1A1A. **Ozdoby:** cienki pasek w prążki zieleń, biel, złoto jak taśma prezentowa na górnej krawędzi; kod ŚWIĘTA zawsze w przerywanej złotej ramce; śnieżynki białe i małe, tylko jako ozdoba. **Czcionki:** nagłówki Playfair Display z akcentem kursywą, tekst Inter. **Zasady:** biały tekst na czerwieni, nigdy czarny; najwyżej czerwień, złoto, zieleń i biel naraz; akcenty świąteczne tylko w materiałach o promocji; zdjęcia aut prawdziwe, bez AI; ceny tylko z tabeli kodu ŚWIĘTA (np. drzwi przód 1 430 zł zamiast 1 590 zł); bez długich myślników. Na stronie: czerwony pasek nad menu z tekstem „Świąteczna promocja: -10% na wszystkie wygłuszenia z kodem ŚWIĘTA do 31.12” i białym przyciskiem „Zobacz”, czerwone okienko ze złotą ramką po wejściu na stronę, czerwona sekcja „Zima w ciszy” z kremową kartą cen.
+- Skutki: zasady w marketing/wyglad-grafik.md i meta-ads/Styl-reklam-i-zasady.md; stosowane w materiałach o promocji, w tym G1. Uwaga: „zdjęcia aut prawdziwe, bez AI” w materiałach o promocji zawęża decyzję o grafikach AI z 2026-11-30 (akcenty tylko w promocji; posty bez promocji mogą mieć grafiki AI jako ilustrację).
+- Kto: właściciel
+
 ## 2026-11-30: Promocja grudniowa: rabat 10%, kod ŚWIĘTA
 
 - Kontekst: wybór wysokości rabatu i nazwy kodu z planu kampanii „Grudzień: rabat na wygłuszenia z kodem” (wcześniej 20% albo 30%, kod do wyboru).

@@ -2,22 +2,32 @@
 
 ## Post
 
-Co kryje się pod boczkiem? Na zdjęciu widać matę ułożoną od środka drzwi. To jeden z elementów pracy nad drganiami blachy. Napisz model auta i daj znać, który dźwięk najbardziej przeszkadza Ci w trasie.
+Twoje auto szumi bardziej niż w lipcu? Zimą zacznij od ustalenia, czy najbardziej słyszysz opony, nadkola czy okolice drzwi. Napisz model auta i źródło szumu w komentarzu.
+
+#wygłuszanie #wrocław
 
 ## Warianty
 
-### Wariant 1 · Wygłuszanie drzwi
+### Wariant 1 · Wygłuszanie
 
-Co kryje się pod boczkiem? Na zdjęciu widać matę ułożoną od środka drzwi. To jeden z elementów pracy nad drganiami blachy. Napisz model auta i daj znać, który dźwięk najbardziej przeszkadza Ci w trasie.
+Twoje auto szumi bardziej niż w lipcu? Zimą zacznij od ustalenia, czy najbardziej słyszysz opony, nadkola czy okolice drzwi. Napisz model auta i źródło szumu w komentarzu.
 
-### Wariant 2 · Detailing wnętrza
+#wygłuszanie #wrocław
 
-Kurz w zagłębieniach konsoli widać najlepiej, kiedy pada na nią słońce. Przy czyszczeniu wnętrza zaglądamy też w te miejsca, które łatwo ominąć przy szybkim odkurzaniu. Napisz model auta i powiedz, co we wnętrzu wymaga uwagi.
+### Wariant 2 · Detailing zimą
 
-### Wariant 3 · Realizacja · Cupra
+Sól nie śpi, szczególnie na progach i dolnych krawędziach drzwi. Po jeździe w solance warto je dokładnie spłukać. Napisz model auta, jeśli chcesz dobrać pielęgnację na zimę.
 
-Tak wygląda lakier Cupry przed pracą i po niej. Na zdjęciu z realizacji zwróć uwagę na odbicie światła na tym samym elemencie. Napisz model auta, jeśli chcesz omówić stan swojego lakieru.
+#detailingwrocław #pielęgnacjaauta
 
-### Wariant 4 · Porada zimowa · felgi
+### Wariant 3 · Test drzwi
 
-Po jeździe po posolonych drogach opłucz felgi, kiedy temperatura jest powyżej zera. Zwróć uwagę na zagłębienia przy śrubach i przestrzeń między ramionami. Napisz model auta, jeśli chcesz omówić zimową pielęgnację felg.
+Puk-puk: dźwięk gołej blachy bywa zaskakujący. Na ilustracji pokazujemy prosty sposób na demonstrację rezonansu drzwi. Napisz model auta, jeśli chcesz porozmawiać o tym, co słychać u Ciebie.
+
+#wygłuszaniesamochodu #caraudio
+
+### Wariant 4 · Mem
+
+Ja po zakupie nowego auta: ale będzie cicho. Fabryczne drzwi: brzęęęk. Napisz model auta albo wyślij to znajomemu, który zna ten dźwięk.
+
+#motomem #wygłuszanie
