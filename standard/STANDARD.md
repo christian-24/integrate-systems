@@ -267,6 +267,26 @@ panel zakłada zadanie agenta „Zaplanuj publikacje na <od>–<do>”. Typ post
 (grafika z krótkim, lekkim tekstem), „Opublikuj przeróbkę …” (przed i po), „Opublikuj post …” albo „Opublikuj film …”
 (produkt: funkcja, korzyść, film). Mem i przeróbka mają w folderze posta `grafika.png`.
 
+### Marketing bez odbioru
+
+Marketing nie wymaga odbioru (właściciel 30.11). Posty, scenariusze, grafiki, wersje posta, poprawki i plan tygodnia
+to propozycje: widać je na Osi czasu i w oknie publikacji, a właściciel zmienia je sam, kiedy chce.
+
+- Zadania agenta przy postach (tytuł zaczyna się od „Przygotować post na”, „Przygotuj posty dnia na”, „Popraw post na”,
+  „Zaplanuj publikacje na”, „Przygotuj publikację na”, „Przygotuj scenariusz nagrania na”, „Popraw scenariusz
+  nagrania na”, „Zrób film według scenariusza na”, „Zmień studio filmów:”, „Przygotuj grafikę do posta”,
+  „Przygotuj wersje posta”) kończą się `[x]` bez `wymaga: odbiór`. Panel usuwa odbiór, gdy agent go dopisał.
+- Publikacje (wiersze `row: publikacja`) i te zadania nie są sprawami właściciela: nie dają decyzji, odbiorów,
+  „po terminie” ani „czeka na Ciebie” w raporcie PM i na Asystencie (`projekt.is_marketing`). Zostaje sekcja
+  „Dziś do publikacji” i Oś czasu.
+- Panel nie zakłada zadań „Obejrzyj film…” (film widać w oknie publikacji) ani „Wpisz wynik publikacji…” (wyniki
+  pobiera z API).
+- Publikacja, której dzień minął o więcej niż 2 dni i która nie jest zrobiona, panel zamyka raz dziennie jako
+  `[-] … | anulowano: RRRR-MM-DD | powód: termin minął, nieopublikowane`. Na Osi czasu jest szara, z napisem
+  „pominięte”. Projekty wstrzymane i w backlogu zostają bez zmian.
+- Reklamy (`row: reklama`), kroki właściciela (`row: zadanie`, np. wgranie reklamy, nagranie), przeglądy i zadania
+  „Nagraj według scenariusza…” pozostają zwykłymi zadaniami: kosztują pieniądze albo wymagają właściciela.
+
 ### Rodzaje wierszy harmonogramu
 
 Każdy wiersz harmonogramu ma w danych `row`: `reklama`, `publikacja`, `zadanie` albo `przegląd`. Pole `rodzaj:` wygrywa
@@ -399,7 +419,7 @@ Zadania wokół scenariusza (w „Do rozplanowania”, tytuł z dniem publikacji
 | wymaga Ciebie | otwarte zadanie z `kto: ty` albo z polem `wymaga`, oraz pytanie bez odpowiedzi; bez projektów o stanie wstrzymany i backlog |
 | zgoda na zadaniu właściciela | `wymaga: zgoda` przy `kto: ty` nie jest decyzją, tylko zwykłym zadaniem właściciela |
 | dziś / 7 dni / później | `youToday`: po terminie (data przed dziś albo etap po terminie) albo data dziś, bez zadań czekających na niezrobionego poprzednika z `po:` i bez zadań do zamknięcia; `youLate`: ile z nich jest po terminie; `youWeek`: data w ciągu 7 dni (także czekające na poprzednika); `youLater`: później albo bez daty. Te same liczby pokazuje panel (menu Asystent, start, karty) i dostaje rozmowa z asystentem |
-| po terminie | otwarte zadanie z datą wcześniejszą niż dziś albo w etapie po terminie (`late`: wszystkie, także agentów) |
+| po terminie | otwarte zadanie z datą wcześniejszą niż dziś albo w etapie po terminie (`late`: wszystkie, także agentów; bez marketingu, sekcja „Marketing bez odbioru”) |
 | zablokowane | zadanie w stanie `[!]` |
 | stan etapu | pierwsza pasująca: zrobione → po terminie → czeka na Ciebie (wszystkie otwarte zadania wymagają Ciebie) → zagrożony (otwartych zadań więcej niż dni do terminu) → w normie |
 | bez następnego kroku | aktywny projekt bez otwartego zadania z datą najpóźniej za 7 dni |
@@ -412,7 +432,7 @@ Zadania wokół scenariusza (w „Do rozplanowania”, tytuł z dniem publikacji
 | do zamknięcia | otwarte zadanie z `sprawdza:`, którego kontrola ma `ok: true` (`toClose`); takie zadanie nie trafia do „Dziś”. Stan serwera z `PANEL_ZDROWIE_STAN` (domyślnie `/home/panel/.zdrowie-stan`); bez pliku kontrole serwera są pomijane, `plik <ścieżka>` zostaje |
 | kolejność „Dziś” i najważniejszych | po terminie najpierw (najstarsze), potem więcej odblokowanych zadań (`unlockCount`), potem priorytet projektu, potem data |
 | zawieszone | `[~]` bez odbioru i bez pracującego agenta dłużej niż 3 dni (od zmiany stanu, zapis panelu w `uruchomienia/stan.json`) |
-| odbiór czeka | otwarte zadanie z `wymaga: odbiór` dłużej niż 2 dni |
+| odbiór czeka | otwarte zadanie z `wymaga: odbiór` dłużej niż 2 dni (bez marketingu) |
 | priorytet | `- priorytet:` z karty (1–5, brak = 3); decyzje sortowane po priorytecie projektu, potem po dacie; „Dziś” i „Jutro”: po terminie, `unlockCount`, priorytet; najważniejsze decyzje: po terminie, `unlockCount`, priorytet, data, zgoda, pytanie, odbiór |
 | bez zapasu | etap z terminem (nie po terminie, nie zrobiony), w którym najpóźniejszy koniec otwartego zadania z datą (`kiedy` plus dni z notatki `trwa: N dni`, a bez niej z „N dni” w tytule) wypada w dniu terminu albo później |
 | ponad pojemność | suma `czas:` Twoich spraw na dziś (data najpóźniej dziś albo etap po terminie) większa niż `PANEL_DZIEN_MIN` (domyślnie 120 min); do przesunięcia zadania od najniższego priorytetu, aż suma się zmieści |
@@ -428,7 +448,8 @@ Panel uruchamia agenta dla jednego zadania; pełny opis w `dashboard/AGENCI.md`.
 |---|---|
 | start | stan `[~]`, `gdzie:` komputer panelu, wybrane narzędzie w widoku uruchomienia |
 | koniec, agent skończył | `[x]` |
-| koniec, praca do przeglądu | `[~]` i `wymaga: odbiór` (panel dopisuje pole, gdy agent zostawił samo `[~]`) |
+| koniec, praca do przeglądu | `[~]` i `wymaga: odbiór` (panel dopisuje pole, gdy agent zostawił samo `[~]`); nie dotyczy marketingu |
+| koniec, marketing (post, scenariusz, plan tygodnia, poprawka, grafika) | `[x]` bez `wymaga: odbiór`: wynik to propozycja w oknie publikacji |
 | koniec, agent nie może iść dalej albo „gotowe gdy” nie jest spełnione | `[!]` i `blokada: powód` (bez `wymaga: odbiór`) |
 | błąd, limit, zatrzymanie, przekroczony czas | panel przywraca `[ ]` |
 
@@ -443,7 +464,7 @@ warunek niespełniony kończy zadanie stanem `[!]`.
 Agent angażuje Cię tylko w sprawy, których nie rozstrzygnie nikt inny: pieniądze, dane prawne i firmowe, działania
 nieodwracalne albo na zewnątrz, zakres i terminy, rzeczy fizyczne, fakty znane tylko Tobie. Najwyżej jedno otwarte
 pytanie na projekt. Resztę rozstrzyga sam odwracalną opcją i zapisuje w `DECYZJE.md` (`- Kto: agent`). `wymaga: odbiór`
-tylko dla pracy wychodzącej na zewnątrz, z `decyzja:` albo z kodem do scalenia; prace wewnętrzne kończy `[x]`.
+tylko dla pracy wychodzącej na zewnątrz, z `decyzja:` albo z kodem do scalenia; prace wewnętrzne i marketing kończy `[x]`.
 W projekcie z repozytorium git panel zakłada osobny katalog roboczy (`<repo>/.agent/<id uruchomienia>`) na nowej gałęzi
 `agent/RRRR-MM-DD-krotka-nazwa` od bieżącego stanu; agent pracuje tylko tam. Po zakończeniu panel zapisuje
 niezacommitowane zmiany jednym lokalnym commitem na tej gałęzi (bez push), a scalenie do gałęzi bazowej następuje

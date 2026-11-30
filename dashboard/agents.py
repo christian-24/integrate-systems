@@ -392,9 +392,18 @@ OWNER_RULES = [
     "`- Kto: agent`).",
     "- Najwyżej jedno otwarte pytanie do właściciela na projekt: gdy w sekcji „Pytania do właściciela” w KARTA.md "
     "jest już pytanie bez odpowiedzi, nie dodawaj nowego; przyjmij domyślną opcję i zapisz ją w DECYZJE.md.",
-    "- `wymaga: odbiór` tylko wtedy, gdy praca wyjdzie na zewnątrz (post, wiadomość, materiał dla klienta), ma "
-    "wiersz `decyzja:` albo zmienia kod do scalenia. Notatki, plany i analizy wewnętrzne kończ stanem `[x]`.",
+    "- `wymaga: odbiór` tylko wtedy, gdy praca wyjdzie na zewnątrz (wiadomość, materiał dla klienta, reklama), ma "
+    "wiersz `decyzja:` albo zmienia kod do scalenia. Notatki, plany i analizy wewnętrzne kończ stanem `[x]`. "
+    "Marketing (posty, scenariusze, grafiki, plan publikacji) zawsze bez odbioru: właściciel zmienia propozycję "
+    "w oknie publikacji.",
+    "- Nie zakładaj zadań „Obejrzyj film…” ani „Wpisz wynik publikacji…”: film widać w oknie publikacji, wyniki "
+    "panel pobiera z API.",
 ]
+# marketing bez odbioru (właściciel 30.11): koniec pracy przy postach to [x], wynik jest propozycją w oknie publikacji
+MARKETING_STATE_RULE = (
+    "- Stan zmień w %s wyłącznie w wierszu tego zadania: gotowe to `[x]`, bez `wymaga: odbiór` (to marketing: wynik "
+    "widać na Osi czasu i w oknie publikacji jako propozycję, którą właściciel zmienia sam). Gdy warunek „gotowe "
+    "gdy” nie jest spełniony, zakończ stanem `[!]` z polem `blokada: powód`.")
 
 
 def log(text):
@@ -1019,6 +1028,8 @@ class Manager:
                                         and isinstance(v.get("do"), str)} if isinstance(plans, dict) else {}
             morning = saved.get("morningNotice")
             self._state["morningNotice"] = morning if isinstance(morning, str) else ""
+            skip = saved.get("skipDay")
+            self._state["skipDay"] = skip if isinstance(skip, str) else ""
             daily = saved.get("postyDnia")
             self._state["postyDnia"] = {k: v for k, v in daily.items() if isinstance(k, str) and isinstance(v, str)} \
                 if isinstance(daily, dict) else {}
@@ -1623,9 +1634,10 @@ class Manager:
             "albo `nowe: <wiersz zadania>`. Panel wykona skutki dopiero po przyjęciu propozycji przez właściciela.",
             "- Wiersza `gotowe gdy:` nie zmieniaj i nie łagodź (nie dopisuj „albo w zostało:” ani innych wyjątków). "
             "Gdy warunku nie da się spełnić, opisz to w `zostało:` i zakończ stanem `[!]`.",
-            "- Stan zmień w %s wyłącznie w wierszu tego zadania: gotowe to `[x]`; potrzebny przegląd właściciela to `[~]` "
-            "i pole `wymaga: odbiór`. Gdy warunek „gotowe gdy” nie jest spełniony, zakończ stanem `[!]` z polem "
-            "`blokada: powód` (bez `wymaga: odbiór`)." % (git["file"] if git else file),
+            (MARKETING_STATE_RULE if self.projekt.is_marketing({"title": title}) else
+             "- Stan zmień w %s wyłącznie w wierszu tego zadania: gotowe to `[x]`; potrzebny przegląd właściciela to `[~]` "
+             "i pole `wymaga: odbiór`. Gdy warunek „gotowe gdy” nie jest spełniony, zakończ stanem `[!]` z polem "
+             "`blokada: powód` (bez `wymaga: odbiór`).") % (git["file"] if git else file),
             "- Zakończ odpowiedź trzema krótkimi punktami: Zrobione, Sprawdzone, Zostało.",
         ]) + "\n"
 
@@ -4323,7 +4335,7 @@ class Manager:
             for t in tasks:
                 if t.get("kind", "zadanie") == "zadanie" and t.get("executor") in AGENT_EXECUTORS \
                         and t["state"] not in self.projekt.CLOSED_TASK_STATES \
-                        and (self.projekt.task_status(t) != "review" or (t.get("detail") or {}).get("fix")):
+                        and ("odbiór" not in needs_of(t) or (t.get("detail") or {}).get("fix")):
                     covered |= daily_days(t, today)     # do odbioru bez poprawki: agent skończył, braki są brakami
             days = [today + datetime.timedelta(days=i) for i in range(1, cfg["days"] + 1)]
             missing = [d for d in days if d not in covered and not daily_ready(cards, d, cfg["variants"])]
@@ -4592,14 +4604,10 @@ class Manager:
     def _plan_rhythm(self, data, index, today):
         """Rytm marketingu z kampanie/staly-rytm.md (każdy projekt z tym plikiem):
         - publikacja z kiedy w ciągu RYTM_AHEAD dni bez folderu posty/<kiedy>-*: zadanie „Przygotować post na <kiedy>: <tytuł>”;
-        - publikacja zrobiona ponad 48 h temu bez wynik:: zadanie właściciela „Wpisz wynik publikacji <tytuł>” (raz).
+        Bez zadań „Wpisz wynik publikacji …” (marketing bez odbioru, 30.11): wyniki panel pobiera z API (wyniki.py).
         True, gdy coś dodano."""
         added = False
-        changed = False
         horizon = (today + datetime.timedelta(days=RYTM_AHEAD)).isoformat()
-        old = (today - datetime.timedelta(days=RYTM_RESULT_DAYS)).isoformat()
-        with self._lock:
-            done_keys = set(self._state.get("rytmDone") or [])
         quiet = {p["id"] for p in data["projects"] if p.get("state") in self.projekt.QUIET_STATES}
         for pid, folder in index.items():
             if pid in quiet or not os.path.isfile(os.path.join(folder, RYTM_FILE)):
@@ -4632,17 +4640,6 @@ class Manager:
                         new = (title, {"executor": "claude", "machine": self.machine, "date": today.isoformat(),
                                        "minutes": POST_REVIEW_MINUTES},
                                self.post_detail(folder, day, t.get("channel") or "", t["title"]))
-                elif t["state"] == "done" and day < old and not has_result(detail) \
-                        and not any(os.path.isfile(os.path.join(f, "wyniki.json"))
-                                    for f in day_posts(posts, folders, day, films, t["id"])):  # wyniki: panel (wyniki.py)
-                    key = "%s|%s|%s" % (pid, day, t["title"])
-                    title = self.projekt._clean("%s%s" % (RESULT_TASK, t["title"]), 160)
-                    if key not in done_keys:
-                        done_keys.add(key)
-                        changed = True
-                        if title not in titles:
-                            new = (title, {"executor": "ty", "date": today.isoformat(), "minutes": RESULT_MINUTES},
-                                   self.result_detail(folder, day, t.get("channel") or "", t["title"]))
                 if not new:
                     continue
                 try:
@@ -4654,10 +4651,6 @@ class Manager:
                     added = True
                 except (ValueError, OSError, StopIteration) as e:
                     log("Rytm marketingu (%s): %s" % (pid, e))
-        if changed:
-            with self._lock:
-                self._state["rytmDone"] = sorted(done_keys)[-RYTM_KEEP:]
-                self._save_state()
         return added
 
     def _plan_week(self, data, index, today):
@@ -6124,19 +6117,23 @@ class Manager:
                 pass
 
     def _settle_task(self, rec, state):
-        """Po zakończeniu: wiersz dalej [~] → przy niepowodzeniu wraca [ ], przy sukcesie dostaje wymaga: odbiór."""
+        """Po zakończeniu: wiersz dalej [~] → przy niepowodzeniu wraca [ ], przy sukcesie dostaje wymaga: odbiór.
+        Marketing (projekt.is_marketing: post, scenariusz, plan tygodnia, poprawka, grafika) bez odbioru: przy sukcesie
+        [x] bez `wymaga: odbiór`, także gdy agent sam dopisał odbiór (wynik to propozycja w oknie publikacji)."""
         _, index = self.load_projects(resolve=False)
         folder = index.get(rec["project"])
         if not folder:
             return
         parse = self.projekt.parse_task
+        market = self.projekt.is_marketing({"title": rec["title"]})
         with self.write_lock:
             text = self.projekt.read(os.path.join(folder, rec["file"]))
             if text is None:
                 return
             lines = text.split("\n")
             rows = [(i + 1, parse(line.rstrip("\r"))) for i, line in enumerate(lines)]
-            rows = [(no, t) for no, t in rows if t and t["title"] == rec["title"] and t["state"] == "doing"]
+            states = ("doing", "done") if market and state == "done" else ("doing",)
+            rows = [(no, t) for no, t in rows if t and t["title"] == rec["title"] and t["state"] in states]
             if not rows:
                 return
             try:
@@ -6145,7 +6142,16 @@ class Manager:
                 want = 0
             no, t = next((r for r in rows if r[0] == want), rows[0])
             if state != "done":
+                if t["state"] != "doing":
+                    return
                 changes = {"state": "todo"}
+            elif market:
+                needs = needs_of(t)
+                if t["state"] == "done" and "odbiór" not in needs:
+                    return
+                changes = {"state": "done"}
+                if "odbiór" in needs:
+                    changes["needs"] = [n for n in needs if n != "odbiór"]
             elif not t["needsYou"]:
                 changes = {"needsYou": "odbiór"}
             else:
@@ -6186,6 +6192,33 @@ class Manager:
             except Exception:
                 pass
         threading.Thread(target=send, daemon=True).start()
+
+    def _skip_publications(self, today):
+        """Raz na dzień (stan.json skipDay), także przy wyłączonym Automacie: publikacja, której dzień minął o więcej
+        niż projekt.SKIP_DAYS dni i która nie jest zrobiona, dostaje `[-]` z `powód: termin minął, nieopublikowane`
+        (marketing bez odbioru, 30.11). Projekty wstrzymane i w backlogu bez zmian. Zwraca liczbę zamkniętych."""
+        day = today.isoformat()
+        with self._lock:
+            if self._state.get("skipDay") == day:
+                return 0
+        data, index = self.load_projects(resolve=False)
+        n = 0
+        if data.get("projectsSource") == "registry":
+            quiet = {p["id"] for p in data["projects"] if p.get("state") in self.projekt.QUIET_STATES}
+            for t in data["tasks"]:
+                folder = index.get(t["project"])
+                if not folder or t["project"] in quiet or not self.projekt.skip_due(t, today):
+                    continue
+                try:
+                    with self.write_lock:
+                        n += bool(self.projekt.change_cancellation(folder, t["file"], t["line"], t["title"], True,
+                                                                   self.projekt.SKIP_REASON))
+                except (OSError, ValueError) as e:
+                    log("Pominięta publikacja (%s): %s" % (t["project"], e))
+        with self._lock:
+            self._state["skipDay"] = day
+            self._save_state()
+        return n
 
     def _morning_notice(self, now=None):
         """Raz na dzień od 7:00 (czas polski, do 12:00): powiadomienie ntfy z liczbą i tytułami dzisiejszych publikacji
@@ -6274,6 +6307,10 @@ class Manager:
             log("Dziś do publikacji: %s" % e)
         now = now or datetime.datetime.now()
         today = now.date().isoformat()
+        try:
+            self._skip_publications(now.date())
+        except Exception as e:  # noqa: BLE001  (porządki nie zatrzymują Automatu)
+            log("Pominięte publikacje: %s" % e)
         with self._lock:
             if not self._state["automat"]:
                 return started

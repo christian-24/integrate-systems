@@ -197,7 +197,8 @@ Cisza.
 
 
 class Rytm(Baza):
-    """Rytm marketingu nie zakłada „Wpisz wynik publikacji…” dla posta z automatycznymi wynikami (wyniki.json)."""
+    """Rytm marketingu nie zakłada „Wpisz wynik publikacji…”: dla posta z wyniki.json, a od 30.11 dla żadnego
+    (marketing bez odbioru, wyniki z API)."""
 
     def test_bez_zadania_wpisz_wynik(self):
         d = (datetime.date.today() - datetime.timedelta(days=3)).isoformat()
@@ -211,7 +212,7 @@ class Rytm(Baza):
         data, index = m.load_projects()
         m._plan_rhythm(data, index, datetime.date.today())
         titles = [t["title"] for t in m.load_projects()[0]["tasks"] if t["title"].startswith(_agents.RESULT_TASK)]
-        self.assertEqual(titles, ["Wpisz wynik publikacji Post ręczny"])
+        self.assertEqual(titles, [])
 
 
 if __name__ == "__main__":

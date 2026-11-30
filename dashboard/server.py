@@ -3556,6 +3556,7 @@ def build_data():
     campaign_ads(out, index)
     for t in out["tasks"]:
         t["ownerNeeds"] = projekt.owner_needs(t)
+        t["marketing"] = projekt.is_marketing(t)     # marketing bez odbioru: bez spraw właściciela i „po terminie”
     out.update(projekt.owner_counts(out["projects"], out["stages"], out["tasks"], today))
     out["agents"] = manager.snapshot(out, index)
     out["agents"]["canRunTasks"] = out["projectsSource"] == "registry"
@@ -3715,7 +3716,12 @@ _SECRET_RES = (
 _TEST_HEAD = re.compile(r"^(FAIL|ERROR|UNEXPECTED SUCCESS): (\S+) \(([^)]*)\)(.*)$")
 _LOG_TIME = re.compile(r"^(\d\d):(\d\d):(\d\d) (.*)$")
 # etapy z tekstu stanu, który zapisuje uruchom/serwer/wdroz-panel.sh (stan running "…")
-_DEPLOY_STEPS = (("Sprawdzam", "check"), ("Testy", "tests"), ("Scalam", "merge"), ("Restart", "restart"))
+_DEPLOY_STEPS = (("Sprawdzam", "check"), ("Testy", "tests"), ("Scalam", "merge"), ("Restart", "restart"),
+                 ("Kontrola", "verify"))
+# etapy w kolejności (pole stage w stan.json); agents (czekanie na agentów) nie wchodzi do szacunku czasu
+DEPLOY_ORDER = ("check", "tests", "agents", "merge", "restart", "verify")
+DEPLOY_HISTORY_MAX = 10
+DEPLOY_RATE_MIN = 20       # od tylu zrobionych testów szacunek testów z tempa, wcześniej z historii
 
 
 def _redact(line):
@@ -3786,15 +3792,88 @@ def deploy_tests(lines):
     return {"ran": ran, "ok": ok, "failed": failed or 0, "named": len(items), "items": out}
 
 
-def deploy_progress(last, ahead, head, log_text, now=None):
-    """Etap wdrożenia dla paska na górze panelu: stage (pending, queued, check, tests, agents, merge, restart, ok,
-    error, rolledback, stalled, running), since (ISO), agents (ile w toku), agentsMax (min), tests (deploy_tests)."""
+def _int(value, top=10 ** 7):
+    return value if isinstance(value, int) and not isinstance(value, bool) and 0 <= value < top else 0
+
+
+def deploy_run(last):
+    """Postęp testów ze stan.json (pole tests, zapisuje wdroz-panel.sh z testy_postep.py): {done, total, failed,
+    file, failedNames} albo None (stary stan bez pola)."""
+    t = last.get("tests") if isinstance(last, dict) else None
+    if not isinstance(t, dict) or not _int(t.get("total")):
+        return None
+    names = t.get("failedNames") if isinstance(t.get("failedNames"), list) else []
+    ok = re.compile(r"^[A-Za-z0-9_.]{1,200}$")
+    return {"done": min(_int(t.get("done")), _int(t.get("total"))), "total": _int(t.get("total")),
+            "failed": _int(t.get("failed")), "file": t["file"] if isinstance(t.get("file"), str) and ok.match(t["file"]) else "",
+            "failedNames": [x for x in names if isinstance(x, str) and ok.match(x)][:50]}
+
+
+def deploy_stages(last):
+    """Zakończone etapy ze stan.json: [{key, s}] (s: sekundy), tylko znane klucze."""
+    L = last.get("stages") if isinstance(last, dict) else None
+    return [{"key": x["key"], "s": _int(x.get("s"))} for x in (L if isinstance(L, list) else [])
+            if isinstance(x, dict) and x.get("key") in DEPLOY_ORDER][:20]
+
+
+def deploy_history(raw):
+    """historia.json (wdroz-panel.sh): udane wdrożenia z czasami etapów, najnowsze na końcu, najwyżej 10."""
+    out = []
+    for h in raw if isinstance(raw, list) else []:
+        if not isinstance(h, dict) or h.get("state") != "ok" or not _int(h.get("total")):
+            continue
+        st = h.get("stages") if isinstance(h.get("stages"), dict) else {}
+        out.append({"total": _int(h["total"]), "tests": _int(h.get("tests")),
+                    "stages": {k: _int(v) for k, v in st.items() if k in DEPLOY_ORDER}})
+    return out[-DEPLOY_HISTORY_MAX:]
+
+
+def _median(values):
+    v = sorted(values)
+    if not v:
+        return None
+    return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+
+
+def deploy_estimate(stage, last, run, history, now=None):
+    """Szacunek „zostało ok. N min” (sekundy) albo None. Etap z polem stage: reszta bieżącego etapu (testy: z tempa,
+    gdy zrobiono co najmniej DEPLOY_RATE_MIN testów, inaczej mediana etapu z historii) plus mediany dalszych etapów.
+    Stary stan bez pól etapu: mediana całości z historii minus czas od startu. Czekanie na agentów nie wchodzi."""
+    now = now or datetime.datetime.now()
+    hist = deploy_history(history)
+    if stage not in DEPLOY_ORDER or not hist:
+        return None
+    med = {k: _median([h["stages"][k] for h in hist if k in h["stages"]]) for k in DEPLOY_ORDER}
+    since = _iso(last.get("stageAt")) if last.get("stage") == stage else None
+    if since is None:
+        start = _iso(last.get("startedAt"))
+        total = _median([h["total"] - h["stages"].get("agents", 0) for h in hist])
+        if start is None or total is None:
+            return None
+        return max(0, int(total - (now - start).total_seconds()))
+    spent = max(0, (now - since).total_seconds())
+    if stage == "tests" and run and run["done"] >= DEPLOY_RATE_MIN:
+        left = spent * (run["total"] - run["done"]) / run["done"]
+    elif stage == "agents":
+        left = 0
+    else:
+        left = max(0, (med.get(stage) or 0) - spent)
+    rest = DEPLOY_ORDER[DEPLOY_ORDER.index(stage) + 1:]
+    left += sum(med[k] or 0 for k in rest if k != "agents")
+    return int(left)
+
+
+def deploy_progress(last, ahead, head, log_text, now=None, history=None):
+    """Etap wdrożenia dla paska na górze panelu: stage (pending, queued, check, tests, agents, merge, restart, verify,
+    ok, error, rolledback, stalled, running), since (ISO), agents (ile w toku), agentsMax (min), tests (deploy_tests),
+    run (postęp testów: deploy_run), stages (czasy zakończonych etapów), left (szacunek sekund do końca albo None)."""
     now = now or datetime.datetime.now()
     last = last if isinstance(last, dict) else {}
     state, text = str(last.get("state") or ""), str(last.get("text") or "")
     lines = [x.rstrip("\r") for x in (log_text or "").splitlines()]
     out = {"stage": "", "since": str(last.get("at") or ""), "agents": 0, "agentsMax": 0, "tests": None,
-           "head": head or "", "sha": str(last.get("sha") or "")[:12]}
+           "head": head or "", "sha": str(last.get("sha") or "")[:12], "run": deploy_run(last),
+           "stages": deploy_stages(last), "left": None}
     if state == "waiting":
         out["stage"] = "agents"
         m = re.search(r"\((\d+)\)", text)
@@ -3808,6 +3887,9 @@ def deploy_progress(last, ahead, head, log_text, now=None):
                 break
     elif state == "running":
         out["stage"] = next((k for p, k in _DEPLOY_STEPS if text.startswith(p)), "running")
+        if last.get("stage") in DEPLOY_ORDER and last.get("stage") != "agents":
+            out["stage"] = last["stage"]                # nowy skrypt: etap wprost, z czasem startu etapu
+            out["since"] = str(last.get("stageAt") or out["since"])
     elif state in ("queued", "ok", "error", "rolledback"):
         out["stage"] = state
     if out["stage"] not in ("ok", "error", "rolledback", "") and state:
@@ -3816,8 +3898,10 @@ def deploy_progress(last, ahead, head, log_text, now=None):
         limit = DEPLOY_WAIT_STALE_MIN if state == "waiting" else DEPLOY_STALE_MIN
         if at and now - at > datetime.timedelta(minutes=limit):
             out.update(stage="stalled", since=str(last.get("at") or ""))
-    if out["stage"] in ("agents", "merge", "restart", "ok", "error", "rolledback", "stalled"):
+    if out["stage"] in ("agents", "merge", "restart", "verify", "ok", "error", "rolledback", "stalled"):
         out["tests"] = deploy_tests(lines)
+    if out["stage"] in DEPLOY_ORDER:
+        out["left"] = deploy_estimate(out["stage"], last, out["run"], history, now)
     # nic nie trwa, a na gałęzi są nowe zmiany: czekają na start (automat) albo na przycisk „Wdróż”
     failed_head = out["stage"] in ("error", "rolledback") and head and out["sha"].startswith(head)
     if ahead and out["stage"] in ("", "ok", "error", "rolledback", "stalled") and not failed_head:
@@ -3833,11 +3917,12 @@ def deploy_state():
     out = dict(_deploy_branch())
     last = load_json(os.path.join(DEPLOY_DIR, "stan.json"), None)
     out["last"] = last if isinstance(last, dict) else None
+    hist = load_json(os.path.join(DEPLOY_DIR, "historia.json"), []) if out["last"] else []
     text = (projekt.read(os.path.join(DEPLOY_DIR, "ostatnie.log")) or "") if out["last"] else ""
     if out["last"] and out["last"].get("state") in ("error", "rolledback"):
         out["log"] = "\n".join(_redact(x) for x in text.splitlines()[-40:])
     cm = out.get("commits") or []
-    out["progress"] = deploy_progress(out["last"], out.get("ahead") or 0, cm[0]["sha"] if cm else "", text)
+    out["progress"] = deploy_progress(out["last"], out.get("ahead") or 0, cm[0]["sha"] if cm else "", text, history=hist)
     out.update(branch=DEV_BRANCH, repo=DEV_REPO, testUrl=TEST_URL, testPassword=_test_password(),
                auto=os.path.exists(AUTO_UNIT))
     return out
