@@ -167,7 +167,8 @@ class Pasek(unittest.TestCase):
             cls.html = f.read()
 
     def models(self, cases):
-        code = JS_STUB + panel_parts(self.html, ["WD_OK_MS", "wdFailT", "wdModel", "wdFails"])
+        code = JS_STUB + panel_parts(self.html, ["WD_OK_MS", "WD_ST", "wdDur", "wdLeft", "wdRunT", "wdFailT", "wdModel",
+                                                     "wdFailNames", "wdFails"])
         js = code + "\nconst C=%s,N=Date.parse('2026-11-26T21:20:00');\n" % json.dumps(cases, ensure_ascii=False) + \
             "process.stdout.write(JSON.stringify(C.map(c=>{const m=wdModel(c,N);return m?{t:m.t,cls:m.cls,x:!!m.x,on:!!m.on}:null}).concat([wdFails(C[C.length-1])])))"
         r = subprocess.run([NODE, "-"], input=js, capture_output=True, text=True, timeout=60)
@@ -201,7 +202,7 @@ class Pasek(unittest.TestCase):
         self.assertEqual(t[2], "w kolejce")
         self.assertEqual(t[3], "testy w toku od 21:10")
         self.assertEqual(t[4], "czeka na agentów (2 w toku), najdłużej do 21:45")
-        self.assertEqual(t[5], "scalanie i restart")
+        self.assertEqual(t[5], "restart panelu")                                     # etap wprost (dawniej „scalanie i restart”)
         self.assertEqual((t[6], r[6]["x"], r[6]["cls"]), ("gotowe 21:19", True, "ok"))
         self.assertIsNone(t[7])
         self.assertEqual((t[8], r[8]["cls"]), ("nieudane: konflikt przy scalaniu", "bad"))

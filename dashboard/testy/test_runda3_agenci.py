@@ -265,19 +265,13 @@ class AutomatSzczegoly(Baza):
         self.assertTrue(self.m._plan_rhythm(data, index, datetime.date.today()))
         tasks = {t["title"]: t for t in self.m.load_projects()[0]["tasks"]
                  if t["title"].startswith((agents.POST_TASK, agents.RESULT_TASK))}
-        self.assertEqual(sorted(tasks), ["Przygotować post na %s: Post jutro" % day(1),
-                                         "Wpisz wynik publikacji Post stary"])
+        self.assertEqual(sorted(tasks), ["Przygotować post na %s: Post jutro" % day(1)])   # bez „Wpisz wynik…” (30.11)
         post = tasks["Przygotować post na %s: Post jutro" % day(1)]
         d = post["detail"]
         self.assertIn("post na %s (facebook): Post jutro" % day(1), d["goal"])
         self.assertIn("posty/%s-" % day(1), d["doneWhen"])
         self.assertEqual([r["path"] for r in d["refs"]], ["kampanie/staly-rytm.md", "STYL.md", "marketing/plan-10-kont.md"])
         self.assertEqual((post["executor"], post["minutes"]), ("claude", agents.POST_REVIEW_MINUTES))
-        res = tasks["Wpisz wynik publikacji Post stary"]
-        self.assertIn("(linkedin)", res["detail"]["goal"])
-        self.assertIn("wyświetlenia:", res["detail"]["doneWhen"])
-        self.assertEqual([r["path"] for r in res["detail"]["refs"]], ["kampanie/staly-rytm.md", "marketing/plan-10-kont.md"])
-        self.assertEqual((res["executor"], res["minutes"]), ("ty", 3))
 
     def test_post_do_filmu_po_nagraniu(self):
         path = os.path.join(self.folder, "kampanie", "staly-rytm.md")
