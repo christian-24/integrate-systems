@@ -1,0 +1,45 @@
+/* Memy Shield & Silent: jasny układ z marketing/wyglad-grafik.md (wzór: posty/2026-11-26-reklama-s1) */
+@font-face { font-family: "Inter"; font-weight: 400; src: url("file:///home/agent/rozwoj/meta-s/fonts/Inter-Regular.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("file:///home/agent/rozwoj/meta-s/fonts/Inter-Medium.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("file:///home/agent/rozwoj/meta-s/fonts/Inter-SemiBold.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; src: url("file:///home/agent/rozwoj/meta-s/fonts/Playfair-Regular.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; font-style: italic; src: url("file:///home/agent/rozwoj/meta-s/fonts/Playfair-Italic.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 600; src: url("file:///home/agent/rozwoj/meta-s/fonts/Playfair-SemiBold.ttf"); }
+
+:root { --paper: #F5F3EF; --ink: #1C1C1C; --muted: #6D6A64; --gold: #9A7B4F; --gold-em: #8D7757; --line: #D6D2CA; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); }
+.c { position: relative; width: 1080px; overflow: hidden; background: var(--paper); color: var(--ink); }
+.post { height: 1350px; }
+.story { height: 1920px; }
+
+/* logo: biała tarcza z wizytówki przerobiona filtrem na grafitową na jasnym tle */
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo svg { width: 50px; height: 54px; display: block; }
+.logo .n { font-family: "Playfair Display"; font-weight: 600; font-size: 28px; line-height: 1; letter-spacing: -0.01em; }
+.logo .s { font-family: "Inter"; font-weight: 500; font-size: 13px; letter-spacing: 0.42em; color: var(--muted); margin-top: 8px; }
+
+.photo { position: absolute; left: 0; width: 1080px; background-size: cover; background-repeat: no-repeat; }
+.eyebrow { font-family: "Inter"; font-weight: 600; font-size: 28px; letter-spacing: 0.32em; color: var(--gold); text-transform: uppercase; line-height: 1; }
+.t1, .t2 { font-family: "Playfair Display"; font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; white-space: nowrap; }
+.t2 { font-style: italic; color: var(--gold-em); }
+.helper { font-family: "Inter"; font-weight: 400; font-size: 36px; color: var(--muted); line-height: 1.25; }
+
+/* post 1080×1350: pasek z logo 0–96, zdjęcie 96–976 przechodzące w papier, tekst na papierze */
+.post .bar { position: absolute; top: 0; left: 0; right: 0; height: 96px; padding-left: 76px; background: var(--paper); z-index: 2; }
+.post .photo { top: 96px; height: 880px; }
+.post .photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(245,243,239,0) 0, rgba(245,243,239,0) 700px, rgba(245,243,239,1) 860px); }
+.post .copy { position: absolute; left: 80px; right: 80px; top: 962px; }
+.post .t1, .post .t2 { font-size: 96px; }
+.post .eyebrow { margin-bottom: 22px; }
+.post .helper { margin-top: 22px; }
+
+/* story 1080×1920: zdjęcie na całość, jasna karta z cieniem; górne 250 i dolne 340 px bez napisów */
+.story .photo { top: 0; height: 1920px; }
+.story .card { position: absolute; left: 48px; right: 48px; top: 880px; background: var(--paper);
+  border-radius: 22px; box-shadow: 0 14px 44px rgba(0,0,0,.38); padding: 34px 56px 46px 56px; }
+.story .card .logo { padding-bottom: 26px; border-bottom: 2px solid var(--line); margin-bottom: 40px; }
+.story .t1, .story .t2 { font-size: 88px; }
+.story .eyebrow { margin-bottom: 18px; }
+.story .helper { margin-top: 18px; }
