@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Odrzucony post „Opublikuj film Wygłuszanie: „Zdjąłem boczek z drzwi Cupry. Tyle izolacji dała fabryka.”” (2026-11-30)
+
+- Kontekst: recenzja posta w oknie publikacji (Marketing → Oś czasu).
+- Decyzja: odrzucam. Dlaczego: Nie zdazym
+- Skutki: agenci nie powtarzają tego kierunku (marketing/recenzje.md).
+- Kto: właściciel
+
 ## 2026-11-30: Bez słowa „ilustracja” w marketingu
 
 - Kontekst: na poście pojawił się napis „Ilustracja AI”, a podpisy mówiły „na ilustracji pokazujemy”.
