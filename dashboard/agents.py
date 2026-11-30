@@ -2554,6 +2554,12 @@ class Manager:
         more = self.detail_lines(with_answers(task, data["tasks"]))
         if more:
             lines += ["Szczegóły zadania:"] + more
+        hook = getattr(self, "post_context", None)
+        if task.get("kind") == "publikacja" and callable(hook):     # „Porozmawiaj o poście”: post.md, grafiki, recenzje
+            try:
+                lines += hook(task, data, index)
+            except Exception:  # noqa: BLE001  (kontekst posta nie może zatrzymać rozmowy)
+                pass
         with self._lock:
             runs = [r for r in self._runs.values() if r.get("kind") == "task" and r.get("project") == task["project"]
                     and r.get("title") == task["title"]]
@@ -4352,11 +4358,12 @@ class Manager:
             hits = sorted(glob.glob(os.path.join(cards, pattern)))
             if hits:
                 refs.append(os.path.relpath(hits[-1], cards).replace(os.sep, "/"))     # najnowszy (data w nazwie)
-        refs += [r for r in self.marketing_refs(folder) if r not in refs]
+        refs += [r for r in self.marketing_refs(folder) + self.review_refs(folder) if r not in refs]
         folders = ", ".join("posty/%s-post-dnia/" % d.isoformat() for d in days)
         return {"cel": "posty dnia na %s: po %s na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem "
                        "(Automat pilnuje, żeby posty dnia były gotowe %d dni do przodu, pole karty „posty dnia”); "
-                       "grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale"
+                       "grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; "
+                       "przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela"
                        % (", ".join(short_day(d) for d in days), variants_word(n), cfg["days"]),
                 "gotowe gdy": "na każdy z tych dni jest folder (%s) z wariant-1…%d.png (1080×1350), wariant-N-story.png "
                               "(1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” "
@@ -4430,11 +4437,26 @@ class Manager:
                      "bez grafiki to za mało" % what)
         else:
             image = "grafika.svg albo grafika.png"
-        return {"cel": "post na %s%s: %s, do zatwierdzenia przez właściciela"
-                       % (day, " (%s)" % channel if channel else "", title),
+        story = ""
+        low = str(channel or "").lower()
+        if "story" in low or "instagram" in low:
+            story = "; grafika-story.png 1080×1920 (cała treść w kadrze 9:16, nic nie ucięte)"
+        check = ("; grafika przechodzi twardą kontrolę: python3 %s <folder posta> \"%s\" kończy się bez „UWAGA” "
+                 "(ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści); inaczej zrób grafikę ponownie "
+                 "w wyższej rozdzielczości i sprawdź jeszcze raz; na końcu kontrola.md w folderze posta: %s — %s"
+                 % (KONTROLA_PY, channel or "facebook, instagram", POST_CHECK_GOAL, POST_CHECK_FILE))
+        return {"cel": "post na %s%s: %s, do zatwierdzenia przez właściciela; przeczytaj %s (recenzje właściciela) "
+                       "i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił"
+                       % (day, " (%s)" % channel if channel else "", title, REVIEW_FILE),
                 "gotowe gdy": "obok KARTA.md jest folder posty/%s-<krótka-nazwa>/ z post.md (sekcje ## Facebook, "
-                              "## LinkedIn, ## Alt) i %s; %s" % (day, image, film),
-                "materiał": [RYTM_FILE] + self.marketing_refs(folder) + studio}
+                              "## LinkedIn, ## Alt) i %s%s; %s%s" % (day, image, story, film, check),
+                "materiał": [RYTM_FILE] + self.marketing_refs(folder) + self.review_refs(folder) + studio}
+
+    @staticmethod
+    def review_refs(folder):
+        """marketing/recenzje.md projektu, gdy jest (kierunek z recenzji właściciela)."""
+        cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+        return [REVIEW_FILE] if os.path.isfile(os.path.join(cards, REVIEW_FILE)) else []
 
     def result_detail(self, folder, day, channel, title):
         """Szczegóły zadania „Wpisz wynik publikacji …”: cel, gotowe gdy, materiał (rytm, plan)."""
@@ -4701,6 +4723,7 @@ class Manager:
             if os.path.isfile(os.path.join(cards, name)) or os.path.isfile(os.path.join(folder, name)):
                 refs.append(name)
         refs += [r for r in self.marketing_refs(folder) if r not in refs]
+        refs += self.review_refs(folder)
         if os.path.isdir(os.path.join(cards, "marketing")):
             refs.append("marketing/")
         if os.path.isdir(os.path.join(cards, "posty")):
@@ -4713,7 +4736,8 @@ class Manager:
                        "towarowych. Przeróbka: przed i po (słaby stan przerobiony na dobry według przekazu kampanii) "
                        "albo znany format memu przerobiony na temat projektu. Produkt: konkretna funkcja, korzyść albo "
                        "film z panelu. Tematy bierz z KARTA.md, STYL.md, DECYZJE.md, marketing/ i wcześniejszych postów "
-                       "(posty/), bez powtórek. Bez wymyślonych cen, liczb klientów i opinii. Nie publikuj."
+                       "(posty/), bez powtórek; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się "
+                       "kierunku z recenzji. Bez wymyślonych cen, liczb klientów i opinii. Nie publikuj."
                        % (od, do, RYTM_FILE, mix, count),
                 "gotowe gdy": "w %s każdy nowy wiersz ma format „- [ ] Opublikuj <typ> „<tytuł>” | kto: ty | kanał: %s | "
                               "kiedy: RRRR-MM-DD | czas: 10” (kanały z nagłówka kampanii, po: tylko gdy wiersz czeka na "
@@ -6397,6 +6421,7 @@ def daily_ready(cards, day, variants):
         os.path.isfile(os.path.join(base, "wariant-%d.png" % i)) for i in range(1, variants + 1))
 FIX_POST_TASK = "Popraw post na "   # zadanie z „Co poprawić” w poście (server.fix_post)
 FILM_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "film.py")   # sprawdzanie scenariusza
+KONTROLA_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kontrola.py")   # twarda kontrola grafiki posta
 STUDIO_DIR = "studio"               # studio filmów obok KARTA.md (film.py): marka.json i szablony/
 STUDIO_TASK = "Zmień studio filmów: "   # zadanie z „Studio filmów” w Marketingu (server.studio_request)
 # Reguły filmu dla zadań postów: scenariusz z szablonu studia, nie od zera.
@@ -6459,6 +6484,13 @@ def film_rules(title):
 SCRIPT_AHEAD = 7            # dni: scenariusz nagrania dla filmów właściciela z publikacją w tym czasie
 RYTM_SUFFIX = " (stały rytm)"
 RYTM_FILE = "kampanie/staly-rytm.md"
+REVIEW_FILE = "marketing/recenzje.md"   # recenzje właściciela z okna publikacji (kontrola.py): kierunek postów
+POST_CHECK_GOAL = ("oceń tekst i grafikę według STYL.md, KARTA.md i marketing/recenzje.md: literówki, zgodność "
+                   "z kierunkiem z recenzji właściciela, czytelność napisu na grafice na telefonie, ostrość, czy kadr "
+                   "4:5 i story 9:16 nie ucinają treści, czy nie ma wymyślonych danych (ceny, liczby, opinie spoza "
+                   "KARTA.md i materiałów)")
+POST_CHECK_FILE = ("jest pierwszy wiersz „ocena: ok” albo „ocena: do poprawy”, a pod nim punkty „- …” (konkretnie: "
+                   "co i gdzie; przy „ok” najwyżej 2 uwagi)")
 RYTM_AHEAD = 7      # dni: z takim wyprzedzeniem powstaje zadanie na kolejny post (posty na tydzień naprzód)
 WEEK_TASK = "Zaplanuj publikacje na "   # zadanie agenta: wiersze publikacji na 7 dni według pola „rytm:” kampanii
 WEEK_DAYS = 7               # zakres planu tygodnia: od dziś do dziś + 7
