@@ -83,11 +83,11 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
 
 ### Posty dnia · 30 listopada – 2 grudnia
 
-- [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-11-30 | czas: 10
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-11-30 | czas: 10
   materiał: posty/2026-11-30-post-dnia/post.md
-- [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-01 | czas: 10
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-01 | czas: 10
   materiał: posty/2026-12-01-post-dnia/post.md
-- [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10
   materiał: posty/2026-12-02-post-dnia/post.md
 
 ### Story, posty i krótkie filmy · luźna seria grudniowa

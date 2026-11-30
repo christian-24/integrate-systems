@@ -193,20 +193,27 @@ termin: 2027-01-28
   Zasady: prawdziwe zdjęcia z media/ i posty/, ceny tylko z KARTA.md, bez rabatu grudniowego dopóki właściciel nie zatwierdzi rabatu i kodu, twarze i tablice rozmyte.
   wynik: posty/{2026-11-30,2026-12-01,2026-12-02}-post-dnia/{wariant-1.png,wariant-2.png,wariant-3.png,wariant-4.png,grafika.png,grafika-story.png,post.md}; trzy wpisy w kampanie/zima-bez-kompromisow.md. Nic nie opublikowano.
   decyzja: Odbierz materiały i wybierz po jednym wariancie na dzień przed publikacją.
+  poprawka: Najpierw dopisz decyzję z DECYZJE.md z 2026-11-30 „Grafiki postów generujemy AI” do KARTA.md (zmiana „grafiki: tylko zdjęcia”) i do marketing/wyglad-grafik.md. Potem przenieś stare pliki dni 30.11, 1.12 i 2.12 do podfolderu stare/ i zrób je od nowa według marketing/research-instagram-2026-11-30.md (jeśli pliku nie ma, poczekaj na niego). Grafiki to AI ($imagegen, fotorealistyczne auta i części, bez logo marek, tablic i twarzy), napisy nałóż w układzie marki, a nie generuj ich w AI. Grafika AI nigdy nie jest podpisana jako realizacja. Dla każdego dnia daj wariant-1…4.png (1080×1350) i wariant-N-story.png (1080×1920), każdy z innym hookiem, co najmniej jeden na komentarze albo wysłania. W post.md daj „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów). W harmonogramie kampanii wpisy mają tytuł „Opublikuj post „Post dnia”: wybierz 1 z 4”. Nic nie publikuj.
 - [ ] Przygotuj posty dnia na 3.12–7.12 (po 4 warianty, 6.12 Mikołajki) | kto: agent | kiedy: 2026-12-01 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
-  cel: to samo co dla 30.11–2.12, dla dni 3, 4, 5, 6 i 7 grudnia; 6.12 (Mikołajki) wszystkie 4 warianty mikołajkowe: bon na wyciszenie jako prezent, bony do 21.12, „Napisz BON”
-  gotowe gdy: foldery posty/2026-12-03-post-dnia/ … posty/2026-12-07-post-dnia/ mają komplet jak w zadaniu na 30.11–2.12 (6.12 wszystkie warianty mikołajkowe), a w kampanie/zima-bez-kompromisow.md jest wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” na każdy z tych dni; nic nie opublikowano
+  cel: to samo co dla 30.11–2.12 (grafiki AI według decyzji z 2026-11-30 i pomysły z researchu), dla dni 3, 4, 5, 6 i 7 grudnia; 6.12 (Mikołajki) wszystkie 4 warianty mikołajkowe: bon na wyciszenie jako prezent, bony do 21.12, „Napisz BON”
+  gotowe gdy: foldery posty/2026-12-03-post-dnia/ … posty/2026-12-07-post-dnia/ mają komplet w formacie z zadania na 30.11–2.12 (wariant-1…4.png 1080×1350, wariant-N-story.png 1080×1920, post.md z „## Post” i „### Wariant N · <temat>”, każdy wariant z innym hookiem z researchu, co najmniej jeden na komentarze albo wysłania; 6.12 wszystkie warianty mikołajkowe), grafiki AI bez logo marek, tablic i twarzy, napisy nałożone w układzie marki (nie z AI), nigdy podpisane jako realizacja; w kampanie/zima-bez-kompromisow.md jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 4”; nic nie opublikowano
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: DECYZJE.md#2026-11-30: Grafiki postów generujemy AI
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
   materiał: kampanie/zima-bez-kompromisow.md
 - [ ] Zaplanuj publikacje 8.12–24.12 i przygotuj posty dnia do 14.12 | kto: agent | kiedy: 2026-12-02 | po: Przygotuj posty dnia na 3.12–7.12
-  cel: plan świąteczny 8–24.12 w harmonogramie kampanii (bony do 21.12, przerwa świąteczna według KARTA.md, pytanie 1) oraz grafiki i podpisy po 4 warianty na dzień do 14.12
-  gotowe gdy: w kampanie/zima-bez-kompromisow.md jest wpis na każdy dzień 8–24.12 (przerwa świąteczna i bony do 21.12 uwzględnione); foldery posty/<data>-post-dnia/ na 8–14.12 mają komplet jak w zadaniu na 30.11–2.12; bez rabatu grudniowego do zatwierdzenia przez właściciela; nic nie opublikowano
+  cel: plan świąteczny 8–24.12 w harmonogramie kampanii (bony do 21.12, przerwa świąteczna według KARTA.md, pytanie 1) oraz grafiki AI i podpisy po 4 warianty na dzień do 14.12, z pomysłami z researchu
+  gotowe gdy: w kampanie/zima-bez-kompromisow.md jest wpis na każdy dzień 8–24.12 (przerwa świąteczna i bony do 21.12 uwzględnione; tytuł posta dnia: „Opublikuj post „Post dnia”: wybierz 1 z 4”); foldery posty/<data>-post-dnia/ na 8–14.12 mają komplet w formacie z zadania na 30.11–2.12 (wariant-N.png, wariant-N-story.png, post.md z „### Wariant N · <temat>”, inny hook z researchu w każdym wariancie); grafiki AI według decyzji z 2026-11-30; bez rabatu grudniowego do zatwierdzenia przez właściciela; nic nie opublikowano
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: DECYZJE.md#2026-11-30: Grafiki postów generujemy AI
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
 - [ ] Dorabiaj brakujące dni, żeby posty były gotowe 7 dni do przodu | kto: agent | kiedy: 2026-12-03 | po: Przygotuj posty dnia na 3.12–7.12
   cel: zadanie powtarzane codziennie od 3.12: sprawdź, czy na najbliższe 7 dni są gotowe 4 warianty grafik na dzień, podpisy, scenariusze filmów i media; dorób brakujące dni według decyzji z DECYZJE.md z 2026-11-30
-  gotowe gdy: na każdy z najbliższych 7 dni jest posty/<data>-post-dnia/ z kompletem (wariant-1…4.png, grafika.png, grafika-story.png, post.md) i wpis w harmonogramie kampanii; scenariusze filmów z tego okna istnieją; nic nie opublikowano
+  gotowe gdy: na każdy z najbliższych 7 dni jest posty/<data>-post-dnia/ z kompletem w formacie z zadania na 30.11–2.12 (wariant-1…4.png, wariant-N-story.png, post.md z „## Post” i „### Wariant N · <temat>”; grafiki AI i hooki z researchu) i wpis „Opublikuj post „Post dnia”: wybierz 1 z 4” w harmonogramie kampanii; scenariusze filmów z tego okna istnieją; nic nie opublikowano
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: DECYZJE.md#2026-11-30: Grafiki postów generujemy AI
   materiał: DECYZJE.md#2026-11-30: Zawsze 7 dni do przodu: po 4 warianty posta na dzień
   materiał: marketing/wyglad-grafik.md
 - [x] Przygotuj osobne foldery postów z memami i podepnij je w osi czasu | kto: agent | gdzie: chmura | kiedy: 2026-11-30

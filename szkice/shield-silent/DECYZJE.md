@@ -1,5 +1,18 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Grafiki postów generujemy AI (zmiana „grafiki tylko zdjęcia”)
+
+**Kontekst**  
+Posty dnia z 30.11–2.12 były nudne: ten sam szablon, stare zdjęcia z wizytówki, podpisy jak instrukcja. Karta mówiła „grafiki: tylko zdjęcia”.
+
+**Decyzja**  
+Grafiki postów generujemy AI (Codex $imagegen, nowa grafika): fotorealistyczne auta i części aut (drzwi bez tapicerki, mata, nadkola, głośniki, lakier z bliska, felgi, studio, zimowa droga), bez logo marek, tablic i twarzy. Napisy nakładamy w układzie marki z marketing/wyglad-grafik.md, nie generujemy ich w AI. Grafika AI to ilustracja: nigdy nie podpisujemy jej jako realizacja ani nasze auto; realizacje tylko z prawdziwych zdjęć. Pomysły i zasady z marketing/research-instagram-2026-11-30.md. Format dnia: wariant-1…4.png 1080×1350 i wariant-N-story.png 1080×1920, każdy wariant z innym hookiem z researchu, co najmniej jeden na komentarze albo wysłania; w post.md „## Post” = podpis wariantu 1 oraz „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów). Stare pliki w podfolderze stare/.
+
+**Skutki**  
+Pole „grafiki” w KARTA.md i zasady w marketing/wyglad-grafik.md wymagają dopisania tej decyzji (zadanie agenta). Posty dnia 30.11–2.12 są robione od nowa; zadania na kolejne dni korzystają z researchu i grafik AI. Nic nie jest publikowane bez właściciela.
+
+- Kto: właściciel
+
 ## 2026-11-30: Zawsze 7 dni do przodu: po 4 warianty posta na dzień
 
 **Kontekst**  

@@ -7,8 +7,11 @@ i porównaj.
 
 ## Zasady
 
-- **Zdjęcie:** prawdziwe zdjęcie z media/ albo posty/ (KARTA.md: grafiki tylko zdjęcia) zajmuje co najmniej połowę
-  kadru. Bez grafik z samego tekstu i bez kolorowych teł.
+- **Zdjęcie:** materiał fotograficzny zajmuje co najmniej połowę kadru. Grafiki postów generujemy w Codexie
+  przez `$imagegen` zgodnie z decyzją z 30.11.2026. Używamy fotorealistycznych ilustracji aut i części,
+  bez logo marek samochodowych, tablic i twarzy. Napisy nakładamy po wygenerowaniu obrazu, zgodnie z układem marki.
+  Realizacje pokazujemy wyłącznie na prawdziwych zdjęciach z `media/` lub `posty/`. Ilustracji AI nie podpisujemy
+  jako realizacji ani zdjęcia auta klienta lub studia. Bez grafik z samego tekstu i bez kolorowych teł.
 - **Jasny układ (domyślny):** tło kość słoniowa #F5F3EF; na górze pasek z logo „SHIELD & SILENT STUDIO” (tarcza, mały
   napis wersalikami); zdjęcie; pod nim albo na jasnej karcie z cieniem: nadtytuł wersalikami z rozstrzeleniem
   w złocie (#9A7B4F, np. „DRZWI PRZÓD”), tytuł krojem szeryfowym (Playfair Display), druga część tytułu kursywą
