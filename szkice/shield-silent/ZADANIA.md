@@ -191,13 +191,18 @@ termin: 2027-01-28
   materiał: DECYZJE.md
   materiał: kampanie/zima-bez-kompromisow.md
   materiał: marketing/google-ads-wdrozenie.md
-- [ ] Przygotuj serię zabawnych, sarkastycznych filmików i memów na story i Instagram | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
+  wynik: kampanie/grudzien-rabat-na-wygluszenia.md (stan: plan): zasady kodu (po wiadomości albo telefonie z modelem auta, wydawany do 31.12, rabat dla terminów umówionych do 31.12, bez rabatu na bony, bon jako płatność), tabela 20% i 30% (drzwi 1 272 / 1 113 zł, drzwi + nadkola 2 232 / 1 953 zł, średnie zlecenie 1 600 / 1 400 zł; do tego samego przychodu trzeba 13 albo 15 zleceń zamiast 10), 3 nazwy kodu, teksty Google Ads (rozszerzenie promocji, objaśnienie, nagłówki, opisy) i Meta G1, odpowiedzi na wiadomości, post i 4 story, harmonogram 17 pozycji na grudzień zgodny z bonami do 21.12 i przerwą 23–27.12, 10 ryzyk; nic nie opublikowane, w reklamach nic nie zmienione; domyślne zasady w DECYZJE.md
+  decyzja: wysokość rabatu (propozycja 20%: przy 30% przychód na godzinę spada do 123–161 zł/h) i nazwa kodu (propozycja ZIMOWACISZA); przy okazji termin wykonania zleceń z kodem (propozycja 31.01.2027); wybór zapisujesz w pierwszym zadaniu harmonogramu kampanii
+  zostało: nie sprawdzono, czy ceny nadkoli, podszybia i bagażnika są już na stronie; zdanie o najniższej cenie z 30 dni opiera się na ustawie o informowaniu o cenach, bez porady prawnika; grafiki G1 jeszcze nie ma (zadanie w harmonogramie kampanii)
+- [~] Przygotuj serię zabawnych, sarkastycznych filmików i memów na story i Instagram | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
   cel: luźne treści, które da się wrzucać na story i Instagram bez dużego nagrywania: sarkastyczne krótkie filmiki i memy o hałasie w aucie, mitach wygłuszania i zimowej jeździe; część zapowiada grudniowy kod (bez kwoty rabatu, dopóki właściciel jej nie wybierze)
   gotowe gdy: w posty/2026-12-01-luzne-memy-i-story/ jest scenariusze.md z co najmniej 6 nowymi scenariuszami filmików 10–30 s (inne niż 6 z serii „Luźno o wygłuszaniu i audio”: ujęcia telefonem, tekst na ekranie, dźwięk, opis do posta) oraz co najmniej 8 memów jako PNG (5 na story 1080×1920, 3 na post 1080×1350) z własnym układem i tekstem, ze zdjęć z media/ albo z samego tekstu, z opis.md (podpis do każdego); żarty z hałasu, mitów i marketingu branży, nie z klientów ani konkurencji z nazwy; bez cudzych logo, kadrów z filmów i szablonów memów z cudzymi zdjęciami; bez cen i obietnic spoza KARTA.md; do kampanii „Zima bez kompromisów” dopisane pozycje story i postów kto: ty z terminami w grudniu, bez kolizji z istniejącymi; nic nie publikowane
   materiał: KARTA.md
   materiał: kampanie/zima-bez-kompromisow.md
   materiał: posty/2026-11-25-grand-silent-auto/opis.md
   materiał: media
+  wynik: posty/2026-12-01-luzne-memy-i-story/scenariusze.md (6 filmików), posty/2026-12-01-luzne-memy-i-story/opis.md (8 podpisów), posty/2026-12-01-luzne-memy-i-story/wariant-1.png–wariant-8.png (5 story i 3 posty) oraz kampanie/zima-bez-kompromisow.md (8 pozycji na grudzień).
+  decyzja: zaakceptuj serię do użycia w grudniu.
 - [~] Rozszerz scenariusze filmów o luźne filmiki: uczące i dla beki | kto: agent | gdzie: chmura | kiedy: 2026-11-27 | wymaga: odbiór
   cel: dopisać do planu filmów nową serię luźnych, krótkich filmików (reels, tiktok, youtube): część uczy czegoś o wygłuszaniu i audio w aucie, część jest dla beki, lekko kontrowersyjna, ale zabawna; z gotowymi scenariuszami nagrania telefonem (co nagrać, jak, napisy, opis)
   gotowe gdy: w kampanii jest co najmniej 6 nowych pozycji filmów (3 uczące, 3 dla beki) z terminami, a w posty/ dla każdej scenariusz.md; żarty z mitów, marketingu i błędów w branży, nie z klientów ani konkurencji z nazwy; bez obietnic spoza karty i bez cen niezgodnych ze stroną; niczego nie publikuj
@@ -289,3 +294,10 @@ termin: 2027-01-28
   wynik: posty/2026-11-29-publikacja/post.md: tekst główny, nagłówek, opis i przycisk reklamy B1 „Bon na ciszę” (słowo w słowo z meta-ads/Reklamy-statyczne-Meta.md), napisy na grafice, szablon wiadomości, nazwa reklamy, ustawienia kampanii „Wiadomości – Bon” (5 zł/dzień, koniec 21.12.2026 23:59), lista sprawdzenia przed wgraniem i reguły budżetu po wgraniu
   decyzja: zatwierdź tekst reklamy, w tym obietnicę „przygotujemy go na wybrany dzień” (czy dasz radę także tuż przed świętami)
   zostało: grafiki B1 jeszcze nie ma: reklama B1 czeka na zdjęcie koperty z bonem przy drzwiach auta; nie sprawdzono, jak sprzedajesz bon przez wiadomość (płatność, ważność, forma bonu); bez tego reklamy nie wgrywaj 29.11
+- [x] Przygotuj scenariusz nagrania na 2026-12-05: Reel „Radio kontra szum” | kto: claude | gdzie: chmura | kiedy: 2026-11-30
+  cel: scenariusz nagrania filmu do publikacji „Reel „Radio kontra szum”” z 2026-12-05 (reels): co nagrać, jak i po co; właściciel nagrywa sam telefonem 2026-12-04, więc pisz praktycznie i konkretnie (przeczytaj kampanię, plan filmów i dokumenty projektu)
+  gotowe gdy: obok KARTA.md jest plik posty/2026-12-01-luzne-memy-i-story/scenariusz.md w układzie: „# Scenariusz nagrania: <tytuł>”, pola „- stan: propozycja”, „- publikacja: 2026-12-05”, „- nagranie: 2026-12-04”, „- sposób: ty”, sekcje ## Po co (cel, dla kogo), ## Co nagrać (wiersze „- [ ] opis ujęcia / 5 s”), ## Jak (miejsce, światło, kadr, telefon pionowo albo poziomo, rekwizyty), ## Co powiedzieć (tekst albo punkty), ## Na koniec (wezwanie do działania), ## Gotowe gdy; każda sekcja wypełniona; post.md i zadania nagrania bez zmian
+  materiał: kampanie/zima-bez-kompromisow.md
+  materiał: Plan-filmow-do-28-stycznia.md
+  materiał: Plan-filmow-iteracje.md
+  wynik: posty/2026-12-01-luzne-memy-i-story/scenariusz.md — plan nagrania telefonem, napisy, osobne efekty dźwiękowe i CTA.

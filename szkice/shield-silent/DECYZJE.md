@@ -1,5 +1,38 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Długość rolki „Radio kontra szum”
+
+**Kontekst**  
+Pierwotny szkic rolki trwa 16 sekund. Plan filmów przewiduje krótkie materiały 7–15 sekund i wezwanie do podania modelu auta.
+
+**Decyzja**  
+Trzy ujęcia po 5 sekund. Dwie ostatnie sekundy przeznacz na napis „Napisz model auta”, podczas gdy trwa szur kartki.
+
+**Skutki**  
+Właściciel nagra scenkę telefonem w stojącym aucie 4 grudnia i wykorzysta ją w rolce 5 grudnia.
+
+- Kto: agent
+
+## 2026-11-30: Grudniowa seria memów i story
+
+**Kontekst**  
+Seria ma uzupełnić kampanię „Zima bez kompromisów” i wymagać możliwie mało nagrywania.
+
+**Decyzja**  
+Osiem memów opiera się na samym tekście. Trzy zapowiedzi kodu przypadają na 1 grudnia, po potwierdzeniu startu promocji i przed ogłoszeniem kodu. Pozostałe publikacje zajmują wolne dni w kalendarzu.
+
+**Skutki**  
+Memy są gotowe do odbioru, a sześć krótkich filmów da się nagrać telefonem w stojącym aucie. Wybór warunków promocji pozostaje w istniejącym zadaniu kampanii rabatowej.
+
+- Kto: agent
+
+## 2026-11-30: Plan promocji grudniowej: domyślne zasady kodu i sposób wejścia do Google Ads
+
+- Kontekst: plan kampanii „Grudzień: rabat na wygłuszenia z kodem” potrzebował zasad kodu, nazwy i tekstów, zanim właściciel wybierze wysokość rabatu. Kampania Google `SNS – Wygłuszanie` jest w nauce do ok. 9.12 (w nauce nie zmieniamy tekstów), a reklama B1 bonów mówi „bez rabatów”.
+- Decyzja: w planie domyślnie: kod po wiadomości albo telefonie z modelem auta, wydawany do 31.12, rabat dla terminów umówionych do 31.12 (wykonanie do daty wybranej przez właściciela, propozycja 31.01.2027), wszystkie wygłuszenia bez odbioru 99 zł, jeden kod na auto, bez łączenia z innymi rabatami, bez rabatu na bony (bon można użyć jako płatność). Nazwa bez liczby i polskich liter (propozycja ZIMOWACISZA). Google: rozszerzenie promocji, objaśnienie i 3 nagłówki z datą końca 31.12, bez przepisywania reklamy; Meta: reklama G1 w istniejącej kampanii „Wiadomości – Cisza”, bez nowego budżetu. W tekstach najniższa cena z 30 dni przed obniżką. Rekomendacja 20%.
+- Skutki: wysokość rabatu, nazwę kodu i termin wykonania zatwierdza właściciel w pierwszym zadaniu harmonogramu kampanii (kampanie/grudzien-rabat-na-wygluszenia.md); do tego nic nie jest publikowane ani zmieniane w reklamach.
+- Kto: agent
+
 ## 2026-11-30: Promocja grudniowa na wygłuszenia z kodem
 
 - Kontekst: rozmowa właściciela z Adrianem 30.11: „robimy promkę na cały grudzień, 20 albo 30% na wszystkie wygłuszenia”. Dotąd obowiązywało „bez rabatów i gratisów”.

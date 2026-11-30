@@ -81,5 +81,36 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
 - [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2027-01-27 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
 
+### Story, posty i krótkie filmy · luźna seria grudniowa
+
+- [ ] Opublikuj story i post z zapowiedzią grudniowego kodu | kto: ty | kanał: instagram story, instagram | kiedy: 2026-12-01 | czas: 10
+  materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
+  materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
+  scenariusze.md – film 6, opis.md – warianty 5 i 8. Użyj po potwierdzeniu startu promocji i przed ogłoszeniem kodu.
+- [ ] Opublikuj story „Sól na drodze” i „Prognoza hałasu” | kto: ty | kanał: instagram story | kiedy: 2026-12-03 | czas: 10
+  materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
+  materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
+  opis.md – wariant 1, scenariusze.md – film 1.
+- [ ] Opublikuj reel „Radio kontra szum” | kto: ty | kanał: reels | kiedy: 2026-12-05 | czas: 10
+  materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
+  scenariusze.md – film 2.
+- [ ] Opublikuj story „Podgłoś radio” | kto: ty | kanał: instagram story | kiedy: 2026-12-08 | czas: 5
+  materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
+  opis.md – wariant 2.
+- [ ] Opublikuj story „Konferencja prasowa nawiewu” | kto: ty | kanał: instagram story | kiedy: 2026-12-10 | czas: 10
+  materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
+  scenariusze.md – film 3.
+- [ ] Opublikuj post „Odśnieżanie” i reel „Przesłuchanie skrobaczki” | kto: ty | kanał: instagram, reels | kiedy: 2026-12-12 | czas: 15
+  materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
+  materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
+  opis.md – wariant 6, scenariusze.md – film 5.
+- [ ] Opublikuj story „Szept opon” | kto: ty | kanał: instagram story | kiedy: 2026-12-17 | czas: 5
+  materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
+  opis.md – wariant 3.
+- [ ] Opublikuj story „Dział marketingu”, post „Tryb komfort” i reel „Wyciszanie próżniowe” | kto: ty | kanał: instagram story, instagram, reels | kiedy: 2026-12-19 | czas: 20
+  materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
+  materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
+  opis.md – warianty 4 i 7, scenariusze.md – film 4.
+
 ## Wyniki i wnioski
 _Do uzupełnienia po kontroli 1 (2026-12-06)._
