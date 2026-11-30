@@ -184,18 +184,21 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
-- [~] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30
+- [~] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
   cel: na każdy z 3 dni folder posty/<data>-post-dnia/ z 4 gotowymi wariantami zwykłego posta (bez filmów), każdy z innym tematem (wygłuszanie, detailing albo ceramika, realizacja z media/, porada zimowa albo mem); oddaj te dni najpierw, bez czekania na resztę
   gotowe gdy: w posty/2026-11-30-post-dnia/, posty/2026-12-01-post-dnia/ i posty/2026-12-02-post-dnia/ jest wariant-1.png … wariant-4.png (1080×1350), grafika.png (= wariant-1), grafika-story.png (1080×1920 z wariantu 1) i post.md z „# …”, „## Post” (podpis wariantu 1) i „## Warianty” (4 podpisy, po jednym na wariant, z „Napisz model auta”); w kampanie/zima-bez-kompromisow.md jest na każdy dzień wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” | kto: ty | kanał: instagram, facebook | czas: 10 z materiałem posty/<folder>/post.md; nic nie opublikowano
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
   materiał: DECYZJE.md#2026-11-30: Zawsze 7 dni do przodu: po 4 warianty posta na dzień
   Zasady: prawdziwe zdjęcia z media/ i posty/, ceny tylko z KARTA.md, bez rabatu grudniowego dopóki właściciel nie zatwierdzi rabatu i kodu, twarze i tablice rozmyte.
+  wynik: posty/{2026-11-30,2026-12-01,2026-12-02}-post-dnia/{wariant-1.png,wariant-2.png,wariant-3.png,wariant-4.png,grafika.png,grafika-story.png,post.md}; trzy wpisy w kampanie/zima-bez-kompromisow.md. Nic nie opublikowano.
+  decyzja: Odbierz materiały i wybierz po jednym wariancie na dzień przed publikacją.
 - [ ] Przygotuj posty dnia na 3.12–7.12 (po 4 warianty, 6.12 Mikołajki) | kto: agent | kiedy: 2026-12-01 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
   cel: to samo co dla 30.11–2.12, dla dni 3, 4, 5, 6 i 7 grudnia; 6.12 (Mikołajki) wszystkie 4 warianty mikołajkowe: bon na wyciszenie jako prezent, bony do 21.12, „Napisz BON”
   gotowe gdy: foldery posty/2026-12-03-post-dnia/ … posty/2026-12-07-post-dnia/ mają komplet jak w zadaniu na 30.11–2.12 (6.12 wszystkie warianty mikołajkowe), a w kampanie/zima-bez-kompromisow.md jest wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” na każdy z tych dni; nic nie opublikowano
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
+  materiał: kampanie/zima-bez-kompromisow.md
 - [ ] Zaplanuj publikacje 8.12–24.12 i przygotuj posty dnia do 14.12 | kto: agent | kiedy: 2026-12-02 | po: Przygotuj posty dnia na 3.12–7.12
   cel: plan świąteczny 8–24.12 w harmonogramie kampanii (bony do 21.12, przerwa świąteczna według KARTA.md, pytanie 1) oraz grafiki i podpisy po 4 warianty na dzień do 14.12
   gotowe gdy: w kampanie/zima-bez-kompromisow.md jest wpis na każdy dzień 8–24.12 (przerwa świąteczna i bony do 21.12 uwzględnione); foldery posty/<data>-post-dnia/ na 8–14.12 mają komplet jak w zadaniu na 30.11–2.12; bez rabatu grudniowego do zatwierdzenia przez właściciela; nic nie opublikowano
