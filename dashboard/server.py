@@ -16,6 +16,9 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/task/count        dopisuje wynik licznika zadania do kampanii projektu („Wyniki i wnioski”)
   POST /api/task/close-checked  zamyka zadanie potwierdzone kontrolą serwera (pole sprawdza:)
   POST /api/task/detail      jeden klucz szczegółów zadania (cel, gotowe gdy, materiał, wynik…, poprawka, następne, krok)
+  GET  /api/post/stan         okno publikacji: kontrola grafiki po miejscach publikacji, kontrola.md, recenzje
+  POST /api/post/recenzja     recenzja właściciela (marketing/recenzje.md; odrzucam: DECYZJE.md; do poprawy: zadanie)
+  POST /api/post/sprawdz      zadanie agenta „Sprawdź post na …” (wynik w kontrola.md w folderze posta)
   POST /api/task/add          dopisuje zadanie do etapu, do „Do rozplanowania” albo do harmonogramu kampanii
   POST /api/stage/update      zmienia termin etapu
   POST /api/campaign/update   zmienia wynik i stan kampanii
@@ -140,6 +143,7 @@ import konta  # noqa: E402  (logowanie Meta, Google Ads, LinkedIn przez OAuth; k
 import film  # noqa: E402  (nagrywanie filmów ze scenariusza)
 import scenariusz  # noqa: E402  (scenariusz nagrania filmu właściciela: scenariusz.md w folderze posta)
 import wersje  # noqa: E402  (wersje panelu: numer i zmiany wdrożeń z historii git)
+import kontrola  # noqa: E402  (okno publikacji: twarda kontrola grafiki, kontrola.md, recenzje właściciela)
 import pola  # noqa: E402  (pola formularza zadań właściciela: propozycja modelu, przejście)
 import zasoby  # noqa: E402  (pamięć, dysk i rozmiary folderów serwera)
 import drive  # noqa: E402  (Google Drive projektu tylko do odczytu, rclone)
@@ -2378,6 +2382,7 @@ def get_agents():
             _agents.drive_mount = lambda pid, folder: get_drive().mount_path(pid)
             _agents.counts_hook = cached_counts
             _agents.answer_hook = answer_question    # „Odpowiedź na pytanie:” z rozmów: ta sama droga co przycisk
+            _agents.post_context = post_chat_context  # „Porozmawiaj o poście”: post.md, grafiki, recenzje
         return _agents
 
 
@@ -2419,6 +2424,144 @@ def cached_counts():
     except ValueError:
         d = None
     return {k: d[k] for k in projekt.OWNER_COUNT_KEYS if k in d} if isinstance(d, dict) else None
+
+
+# ---------- okno publikacji: recenzja właściciela, kontrola jakości, rozmowa o poście (kontrola.py) ----------
+def _pub_task(pid, tid):
+    """(zadanie publikacji albo reklamy z osi, dane, index) po id; (None, …) gdy nie ma."""
+    data, index = load_projects(resolve=False)
+    t = next((x for x in data["tasks"] if x["id"] == str(tid or "") and x["project"] == str(pid or "")), None)
+    if t:
+        t = dict(t, date=resolve_date(t.get("date") or ""))
+    return t, data, index
+
+
+def post_state(pid, day, tid):
+    """GET /api/post/stan: twarda kontrola grafiki po miejscach publikacji, wynik kontroli modelem (kontrola.md),
+    recenzje tej publikacji. (kod, błąd, dane)."""
+    t, data, index = _pub_task(pid, tid)
+    if not t:
+        return 404, "Nie ma tej publikacji.", {}
+    day = str(t.get("date") or day or "")[:10]
+    folder = find_post(pid, day, tid, data, index)
+    cards = _cards(index, pid)
+    out = {"grafika": [], "kontrola": None, "recenzje": kontrola.reviews_of(cards, day, t["title"])[-3:] if cards else []}
+    if folder:
+        try:
+            out["grafika"] = kontrola.check_post(folder, t.get("channel") or "")
+        except (OSError, ValueError) as e:
+            out["grafika"] = [{"miejsce": "", "ok": False, "opis": "Nie udało się sprawdzić grafiki: %s" % e}]
+        out["kontrola"] = kontrola.read_review(folder)
+        out["folder"] = "posty/" + os.path.basename(folder)
+    return 200, "", out
+
+
+def post_review(body):
+    """POST /api/post/recenzja {project, id, ocena: tak|popraw|odrzuc, dlaczego}: wiersz w marketing/recenzje.md,
+    przy „odrzuc” wpis w DECYZJE.md, przy „popraw” zadanie agenta „Popraw post na …” (fix_post)."""
+    pid, tid = str(body.get("project") or ""), str(body.get("id") or "")
+    ocena, why = str(body.get("ocena") or ""), re.sub(r"\s+", " ", str(body.get("dlaczego") or "")).strip()
+    if ocena not in kontrola.OCENY:
+        return 400, "Wybierz ocenę."
+    if ocena != "tak" and len(why) < 3:
+        return 400, "Napisz jednym zdaniem, dlaczego."
+    if len(why) > 300:
+        return 400, "Dlaczego: najwyżej 300 znaków."
+    t, data, index = _pub_task(pid, tid)
+    if not t:
+        return 404, "Nie ma tej publikacji."
+    cards = _cards(index, pid)
+    day = str(t.get("date") or "")[:10]
+    today = datetime.date.today().isoformat()
+    extra = {}
+    if ocena == "popraw":
+        res = fix_post({"project": pid, "date": day, "id": tid, "uwaga": why})
+        if res[0] != 200:
+            return res[0], res[1]
+        extra = res[2] if len(res) > 2 else {}
+    try:
+        with _write_lock:
+            line = kontrola.add_review(cards, day, t["title"], ocena, why, today, projekt.write_atomic)
+            if ocena == "odrzuc":
+                kontrola.add_decision(cards, day, t["title"], why, today, projekt.write_atomic)
+    except OSError as e:
+        return 500, "Nie zapisano recenzji: %s" % e
+    return 200, "", dict(extra, line=line)
+
+
+def post_check(body):
+    """POST /api/post/sprawdz {project, date, id}: zadanie agenta (claude) „Sprawdź post na …”: ocena tekstu i grafiki
+    według STYL.md, KARTA.md i marketing/recenzje.md, wynik w kontrola.md w folderze posta. Uruchamia od razu."""
+    pid, tid = str(body.get("project") or ""), str(body.get("id") or "")
+    t, data, index = _pub_task(pid, tid)
+    if not t:
+        return 404, "Nie ma tej publikacji."
+    day = str(t.get("date") or body.get("date") or "")[:10]
+    folder = find_post(pid, day, tid, data, index)
+    if not folder:
+        return 404, "Nie ma posta na ten dzień."
+    title = projekt._clean("Sprawdź post na %s: %s" % (day, t["title"]), 120)
+    if any(x["project"] == pid and x["title"] == title and x["state"] not in projekt.CLOSED_TASK_STATES for x in data["tasks"]):
+        return 409, "Kontrola tego posta już czeka albo trwa."
+    detail = post_check_detail(folder, t.get("channel") or "", index[pid])
+    try:
+        with _write_lock:
+            get_agents()._add_task(index[pid], pid, title, {"executor": "claude", "machine": "cloud",
+                                                            "date": datetime.date.today().isoformat()}, detail)
+    except (ValueError, OSError, StopIteration) as e:
+        return 409, "Nie dodano zadania: %s" % e
+    started = False
+    try:
+        data, _ = load_projects()
+        x = next((x for x in data["tasks"] if x["project"] == pid and x["title"] == title and x["state"] not in projekt.CLOSED_TASK_STATES), None)
+        if x:
+            started = get_agents().run_task(x["id"], x["title"])[0] == 200
+    except Exception:  # noqa: BLE001
+        pass
+    return 200, "", {"title": title, "started": started}
+
+
+def post_check_detail(folder, channel, proj):
+    """Szczegóły zadania „Sprawdź post na …” (agents.post_detail kończy się tą samą kontrolą)."""
+    rel = "posty/" + os.path.basename(folder)
+    cards = os.path.dirname(os.path.realpath(os.path.join(proj, "KARTA.md")))
+    refs = [rel + "/post.md"] + [rel + "/" + n for n in ("grafika.png", "grafika-story.png") if os.path.isfile(os.path.join(folder, n))]
+    refs += [n for n in ("KARTA.md", "STYL.md", "marketing/STYL.md", kontrola.REVIEW_FILE) if os.path.isfile(os.path.join(cards, n))]
+    return {"cel": "kontrola posta %s przed wysłaniem: %s" % (rel, agents.POST_CHECK_GOAL),
+            "gotowe gdy": "w %s/kontrola.md %s; post.md i grafik nie zmieniasz" % (rel, agents.POST_CHECK_FILE)
+                          + "; twarda kontrola grafiki: python3 %s %s \"%s\"" % (os.path.join(HERE, "kontrola.py"), folder, channel),
+            "materiał": refs}
+
+
+def post_chat_context(task, data, index):
+    """Kontekst publikacji dla Rozmowy w projekcie („Porozmawiaj o poście”): folder, kanały, post.md, grafiki,
+    ostatnie recenzje i co wolno zmienić. Wiersze tekstu albo []."""
+    pid = task["project"]
+    day = resolve_date(task.get("date") or "")[:10]
+    try:
+        folder = find_post(pid, day, task["id"], data, index)
+    except (OSError, ValueError):
+        folder = None
+    if not folder:
+        return []
+    lines = ["Post tej publikacji: %s (dzień %s, kanały: %s)." % (folder, day, task.get("channel") or "brak")]
+    files = [n for n in sorted(os.listdir(folder)) if re.search(r"\.(png|jpe?g|mp4|mov|svg)$", n, re.I)]
+    if files:
+        lines.append("Pliki grafiki i filmu: " + ", ".join(files[:20]) + ".")
+    try:
+        with open(os.path.join(folder, "post.md"), encoding="utf-8", errors="replace") as f:
+            lines += ["Tekst z post.md:", f.read(4000).strip()]
+    except OSError:
+        lines.append("post.md jeszcze nie ma.")
+    cards = _cards(index, pid)
+    rev = kontrola.reviews_of(cards, day, task["title"])[-3:] if cards else []
+    rev = rev or (kontrola.read_reviews(cards)[-3:] if cards else [])          # inne posty: ogólny kierunek
+    if rev:
+        lines.append("Ostatnie recenzje właściciela (%s):" % kontrola.REVIEW_FILE)
+        lines += ["- %s %s: %s%s" % (r["data"], r["tytul"], r["ocena"], (" (" + r["dlaczego"] + ")") if r["dlaczego"] else "") for r in rev]
+    lines.append("Na prośbę właściciela zmieniasz post.md i grafiki tylko w tym folderze; grafikę po zmianie sprawdź: "
+                 "python3 %s %s. Nic nie publikujesz." % (os.path.join(HERE, "kontrola.py"), folder))
+    return lines
 
 
 # Wiadomość w rozmowie: 2000 znaków w JSON z \uXXXX (np. polskie litery, emoji) przekracza 4 KB.
@@ -2486,6 +2629,8 @@ WRITES = {"/api/task/cancel": cancel_task, "/api/task/restore": lambda b: cancel
           "/api/film/nagraj": record_film,
           "/api/film/konto": film_account,
           "/api/post/popraw": fix_post,
+          "/api/post/recenzja": post_review,
+          "/api/post/sprawdz": post_check,
           "/api/scenariusz/przygotuj": script_prepare,
           "/api/scenariusz/popraw": script_fix,
           "/api/scenariusz/tekst": script_text,
@@ -4749,6 +4894,11 @@ class Handler(BaseHTTPRequestHandler):
             q = parse_qs(url.query)
             code, err, extra = script_info((q.get("project") or [""])[0], (q.get("date") or [""])[0],
                                            (q.get("id") or [""])[0])
+            return self._send(code, json.dumps(dict(extra, ok=code == 200, error=err), ensure_ascii=False),
+                              "application/json; charset=utf-8", [("Cache-Control", "no-store")])
+        if path == "/api/post/stan":               # okno publikacji: kontrola grafiki, kontrola.md, recenzje
+            q = parse_qs(url.query)
+            code, err, extra = post_state((q.get("project") or [""])[0], (q.get("date") or [""])[0], (q.get("id") or [""])[0])
             return self._send(code, json.dumps(dict(extra, ok=code == 200, error=err), ensure_ascii=False),
                               "application/json; charset=utf-8", [("Cache-Control", "no-store")])
         if path == "/api/post/warianty":

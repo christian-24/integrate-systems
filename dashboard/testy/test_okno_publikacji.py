@@ -10,7 +10,9 @@ import urllib.parse
 
 import test_wyniki_polacz_reklame as TR
 import test_wyniki_posty as TP
-from wspolne import TESTY
+from wspolne import TESTY, TODAY, Baza, server
+
+import kontrola  # noqa: E402
 
 import wyniki  # noqa: E402
 
@@ -148,13 +150,13 @@ class Okno(unittest.TestCase):
              "detail": {"link": "https://adsmanager.facebook.com/adsmanager/manage/ads?act=1&selected_ad_ids=120252344709110040"}}
         out = self.js("OS.adinfo['120252344709110040']={nazwa:'S4 · Lepsze audio',stan:'w weryfikacji'};"
                       "console.log(JSON.stringify([osLinkTxt(%s),osLinkTxt({id:'b',detail:{link:'https://www.instagram.com/p/x/'}})]))"
-                      % json.dumps(t), "osAdId", "osLinkTxt")
+                      % json.dumps(t), "osAdId", "osAuto", "osLinkTxt")
         self.assertEqual(out[0], "połączona: S4 · Lepsze audio · w weryfikacji · brak wyświetleń")
         self.assertEqual(out[1], "połączony: post Instagram · brak wyświetleń")
         # dane z serwera mają pierwszeństwo przed listą z wyboru
         out = self.js("OS.d.p={reklamyId:{'1':{nazwa:'S4 z API',stan:'aktywna',wyswietlenia:0}}};"
                       "console.log(JSON.stringify(osLinkTxt({id:'a',project:'p',detail:{link:'https://adsmanager.facebook.com/adsmanager/manage/ads?selected_ad_ids=1'}})))",
-                      "osAdId", "osLinkTxt")
+                      "osAdId", "osAuto", "osLinkTxt")
         self.assertEqual(out, "połączona: S4 z API · aktywna · brak wyświetleń")
 
     def test_link_w_danych_wiersza(self):
@@ -234,6 +236,209 @@ class Okno(unittest.TestCase):
         out = self.js("console.log(JSON.stringify([okpSec('# T\\n\\n## Facebook\\nDługi FB\\n\\n## Instagram\\nIG tekst\\n','Instagram'),"
                       "okpSec('## Facebook\\nA\\nB','Facebook')]))", "okpSec")
         self.assertEqual(out, ["IG tekst", "A\nB"])
+
+
+# ---------- część 2: kontrola jakości, automatyczne łączenie, recenzja, rozmowa o poście ----------
+def picture(path, size=(1080, 1350), blur=0):
+    """Obraz testowy z drobnymi szczegółami (napisy, paski); blur: rozmycie Gaussa."""
+    from PIL import Image, ImageDraw, ImageFilter
+    im = Image.new("RGB", size, "white")
+    d = ImageDraw.Draw(im)
+    for y in range(0, size[1], 24):
+        for x in range(0, size[0], 90):
+            d.text((x + (y // 24) % 7, y), "Cisza %d" % (x + y), fill="black")
+    for x in range(0, size[0], 7):
+        d.line((x, size[1] // 2, x, size[1] // 2 + 60), fill="black")
+    if blur:
+        im = im.filter(ImageFilter.GaussianBlur(blur))
+    im.save(path)
+
+
+class Kontrola(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.d = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def test_ostry_i_rozmyty(self):
+        picture(os.path.join(self.d, "ostry.png"))
+        picture(os.path.join(self.d, "rozmyty.png"), blur=3)
+        a, b = kontrola.check_image(os.path.join(self.d, "ostry.png")), kontrola.check_image(os.path.join(self.d, "rozmyty.png"))
+        self.assertTrue(a["ostra"], a)
+        self.assertEqual(a["opis"], "Grafika: ostra, 1080×1350")
+        self.assertFalse(b["ostra"], b)
+        self.assertIn("rozmazana", b["opis"])
+
+    def test_rozmiar_i_story(self):
+        picture(os.path.join(self.d, "grafika.png"), size=(800, 800))
+        res = kontrola.check_post(self.d, "instagram, facebook, instagram story")
+        self.assertEqual([r["miejsce"] for r in res], ["Facebook", "Instagram", "Story"])
+        self.assertIn("za mała", res[0]["opis"])
+        self.assertEqual(res[2]["opis"], "Story: brak grafika-story.png (1080×1920)")
+        picture(os.path.join(self.d, "grafika.png"))
+        picture(os.path.join(self.d, "grafika-story.png"), size=(1080, 1920))
+        res = kontrola.check_post(self.d, "instagram story")
+        self.assertEqual([(r["miejsce"], r["ok"]) for r in res], [("Story", True)])
+        # wysoka grafika w kanale: kadr 4:5 utnie gęstą treść u góry i u dołu
+        picture(os.path.join(self.d, "grafika.png"), size=(1080, 1920))
+        res = kontrola.check_post(self.d, "facebook")
+        self.assertFalse(res[0]["ok"])
+        self.assertIn("kadr 4:5", res[0]["opis"])
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(kontrola.main([self.d, "facebook"]), 1)
+        self.assertIn("UWAGA Facebook", out.getvalue())
+
+    def test_kontrola_md(self):
+        with open(os.path.join(self.d, "kontrola.md"), "w", encoding="utf-8") as f:
+            f.write("ocena: do poprawy\n\n- literówka w drugim zdaniu\n- napis za mały na telefonie\n")
+        r = kontrola.read_review(self.d)
+        self.assertEqual((r["ocena"], r["punkty"]), ("do poprawy", ["literówka w drugim zdaniu", "napis za mały na telefonie"]))
+
+
+class AutoPost(TP.Posty):
+    """Automatyczne połączenie z postem: jeden pasujący post z API → link:, dwa → nic."""
+
+    def setUp(self):
+        super().setUp()
+        self.pub._write("stan.json", {})
+        with open(os.path.join(self.post, "post.md"), "w", encoding="utf-8") as f:
+            f.write("# Drzwi\n\n## Facebook\nCisza w aucie zaczyna się od drzwi. Mata, folia i spokój na trasie.\n\n## Alt\nDrzwi\n")
+
+    def item(self, link, day=TP.DAY, text="Cisza w aucie zaczyna się od drzwi! Mata, folia i spokój na trasie."):
+        return {"kanal": "facebook", "link": link, "data": day, "tekst": text}
+
+    def test_jeden_pasujacy(self):
+        data, index = self.load()
+        items = [self.item("https://www.facebook.com/111_9"), self.item("https://www.facebook.com/111_8", text="Inny post o kołach")]
+        self.assertEqual(self.w.auto_link_posts("shield", items, data, index), 1)
+        t = self.load()[0]["tasks"][0]
+        self.assertEqual(t["detail"]["link"], "https://www.facebook.com/111_9")
+        self.assertEqual(self.w.auto_links()[t["id"]], "https://www.facebook.com/111_9")
+        # połączona publikacja nie łączy się drugi raz
+        self.assertEqual(self.w.auto_link_posts("shield", items, *self.load()), 0)
+
+    def test_dwa_pasujace_i_dzien_poza_zakresem(self):
+        data, index = self.load()
+        two = [self.item("https://www.facebook.com/111_9"), self.item("https://www.instagram.com/p/abc/")]
+        self.assertEqual(self.w.auto_link_posts("shield", two, data, index), 0)
+        far = [self.item("https://www.facebook.com/111_9", day="2026-11-25")]
+        self.assertEqual(self.w.auto_link_posts("shield", far, data, index), 0)
+        self.assertFalse(self.load()[0]["tasks"][0]["detail"].get("link"))
+
+
+class AutoReklama(TR.PolaczReklame):
+    def test_kod_w_nazwie_jedna_reklama(self):
+        items = [{"id": "11", "nazwa": "K1 · Podłoga", "link": wyniki.meta.ad_link("act_123456", "11")},
+                 {"id": "12", "nazwa": "K2 · Bagażnik A", "link": wyniki.meta.ad_link("act_123456", "12")},
+                 {"id": "13", "nazwa": "K2 - Bagażnik B", "link": wyniki.meta.ad_link("act_123456", "13")}]
+        self.assertEqual(self.w.auto_link_ads(self.pid, items), 1)
+        self.assertEqual(wyniki.meta.ad_link_id(self.task("Przygotuj reklamę K1")["detail"]["link"]), "11")
+        self.assertFalse(self.task("Przygotuj reklamę K2")["detail"].get("link"))        # dwie pasujące: nic
+        self.assertIn(self.task("Przygotuj reklamę K1")["id"], self.w.auto_links())
+
+    def test_lista_reklam_laczy_sama(self):
+        self.connect(sync=False)
+        code, out = self.get("/api/wyniki/reklamy-api")       # nazwy z atrapy: F2 i B1, kodów K1/K2 brak
+        self.assertEqual(code, 200)
+        self.assertFalse(self.task("Przygotuj reklamę K1")["detail"].get("link"))
+
+
+only_own(AutoPost, TP.Posty)
+only_own(AutoReklama, TR.PolaczReklame)
+
+KAMP = """# Kampania: Posty
+
+- stan: w toku
+
+## Harmonogram
+- [ ] Opublikuj post S1 „Drzwi” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: %s
+
+## Wyniki i wnioski
+""" % TODAY
+
+
+class Recenzja(Baza):
+    def setUp(self):
+        super().setUp()
+        os.makedirs(os.path.join(self.folder, "kampanie"), exist_ok=True)
+        with open(os.path.join(self.folder, "kampanie", "posty.md"), "w", encoding="utf-8") as f:
+            f.write(KAMP)
+        self.post = os.path.join(self.folder, "posty", TODAY + "-drzwi")
+        os.makedirs(self.post)
+        with open(os.path.join(self.post, "post.md"), "w", encoding="utf-8") as f:
+            f.write("# Drzwi\n\n## Facebook\nCisza w aucie.\n")
+        picture(os.path.join(self.post, "grafika.png"))
+        self.pub = self.task("Opublikuj post S1 „Drzwi”")
+        self.pid = self.pub["project"]
+
+    def review(self, ocena, why=""):
+        return server.post_review({"project": self.pid, "id": self.pub["id"], "ocena": ocena, "dlaczego": why})
+
+    def read(self, *p):
+        with open(os.path.join(self.folder, *p), encoding="utf-8") as f:
+            return f.read()
+
+    def test_tak_i_odrzucam(self):
+        self.assertEqual(self.review("odrzuc")[0], 400)                    # bez „dlaczego”
+        self.assertEqual(self.review("tak")[0], 200)
+        self.assertEqual(self.review("odrzuc", "Za dużo tekstu na grafice.")[0], 200)
+        rows = kontrola.read_reviews(self.folder)
+        self.assertEqual([(r["ocena"], r["dzien"]) for r in rows], [("tak, w tę stronę", TODAY), ("odrzucam", TODAY)])
+        self.assertIn("# Recenzje postów", self.read("marketing", "recenzje.md"))
+        dec = self.read("DECYZJE.md")
+        self.assertIn("Odrzucony post „Opublikuj post S1 „Drzwi””", dec)
+        self.assertIn("Za dużo tekstu na grafice.", dec)
+        st = server.post_state(self.pid, TODAY, self.pub["id"])[2]
+        self.assertEqual(st["recenzje"][-1]["ocena"], "odrzucam")
+        self.assertEqual([g["miejsce"] for g in st["grafika"]], ["Facebook", "Instagram", "Story"])
+
+    def test_do_poprawy_zaklada_zadanie(self):
+        code, err, extra = self.review("popraw", "Krótszy podpis, bez emotek.")
+        self.assertEqual(code, 200, err)
+        self.assertEqual(extra["title"], "Popraw post na %s: Krótszy podpis, bez emotek." % TODAY)
+        self.assertTrue(self.task(extra["title"]))
+        self.assertIn("do poprawy", self.read("marketing", "recenzje.md"))
+
+    def test_sprawdz_post_zadanie_agenta(self):
+        code, err, extra = server.post_check({"project": self.pid, "date": TODAY, "id": self.pub["id"]})
+        self.assertEqual(code, 200, err)
+        self.assertEqual(extra["title"], "Sprawdź post na %s: Opublikuj post S1 „Drzwi”" % TODAY)
+        t = self.task(extra["title"])
+        self.assertEqual(t["executor"], "claude")
+        self.assertIn("kontrola.md", t["detail"]["doneWhen"])
+        self.assertIn("kontrola.py", t["detail"]["doneWhen"])
+        self.assertEqual(server.post_check({"project": self.pid, "date": TODAY, "id": self.pub["id"]})[0], 409)
+
+    def test_kontekst_rozmowy_o_poscie(self):
+        data, index = server.load_projects()
+        t = next(x for x in data["tasks"] if x["id"] == self.pub["id"])
+        self.review("tak")
+        ctx = "\n".join(server.post_chat_context(t, data, index))
+        for x in ("Cisza w aucie.", "grafika.png", "instagram story", "tak, w tę stronę", "tylko w tym folderze"):
+            self.assertIn(x, ctx)
+        self.manager.post_context = server.post_chat_context
+        self.assertIn("Tekst z post.md", self.manager.task_context(t, data, index))
+
+
+class Polecenia(unittest.TestCase):
+    def test_agenci_czytaja_recenzje_i_kontrole(self):
+        src = open(os.path.join(TESTY, "..", "agents.py"), encoding="utf-8").read()
+        body = src[src.index("    def post_detail("):src.index("    def result_detail(")]
+        for x in ("REVIEW_FILE", "KONTROLA_PY", "POST_CHECK_FILE", "grafika-story.png 1080×1920", "wyższej rozdzielczości"):
+            self.assertIn(x, body)
+        week = src[src.index("    def week_detail("):][:3000]
+        self.assertIn("marketing/recenzje.md", week)
+
+    def test_okno_recenzja_i_znacznik(self):
+        m = js_fn("osModal")
+        for x in ("Tak, w tę stronę", "Do poprawy", "Odrzucam", "data-okpwhy", "Sprawdź post", "Porozmawiaj o poście", "grp('rc','Recenzja'"):
+            self.assertIn(x, m)
+        self.assertIn("osRev(t)", js_fn("osRow"))
+        self.assertIn("PJD.post", js_fn("dockTarget"))
 
 
 if __name__ == "__main__":
