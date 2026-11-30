@@ -184,12 +184,13 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
-- [~] Przygotuj osobne foldery postów z memami i podepnij je w osi czasu | kto: agent | gdzie: chmura | kiedy: 2026-11-30
+- [x] Przygotuj osobne foldery postów z memami i podepnij je w osi czasu | kto: agent | gdzie: chmura | kiedy: 2026-11-30
   cel: podgląd wpisów serii memów w kampanie/zima-bez-kompromisow.md pokazuje grafiki, bo każdy wpis ma własny folder posta z grafika.png, grafika-story.png i post.md; pliki KOPIUJ, oryginały w posty/2026-12-01-luzne-memy-i-story/ i posty/2026-11-25-grand-silent-auto/ zostają; nic nie publikuj, nie zmieniaj grafik ani treści podpisów
   gotowe gdy: istnieją foldery posty/2026-11-30-mem-balet-z-drapaczka/ (grafika.png = wariant-6, grafika-story.png = wariant-1), posty/2026-12-01-mem-kod-wkrotce/ (grafika.png = wariant-8, grafika-story.png = wariant-5), posty/2026-12-08-mem-podglos-radio/ (oba pliki = wariant-2), posty/2026-12-17-mem-szept-opon/ (oba = wariant-3), posty/2026-12-19-mem-tryb-komfort/ (grafika.png = wariant-7, grafika-story.png = wariant-4), posty/2026-12-06-grand-silent-auto/ (grafika.png = wariant-1, zdjecie-2.png = wariant-2, zdjecie-3.png = wariant-3); każdy ma post.md z tytułem „# …” i sekcją „## Post” z podpisem przepisanym z opis.md (bez nowych treści; przy 6.12 podpis wariantu 1); w kampanie/zima-bez-kompromisow.md folder posta (ścieżka do post.md) jest pierwszym materiałem odpowiedniego wpisu (30.11, 1.12, 6.12, 8.12, 17.12, 19.12), a scenariusze.md zostaje przy wpisach z filmami; podgląd wpisów z 30.11 i 6.12 pokazuje grafikę (jeśli agent nie może otworzyć podglądu, pisze to w „zostało:”)
   materiał: kampanie/zima-bez-kompromisow.md
   materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
   materiał: posty/2026-11-25-grand-silent-auto/opis.md
+  wynik: Podpięto sześć postów w kampanie/zima-bez-kompromisow.md. Podglądy 30.11 i 6.12 pokazują grafiki. Pliki (post.md i PNG) zapisano w: posty/2026-11-30-mem-balet-z-drapaczka/, posty/2026-12-01-mem-kod-wkrotce/, posty/2026-12-06-grand-silent-auto/, posty/2026-12-08-mem-podglos-radio/, posty/2026-12-17-mem-szept-opon/, posty/2026-12-19-mem-tryb-komfort/.
 - [x] Przerób 8 memów na wygląd marki | kto: claude | gdzie: chmura | kiedy: 2026-11-30
   cel: memy z posty/2026-12-01-luzne-memy-i-story/ wyglądają jak reszta grafik Shield & Silent: prawdziwe zdjęcie, logo, kolory i kroje marki; dziś to same napisy na jaskrawych tłach, niezgodne z KARTA.md (grafiki: tylko zdjęcia)
   gotowe gdy: 8 nowych PNG w tym samym folderze (wariant-1…8.png, poprzednie przeniesione do podfolderu stare/) według marketing/wyglad-grafik.md, z tymi samymi puentami i formatami (1–5 story 1080×1920, 6–8 post 1080×1350); każdy obejrzany obok wzoru z wyglad-grafik.md; opis.md bez zmian treści; nic nie publikowane
