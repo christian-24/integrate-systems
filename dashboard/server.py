@@ -48,6 +48,7 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/asystent/karty     {"zapisz": karta} | {"usun": id} | {"przypiete": [id]} | {"ukryj": id} | {"pokaz": id}
   POST /api/asystent/glos      nagranie (audio/webm, audio/mp4) -> wiadomość do asystenta albo tekst (?draft=1);
                                POST /api/asystent/glos/start wczytuje model mowy w tle
+  GET  /api/media/drive       pliki z Google Drive projektu stronami (?project=, offset=, limit= do 300)
   GET  /api/drive             Google Drive projektu: połączony, zamontowany, logowanie w toku (?project=)
   POST /api/drive/start|finish|montuj|anuluj|odlacz   podłączenie Drive tylko do odczytu (drive.py)
   GET  /api/drive/konta       połączone konta Google (jedno logowanie na konto), logowanie w toku
@@ -2379,7 +2380,8 @@ def get_agents():
             _agents = agents.Manager(load_projects, _write_lock, projekt)
             _agents.site.secret = _derive("panel-podglad").encode("ascii")   # adresy podglądu trwają po restarcie
             _agents.cancel_hook = cancel_task
-            _agents.drive_mount = lambda pid, folder: get_drive().mount_path(pid)
+            # Drive części projektu: własny folder, inaczej Drive projektu głównego (np. cały dysk)
+            _agents.drive_mount = lambda pid, folder: get_drive().mount_path(pid) or get_drive().mount_path(drive_parent(pid))
             _agents.counts_hook = cached_counts
             _agents.answer_hook = answer_question    # „Odpowiedź na pytanie:” z rozmów: ta sama droga co przycisk
             _agents.post_context = post_chat_context  # „Porozmawiaj o poście”: post.md, grafiki, recenzje
@@ -3991,6 +3993,11 @@ def drive_parts(pid):
     return [p["id"] for p in data["projects"] if p.get("partOf") == pid]
 
 
+def drive_parent(pid):
+    data, _ = load_projects(resolve=False)
+    return next((p.get("partOf") or "" for p in data["projects"] if p["id"] == pid), "")
+
+
 def get_drive():
     """Połączenia Google Drive projektów (drive.py); jedno na proces."""
     if _drive["obj"] is None:
@@ -4304,18 +4311,84 @@ def card_dir(pid):
     return os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md"))) if folder else None
 
 
-def media_list():
-    """Zdjęcia i filmy ze wszystkich projektów: posty/, media/ (wgrane), studio/. Najnowsze najpierw."""
+DRIVE_FIRST = 60           # pliki z Google Drive projektu w pierwszej odpowiedzi /api/media (reszta stronami)
+DRIVE_PAGE_MAX = 300       # najwięcej plików Drive na stronę (/api/media/drive)
+DRIVE_SCAN_FILES = 20000   # najwięcej plików przejrzanych w zamontowanym Drive projektu
+DRIVE_SCAN_SECONDS = 20    # najdłuższe przeglądanie Drive (pierwszy odczyt idzie przez Google)
+DRIVE_SCAN_TTL = 300       # s pamięci listy plików Drive projektu
+_drive_scan = {}           # pid -> (czas, punkt montowania, wynik)
+_drive_scan_lock = threading.Lock()
+
+
+def drive_media(pid):
+    """Zdjęcia i filmy z zamontowanego Google Drive projektu (media/drive, także cały dysk): {"items", "truncated"},
+    najnowsze najpierw; podfolder Drive w polu folder. Z limitem plików i czasu, wynik pamiętany DRIVE_SCAN_TTL s."""
+    mnt = get_drive().mount_path(pid)
+    if not mnt:
+        return {"items": [], "truncated": False}
+    key = (mnt, get_drive().choice(pid))
+    with _drive_scan_lock:
+        hit = _drive_scan.get(pid)
+        if hit and hit[1] == key and time.time() - hit[0] < DRIVE_SCAN_TTL:
+            return hit[2]
+    cards = os.path.dirname(os.path.dirname(mnt))
+    items, seen, end, cut = [], 0, time.time() + DRIVE_SCAN_SECONDS, False
+    for root, dirs, files in os.walk(mnt, onerror=lambda e: None):
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        for f in files:
+            seen += 1
+            ext = os.path.splitext(f)[1].lower()
+            if f.startswith(".") or ext not in MEDIA_TYPES:
+                continue
+            path = os.path.join(root, f)
+            try:
+                st = os.stat(path)
+            except OSError:
+                continue
+            sub = os.path.relpath(root, mnt).replace(os.sep, "/")
+            items.append({"project": pid, "path": os.path.relpath(path, cards).replace(os.sep, "/"), "name": f,
+                          "kind": "video" if ext in (".mp4", ".mov") else "image", "size": st.st_size,
+                          "at": int(st.st_mtime), "source": "drive", "folder": "" if sub == "." else sub})
+        if seen >= DRIVE_SCAN_FILES or time.time() > end:
+            cut = True
+            break
+    items.sort(key=lambda x: -x["at"])
+    res = {"items": items, "truncated": cut}
+    with _drive_scan_lock:
+        _drive_scan[pid] = (time.time(), key, res)
+    return res
+
+
+def drive_media_page(pid, offset=0, limit=DRIVE_PAGE_MAX):
+    """GET /api/media/drive: strona plików Drive projektu (offset, limit ≤ DRIVE_PAGE_MAX)."""
+    if not card_dir(pid):
+        return 404, "Nie ma tego projektu.", {}
+    try:
+        offset, limit = max(0, int(offset or 0)), min(DRIVE_PAGE_MAX, max(1, int(limit or DRIVE_PAGE_MAX)))
+    except (TypeError, ValueError):
+        return 400, "Zły numer strony.", {}
+    res = drive_media(pid)
+    return 200, "", {"items": res["items"][offset:offset + limit], "total": len(res["items"]),
+                     "truncated": res["truncated"]}
+
+
+def media_list(with_drive=None):
+    """Zdjęcia i filmy ze wszystkich projektów: posty/, media/ (wgrane), studio/. Najnowsze najpierw.
+    Google Drive (media/drive) osobno: pierwsze DRIVE_FIRST plików na projekt, liczby w with_drive (dict)."""
     _, index = load_projects(resolve=False)
-    out = []
+    out, drive_out = [], []
     for pid, folder in index.items():
         cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+        if get_drive().mount_path(pid):
+            res = drive_media(pid)
+            drive_out += res["items"][:DRIVE_FIRST]
+            if with_drive is not None and res["items"]:
+                with_drive[pid] = {"total": len(res["items"]), "truncated": res["truncated"]}
         for sub in MEDIA_DIRS:
             for root, dirs, files in os.walk(os.path.join(cards, sub)):
                 dirs[:] = [d for d in dirs if not d.startswith(".")]
-                if sub == "media" and root == os.path.join(cards, sub) and "drive" in dirs \
-                        and not get_drive().folder_allowed(pid):
-                    dirs.remove("drive")
+                if sub == "media" and root == os.path.join(cards, sub) and "drive" in dirs:
+                    dirs.remove("drive")       # Google Drive: drive_media (limit, strony)
                 for f in files:
                     ext = os.path.splitext(f)[1].lower()
                     if f.startswith(".") or ext not in MEDIA_TYPES:
@@ -4333,7 +4406,7 @@ def media_list():
                         item["day"] = m.group(1)
                     out.append(item)
     out.sort(key=lambda x: -x["at"])
-    return out[:3000]
+    return out[:3000] + drive_out
 
 
 def media_file(pid, rel):
@@ -4882,7 +4955,15 @@ class Handler(BaseHTTPRequestHandler):
                                                                  "application/octet-stream"),
                                   [("Cache-Control", "no-store")])
         if path == "/api/media":
-            return self._send(200, json.dumps({"ok": True, "items": media_list()}, ensure_ascii=False),
+            counts = {}
+            items = media_list(counts)
+            return self._send(200, json.dumps({"ok": True, "items": items, "drive": counts}, ensure_ascii=False),
+                              "application/json; charset=utf-8")
+        if path == "/api/media/drive":
+            q = parse_qs(url.query)
+            code, err, extra = drive_media_page((q.get("project") or [""])[0], (q.get("offset") or ["0"])[0],
+                                                (q.get("limit") or [""])[0])
+            return self._send(code, json.dumps(dict(extra, ok=code == 200, error=err), ensure_ascii=False),
                               "application/json; charset=utf-8")
         if path == "/api/media/plik":
             q = parse_qs(url.query)
@@ -5309,7 +5390,7 @@ if __name__ == "__main__":
     for name in ("SIGTERM", "SIGBREAK"):       # zatrzymanie usługi ma zakończyć także procesy agentów
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), _stop)
-    get_drive().migrate_accounts()
+    get_drive().migrate_accounts(background=True)
     get_agents().start()                        # dopiero po zajęciu portu: drugi egzemplarz nie rusza rekordów
     get_publisher().start()
     get_wyniki().start()

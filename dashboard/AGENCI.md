@@ -789,6 +789,9 @@ w panelu, a agent ogląda plik PNG narzędziem Read.
 
 ### Grafiki (Codex)
 
+Zdjęcia z Google Drive projektu są w `media/drive` folderu karty (wybrany folder albo cały dysk, tylko do odczytu) i mają
+pierwszeństwo przed grafikami AI; ścieżkę dostają instrukcja zadania i Rozmowa w projekcie.
+
 Podział pracy: grafiki (generowanie i poprawianie zdjęć do postów) robi Codex wbudowanym narzędziem obrazów
 (`$imagegen`, model obrazów OpenAI) na logowaniu ChatGPT, bez klucza API; teksty, zadania i resztę dalej Claude.
 Ustawienie: `PANEL_GRAFIKA` (`codex` domyślnie, `wylaczone`). Wybór wykonawcy zadań (`kto:`) się nie zmienia.

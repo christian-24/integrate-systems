@@ -5636,8 +5636,9 @@ function drAccBox(pid="",part=""){
   if(part!=='top'&&L.some(x=>x.migration?.pending.length))h+='<button type="button" class="btn sec sm" data-dra="migracja">Ponów odłączanie folderów</button>';
   if(L.length&&!compact&&part!=='top')h+='<ul class="rows dra-l">'+L.map(x=>'<li><div><b>'+esc(x.label)+'</b><div class="s">'+
     (x.connected?(x.projects.length?'Przypisane projekty':'Brak przypisań'):'<span class="kp-warn">połączenie zniknęło z serwera, połącz ponownie</span>')+'</div>'+
-    x.projects.map(p=>'<div class="row"><span>'+esc(drName(p))+'</span><button type="button" class="btn sec sm" data-dra="odlacz" data-pid="'+esc(p)+'" data-acc="'+esc(x.id)+'">Odłącz od projektu</button></div>').join('')+
-    (x.migration?'<div class="s">Przed wdrożeniem konto było dostępne we wszystkich projektach. Wybrane foldery: '+esc(x.migration.before.map(drName).join(', ')||'brak')+'. Przypisanie po migracji: '+esc(x.migration.after.map(drName).join(', '))+'.'+
+    x.projects.map(p=>'<div class="row"><span>'+esc(drName(p))+' <span class="muted">· '+esc((x.folders||{})[p]||'bez folderu')+'</span></span><button type="button" class="btn sec sm" data-dra="odlacz" data-pid="'+esc(p)+'" data-acc="'+esc(x.id)+'">Odłącz od projektu</button></div>').join('')+
+    (x.migration?'<div class="s">Do 25.11 konto było widoczne we wszystkich projektach. Teraz przypisane do: '+esc(x.migration.after.map(drName).join(', ')||'brak')+'.'+
+      (x.migration.whole&&x.migration.whole.length?' Cały dysk ustawiony w: '+esc(x.migration.whole.map(drName).join(', '))+'.':'')+
       (x.migration.pending.length?' Do odłączenia: '+esc(x.migration.pending.map(drName).join(', '))+'.':'')+'</div>':'')+'</div>'+
     '<div class="r">'+(noC?'':'<button type="button" class="btn sec sm" data-dra="ponow" data-acc="'+esc(x.id)+'" data-k="dra-p:'+esc(x.id)+'"'+(busy||lg?' aria-disabled="true"':'')+'>Połącz ponownie</button>')+(x.projects.length?'':'<button type="button" class="btn sec sm" data-dra="usun" data-acc="'+esc(x.id)+'" data-k="dra-u:'+esc(x.id)+'"'+(busy?' aria-disabled="true"':'')+'>Odłącz konto</button>')+'</div></li>').join('')+'</ul>';
   if(part==='list')return h;
@@ -5752,11 +5753,14 @@ function drList(pid){
     return '<li style="--d:'+depth+'">'+(tog&&kids?'<button type="button" class="drt-t" data-drt="'+esc(x.path)+'" data-pid="'+esc(pid)+'" aria-expanded="'+!!k.open[x.path]+'" aria-label="'+(k.open[x.path]?'Zwiń':'Rozwiń')+' '+esc(nm)+'" data-k="drt:'+esc(x.path)+'">'+(k.open[x.path]?'▾':'▸')+'</button>':'<span class="drt-t"></span>')+
       '<span class="drt-n">'+(tog?esc(nm):esc(x.path))+'</span><button type="button" class="btn sec sm" data-drw="'+esc(x.id)+'" data-pid="'+esc(pid)+'" data-path="'+esc(x.path)+'" data-k="drw:'+esc(x.id)+'">Wybierz</button></li>'};
   let out=[],more=0;const LIM=300;
+  /* „Cały dysk”: korzeń konta (folder "/"), na górze listy */
+  const whole='<li style="--d:0"><span class="drt-t"></span><span class="drt-n"><b>Cały dysk</b> <span class="muted">wszystkie foldery konta</span></span><button type="button" class="btn sec sm" data-drw="/" data-pid="'+esc(pid)+'" data-path="Cały dysk" data-k="drw:/">Wybierz</button></li>';
   if(k.q){const q=k.q.toLowerCase(),m=f.list.filter(x=>x.path.slice(x.path.lastIndexOf('/')+1).toLowerCase().includes(q));
     more=Math.max(0,m.length-60);out=m.slice(0,60).map(x=>row(x,0,false));
     if(!m.length)return '<p class="muted">Brak folderu o tej nazwie.</p>'}
   else{const walk=(par,depth)=>{(f.kids[par]||[]).forEach(x=>{if(out.length>=LIM){more++;return}out.push(row(x,depth,true));if(k.open[x.path])walk(x.path,depth+1)})};walk('',0);
-    if(!f.list.length)return '<p class="muted">Na tym koncie nie ma folderów.</p>'}
+    out.unshift(whole);
+    if(!f.list.length)return '<ul class="drt">'+whole+'</ul><p class="muted">Na tym koncie nie ma folderów.</p>'}
   return '<ul class="drt">'+out.join('')+'</ul>'+(more?'<p class="note">… i '+more+' więcej. Zawęź wyszukiwanie.</p>':'')+(f.truncated?'<p class="note">Lista skrócona do 5000 folderów.</p>':'');
 }
 function drReuse(pid){
@@ -5809,7 +5813,7 @@ function driveBody(p){
   }
   return box(h);
 }
-const drWhere=d=>{const nm=d.path?'<b>'+esc(d.path)+'</b>':'folder z linku',
+const drWhere=d=>{const nm=d.folder==='/'?'<b>Cały dysk</b>':d.path?'<b>'+esc(d.path)+'</b>':'folder z linku',
   lk=/^[A-Za-z0-9_-]{10,}$/.test(d.folder||'')?'<a href="https://drive.google.com/drive/folders/'+esc(d.folder)+'" target="_blank" rel="noopener">'+nm+'</a>':nm;
   return lk+(d.accountLabel?' <span class="muted">('+esc(d.accountLabel)+')</span>':'')};
 async function driveAct(pid,path,body,okMsg){
@@ -5818,7 +5822,7 @@ async function driveAct(pid,path,body,okMsg){
   const x=await post(path,Object.assign({project:pid},body||{}));
   A.busy['drv:'+pid]=false;
   const d=DRV[pid]||(DRV[pid]={});
-  if(x.ok){if(path.endsWith('/przypisz')){driveReuseOpen.delete(pid);refreshDriveAccount(pid,false)}if(x.data&&x.data.loginUrl)d.loginUrl=x.data.loginUrl;if(okMsg)say(okMsg);if(A.drc)delete A.drc[pid]}else if(x.status!==401)say(failMsg(x,'Nie udało się.'));
+  if(x.ok){if(path.endsWith('/przypisz')){driveReuseOpen.delete(pid);refreshDriveAccount(pid,false)}if(x.data&&x.data.loginUrl)d.loginUrl=x.data.loginUrl;if(okMsg)say(okMsg);if(A.drc)delete A.drc[pid];if(!MDS.loading)MDS.items=null}else if(x.status!==401)say(failMsg(x,'Nie udało się.'));
   await loadDrive(pid);if(x.ok&&DRA[""])loadDrA();
 }
 const PJC={};
@@ -9913,16 +9917,31 @@ async function sendFixPost(f){
 /* ---------- widok Marketing: oś czasu tygodnia z postami i filmami ---------- */
 const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 /* ---------- widok Media: zdjęcia i filmy ze wszystkich projektów (GET /api/media, wgrywanie POST /api/media/wgraj) ---------- */
-const MDS={items:null,loading:false,err:'',up:''};
+const MDS={items:null,loading:false,err:'',up:'',drive:{},more:''};
 async function loadMedia(force){
   if(MDS.loading||(MDS.items&&!force))return;
   MDS.loading=true;
   try{const r=await fetch('/api/media',{cache:'no-store'});if(r.status===401){location.assign('/wejscie');return}
-    const j=await r.json();MDS.items=Array.isArray(j.items)?j.items:[];MDS.err=''}catch(e){MDS.err='Nie udało się wczytać mediów.';MDS.items=MDS.items||[]}
+    const j=await r.json();MDS.items=Array.isArray(j.items)?j.items:[];MDS.drive=j.drive||{};MDS.err=''}catch(e){MDS.err='Nie udało się wczytać mediów.';MDS.items=MDS.items||[]}
   MDS.loading=false;if(CUR&&CUR.v==='media')render(true);
 }
+/* Google Drive projektu stronami (GET /api/media/drive): pierwsze pliki są w /api/media, reszta po „Więcej z Drive” */
+const mdDriveN=pid=>MDS.items.filter(i=>i.source==='drive'&&i.project===pid).length;
+async function loadDriveMore(pid){
+  if(MDS.more)return;MDS.more=pid;render(true);
+  try{const r=await fetch('/api/media/drive?project='+encodeURIComponent(pid)+'&offset='+mdDriveN(pid)+'&limit=200',{cache:'no-store'});if(r.status===401){location.assign('/wejscie');return}
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok!==false){const have=new Set(MDS.items.map(i=>i.project+'|'+i.path));(j.items||[]).forEach(i=>{if(!have.has(i.project+'|'+i.path))MDS.items.push(i)});
+      MDS.drive[pid]=Object.assign(MDS.drive[pid]||{},{total:j.total,truncated:j.truncated});(A.mdLim||(A.mdLim={}))[pid]=mdDriveN(pid)+300;(A.mdAll||(A.mdAll={}))[pid]=true}
+    else MDS.err=String(j.error||'Nie wczytano plików z Drive.')}catch(e){MDS.err='Brak połączenia z serwerem.'}
+  MDS.more='';render(true);
+}
+function mdDriveBtn(pid){
+  const t=(MDS.drive||{})[pid],n=mdDriveN(pid);if(!t||(n>=t.total&&!t.truncated))return '';
+  return n<t.total?'<button type="button" class="btn sec sm md-more" data-mddrive="'+esc(pid)+'"'+(MDS.more?' aria-disabled="true"':'')+'>'+(MDS.more===pid?'Wczytuję…':'Więcej z Google Drive ('+n+' z '+t.total+')')+'</button>':
+    '<p class="note">Pokazano '+n+' plików z Google Drive; dysk ma ich więcej.</p>'}
 const mUrl=(i,dl)=>'/api/media/plik?project='+encodeURIComponent(i.project)+'&path='+encodeURIComponent(i.path)+(dl?'&pobierz=1':'')+'&v='+i.at;
-const MSRC={posty:'post',media:'wgrane',studio:'studio'};
+const MSRC={posty:'post',media:'wgrane',studio:'studio',drive:'Google Drive'};
 const mSize=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' kB';
 /* data pliku: z nazwy (RRRR-MM-DD-…), inaczej dzień posta; data zapisu pliku myli (kopie mają dzisiejszą) */
 const mDay=i=>{const m=/^(\d{4}-\d\d-\d\d)/.exec(i.name||'');return m?m[1]:isDay(i.day)?i.day:''};
@@ -9936,12 +9955,12 @@ function mdTile(i,n){
   const m=i.kind==='video'?'<video class="md-m" muted playsinline preload="metadata" src="'+src+'#t=1" aria-hidden="true" tabindex="-1"></video><span class="md-play" aria-hidden="true">▶</span>'
     :'<img class="md-m" loading="lazy" src="'+src+'" alt="">';
   return '<li class="md-c"><button type="button" class="md-t" data-mview="'+n+'" aria-label="'+esc((i.kind==='video'?'Film: ':'Zdjęcie: ')+lab)+'">'+m+'</button>'+
-    '<div class="md-i"><b title="'+esc(i.path)+'">'+esc(lab)+'</b><span class="muted">'+(mDay(i)?esc(dd(mDay(i)))+' · ':'')+mSize(i.size)+'</span></div></li>'}
+    '<div class="md-i"><b title="'+esc(i.path)+'">'+esc(lab)+'</b><span class="muted">'+(i.source==='drive'?'Drive'+(i.folder?': '+esc(i.folder):'')+' · ':'')+(mDay(i)?esc(dd(mDay(i)))+' · ':'')+mSize(i.size)+'</span></div></li>'}
 function upBtn(pid,big,lab){
   return '<label class="btn '+(big?'':'sec ')+'sm md-up">'+(MDS.up&&MDS.upP===pid?MDS.up:lab||(big?'Wgraj zdjęcia lub filmy':'Wgraj'))+'<input type="file" multiple accept="image/*,video/mp4,video/quicktime" data-mup data-pid="'+esc(pid)+'" aria-label="'+esc('Wgraj zdjęcia lub filmy do projektu '+projName(pid))+'" hidden></label>'}
 function vMedia(){
   const F=A.mf||(A.mf={p:'',k:'',s:''});
-  const head=n=>'<div class="pagehead"><div><h1>Media'+(n!=null?' <small class="muted num">'+n+'</small>':'')+'</h1><p class="md-sub">Zdjęcia i filmy z publikacji, nagrań i wgrane przez Ciebie.</p></div></div>';
+  const head=n=>'<div class="pagehead"><div><h1>Media'+(n!=null?' <small class="muted num">'+n+'</small>':'')+'</h1><p class="md-sub">Zdjęcia i filmy z publikacji, nagrań, Google Drive i wgrane przez Ciebie.</p></div></div>';
   if(!LIVE)return head()+'<section class="panel"><p class="empty">Media są widoczne w panelu na serwerze.</p></section>';
   if(!MDS.items){loadMedia();return head()+'<section class="panel"><p class="empty">Wczytuję zdjęcia i filmy…</p></section>'}
   const L=MDS.items.filter(i=>(!F.p||i.project===F.p)&&(!F.k||i.kind===F.k)&&(!F.s||i.source===F.s));
@@ -9954,19 +9973,19 @@ function vMedia(){
       (Pj.length===1?'<div class="md-bar">'+upBtn(Pj[0].id,true)+'</div>':Pj.length?'<div class="md-bar md-ups"><span class="muted">Wgraj do projektu:</span>'+Pj.map(x=>upBtn(x.id,false,pShort(x))).join('')+'</div>':'')+'</section>'}
   let h=head(L.length+(L.length<MDS.items.length?' z '+MDS.items.length:''))+'<section class="panel"><div class="md-bar">'+
     '<select class="fi md-sel" data-mfp aria-label="Projekt">'+opt([['','Wszystkie projekty']].concat(D.allP.filter(p=>pids.includes(p.id)||p.id===F.p).map(p=>[p.id,pShort(p)])),F.p)+'</select>'+
-    '<select class="fi md-sel" data-mfs aria-label="Skąd">'+opt([['','Skąd: wszystkie'],['posty','Z publikacji'],['media','Wgrane'],['studio','Do filmów (logo, plansze)']],F.s)+'</select>'+
+    '<select class="fi md-sel" data-mfs aria-label="Skąd">'+opt([['','Skąd: wszystkie'],['posty','Z publikacji'],['media','Wgrane'],['studio','Do filmów (logo, plansze)'],['drive','Google Drive']],F.s)+'</select>'+
     '<div class="row md-k" role="group" aria-label="Rodzaj">'+seg('k','','Wszystko')+seg('k','image','Zdjęcia')+seg('k','video','Filmy')+'</div>'+
     (F.p?upBtn(F.p,true):'')+'</div>'+(MDS.err?'<p class="warn">'+esc(MDS.err)+'</p>':'');
   if(!L.length)return h+'<p class="empty">Brak plików'+(F.p||F.k||F.s?' dla wybranych filtrów':'')+'.</p></section>';
   const idx=new Map(L.map((i,n)=>[i,n])),all=A.mdAll||(A.mdAll={});
-  if(F.p){h+='<ul class="md-grid">'+L.slice(0,300).map(i=>mdTile(i,idx.get(i))).join('')+'</ul>';
-    if(L.length>300)h+='<p class="note">Pokazano 300 najnowszych. Zawęź filtrem rodzaju.</p>';return h+'</section>'}
+  if(F.p){const lim=Math.max(300,(A.mdLim||{})[F.p]||0);h+='<ul class="md-grid">'+L.slice(0,lim).map(i=>mdTile(i,idx.get(i))).join('')+'</ul>';
+    if(L.length>lim)h+='<p class="note">Pokazano '+lim+' najnowszych. Zawęź filtrem rodzaju.</p>';return h+mdDriveBtn(F.p)+'</section>'}
   /* wszystkie projekty: grupa na projekt, pierwsze miniatury, reszta po „Pokaż wszystkie” */
   pids.filter(pid=>L.some(i=>i.project===pid)).forEach(pid=>{
-    const G=L.filter(i=>i.project===pid),p=P(pid),open=all[pid],S=open?G.slice(0,300):G.slice(0,MDN);
+    const G=L.filter(i=>i.project===pid),p=P(pid),open=all[pid],S=open?G.slice(0,Math.max(300,(A.mdLim||{})[pid]||0)):G.slice(0,MDN);
     h+='<div class="md-grp"><h2 class="md-gh"><span class="md-gn" title="'+esc(projName(pid))+'">'+av(p,'sm')+'<span>'+esc(p?pShort(p):pid)+'</span> <small class="muted num">'+G.length+'</small></span>'+upBtn(pid,false)+'</h2>'+
       '<ul class="md-grid">'+S.map(i=>mdTile(i,idx.get(i))).join('')+'</ul>'+
-      (G.length>MDN?'<button type="button" class="lk md-more" data-mdall="'+esc(pid)+'">'+(open?'Zwiń':'Pokaż wszystkie ('+G.length+')')+'</button>':'')+'</div>'});
+      (G.length>MDN?'<button type="button" class="lk md-more" data-mdall="'+esc(pid)+'">'+(open?'Zwiń':'Pokaż wszystkie ('+G.length+')')+'</button>':'')+(open?mdDriveBtn(pid):'')+'</div>'});
   return h+'</section>';
 }
 /* podgląd pliku: duży obraz albo film, nazwa, projekt, Pobierz i Post */
@@ -13338,6 +13357,7 @@ document.addEventListener('click',async ev=>{
   /* przycisk wysyłający formularz Publikacji: akcję wykona zdarzenie submit (także Enter w polu) */
   if(el=qq('[data-pub]')){if(el.type==='submit'&&el.form&&el.form.dataset.pubf)return;pubAct(el);return}
   if(el=qq('[data-mview]')){mdView(+el.dataset.mview);return}
+  if(el=qq('[data-mddrive]')){loadDriveMore(el.dataset.mddrive);return}
   if(el=qq('[data-mdall]')){const m=A.mdAll||(A.mdAll={});m[el.dataset.mdall]=!m[el.dataset.mdall];render(true);return}
   if(el=qq('[data-mf]')){const F=A.mf||(A.mf={p:'',k:'',s:''});F[el.dataset.mf]=el.dataset.v;render(true);return}
   if(el=qq('[data-scclose2]')){const tid=el.dataset.task,ed=el.dataset.medit;closeScript();if(tid)openDrawer('task',tid);else if(ed)openEditor(ed);return}
