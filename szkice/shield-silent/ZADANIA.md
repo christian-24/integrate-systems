@@ -63,7 +63,7 @@ termin: 2026-11-29
 - [ ] W Google Ads otworzyć „Wyszukiwane hasła” i wykluczyć to, co nie pasuje („jak”, „samemu”, „maty sklep”,… | kto: ty | kiedy: 2026-11-27 | czas: 10
   cel: Pn 23 lis: w Google Ads otworzyć „Wyszukiwane hasła” i wykluczyć to, co nie pasuje („jak”, „samemu”, „maty sklep”, „kosmetyki”)
 - [ ] Ceny na stronie poprawione do 27 lis | kto: ty | kiedy: 2026-11-27 | czas: 30
-- [ ] Usunąć adres z kodu strony (stopka, mapa, opis Kontaktu, dane dla Google) | kto: ty | kiedy: 2026-11-29 | czas: 30
+- [x] Usunąć adres z kodu strony (stopka, mapa, opis Kontaktu, dane dla Google) | kto: ty | kiedy: 2026-11-29 | czas: 30
 - [ ] Mini-kontrola | kto: ty | kiedy: 2026-11-29 | czas: 10
   cel: Nd 29 lis, mini-kontrola: czy są pierwsze zapytania (cel: 4+ w 10 dni)? Jeśli 0, sprawdzamy, czy reklamy w ogóle się wyświetlają
 - [ ] Nagraj filmy tygodnia 23 lis – 29 lis | kto: ty | kiedy: 2026-11-29 | czas: 90
@@ -184,6 +184,14 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
+- [!] Przerób plan promocji grudniowej na rabat 10% i kod ŚWIĘTA | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | blokada: brak eksportu grafik PNG i aktualizacji wyjątku w KARTA.md
+  cel: plan kampanii „Grudzień: rabat na wygłuszenia z kodem”, reklama G1, post i story z ogłoszeniem oraz wszystkie posty i story o kodzie (także posty dnia) zgodne z decyzją właściciela z DECYZJE.md, 2026-11-30: rabat 10%, kod ŚWIĘTA, ceny z kodem z tabeli, bez wariantów 20% i 30%; bez publikowania i bez zmian w reklamach
+  gotowe gdy: w kampanie/grudzien-rabat-na-wygluszenia.md nie ma „20%”, „30%” ani „ZIMOWACISZA” poza zapisem historii, a opisy, szablony odpowiedzi, teksty Google Ads, G1, post (2.12, tytuł „Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA”) i story mają 10%, kod ŚWIĘTA (SWIETA działa też) i ceny z kodem; zasady kodu: tylko wygłuszanie z cennika, bez łączenia z pakietami, rezerwacje do 31.12, odbiór gratis od 1 000 zł, poniżej 99 zł; cel liczbowy kampanii i tabela opłacalności przeliczone dla 10%; w KARTA.md wyjątek „Poza zakresem” opisuje rabat 10% i kod ŚWIĘTA; w pozostałych plikach nic nie opublikowano
+  materiał: DECYZJE.md#2026-11-30: Promocja grudniowa: rabat 10%, kod ŚWIĘTA
+  materiał: kampanie/grudzien-rabat-na-wygluszenia.md
+  materiał: KARTA.md
+  wynik: plan rabatu 10%, cennik, próg 12 rezerwacji i teksty reklam w kampanie/grudzien-rabat-na-wygluszenia.md; powiązania w kampanie/zima-bez-kompromisow.md; szkice posta, story i zapowiedzi wraz ze źródłami HTML w posty/2026-12-02-grudzien-kod/, posty/2026-12-01-mem-kod-wkrotce/ i posty/2026-12-01-luzne-memy-i-story/.
+  zostało: eksport aktualnych grafik G1, posta i story do PNG (renderer niedostępny) oraz aktualizacja wyjątku „Poza zakresem” w KARTA.md (instrukcja zezwala tylko na dopisanie pytania).
 - [~] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
   cel: na każdy z 3 dni folder posty/<data>-post-dnia/ z 4 gotowymi wariantami zwykłego posta (bez filmów), każdy z innym tematem (wygłuszanie, detailing albo ceramika, realizacja z media/, porada zimowa albo mem); oddaj te dni najpierw, bez czekania na resztę
   gotowe gdy: w posty/2026-11-30-post-dnia/, posty/2026-12-01-post-dnia/ i posty/2026-12-02-post-dnia/ jest wariant-1.png … wariant-4.png (1080×1350), grafika.png (= wariant-1), grafika-story.png (1080×1920 z wariantu 1) i post.md z „# …”, „## Post” (podpis wariantu 1) i „## Warianty” (4 podpisy, po jednym na wariant, z „Napisz model auta”); w kampanie/zima-bez-kompromisow.md jest na każdy dzień wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” | kto: ty | kanał: instagram, facebook | czas: 10 z materiałem posty/<folder>/post.md; nic nie opublikowano
@@ -209,7 +217,7 @@ termin: 2027-01-28
   materiał: DECYZJE.md#2026-11-30: Grafiki postów generujemy AI
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
-- [ ] Dorabiaj brakujące dni, żeby posty były gotowe 7 dni do przodu | kto: agent | kiedy: 2026-12-03 | po: Przygotuj posty dnia na 3.12–7.12
+- [-] Dorabiaj brakujące dni, żeby posty były gotowe 7 dni do przodu | kto: agent | kiedy: 2026-12-03 | po: Przygotuj posty dnia na 3.12–7.12 | anulowano: 2026-11-30 | powód: robi to Automat panelu (pole karty „posty dnia: 7 dni, 4 warianty”)
   cel: zadanie powtarzane codziennie od 3.12: sprawdź, czy na najbliższe 7 dni są gotowe 4 warianty grafik na dzień, podpisy, scenariusze filmów i media; dorób brakujące dni według decyzji z DECYZJE.md z 2026-11-30
   gotowe gdy: na każdy z najbliższych 7 dni jest posty/<data>-post-dnia/ z kompletem w formacie z zadania na 30.11–2.12 (wariant-1…4.png, wariant-N-story.png, post.md z „## Post” i „### Wariant N · <temat>”; grafiki AI i hooki z researchu) i wpis „Opublikuj post „Post dnia”: wybierz 1 z 4” w harmonogramie kampanii; scenariusze filmów z tego okna istnieją; nic nie opublikowano
   materiał: marketing/research-instagram-2026-11-30.md

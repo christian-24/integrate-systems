@@ -369,6 +369,22 @@ wstrzymany i backlog), zadania trafiają do „Do rozplanowania”:
 - Rytm, scenariusze nagrania i „Zleć” (`/api/post/zlec`) dotyczą tylko reklam i publikacji (`row` w STANDARD.md,
   „Rodzaje wierszy harmonogramu”); kroki właściciela („Wgraj B1 do kampanii…”) i przeglądy pomijają (`material_row`).
 
+Posty dnia (pole karty `- posty dnia: 7 dni, 4 warianty`, STANDARD.md), przy każdym przebiegu, tylko na węźle domyślnym
+(serwer), dla projektów z rejestru z tym polem (poza stanem wstrzymany i backlog), najwyżej jedno zadanie na projekt
+dziennie (dzień w `postyDnia` w `stan.json`):
+- dzień od jutra do N dni naprzód bez kompletu w `posty/<RRRR-MM-DD>-post-dnia/` obok `KARTA.md` (`post.md`
+  i `wariant-1.png` … `wariant-M.png`) to brak;
+- brak pomija, gdy obejmuje go otwarte zadanie agenta (`kto: agent|claude|codex`) o postach dnia: folder
+  `posty/<dzień>-post-dnia` (także zakres „posty/<a>-post-dnia/ … posty/<b>-post-dnia/”) w tytule lub szczegółach albo
+  data „d.m”, zakres „d.m–d.m” lub „d–d.m” w tytule z „posty dnia”; zadanie `wymaga: odbiór` obejmuje dni tylko
+  z `poprawka:` (bez niej agent skończył, więc braki są brakami);
+- na pozostałe braki jedno zadanie „Przygotuj posty dnia na 8.12, 9.12 (po 4 warianty)” (`kto: agent`, `gdzie:` ten
+  węzeł, `kiedy:` dziś) w „Do rozplanowania”, które Automat od razu bierze; `cel:`, `gotowe gdy:` (format dnia: warianty
+  1080×1350, story 1080×1920, `post.md` z „## Post” i „### Wariant N · <temat>”, wpis „Opublikuj post „Post dnia”:
+  wybierz 1 z M” w harmonogramie kampanii, nic nie opublikowano), `materiał:` `KARTA.md`, `DECYZJE.md`, najnowsze
+  `marketing/research*.md` i `marketing/wyglad*.md`, `STYL.md` i plan marketingu, gdy istnieją. Tytuł zamkniętego
+  zadania się nie powtarza (dopisek „ponownie <dziś>”).
+
 ### Powiadomienia (ntfy)
 
 Przy `PANEL_NTFY_URL` serwer wysyła wiadomość po każdym uruchomieniu (poza testem połączenia i zatrzymaniem):

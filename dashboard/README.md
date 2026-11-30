@@ -146,6 +146,7 @@ Pełny opis: `AGENCI.md`.
 - Automat: sam bierze zadania z `kto: claude|codex`, `gdzie:` tego komputera (bez `gdzie:` na serwerze, węźle domyślnym)
   i datą `kiedy:` nie późniejszą niż dziś (także z przeszłości), gdy poprzednicy z `po:` są zrobieni; domyślnie wyłączony.
   Rytm marketingu (`kampanie/staly-rytm.md`) zakłada zadania postów i wpisania wyników; opis w `AGENCI.md`.
+  Pole karty `- posty dnia: 7 dni, 4 warianty`: raz dziennie zadanie agenta na dni bez kompletu w `posty/<dzień>-post-dnia/`.
   Wiersz „Nagraj film…” albo „Obejrzyj film…” i publikacja z `po:` wskazującym taki wiersz nie dostają zadania posta, dopóki film nie jest nagrany.
 - Post: odbiór „Przygotować post na …” pokazuje teksty i grafikę oraz zdanie „Twój ruch”. Publikacja z kampanii ma
   „Kopiuj i otwórz Facebook/LinkedIn/Reels” (kopiuje tekst i otwiera stronę publikowania; bez API) i „Opublikowane”,

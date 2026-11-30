@@ -58,8 +58,8 @@ Nagraj pionowo (9:16) telefonem. Wystarczy auto na postoju i jedna osoba. Efekty
 | --- | --- | --- | --- |
 | 0–4 s | Kadr z siedzenia na zamknięte drzwi. | „Już w każdym aucie…” | Dwa powolne stuknięcia o kolano. |
 | 4–10 s | Z zewnątrz pokaż fragment bieżnika na postoju. Omiń logo. | „Szum opon. Codziennie w repertuarze.” | Własny jednostajny szur kartonu. |
-| 10–15 s | Przysłonięty dłonią obiektyw. | „Grudniowy kod na wygłuszenie wkrótce” | Krótkie „bum” nagrane głosem. |
+| 10–15 s | Przysłonięty dłonią obiektyw. | „ŚWIĘTA: -10% do 31.12. Drzwi przód 1 430 zł. Najniższa cena z 30 dni: 1 590 zł.” | Krótkie „bum” nagrane głosem. |
 
 **Opis do posta:** Szum opon gra codziennie. Zapowiedź grudniowego kodu na wygłuszenie już teraz, szczegóły w osobnym ogłoszeniu.
 
-Story 6 jest zapowiedzią do wykorzystania przed ogłoszeniem kodu, po potwierdzeniu startu promocji.
+Podpis do story 6: Kod ŚWIĘTA (także SWIETA) daje 10% rabatu na wygłuszanie z cennika przy rezerwacji do 31.12. Drzwi przód 1 430 zł. Najniższa cena z 30 dni przed obniżką: 1 590 zł.
