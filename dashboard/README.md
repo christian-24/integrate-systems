@@ -83,7 +83,10 @@ Karta zadania otwiera szufladę: stan, termin, wymaga, blokada, uruchomienie age
   INSTALACJA.md, „Google Drive”): Google wraca do panelu. Bez klienta panel pokazuje, jak go ustawić; dawne łączenie
   z wklejaniem adresu (klient rclone) jest w interfejsie wyłączone (decyzja właściciela 2026-11-25).
   Folder projektu montuje się w `szkice/<karta>/media/drive` (usługa `drive@<projekt>`), agent dostaje tę ścieżkę
-  w instrukcji zadania. Połączenia sprzed kont (osobne logowanie na folder) działają dalej; „Zmień folder” przenosi
+  w instrukcji zadania (część projektu bez własnego folderu: Drive projektu głównego). Pierwsza pozycja listy, „Cały dysk”,
+  montuje korzeń konta (w stanie projektu `folder: "/"`; brak folderu to brak pliku stanu). Projekty przypisane do konta
+  przy migracji 25.11 bez wybranego folderu dostają jednorazowo „Cały dysk” (`migration.whole` w `konta.json`).
+  Media pokazuje pliki z Drive osobno (pierwsze 60 na projekt, dalej „Więcej z Google Drive”, GET `/api/media/drive`). Połączenia sprzed kont (osobne logowanie na folder) działają dalej; „Zmień folder” przenosi
   je na konto.
 - **Rozmowa** (Rozmowa w projekcie): z agentem rozmawia się tylko tu i w Asystencie; obie rozmowy mają te same
   uprawnienia i tę samą drogę działania (AGENCI.md, „Rozmowy: dwa miejsca, jeden silnik”). Przycisk „Rozmowa” w nagłówku

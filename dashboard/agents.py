@@ -509,7 +509,8 @@ def drive_rules(mnt):
     """Zasada zadania z folderem Google Drive projektu."""
     if not mnt:
         return []
-    return ["- Pliki projektu z Google Drive są w %s (tylko do odczytu, kopia folderu z Drive). Czytaj z nich i kopiuj "
+    return ["- Pliki projektu z Google Drive są w %s (tylko do odczytu, wybrany folder albo cały dysk konta). Zdjęcia "
+            "z Drive mają pierwszeństwo przed grafikami AI: najpierw szukaj tam prawdziwych zdjęć. Czytaj z nich i kopiuj "
             "potrzebne pliki do folderu projektu; nic tam nie zapisuj ani nie usuwaj." % mnt]
 
 
@@ -2523,9 +2524,9 @@ class Manager:
         return ["- Podgląd strony (zakładka Strona w panelu): nie opisuj drogi do niego. Podaj link w postaci "
                 "[Otwórz podgląd](adres), adres z listy: " + "; ".join("%s: %s" % x for x in links) + "."]
 
-    def project_chat_prompt(self, project, folder, cards, text, parts=(), sites=()):
+    def project_chat_prompt(self, project, folder, cards, text, parts=(), sites=(), drive=""):
         """parts: [(nazwa części, folder karty części)] projektu z częściami (pole karty „część projektu:”);
-        sites: site_links projektu i jego części."""
+        sites: site_links projektu i jego części; drive: zamontowany Google Drive projektu (drive_mount) albo ''."""
         name = project.get("name") or project.get("id")
         today = datetime.date.today()
         lines = ["Rozmawiasz z właścicielem o projekcie „%s” (id %s) w Rozmowie w projekcie panelu. Dziś jest %s (%s)."
@@ -2537,7 +2538,8 @@ class Manager:
                  "- decyzje: %s" % os.path.join(cards, "DECYZJE.md"),
                  "- format wierszy: %s" % os.path.join(self.root, "standard", "STANDARD.md"),
                  "- dokumenty projektu: %s" % folder,
-                 ] + ([
+                 ] + (["- zdjęcia z Google Drive: %s (tylko do odczytu; mają pierwszeństwo przed grafikami AI)" % drive]
+                      if drive else []) + ([
                  "", "Projekt ma części z osobnymi plikami (czytasz i zmieniasz je tak samo; w wierszach działań "
                  "podaj id części):"] + ["- %s (id %s): %s" % (n, i, os.path.join(c, "ZADANIA.md")) for n, c, i in parts]
                  if parts else []) + [
@@ -2664,8 +2666,9 @@ class Manager:
                      for x in data["projects"] if x.get("partOf") == pid and x["id"] in index]
             sites = self.site_links(data, fam)
             body = (self.task_context(task, data, index) + "\n\n" + text) if task else text
-            prompt = body + "\n" if session else self.project_chat_prompt(project, folder, cards, body, parts, sites)
-            args = self.chat_args([folder] + folders)
+            mnt = self.drive_mount(pid, folder)
+            prompt = body + "\n" if session else self.project_chat_prompt(project, folder, cards, body, parts, sites, mnt)
+            args = self.chat_args([folder] + folders)     # media/drive leży w folderze karty (już dodanym)
             if session:
                 args[args.index("-p") + 1:args.index("-p") + 1] = ["--resume", session]
             threading.Thread(target=self._chat_run, args=(file, args, folder, prompt, bool(session), pid),
