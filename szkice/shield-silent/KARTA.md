@@ -7,7 +7,7 @@
 - posty dnia: 7 dni, 4 warianty
 - repozytorium: /home/panel/projekty/shield-silent (lokalne, bez GitHuba)
 - założono: 2026-11-20
-- grafiki: tylko zdjęcia
+- grafiki: AI dozwolone (ilustracje bez logo, tablic i twarzy; realizacje ze zdjęć)
 - wygląd grafik: marketing/wyglad-grafik.md
 
 Karta jest umową między właścicielem a agentami pracującymi w tym projekcie. Agent czyta ją na początku każdej sesji.
