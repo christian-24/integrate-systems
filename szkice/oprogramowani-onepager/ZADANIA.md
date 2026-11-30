@@ -656,13 +656,19 @@
   wynik: Teksty i opis alternatywny w posty/2026-12-04-allegro-subiekt/post.md, grafika 1080×1080 w posty/2026-12-04-allegro-subiekt/grafika.png i posty/2026-12-04-allegro-subiekt/wariant-1.png.
   decyzja: Zatwierdź teksty i grafikę oraz wyraź zgodę na publikację 4 grudnia na Facebooku i LinkedInie.
   zostało: Odbiór, zgoda i publikacja. Lokalny commit pominięty z powodu braku uprawnień zapisu do metadanych repozytorium.
-- [ ] Przygotować post na 2026-12-05: Opublikuj mem „Integracja znowu nie działa” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
+- [~] Przygotować post na 2026-12-05: Opublikuj mem „Integracja znowu nie działa” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
   cel: post na 2026-12-05 (facebook, linkedin): Opublikuj mem „Integracja znowu nie działa”, do zatwierdzenia przez właściciela
   gotowe gdy: obok KARTA.md jest folder posty/2026-12-05-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png (mem: grafika z krótkim, lekkim tekstem dla grupy docelowej z kampanii, bez prawdziwych osób i bez cudzych znaków towarowych; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md bez grafiki to za mało; przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json albo objaśnienie {"typ": "objasnienie", "plansze": [{"tekst", "podpis", "czas"}]}), film nagrywa panel sam
   materiał: kampanie/staly-rytm.md
   materiał: STYL.md
-- [ ] Przygotować post na 2026-12-06: Opublikuj post „Prosty moduł zamiast wielkiego ERP-a” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
+  wynik: Podpisy i opis alternatywny w posty/2026-12-05-integracja-znowu-nie-dziala/post.md, mem 1080×1080 w posty/2026-12-05-integracja-znowu-nie-dziala/grafika.png i posty/2026-12-05-integracja-znowu-nie-dziala/wariant-1.png.
+  decyzja: Zatwierdź podpisy i grafikę oraz wyraź zgodę na publikację 5 grudnia na Facebooku i LinkedInie.
+  zostało: Odbiór i publikacja po zgodzie. Pominięto lokalny commit z powodu braku uprawnień zapisu do metadanych repozytorium.
+- [~] Przygotować post na 2026-12-06: Opublikuj post „Prosty moduł zamiast wielkiego ERP-a” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
   cel: post na 2026-12-06 (linkedin, facebook): Opublikuj post „Prosty moduł zamiast wielkiego ERP-a”, do zatwierdzenia przez właściciela
   gotowe gdy: obok KARTA.md jest folder posty/2026-12-06-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.svg albo grafika.png; przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json albo objaśnienie {"typ": "objasnienie", "plansze": [{"tekst", "podpis", "czas"}]}), film nagrywa panel sam
   materiał: kampanie/staly-rytm.md
   materiał: STYL.md
+  wynik: Przygotowano posty/2026-12-06-prosty-modul/post.md, posty/2026-12-06-prosty-modul/grafika.png i posty/2026-12-06-prosty-modul/wariant-1.png.
+  decyzja: Zatwierdź podpisy i grafikę oraz wyraź zgodę na publikację 6 grudnia na Facebooku i LinkedInie.
+  zostało: Odbiór i publikacja po zgodzie. Pominięto lokalny commit z powodu braku uprawnień zapisu do metadanych repozytorium.

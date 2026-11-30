@@ -1,23 +1,33 @@
-# Post dnia · 2026-12-02
+# Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA
 
 ## Post
 
-Szum od kół, drgania drzwi i odgłosy z bagażnika mogą przeszkadzać w różnych sytuacjach. Przy rozmowie o wygłuszeniu przydaje się informacja o tym, gdzie i kiedy słyszysz problem. Napisz model auta i opisz jedną taką sytuację.
+Grudzień: −10% na wygłuszanie z kodem ŚWIĘTA. Kod podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026 (wyłącznie wygłuszanie z cennika, bez łączenia z pakietami). Napisz model auta, jeśli chcesz dobrać zakres.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
-### Wariant 1 · Wygłuszanie · dobór zakresu
+### Wariant 1 · Promocja ŚWIĘTA
 
-Szum od kół, drgania drzwi i odgłosy z bagażnika mogą przeszkadzać w różnych sytuacjach. Przy rozmowie o wygłuszeniu przydaje się informacja o tym, gdzie i kiedy słyszysz problem. Napisz model auta i opisz jedną taką sytuację.
+Grudzień: −10% na wygłuszanie z kodem ŚWIĘTA. Kod podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026 (wyłącznie wygłuszanie z cennika, bez łączenia z pakietami). Napisz model auta, jeśli chcesz dobrać zakres.
 
-### Wariant 2 · Detailing · mycie felg
+#wygłuszanie #wygłuszaniesamochodu #wrocław
 
-Na feldze szybko widać, ile osadu zbiera się między ramionami. Przy dokładnym myciu skupiamy się także na wnękach, do których trudno dotrzeć gąbką. Napisz model auta, jeśli chcesz zapytać o detailing kół.
+### Wariant 2 · Test car audio
 
-### Wariant 3 · Realizacja · lampy Hondy
+Ten sam utwór, ta sama głośność, inne drzwi: tak porównasz brzmienie przed i po wygłuszeniu. Napisz model auta i tytuł utworu, którego użyjesz do testu.
 
-Na zdjęciu Hondy widać lakier i lampy przed realizacją oraz po niej. Spójrz na klosz i na to, jak odbija się w nim światło. Napisz model auta, jeśli Twoje lampy też wymagają oględzin.
+#caraudio #wygłuszaniesamochodu
 
-### Wariant 4 · Porada zimowa · lakier
+### Wariant 3 · Ceramika zimą
 
-Zaschnięty osad po jeździe w zimie warto najpierw spłukać. Jeśli pogoda pozwala na mycie, zacznij od wstępnego płukania, zanim dotkniesz lakieru rękawicą. Napisz model auta, jeśli chcesz dobrać zimową pielęgnację lakieru.
+Ceramika w grudniu? Przy aplikacji liczą się suchy lakier i warunki zgodne z wymaganiami powłoki. Napisz model auta, jeśli chcesz zaplanować zimową aplikację.
+
+#ceramika #detailingwrocław
+
+### Wariant 4 · Mit o wyciszeniu
+
+Czy wygłuszenie samych przednich drzwi ma sens? Zależy od źródła hałasu: rezonans drzwi i szum opon to dwa różne problemy. Napisz model auta i zagłosuj w komentarzu: drzwi czy opony?
+
+#wygłuszanie #wrocław

@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Jeden jasny układ marki we wszystkich grafikach
+
+- Kontekst: profil ma być spójny w siatce; część grafik (mem w wariancie 4, Grand Silent Auto) miała ciemny układ.
+- Decyzja: wszystkie grafiki mają jeden, jasny układ marki, także memy. Ciemny układ (grafitowe tło, biały pogrubiony tytuł, pomarańczowy akcent) nie jest już używany. Dozwolone jest tylko przesunięcie bloku tekstu (wyżej, niżej, lewa, prawa, pasek albo jasna karta); logo, kroje, kolory i proporcje zostają jak we wzorze posty/2026-11-30-post-dnia/wariant-1…3.png. Do przeróbki: wariant-4 (i story) z 30.11 oraz Grand Silent Auto z 6.12, stare wersje do stare/.
+- Skutki: zasady w marketing/wyglad-grafik.md; świąteczne akcenty promocji ŚWIĘTA (wpis wyżej) są osobnym, dozwolonym układem tylko dla materiałów o promocji.
+- Kto: właściciel
+
 ## 2026-11-30: Zasady wyglądu świątecznych akcentów (promocja ŚWIĘTA do 31.12)
 
 - Kontekst: wygląd promocji ustalony przez właściciela na stronie; ma być taki sam w postach, story i reklamach (w tym G1).

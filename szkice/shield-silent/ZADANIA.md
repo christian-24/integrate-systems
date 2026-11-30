@@ -184,6 +184,14 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
+- [ ] Przerób mem z wariantu 4 (30.11) i grafiki Grand Silent Auto (6.12) na jasny układ marki | kto: agent | kiedy: 2026-11-30 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
+  cel: wszystkie grafiki w jednym jasnym układzie marki (spójna siatka profilu); ciemny układ (grafitowe tło, biały pogrubiony tytuł, pomarańczowy akcent) nie jest używany; wolno tylko przesunąć blok tekstu (wyżej, niżej, lewa, prawa, pasek albo jasna karta), logo, kroje, kolory i proporcje jak we wzorze posty/2026-11-30-post-dnia/wariant-1.png … wariant-3.png
+  gotowe gdy: posty/2026-11-30-post-dnia/wariant-4.png i wariant-4-story.png (mem „Ja: kupuję nowe auto. Drzwi: brzęęęk.”, to samo zdjęcie i ten sam tekst) oraz posty/2026-12-06-grand-silent-auto/ (grafika.png, zdjecie-2.png, zdjecie-3.png: te same prawdziwe zdjęcia przed i po i ten sam żart „Grand Silent Auto V / VI”) są w jasnym układzie marki; stare wersje w podfolderze stare/ każdego folderu; każda nowa grafika porównana obok wzoru (wynik porównania w „wynik:”); nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: DECYZJE.md#2026-11-30: Jeden jasny układ marki we wszystkich grafikach
+  materiał: posty/2026-11-30-post-dnia/wariant-1.png
+  materiał: posty/2026-11-30-post-dnia/wariant-2.png
+  materiał: posty/2026-11-30-post-dnia/wariant-3.png
 - [ ] Zapisz zasady świątecznych akcentów promocji ŚWIĘTA i zastosuj je w materiałach | kto: agent | kiedy: 2026-11-30 | po: Przerób plan promocji grudniowej
   cel: zasady wyglądu świątecznych akcentów (decyzja właściciela z 30.11, zgodne ze stroną) zapisane w marketing/wyglad-grafik.md i w meta-ads/Styl-reklam-i-zasady.md oraz zastosowane w grafikach postów, story i reklam o promocji ŚWIĘTA (w tym G1); bez publikowania
   gotowe gdy: oba pliki mają sekcję „Świąteczne akcenty (promocja ŚWIĘTA do 31.12)” z zasadami z DECYZJE.md, 2026-11-30: Zasady wyglądu świątecznych akcentów; grafiki o promocji (G1, post i story z ogłoszeniem, posty dnia o kodzie) mają paletę, ozdoby i czcionki z tych zasad, a materiały bez promocji nie mają akcentów świątecznych; nic nie opublikowano
@@ -198,16 +206,17 @@ termin: 2027-01-28
   materiał: KARTA.md
   wynik: plan rabatu 10%, cennik, próg 12 rezerwacji i teksty reklam w kampanie/grudzien-rabat-na-wygluszenia.md; powiązania w kampanie/zima-bez-kompromisow.md; szkice posta, story i zapowiedzi wraz ze źródłami HTML w posty/2026-12-02-grudzien-kod/, posty/2026-12-01-mem-kod-wkrotce/ i posty/2026-12-01-luzne-memy-i-story/.
   zostało: eksport aktualnych grafik G1, posta i story do PNG (renderer niedostępny) oraz aktualizacja wyjątku „Poza zakresem” w KARTA.md (instrukcja zezwala tylko na dopisanie pytania).
-- [~] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30
+- [~] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
   cel: na każdy z 3 dni folder posty/<data>-post-dnia/ z 4 gotowymi wariantami zwykłego posta (bez filmów), każdy z innym tematem (wygłuszanie, detailing albo ceramika, realizacja z media/, porada zimowa albo mem); oddaj te dni najpierw, bez czekania na resztę
   gotowe gdy: w posty/2026-11-30-post-dnia/, posty/2026-12-01-post-dnia/ i posty/2026-12-02-post-dnia/ jest wariant-1.png … wariant-4.png (1080×1350), grafika.png (= wariant-1), grafika-story.png (1080×1920 z wariantu 1) i post.md z „# …”, „## Post” (podpis wariantu 1) i „## Warianty” (4 podpisy, po jednym na wariant, z „Napisz model auta”); w kampanie/zima-bez-kompromisow.md jest na każdy dzień wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” | kto: ty | kanał: instagram, facebook | czas: 10 z materiałem posty/<folder>/post.md; nic nie opublikowano
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
   materiał: DECYZJE.md#2026-11-30: Zawsze 7 dni do przodu: po 4 warianty posta na dzień
   Zasady: prawdziwe zdjęcia z media/ i posty/, ceny tylko z KARTA.md, bez rabatu grudniowego dopóki właściciel nie zatwierdzi rabatu i kodu, twarze i tablice rozmyte.
-  wynik: posty/{2026-11-30,2026-12-01,2026-12-02}-post-dnia/{wariant-1.png,wariant-2.png,wariant-3.png,wariant-4.png,grafika.png,grafika-story.png,post.md}; trzy wpisy w kampanie/zima-bez-kompromisow.md. Nic nie opublikowano.
-  decyzja: Odbierz materiały i wybierz po jednym wariancie na dzień przed publikacją.
   poprawka: Zrób to zadanie od nowa według wpisu w DECYZJE.md z 2026-11-30 „Grafiki postów generujemy AI”: stare pliki z posty/2026-11-30-post-dnia, 2026-12-01-post-dnia i 2026-12-02-post-dnia przenieś do podfolderu stare/, grafiki AI ($imagegen, bez logo marek, tablic i twarzy, napisy nałożone w układzie marki, nigdy podpisane jako realizacja), hooki z marketing/research-instagram-2026-11-30.md (co najmniej jeden na komentarze albo wysłania), wariant-N.png 1080×1350 i wariant-N-story.png 1080×1920, w post.md „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); posty o kodzie z rabatem 10% i kodem ŚWIĘTA według DECYZJE.md. Dopisz też decyzję o grafikach AI do marketing/wyglad-grafik.md. Nic nie publikuj.
+  wynik: posty/2026-11-30-post-dnia/post.md, posty/2026-12-01-post-dnia/post.md, posty/2026-12-02-post-dnia/post.md. Podglądy: posty/2026-11-30-post-dnia/wariant-1.png, posty/2026-12-01-post-dnia/wariant-1.png, posty/2026-12-02-post-dnia/wariant-1.png. W każdym z trzech folderów cztery warianty postów i story, grafika.png, grafika-story.png i archiwum stare/. Wpisy publikacji w kampanie/zima-bez-kompromisow.md, zasady AI w marketing/wyglad-grafik.md. Nic nie opublikowano.
+  decyzja: Odbierz materiały i wybierz po jednym wariancie na dzień przed publikacją.
+  zmiany: zrobione: stare pliki przeniesione do stare/, nowe ilustracje AI w formatach post i story oraz zasady AI w wytycznych; zrobione: hooki z researchu, krótkie podpisy i CTA, w tym pytania do komentarzy lub zachęty do wysłania posta; zrobione: zatwierdzona promocja 10% z kodem ŚWIĘTA w poście z 2.12.
 - [ ] Przygotuj posty dnia na 3.12–7.12 (po 4 warianty, 6.12 Mikołajki) | kto: agent | kiedy: 2026-12-01 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
   cel: to samo co dla 30.11–2.12 (grafiki AI według decyzji z 2026-11-30 i pomysły z researchu), dla dni 3, 4, 5, 6 i 7 grudnia; 6.12 (Mikołajki) wszystkie 4 warianty mikołajkowe: bon na wyciszenie jako prezent, bony do 21.12, „Napisz BON”
   gotowe gdy: foldery posty/2026-12-03-post-dnia/ … posty/2026-12-07-post-dnia/ mają komplet w formacie z zadania na 30.11–2.12 (wariant-1…4.png 1080×1350, wariant-N-story.png 1080×1920, post.md z „## Post” i „### Wariant N · <temat>”, każdy wariant z innym hookiem z researchu, co najmniej jeden na komentarze albo wysłania; 6.12 wszystkie warianty mikołajkowe), grafiki AI bez logo marek, tablic i twarzy, napisy nałożone w układzie marki (nie z AI), nigdy podpisane jako realizacja; w kampanie/zima-bez-kompromisow.md jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 4”; nic nie opublikowano
@@ -216,6 +225,12 @@ termin: 2027-01-28
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
   materiał: kampanie/zima-bez-kompromisow.md
+  materiał: posty/2026-11-30-post-dnia/post.md
+  materiał: posty/2026-12-01-post-dnia/post.md
+  materiał: posty/2026-12-02-post-dnia/post.md
+  materiał: posty/2026-11-30-post-dnia/wariant-1.png
+  materiał: posty/2026-12-01-post-dnia/wariant-1.png
+  materiał: posty/2026-12-02-post-dnia/wariant-1.png
 - [ ] Zaplanuj publikacje 8.12–24.12 i przygotuj posty dnia do 14.12 | kto: agent | kiedy: 2026-12-02 | po: Przygotuj posty dnia na 3.12–7.12
   cel: plan świąteczny 8–24.12 w harmonogramie kampanii (bony do 21.12, przerwa świąteczna według KARTA.md, pytanie 1) oraz grafiki AI i podpisy po 4 warianty na dzień do 14.12, z pomysłami z researchu
   gotowe gdy: w kampanie/zima-bez-kompromisow.md jest wpis na każdy dzień 8–24.12 (przerwa świąteczna i bony do 21.12 uwzględnione; tytuł posta dnia: „Opublikuj post „Post dnia”: wybierz 1 z 4”); foldery posty/<data>-post-dnia/ na 8–14.12 mają komplet w formacie z zadania na 30.11–2.12 (wariant-N.png, wariant-N-story.png, post.md z „### Wariant N · <temat>”, inny hook z researchu w każdym wariancie); grafiki AI według decyzji z 2026-11-30; bez rabatu grudniowego do zatwierdzenia przez właściciela; nic nie opublikowano

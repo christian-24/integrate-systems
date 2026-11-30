@@ -1,5 +1,12 @@
 # Decyzje: Oprogramowani – strona WWW
 
+## 2026-11-30: Tablica zleceń w poście na 6 grudnia
+
+- Kontekst: Post „Prosty moduł zamiast wielkiego ERP-a” ma pokazać jeden program dla małej firmy.
+- Decyzja: Pokazujemy tablicę zleceń produkcji z trzema etapami.
+- Skutki: Podpisy opisują wspólną kolejkę dla biura i hali, a grafika przedstawia etapy zleceń.
+- Kto: agent
+
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 
 ## 2026-11-30: Opinie klientów, runda 3 — skrót do integracji i cennik przed ilustracjami
