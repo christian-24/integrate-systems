@@ -23,10 +23,12 @@ Cena na wierzchu i prawdziwe zdjęcia z wnętrza drzwi: „Wygłuszanie drzwi od
   cel: tryb „Zachowaj zdjęcie” (Pillow, bez $imagegen); grafika.png 1080×1350 i grafika-story.png 1080×1920 ze zdjęcia drzwi z matą (-3.jpg z 22.11), teksty z planu
   materiał: meta-ads/Reklamy-statyczne-Meta.md#2
   materiał: meta-ads/Styl-reklam-i-zasady.md
+  link: https://adsmanager.facebook.com/adsmanager/manage/ads?act=1384744111805763&selected_ad_ids=120252344709100040
 - [x] Przygotuj reklamę S4: Lepsze audio | kto: codex | kiedy: 2026-11-26 | czas: 15
   cel: tryb „Zachowaj zdjęcie” (bez $imagegen); zbliżenie na głośnik z matą, dwa formaty, teksty z planu
   materiał: meta-ads/Reklamy-statyczne-Meta.md#2
   materiał: meta-ads/Styl-reklam-i-zasady.md
+  link: https://adsmanager.facebook.com/adsmanager/manage/ads?act=1384744111805763&selected_ad_ids=120252344709110040
 - [x] Przygotuj reklamę S5: Cennik wyciszenia | kto: codex | kiedy: 2026-11-26 | czas: 15
   cel: tryb „Zachowaj zdjęcie” (bez $imagegen); jasna plansza cennika z małym zdjęciem (-1.jpg z 22.11), dwa formaty
   materiał: meta-ads/Reklamy-statyczne-Meta.md#2
