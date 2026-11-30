@@ -4329,7 +4329,7 @@ class Manager:
             for t in tasks:
                 if t.get("kind", "zadanie") == "zadanie" and t.get("executor") in AGENT_EXECUTORS \
                         and t["state"] not in self.projekt.CLOSED_TASK_STATES \
-                        and (self.projekt.task_status(t) != "review" or (t.get("detail") or {}).get("fix")):
+                        and ("odbiór" not in needs_of(t) or (t.get("detail") or {}).get("fix")):
                     covered |= daily_days(t, today)     # do odbioru bez poprawki: agent skończył, braki są brakami
             days = [today + datetime.timedelta(days=i) for i in range(1, cfg["days"] + 1)]
             missing = [d for d in days if d not in covered and not daily_ready(cards, d, cfg["variants"])]
