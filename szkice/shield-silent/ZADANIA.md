@@ -229,7 +229,7 @@ termin: 2027-01-28
   wynik: posty/2026-11-30-post-dnia/post.md, posty/2026-12-01-post-dnia/post.md, posty/2026-12-02-post-dnia/post.md. Podglądy: posty/2026-11-30-post-dnia/wariant-1.png, posty/2026-12-01-post-dnia/wariant-1.png, posty/2026-12-02-post-dnia/wariant-1.png. W każdym z trzech folderów cztery warianty postów i story, grafika.png, grafika-story.png i archiwum stare/. Wpisy publikacji w kampanie/zima-bez-kompromisow.md, zasady AI w marketing/wyglad-grafik.md. Nic nie opublikowano.
   decyzja: Odbierz materiały i wybierz po jednym wariancie na dzień przed publikacją.
   zmiany: zrobione: stare pliki przeniesione do stare/, nowe ilustracje AI w formatach post i story oraz zasady AI w wytycznych; zrobione: hooki z researchu, krótkie podpisy i CTA, w tym pytania do komentarzy lub zachęty do wysłania posta; zrobione: zatwierdzona promocja 10% z kodem ŚWIĘTA w poście z 2.12.
-- [ ] Przygotuj posty dnia na 3.12–7.12 (po 4 warianty, 6.12 Mikołajki) | kto: agent | kiedy: 2026-12-01 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
+- [x] Przygotuj posty dnia na 3.12–7.12 (po 4 warianty, 6.12 Mikołajki) | kto: agent | gdzie: chmura | kiedy: 2026-12-01 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
   cel: to samo co dla 30.11–2.12 (grafiki AI według decyzji z 2026-11-30 i pomysły z researchu), dla dni 3, 4, 5, 6 i 7 grudnia; 6.12 (Mikołajki) wszystkie 4 warianty mikołajkowe: bon na wyciszenie jako prezent, bony do 21.12, „Napisz BON”
   gotowe gdy: foldery posty/2026-12-03-post-dnia/ … posty/2026-12-07-post-dnia/ mają komplet w formacie z zadania na 30.11–2.12 (wariant-1…4.png 1080×1350, wariant-N-story.png 1080×1920, post.md z „## Post” i „### Wariant N · <temat>”, każdy wariant z innym hookiem z researchu, co najmniej jeden na komentarze albo wysłania; 6.12 wszystkie warianty mikołajkowe), grafiki AI bez logo marek, tablic i twarzy, napisy nałożone w układzie marki (nie z AI), nigdy podpisane jako realizacja; w kampanie/zima-bez-kompromisow.md jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 4”; nic nie opublikowano
   materiał: marketing/research-instagram-2026-11-30.md
@@ -401,3 +401,11 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
   materiał: Plan-filmow-iteracje.md
   wynik: posty/2026-12-01-luzne-memy-i-story/scenariusz.md — plan nagrania telefonem, napisy, osobne efekty dźwiękowe i CTA.
+- [x] Przygotuj posty dnia na 3.12, 4.12, 5.12, 7.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-01
+  cel: posty dnia na 3.12, 4.12, 5.12, 7.12: po 4 warianty na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem (Automat pilnuje, żeby posty dnia były gotowe 7 dni do przodu, pole karty „posty dnia”); grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela
+  gotowe gdy: na każdy z tych dni jest folder (posty/2026-12-03-post-dnia/, posty/2026-12-04-post-dnia/, posty/2026-12-05-post-dnia/, posty/2026-12-07-post-dnia/) z wariant-1…4.png (1080×1350), wariant-N-story.png (1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 4” (jeśli go nie ma); nic nie opublikowano
+  materiał: KARTA.md
+  materiał: DECYZJE.md
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: marketing/wyglad-grafik.md
+  materiał: marketing/recenzje.md

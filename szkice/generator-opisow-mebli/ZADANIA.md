@@ -262,8 +262,10 @@ termin: 2026-11-30
   pyta: Identyfikatory kont [tekst, np. 1, 2 albo brak]
   Z pytania 11 w KARTA.md (odpowiedź przyjęła sposób, ale bez liczb); dopisane przy porządkach 2026-11-21. Panel admina → lista użytkowników → kolumna ID przy Twoich kontach (także konto z testu rejestracji na telefonie 18.11).
   Wpisanie liczb do `ARRAY[...]` w metryki.md zrobi agent.
-- [ ] Dodaj parametr UTM i pole źródła przy rejestracji | kto: claude | gdzie: chmura | kiedy: 2026-12-01
+- [~] Dodaj parametr UTM i pole źródła przy rejestracji | kto: claude | gdzie: chmura | kiedy: 2026-12-01 | wymaga: odbiór
   z pytania 12, 2026-11-19
+  wynik: formularz i przesyłanie źródeł w frontend/src/{App.jsx,api/auth.js,pages/RejestracjaPage.jsx,utils/utmSource.js}, zapis i eksport w backend/app/{models/user.py,routers/auth.py,schemas/auth.py,services/account.py}, migracja backend/alembic/versions/0015_registration_source.py i schemat backend/db/schema.sql, zestawienie kanałów w metryki.md, scenariusze testowe w frontend/src/tests/rejestracja.smoke.test.jsx i backend/tests/test_auth.py.
+  zostało: pełne testy formularza i API oraz migracji na PostgreSQL (brak zależności i lokalnego PostgreSQL), lokalne zatwierdzenie zmian (metadane repozytorium tylko do odczytu).
 - [x] Zaproponuj formy marketingu Opisarni na grudzień (poza Reels) | kto: claude | gdzie: chmura | kiedy: 2026-11-19
   cel: 3–5 form marketingu dopasowanych do grupy docelowej, każda z przykładem i rytmem, gotowe do wpisania na oś czasu
   gotowe gdy: plik marketing/formy-grudzien.md w folderze karty: dla każdej formy kanał, dla kogo, przykład tematu, częstotliwość, nakład pracy i czy film robi studio (pokaz albo objaśnienie); rekomendacja 3 form na start
@@ -276,13 +278,15 @@ termin: 2026-11-30
   wynik: ogłoszenie na 1.12 (Facebook, LinkedIn, grafika): posty/2026-12-01-darmowy-przeglad-opisu/post.md i grafika.svg; przypomnienie na 8.12 z miejscem na liczbę wolnych miejsc i wersją „miejsca zajęte”: posty/2026-12-08-przeglad-opisu-przypomnienie/post.md i grafika.svg; zasady, 6 szablonów odpowiedzi (potwierdzenie, wynik, przypomnienie, brak miejsc, spoza zakresu, cena), szablon 3 uwag (8 punktów z przykładami), kontrola opisu, RODO i rejestr 10 zgłoszeń bez danych osobowych: marketing/przeglad-opisu.md; zasady zgłoszeń w DECYZJE.md (2026-11-30)
   zostało: nie sprawdziłem, czy limit Twojego konta w Opisarni wystarczy na ok. 20 generacji (10 przeglądów po polsku i niemiecku); wiersza publikacji w kampanie/staly-rytm.md nie dodałem (poza zakresem zadania); publikacja czeka na „Potwierdź DPA…”, bo post kieruje do rejestracji
   następne: Opublikuj ogłoszenie darmowego przeglądu opisu (Facebook, LinkedIn) | kto: ty | kiedy: 2026-12-01
-- [ ] Wybierz 3–5 grup sprzedawców na Facebooku i przeczytaj regulaminy | kto: claude | gdzie: chmura | kiedy: 2026-12-01
+- [!] Wybierz 3–5 grup sprzedawców na Facebooku i przeczytaj regulaminy | kto: claude | gdzie: chmura | kiedy: 2026-12-01 | blokada: brak publicznego wglądu w liczniki i regulaminy grup
   z pytania 14, 2026-11-21
   cel: lista 3–5 grup sprzedawców (meble, Allegro, eksport do DE) z zasadami o promocji, gotowa do dołączenia przez właściciela
   gotowe gdy: plik marketing/grupy-facebook.md w folderze karty: dla każdej grupy nazwa, link, liczba członków, zasada o promocji i linkach (cytat albo „regulamin widoczny dopiero po dołączeniu”), data sprawdzenia
   materiał: marketing/formy-grudzien.md
   Przekazane agentowi przy porządkach 2026-11-21 (DECYZJE.md); połączone z zadaniem „Dokończ: nazw i regulaminów grup…”. Dołączenie do grup i pisanie w nich zostaje u właściciela (wiersze grudniowe).
   Gdy brak uprawnienia do wyszukiwania w sieci: [!] z blokadą „brak wyszukiwania w sieci”.
+  wynik: marketing/grupy-facebook.md — cztery grupy, odnośniki i zweryfikowane informacje publiczne.
+  zostało: potwierdzenie liczby członków trzech grup oraz zasad autopromocji i linkowania w czterech grupach.
 - [ ] Przygotuj teksty 3 maili aktywacyjnych z oceną RODO | kto: claude | gdzie: chmura | kiedy: 2026-12-02
   z pytania 14, 2026-11-21
   Porządki 2026-11-21: ocena RODO obejmuje sprawdzenie w sieci aktualnych przepisów o mailach marketingowych (zgoda na komunikację handlową), przeniesione z zadania „Dokończ: nazw i regulaminów grup…”.

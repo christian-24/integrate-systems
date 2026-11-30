@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Szkic z kopii na Macu; źródła: decyzje/decyzje.json i docs/adr/ (ADR 0001–0030). Uzupełnione danymi z PC (audyt 2026-11-14).
 
+## 2026-12-01: Źródło rejestracji w pomiarze kanałów
+- Kontekst: po checkpoincie pytanie 12 przewiduje liczenie kont według kanału pozyskania.
+- Decyzja: zapisywać oddzielnie opcjonalny parametr `utm_source` i odpowiedź z listy w formularzu. Link może prowadzić na stronę główną lub do rejestracji. Przy nawigacji bez przeładowania strona przechowuje UTM w pamięci. W zestawieniu pierwszeństwo ma UTM, potem odpowiedź z formularza.
+- Skutki: oba sygnały można porównać, a każde konto trafia do jednej grupy. Konta bez źródła trafiają do grupy „brak danych”. Zapytanie jest w metryki.md.
+- Kto: agent
+
 ## 2026-11-30: Przykładowa komoda do posta na 4 grudnia
 - Kontekst: post pokazuje przeróbkę jednego zdania w PL i DE dla sprzedawców mebli.
 - Decyzja: użyć danych demonstracyjnych białej matowej komody z lakierowanego MDF, o wymiarach 120 × 80 × 40 cm i z trzema szufladami otwieranymi na nacisk. Oba opisy zredagować z tych samych atrybutów.
