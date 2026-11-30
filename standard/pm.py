@@ -275,7 +275,7 @@ def facts(today=None, runs_dir=None):
                 continue
             if not is_day(pred["date"]) or (is_day(t["date"]) and t["date"] < pred["date"]):
                 order.append(dict(brief(t), after=pred["title"], afterDate=pred["date"]))
-            if pred["executor"] == "ty":
+            if pred["executor"] == "ty" and not projekt.is_marketing(pred):
                 waiting_you.append(dict(brief(t), after=pred["title"], afterDate=pred["date"],
                                         afterWhere="%s:%d" % (pred["file"], pred["line"])))
 
@@ -328,7 +328,8 @@ def facts(today=None, runs_dir=None):
                          "gaps": [{"file": (m["partLabel"] + ": " if m.get("partOf") else "") + x["file"],
                                    "gaps": x["gaps"]} for m in members[p["id"]] for x in m["docs"]
                                   if x["status"] != "ok"]})
-    pubs = [t for t in open_tasks if t["kind"] == "publikacja" and is_day(t["date"]) and t["date"] <= week]
+    # marketing bez odbioru: publikacje od dziś do 7 dni, bez „po terminie” (minione panel zamyka jako pominięte)
+    pubs = [t for t in open_tasks if projekt.is_publication(t) and is_day(t["date"]) and key <= t["date"] <= week]
     counts = {"you": len(you) + len(questions),
               "risk": sum(1 for s in d["stages"] if s["state"] == "risk"),
               "blocked": sum(1 for t in open_tasks if t["state"] == "blocked"),
@@ -355,10 +356,12 @@ def facts(today=None, runs_dir=None):
         "stalled": stalled,
         "reviewWaiting": review,
         "questionsLate": questions_late,
-        "late": [brief(t) for t in open_tasks if late(t)],
-        "today_tasks": sorted((b for b in (brief(t) for t in open_tasks if t["date"] == key)
+        "late": [brief(t) for t in open_tasks if late(t) and not projekt.is_marketing(t)],
+        "today_tasks": sorted((b for b in (brief(t) for t in open_tasks if t["date"] == key
+                                                     and not projekt.is_publication(t))
                                if (b["project"], b["where"]) not in closable), key=today_key),
-        "tomorrow_tasks": sorted((brief(t) for t in open_tasks if t["date"] == tomorrow), key=today_key),
+        "tomorrow_tasks": sorted((brief(t) for t in open_tasks if t["date"] == tomorrow
+                                  and not projekt.is_publication(t)), key=today_key),
         "publications": [brief(t) for t in sorted(pubs, key=lambda t: t["date"])],
         "projects": projects,
         "campaigns": [{"project": names.get(c["project"], c["project"]), "name": c["name"], "state": c["state"],
@@ -482,7 +485,7 @@ def text(f):
                                   if p["next"] else "brak otwartych terminów")
         for p in f["projects"]])
     block("PUBLIKACJE (7 dni)", [
-        "%s %s%s" % ("■" if t["date"] < f["today"] else "○", task(t),
+        "○ %s%s" % (task(t),
                      " · %s, %s" % (t["channel"] or "kanał?", when(t["date"], today)))
         for t in f["publications"]])
     block("STANDARD", ["%s: dokumenty %d/%d" % (p["name"], p["docsOk"], p["docsTotal"])

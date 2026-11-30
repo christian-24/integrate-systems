@@ -1376,15 +1376,55 @@ STALLED_DAYS = 3                          # [~] bez agenta dłużej niż tyle dn
 REVIEW_DAYS = 2                           # odbiór czekający dłużej niż tyle dni: ryzyko
 
 
+# Marketing bez odbioru (właściciel 30.11): publikacje i praca agentów przy postach to propozycje widoczne na Osi czasu
+# i w oknie publikacji; właściciel zmienia je sam. Nie dają decyzji, odbiorów ani spraw „po terminie”.
+# Reklamy (row „reklama”), kroki („zadanie”), przeglądy i nagrania właściciela zostają zwykłymi zadaniami.
+MARKETING_TITLES = ("Przygotować post na ", "Przygotuj posty dnia na ", "Popraw post na ", "Zaplanuj publikacje na ",
+                    "Przygotuj publikację na ", "Przygotuj scenariusz nagrania na ", "Popraw scenariusz nagrania na ",
+                    "Zrób film według scenariusza na ", "Zmień studio filmów: ", "Wpisz wynik publikacji ",
+                    "Obejrzyj film", "Przygotuj grafikę do posta", "Przygotuj grafiki do posta",
+                    "Przygotuj wersje posta")
+SKIP_REASON = "termin minął, nieopublikowane"
+SKIP_DAYS = 2           # publikacja starsza o więcej dni i niezrobiona: [-] z powodem SKIP_REASON (pominięta)
+
+
+def is_publication(task):
+    """Wiersz publikacji organicznej w harmonogramie kampanii (bez reklam, kroków i przeglądów)."""
+    return task.get("kind") == "publikacja" and (task.get("row") or "publikacja") == "publikacja"
+
+
+def is_marketing(task):
+    """Publikacja albo zadanie przy postach (tytuł z MARKETING_TITLES): bez odbioru i bez spraw właściciela."""
+    return is_publication(task) or str(task.get("title") or "").startswith(MARKETING_TITLES)
+
+
+def is_skipped(task):
+    """Publikacja zamknięta przez panel, bo termin minął (na Osi czasu „pominięte”, nie „po terminie”)."""
+    return task.get("state") == "cancelled" and str(task.get("cancelReason") or "").startswith(SKIP_REASON)
+
+
+def skip_due(task, today):
+    """Czy otwartą publikację zamknąć jako pominiętą: data starsza niż dziś − SKIP_DAYS."""
+    day = str(task.get("date") or "")[:10]
+    if not is_publication(task) or task.get("state") in CLOSED_TASK_STATES or not re.match(r"^\d{4}-\d\d-\d\d$", day):
+        return False
+    return day < (today - datetime.timedelta(days=SKIP_DAYS)).isoformat()
+
+
 def owner_needs(task):
-    """Wartości „wymaga”, które są sprawą właściciela. Na zadaniu kto: ty „zgoda” nie jest decyzją."""
+    """Wartości „wymaga”, które są sprawą właściciela. Na zadaniu kto: ty „zgoda” nie jest decyzją.
+    Marketing (is_marketing) nie ma spraw właściciela."""
+    if is_marketing(task):
+        return []
     needs = task.get("needs")
     needs = list(needs) if isinstance(needs, list) else ([task["needsYou"]] if task.get("needsYou") else [])
     return [n for n in needs if n != "zgoda"] if task.get("executor") == "ty" else needs
 
 
 def for_owner(task):
-    """Otwarte zadanie, które czeka na właściciela: kto: ty albo pole wymaga (po regule owner_needs)."""
+    """Otwarte zadanie, które czeka na właściciela: kto: ty albo pole wymaga (po regule owner_needs); bez marketingu."""
+    if is_marketing(task):
+        return False
     return task.get("state") not in CLOSED_TASK_STATES and (task.get("executor") == "ty" or bool(owner_needs(task)))
 
 
@@ -1393,9 +1433,13 @@ def task_key(task):
 
 
 def task_status(task):
-    """"doing" ([~] bez odbioru), "review" (otwarte z wymaga: odbiór) albo ""."""
+    """"doing" ([~] bez odbioru), "review" (otwarte z wymaga: odbiór) albo "". Marketing nie czeka na odbiór:
+    dawny wiersz z wymaga: odbiór nie jest ani odbiorem, ani zawieszonym zadaniem."""
     if task.get("state") in CLOSED_TASK_STATES:
         return ""
+    if is_marketing(task):
+        has = "odbiór" in (task.get("needs") or ([task["needsYou"]] if task.get("needsYou") else []))
+        return "doing" if task.get("state") == "doing" and not has else ""
     if "odbiór" in (task.get("needs") or ([task["needsYou"]] if task.get("needsYou") else [])):
         return "review"
     return "doing" if task.get("state") == "doing" else ""
@@ -1424,7 +1468,7 @@ def owner_counts(projects, stages, tasks, today):
     youToday: po terminie (data przed dziś albo etap po terminie) albo z datą dziś, o ile zadanie nie czeka na
     niezrobionego poprzednika z `po:`; youLate: ile z youToday jest po terminie; youWeek: data najpóźniej za 7 dni
     (także czekające na poprzednika); youLater: później albo bez daty.
-    late: wszystkie otwarte zadania i publikacje po terminie (także agentów i projektów wstrzymanych)."""
+    late: wszystkie otwarte zadania po terminie (także agentów i projektów wstrzymanych); bez marketingu (is_marketing)."""
     key = today.isoformat()
     week = (today + datetime.timedelta(days=7)).isoformat()
     quiet = {p["id"] for p in projects if p.get("state") in QUIET_STATES}
@@ -1449,7 +1493,8 @@ def owner_counts(projects, stages, tasks, today):
                 day = date_key(q.get("date"), today)
                 items.append((day, bool(day and day < key), bool(day and day <= key)))
     out = {"youToday": 0, "youLate": 0, "youWeek": 0, "youLater": 0,
-           "late": sum(1 for t in tasks if t.get("state") not in CLOSED_TASK_STATES and is_late(t))}
+           "late": sum(1 for t in tasks if t.get("state") not in CLOSED_TASK_STATES and is_late(t)
+                       and not is_marketing(t))}
     for day, late, now in items:
         if now:
             out["youToday"] += 1

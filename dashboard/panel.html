@@ -719,6 +719,12 @@ body.ed-open{overflow:hidden}
 .wd-bar.bad .wd-t,.wd-bar.warn .wd-t{color:inherit}
 .wd-bar .wd-x{font-size:18px;line-height:1;padding:0 4px;min-width:28px;min-height:28px}
 .wd-fails{display:grid;gap:8px}
+.wd-pg{flex:0 0 120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.wd-pg>i{display:block;height:100%;background:var(--l-blue)}
+.wd-bar.bad .wd-pg>i{background:var(--l-red)}
+.wd-st{display:grid;gap:4px;margin:6px 0}
+.wd-st li{display:flex;gap:8px;justify-content:space-between}
+.wd-st li.on b{color:var(--ink)}
 .wd-fl li>div{display:grid;gap:4px;min-width:0;flex:1}
 .wd-fl .res{font-size:12px;max-height:120px}
 @media (max-width:620px){.wd-bar .wd-x{min-width:40px;min-height:40px}}
@@ -3604,7 +3610,7 @@ function derive(o){
     p.c=c;p.tasksTotal=c.all;p.tasksDone=c.done;
     p.stagesL=o.stages.filter(s=>inP(p,s.project));
     p.cur=p.stagesL.find(s=>!s.done)||null;
-    p.lateTasks=ts.filter(t=>!taskClosed(t)&&isDay(t.date)&&t.date<o.todayKey).length;
+    p.lateTasks=ts.filter(t=>!taskClosed(t)&&!t.marketing&&isDay(t.date)&&t.date<o.todayKey).length;
     p.phase=p.phaseIn||calcPhase(p,o);p.phaseSource=p.phaseIn?p.phaseSrcIn:'wyliczona';
     p.next=p.nextIn===undefined||p.mem.size>1?calcNext(p,o):p.nextIn;
     const st=p.stagesL.filter(s=>!s.done).map(s=>s.st);
@@ -3616,8 +3622,11 @@ function derive(o){
 const P=id=>D.byP[id]||null;
 const projName=id=>{const p=P(id);return p?p.name:(id||'')};
 const stageOf=id=>id?D.stages.find(s=>s.id===id)||null:null;
-const isLate=t=>!taskClosed(t)&&isDay(t.date)&&t.date<D.todayKey;
-const needsMe=t=>!taskClosed(t)&&(t.executor==='ty'||!!t.needsYou);
+/* marketing bez odbioru (t.marketing z projekt.is_marketing): publikacje i praca przy postach to propozycje na Osi czasu,
+   bez spraw dla Ciebie i bez „po terminie”; minione panel zamyka jako pominięte (osSkip) */
+const isLate=t=>!taskClosed(t)&&!t.marketing&&isDay(t.date)&&t.date<D.todayKey;
+const needsMe=t=>!taskClosed(t)&&!t.marketing&&(t.executor==='ty'||!!t.needsYou);
+const osSkip=t=>t.state==='cancelled'&&/^termin minął/.test(String(t.cancelReason||''));
 const lateT=t=>{if(taskClosed(t))return false;if(isLate(t))return true;const s=stageOf(t.stage);return !!s&&s.st==='late'};
 const pid2=p=>encodeURIComponent(p.id);
 /* adres projektu; część projektu i własna część projektu głównego: adres projektu głównego z ?cz=<id części> */
@@ -6883,7 +6892,7 @@ function osTyp(t){
   if(/reels|youtube|tiktok|shorts|film/.test(ch)||/\bfilm|filmik|nagra/i.test(t.title||''))return 'film';
   return 'post';
 }
-const osItems=pids=>D.tasks.filter(t=>t.state!=='cancelled'&&isDay(t.date)&&pids.includes(t.project)&&
+const osItems=pids=>D.tasks.filter(t=>(t.state!=='cancelled'||osSkip(t))&&isDay(t.date)&&pids.includes(t.project)&&
   (mkRow(t)==='reklama'||(t.kind==='publikacja'&&mkRow(t)==='publikacja'))).sort(mkByDate);
 /* fresh: id pozycji właśnie połączonej z postem albo reklamą: serwer czyta jej wyniki z API od razu (tylko odczyt) */
 async function osLoad(pid,force,fresh){
@@ -6940,7 +6949,8 @@ function osState(t){
     return t.state==='done'?['blue','gotowa do wgrania']:day<D.todayKey?['red','po terminie']:['grey','w przygotowaniu'];
   }
   if(t.state==='done')return ['green','opublikowane'];
-  return day<D.todayKey?['red','po terminie']:day===D.todayKey?['yellow','dziś']:['grey','zaplanowane'];
+  if(osSkip(t))return ['grey','pominięte'];
+  return day<D.todayKey?['yellow','nieopublikowane']:day===D.todayKey?['yellow','dziś']:['grey','zaplanowane'];
 }
 function osRow(t,many){
   const typ=osTyp(t),T=OSTYP[typ],st=osState(t),S=osStats(t),pub=t.state==='done'&&(typ==='post'||typ==='film');
@@ -8029,22 +8039,35 @@ function ghPanel(){
    albo do zamknięcia. Model: {t: tekst bez „Wdrożenie:”, cls, on (trwa), x (można zamknąć), key, left (ms do zniknięcia)} */
 const WD_OK_MS=120000;
 function wdFailT(p,L){
-  const t=p.tests,it=t&&Array.isArray(t.items)?t.items:[],n=t?+t.failed||it.length:0;
-  if(n)return n+' '+pl(n,'test','testy','testów')+(it[0]?' ('+it[0].name+')':'');
+  const t=p.tests,it=t&&Array.isArray(t.items)?t.items:[],r=p.run,n=t?+t.failed||it.length:r&&r.failed?r.failed:0;
+  const first=it[0]?it[0].name:r&&r.failedNames&&r.failedNames[0]?r.failedNames[0].split('.').pop():'';
+  if(n)return n+' '+pl(n,'test','testy','testów')+(first?' ('+first+')':'');
   return String(L.text||'błąd').replace(/\s*\(dziennik wdrożenia\)$/,'');
 }
+/* etapy wdrożenia (pole stage w stan.json, uruchom/serwer/wdroz-panel.sh) i czas: „3 s”, „4 min 12 s” */
+const WD_ST={check:'sprawdzam',tests:'testy',agents:'czeka na agentów',merge:'scalam',restart:'restart',verify:'kontrola'};
+const wdDur=s=>{s=Math.max(0,Math.round(+s||0));return s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+(s%60)+' s':'')};
+/* szacunek z historii 10 ostatnich wdrożeń (server.deploy_estimate): sekundy albo null */
+const wdLeft=p=>p&&p.left!=null&&isFinite(p.left)?(p.left<60?'zostało < 1 min':'zostało ok. '+Math.round(p.left/60)+' min'):'';
+/* „612 z 990, 0 błędów” z postępu testów (p.run) */
+const wdRunT=r=>r&&r.total?r.done+' z '+r.total+', '+r.failed+' '+pl(r.failed,'błąd','błędy','błędów'):'';
 function wdModel(d,now){
   const p=d&&d.progress;if(!p||typeof p!=='object')return null;
-  const L=d.last||{},n=+d.ahead||0,at=tOf(p.since),hm=at?hhmm(at):'';
+  const L=d.last||{},n=+d.ahead||0,at=tOf(p.since),hm=at?hhmm(at):'',lf=wdLeft(p),tail=lf?' · '+lf:'';
   const key=p.stage+'|'+(L.at||'')+'|'+n;
   switch(p.stage){
     case 'pending':return n?{t:n+' '+pl(n,'zmiana czeka','zmiany czekają','zmian czeka')+(d.auto?' na start':' na wdrożenie')+(p.previous==='error'||p.previous==='rolledback'?' · poprzednie nieudane':p.previous==='stalled'?' · poprzednie przerwane':''),cls:'',key:key}:null;
     case 'queued':return {t:'w kolejce',cls:'',on:1,key:key};
-    case 'check':return {t:'sprawdzanie zmian',cls:'',on:1,key:key};
-    case 'tests':return {t:'testy w toku'+(hm?' od '+hm:''),cls:'',on:1,key:key};
+    case 'check':return {t:'sprawdzam zmiany'+tail,cls:'',on:1,key:key};
+    case 'tests':{const r=p.run;
+      return r&&r.total?{t:'testy '+wdRunT(r)+tail,cls:r.failed?'warn':'',on:1,key:key,pct:Math.min(100,Math.round(100*r.done/r.total)),run:r}:
+        {t:'testy w toku'+(hm?' od '+hm:'')+tail,cls:'',on:1,key:key}}
     case 'agents':{const end=at&&p.agentsMax?hhmm(new Date(at.getTime()+p.agentsMax*60000)):'';
       return {t:'czeka na agentów'+(p.agents?' ('+p.agents+' w toku)':'')+(end?', najdłużej do '+end:''),cls:'warn',on:1,key:key}}
-    case 'merge':case 'restart':case 'running':return {t:'scalanie i restart',cls:'',on:1,key:key};
+    case 'merge':return {t:'scalam'+tail,cls:'',on:1,key:key};
+    case 'restart':return {t:'restart panelu'+tail,cls:'',on:1,key:key};
+    case 'verify':return {t:'kontrola strony'+tail,cls:'',on:1,key:key};
+    case 'running':return {t:'scalanie i restart'+tail,cls:'',on:1,key:key};
     case 'ok':{const left=at?WD_OK_MS-(now-at.getTime()):0;return left>0?{t:'gotowe'+(hm?' '+hm:''),cls:'ok',x:1,key:key,left:left}:null}
     case 'error':case 'rolledback':return n?{t:(p.stage==='rolledback'?'cofnięte: ':'nieudane: ')+wdFailT(p,L),cls:'bad',x:1,key:key}:null;
     case 'stalled':return {t:'brak postępu od '+(hm||'?')+' (wdrożenie przerwane?)',cls:'warn',key:key};
@@ -8058,16 +8081,38 @@ function wdBar(){
   if(m.left)A.wdT=setTimeout(renderTop,m.left+500);
   const dot=m.cls==='ok'?'ok':m.cls==='bad'?'bad':m.cls==='warn'?'warn':'run';
   return '<div class="banner wd-bar '+m.cls+'" role="status"><i class="dot '+dot+'" aria-hidden="true"></i><span class="wd-t">Wdrożenie: '+esc(m.t)+'</span>'+
+    (m.pct!=null?'<span class="wd-pg" role="progressbar" aria-label="Postęp testów" aria-valuemin="0" aria-valuemax="'+m.run.total+'" aria-valuenow="'+m.run.done+'"><i style="width:'+m.pct+'%"></i></span>':'')+
     '<a class="navlk" href="#koszty?k=rozwoj" data-wdgo="1">Szczegóły</a>'+(m.x?'<button type="button" class="lk wd-x" data-wdx="'+esc(m.key)+'" aria-label="Zamknij pasek wdrożenia" title="Zamknij">×</button>':'')+'</div>';
+}
+/* Serwer → Rozwój panelu w trakcie wdrożenia: etapy z czasem (zakończone, bieżący „trwa”), testy N z M z paskiem,
+   ostatni plik testów i szacunek z historii; stary stan bez pól etapu: sam etap i szacunek */
+function wdSteps(d){
+  const p=d.progress;if(!p)return '';
+  const done=Array.isArray(p.stages)?p.stages:[],cur=WD_ST[p.stage]?p.stage:'',r=p.run,at=tOf(p.since);
+  const L=done.filter(x=>WD_ST[x.key]).map(x=>'<li><span>'+esc(WD_ST[x.key])+'</span><span class="num muted">'+esc(wdDur(x.s))+'</span></li>');
+  if(cur)L.push('<li class="on"><b>'+esc(WD_ST[cur])+'</b><span class="num">'+(at?'trwa '+esc(wdDur((Date.now()-at.getTime())/1000)):'trwa')+'</span></li>');
+  let h=L.length?'<ul class="wd-st" aria-label="Etapy wdrożenia">'+L.join('')+'</ul>':'';
+  if(cur==='tests'&&r&&r.total)h+='<p class="dv-l">Testy: <b class="num">'+esc(wdRunT(r))+'</b>'+(r.file?' <span class="muted">· '+esc(r.file)+'</span>':'')+'</p>'+
+    '<div class="wd-pg" role="progressbar" aria-label="Postęp testów" aria-valuemin="0" aria-valuemax="'+r.total+'" aria-valuenow="'+r.done+'"><i style="width:'+Math.min(100,Math.round(100*r.done/r.total))+'%"></i></div>';
+  const lf=wdLeft(p);if(lf)h+='<p class="dv-l muted">'+esc(lf.charAt(0).toUpperCase()+lf.slice(1))+' (z czasów ostatnich wdrożeń)</p>';
+  return h;
+}
+/* nazwy wszystkich nieudanych testów z postępu (p.run.failedNames), gdy dziennik pokazał tylko część */
+function wdFailNames(d){
+  const p=d.progress,r=p&&p.run,t=p&&p.tests,shown=t&&Array.isArray(t.items)?t.items.length:0;
+  const N=r&&Array.isArray(r.failedNames)?r.failedNames:[];
+  if(!N.length||N.length<=shown)return '';
+  return '<p class="dv-l">Nieudane testy ('+(r.failed||N.length)+'):</p><ul class="dv-c wd-fn">'+N.map(x=>'<li><code>'+esc(x)+'</code></li>').join('')+'</ul>'+
+    (r.failed>N.length?'<p class="dv-l muted">i '+(r.failed-N.length)+' więcej w dzienniku wdrożenia</p>':'');
 }
 /* Serwer → Rozwój panelu przy nieudanym wdrożeniu: testy z błędem i pierwsze linie błędu z dziennika, bez rozwijania */
 function wdFails(d){
   const t=d.progress&&d.progress.tests,it=t&&Array.isArray(t.items)?t.items:[];
-  if(!it.length)return '';
+  if(!it.length)return wdFailNames(d);
   const n=+t.failed||it.length,rest=Math.max(0,n-it.length);
   return '<div class="wd-fails"><p class="dv-l"><b>'+n+' '+pl(n,'test nie przeszedł','testy nie przeszły','testów nie przeszło')+'</b>'+(t.ran?' z '+t.ran:'')+':</p><ul class="dv-c wd-fl">'+
     it.map(i=>'<li><div><b>'+esc(i.name)+'</b> <span class="muted">'+esc(i.test)+'</span>'+(i.lines&&i.lines.length?'<pre class="res">'+esc(i.lines.join('\n'))+'</pre>':'')+'</div></li>').join('')+'</ul>'+
-    (rest?'<p class="dv-l muted">'+(t.named>it.length?'Pozostałe ('+rest+') w dzienniku wdrożenia.':'Nazw pozostałych ('+rest+') nie ma w dzienniku: zapisuje on tylko 40 ostatnich linii wyniku testów.')+'</p>':'')+'</div>';
+    (wdFailNames(d)||(rest?'<p class="dv-l muted">'+(t.named>it.length?'Pozostałe ('+rest+') w dzienniku wdrożenia.':'Nazw pozostałych ('+rest+') nie ma w dzienniku: zapisuje on tylko 40 ostatnich linii wyniku testów.')+'</p>':''))+'</div>';
 }
 /* rozwój panelu na serwerze (ROZWOJ.md): zmiany na gałęzi rozwoj, panel testowy, przycisk „Wdróż” z potwierdzeniem */
 const WDS={queued:['blue','w kolejce'],running:['blue','trwa'],waiting:['yellow','czeka na agentów'],ok:['green','wdrożono'],error:['red','nieudane'],rolledback:['yellow','cofnięte']};
@@ -8091,6 +8136,7 @@ function devPanel(){
   else if(A.wdConf)b.push('<span>Testy, scalenie, restart panelu (chwila przerwy), kontrola; przy błędzie powrót do obecnej wersji.</span><button class="btn sm" data-ag="wd-yes" data-k="wd-yes">Wdróż teraz</button><button class="btn sec sm" data-ag="wd-no" data-k="wd-no">Anuluj</button>');
   else if(can)b.push('<button class="'+(d.auto?'btn sec sm':'btn sm')+'" data-ag="wd" data-k="wd">'+(bad?'Wdróż ponownie':d.auto?'Wdróż teraz':'Wdróż')+'</button>');
   if(b.length)h+='<div class="row dv-b">'+b.join('')+'</div>';
+  if(on)h+=wdSteps(d);
   if(bad){const w=WDS[L.state];h+='<p class="dv-l">Ostatnie wdrożenie: <span class="lz '+w[0]+'">'+esc(w[1])+'</span> '+esc(whenT(L.at))+(L.text?' · '+esc(L.text):'')+'</p>'+wdFails(d)}
   const op=bad||!!(A.agDet&&A.agDet.dvdet);
   h+='<details class="ds-det" data-agdet="dvdet"'+(op?' open':'')+'><summary>Panel testowy i wdrożenia</summary>';

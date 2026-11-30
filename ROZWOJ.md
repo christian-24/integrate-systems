@@ -49,6 +49,13 @@ Instalacja i aktualizacja skryptów: `sudo bash uruchom/serwer/zainstaluj-rozwoj
    scalanie i restart, gotowe, nieudane z liczbą testów). Źródło: pole `deploy.progress` w `/api/data`
    (`server.deploy_progress`), liczone z `stan.json` i `ostatnie.log` w katalogu wdrożenia. Przy nieudanych testach
    Serwer → Rozwój panelu pokazuje nazwy testów i komunikat błędu z dziennika (bez sekretów).
+7. Liczba testów i szacunek: testy biegną przez `uruchom/serwer/testy_postep.py` z testowanego commita (wyjście jak
+   `unittest discover -q`), który liczy testy przed startem i co kilka sekund zapisuje „N z M, błędów K, ostatni plik”.
+   Skrypt wdrożenia przepisuje to do `stan.json` (pola `stage`, `stageAt`, `stages`, `tests`) i po każdym wdrożeniu
+   dopisuje czasy etapów do `historia.json` (10 ostatnich). Panel pokazuje „Testy: 612 z 990, 0 błędów”, pasek
+   postępu i „zostało ok. N min” (`server.deploy_estimate`); stary stan bez tych pól: sam etap i szacunek z historii.
+   Zmiana skryptu działa po instalacji: `sudo install -m 755 uruchom/serwer/wdroz-panel.sh /usr/local/bin/wdroz-panel`
+   (albo cały `zainstaluj-rozwoj.sh`).
 
 ## Kontekst
 

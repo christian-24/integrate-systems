@@ -40,6 +40,11 @@ Układ notatki, bez wstępów i podsumowań:
 Projekty wstrzymane i w backlogu nie dają decyzji ani spraw do Ciebie. `wymaga: zgoda` przy `kto: ty` to zwykłe
 zadanie właściciela, nie decyzja.
 
+Marketing bez odbioru: publikacje i praca agentów przy postach (sekcja „Marketing bez odbioru” w `standard/STANDARD.md`)
+to propozycje, które właściciel może zmienić w oknie publikacji. Nie wpisuj ich do „Decyzje dla Ciebie”, odbiorów,
+ryzyk ani „po terminie”; `pm.py` ich tam nie liczy. Publikacje pokazuj tylko jako plan na najbliższe 7 dni.
+Nie proponuj zadań „Obejrzyj film…” ani „Wpisz wynik publikacji…”.
+
 ## Zasady
 
 - Liczby, minuty i terminy bierz wyłącznie z faktów `pm.py`. Nie zgaduj, nie zaokrąglaj i nie sumuj sam.
