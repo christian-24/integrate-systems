@@ -184,7 +184,7 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
-- [ ] Przygotuj plan kampanii „Grudzień: rabat na wygłuszenia z kodem” | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
+- [~] Przygotuj plan kampanii „Grudzień: rabat na wygłuszenia z kodem” | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
   cel: rabat 20 albo 30% na wszystkie wygłuszenia przez cały grudzień (decyzja 2026-11-30 w DECYZJE.md): kod świąteczny dostaje tylko ten, kto zostawi kontakt (wiadomość z modelem auta), a osoby z Google Ads widzą ogólną promocję; plan gotowy do odbioru przez właściciela
   gotowe gdy: kampanie/grudzien-rabat-na-wygluszenia.md w formacie kampanii ze standard/STANDARD.md, a w nim: zasady kodu (kto i kiedy go dostaje, ważność, czy łączy się z bonami), warianty 20% i 30% policzone na cenach z KARTA.md (drzwi przód 1 590 zł, drzwi i nadkola 2 790 zł) i średnim zleceniu 2 000 zł, 2–3 propozycje nazwy kodu, teksty reklam Google Ads i Meta, gotowa odpowiedź na wiadomość z kodem, post i story z ogłoszeniem, harmonogram zadań kto: ty zgodny z grudniem w ZADANIA.md (bony do 21.12, wstrzymanie reklam 23.12) oraz ryzyka (np. rabat po 23.12 bez reklam); decyzja: wysokość rabatu i nazwa kodu; nic nie publikowane i nic nie zmienione w reklamach
   materiał: KARTA.md
