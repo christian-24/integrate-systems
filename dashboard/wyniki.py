@@ -13,6 +13,7 @@ import threading
 import urllib.parse
 
 import klienci
+import kontrola
 import wyniki_google as google
 import wyniki_meta as meta
 from publikacja import LI, LI_VERSION, PUBLIC_URL, ApiError, http as default_http
@@ -106,6 +107,7 @@ class Wyniki:
         self.meta_tick(data, index)
         self.google_tick(data, index)
         self.linkedin_remind(data, index)
+        self.auto_tick(data, index)
 
     # ---------- etap 5: LinkedIn ----------
     def read_linkedin(self, token, org, link):
@@ -1032,7 +1034,12 @@ class Wyniki:
         for k, a in out.items():
             a["wydano"] = round(a["wydano"], 2)
             a["dni"] = [{"data": d["data"], "wyswietlenia": d.get("wyswietlenia", 0)} for d in self.history(pid, k)]
-        return {"posty": posts, "reklamy": out, "reklamyId": self.linked_stats(pid, data, ads, force)}
+        cards = os.path.dirname(os.path.realpath(os.path.join(index[pid], "KARTA.md"))) if index and index.get(pid) else ""
+        last = {}
+        for r in kontrola.read_reviews(cards) if cards else []:
+            last["%s|%s" % (r["dzien"], r["tytul"])] = r["ocena"]
+        return {"posty": posts, "reklamy": out, "reklamyId": self.linked_stats(pid, data, ads, force),
+                "auto": self.auto_links(), "recenzje": last}
 
     # ---------- połączenie pozycji osi z istniejącą reklamą Meta (link Menedżera reklam w polu link:) ----------
     def linked_ads(self, pid, data):
@@ -1121,7 +1128,7 @@ class Wyniki:
             self._write_json(path, cache)
         return out
 
-    def api_ads(self, pid):
+    def api_ads(self, pid, auto=True):
         """Ostatnie reklamy konta reklamowego projektu (GET /act_…/ads, ads_read) do połączenia pozycji osi z reklamą."""
         if not self._pub():
             return 409, {"ok": False, "error": "Reklamy Meta działają w panelu na serwerze."}
@@ -1138,11 +1145,14 @@ class Wyniki:
             return 502, {"ok": False, "error": "Meta: %s" % str(e)[:200]}
         data, _ = self.load_projects(resolve=False)
         used = {aid: t.get("title", "") for aid, t in self.linked_ads(pid, data).items()}
+        if auto and self.auto_link_ads(pid, items):
+            data, _ = self.load_projects(resolve=False)
+            used = {aid: t.get("title", "") for aid, t in self.linked_ads(pid, data).items()}
         for x in items:
             x["polaczona"] = used.get(x["id"], "")
         return 200, {"ok": True, "konto": act, "reklamy": items}
 
-    def api_posts(self, pid):
+    def api_posts(self, pid, auto=True):
         """Ostatnie posty strony Facebook i konta Instagram projektu z API (do połączenia publikacji z postem)."""
         pub = self._pub()
         page = pub._page(pid) if pub else None
@@ -1194,7 +1204,148 @@ class Wyniki:
                 errs.append("Instagram: %s" % str(e)[:160])
         items = [i for i in items if str(i.get("link") or "").startswith("https://")]
         items.sort(key=lambda i: i["data"], reverse=True)
+        if auto:
+            self.auto_link_posts(pid, items)
         return 200, {"ok": True, "posty": items[:60], "bledy": errs}
+
+    # ---------- automatyczne połączenie publikacji z postem i reklamą (link: jak ręczne, zapis w stanie wyników) ----------
+    def _set_link(self, t, folder, link):
+        with self.write_lock:
+            ok = self.projekt.set_detail(folder, t["file"], t["line"], t["title"], "link", link)
+        if ok:
+            st = self.state()
+            st.setdefault("autoLinks", {})[t["id"]] = link
+            self._save_state(st)
+        return ok
+
+    def auto_links(self, pid=None):
+        """{id publikacji: link} połączeń zrobionych automatycznie (okno pokazuje „połączono automatycznie”)."""
+        return dict(self.state().get("autoLinks") or {})
+
+    def _post_starts(self, t, day, index):
+        """Początki tekstów posta z post.md (sekcje Facebook, Instagram, Reels i cały tekst), znormalizowane."""
+        pf = self.post_folder(t["project"], day, index, tid=t.get("id", "")) if self.post_folder else None
+        if not pf:
+            return []
+        try:
+            with open(os.path.join(pf, "post.md"), encoding="utf-8", errors="replace") as f:
+                raw = f.read(20000)
+        except OSError:
+            return []
+        parts = re.split(r"\n## ", "\n" + raw)
+        out = []
+        for sec in parts[1:]:
+            name, _, body = sec.partition("\n")
+            if name.strip().lower() in ("alt", "linkedin", "tiktok"):
+                continue
+            body = re.sub(r"^#+ .*$", "", body, flags=re.M).replace("**", "")
+            n = norm_text(body)
+            if len(n) >= MATCH_MIN:
+                out.append(n)
+        return out
+
+    def auto_link_posts(self, pid, items, data=None, index=None):
+        """Publikacje bez linku łączy z postem z API, gdy początek tekstu z post.md zgadza się z tekstem posta
+        (opis filmu przy Reels) i dzień różni się najwyżej o AUTO_DAYS. Kilka pasujących: nic. Zwraca liczbę połączeń."""
+        if data is None:
+            data, index = self.load_projects(resolve=False)
+        done = 0
+        used = {str((t.get("detail") or {}).get("link") or "") for t in data.get("tasks") or []}
+        for t in data.get("tasks") or []:
+            if t.get("project") != pid or t.get("kind") != "publikacja" or t.get("state") == "cancelled":
+                continue
+            if t.get("row") == "reklama" or str((t.get("detail") or {}).get("link") or "").strip():
+                continue
+            day = str(t.get("date") or "")[:10]
+            if not re.match(r"^\d{4}-\d\d-\d\d$", day):
+                continue
+            starts = self._post_starts(t, day, index)
+            if not starts:
+                continue
+            d0 = datetime.date.fromisoformat(day)
+            hits = []
+            for x in items:
+                try:
+                    dx = datetime.date.fromisoformat(str(x.get("data") or "")[:10])
+                except ValueError:
+                    continue
+                if abs((dx - d0).days) > AUTO_DAYS or x.get("link") in used:
+                    continue
+                n = norm_text(x.get("tekst"))
+                if len(n) >= MATCH_MIN and any(a[:MATCH_LEN].startswith(n[:MATCH_LEN]) or n[:MATCH_LEN].startswith(a[:MATCH_LEN])
+                                               for a in starts):
+                    hits.append(x)
+            if len(hits) == 1 and index.get(pid) and self._set_link(t, index[pid], hits[0]["link"]):
+                used.add(hits[0]["link"])
+                done += 1
+        return done
+
+    def auto_link_ads(self, pid, items, data=None, index=None):
+        """Pozycje „reklama Meta” bez linku łączy z reklamą konta, gdy w nazwie reklamy jest kod pozycji (S4, B1)
+        i jest dokładnie jedna taka reklama. Zwraca liczbę połączeń."""
+        if data is None:
+            data, index = self.load_projects(resolve=False)
+        used = set(self.linked_ads(pid, data))
+        done = 0
+        for t in data.get("tasks") or []:
+            if t.get("project") != pid or t.get("state") == "cancelled" or t.get("row") != "reklama":
+                continue
+            if "google" in str(t.get("channel") or "").lower() or str((t.get("detail") or {}).get("link") or "").strip():
+                continue
+            code = ad_task_code(t)
+            if not code:
+                continue
+            hits = [x for x in items if x.get("id") not in used and code in CODE.findall(str(x.get("nazwa") or ""))]
+            if len(hits) == 1 and index.get(pid) and self._set_link(t, index[pid], hits[0]["link"]):
+                used.add(hits[0]["id"])
+                done += 1
+        return done
+
+    def auto_tick(self, data, index):
+        """Raz dziennie: odczyt postów i reklam projektów (tylko GET) i automatyczne połączenia."""
+        st = self.state()
+        today = self.now().date().isoformat()
+        if st.get("autoDay") == today or not self._pub():
+            return
+        pub = self._pub()
+        pst = pub._read("stan.json", {})
+        now = self.now().date()
+        posts, ads = set(), set()
+        for t in data.get("tasks") or []:
+            if t.get("state") == "cancelled" or str((t.get("detail") or {}).get("link") or "").strip():
+                continue
+            if t.get("row") == "reklama":
+                if ad_task_code(t) and "google" not in str(t.get("channel") or "").lower():
+                    ads.add(t.get("project"))
+                continue
+            if t.get("kind") != "publikacja":
+                continue
+            st_pub = pst.get("%s|%s|%s" % (t.get("project"), t.get("file"), t.get("title"))) or {}
+            if any(isinstance(v, dict) and v.get("ok") for v in st_pub.values()):
+                continue                                 # opublikowane przez panel: link jest w stanie publikatora
+            try:
+                d = datetime.date.fromisoformat(str(t.get("date") or "")[:10])
+            except ValueError:
+                continue
+            if -AUTO_DAYS <= (now - d).days <= ORG_DAYS:
+                posts.add(t.get("project"))
+        for pid in list(index):
+            if pid not in posts and pid not in ads:
+                continue                                 # nic do połączenia: bez zapytań do Meta
+            try:
+                if pid in posts:
+                    code, out = self.api_posts(pid, auto=False)
+                    if code == 200:
+                        self.auto_link_posts(pid, out["posty"], data, index)
+                if pid in ads and self._meta_token(pid)[1]:
+                    code, out = self.api_ads(pid, auto=False)
+                    if code == 200:
+                        self.auto_link_ads(pid, out["reklamy"], data, index)
+            except Exception:  # noqa: BLE001  (automatyczne łączenie nie może zatrzymać odczytów wyników)
+                continue
+        st = self.state()
+        st["autoDay"] = today
+        self._save_state(st)
 
     def api_get(self, path, query):
         """GET: (kod, obiekt) albo None, gdy ścieżka nie należy do wyników."""
@@ -1300,6 +1451,15 @@ def fmt(v):
     return ("%d" % v if v == int(v) else ("%.2f" % v).rstrip("0")).replace(".", ",")
 
 CODE = re.compile(r"(?<![A-Za-z0-9])([A-Z]{1,2}\d{1,2})(?![A-Za-z0-9])")
+AUTO_DAYS = 2          # automatyczne połączenie z postem: dzień publikacji ±2
+MATCH_MIN = 20         # najkrótszy porównywany początek tekstu (znaki po normalizacji)
+MATCH_LEN = 60         # tyle znaków początku tekstu porównujemy
+
+
+def norm_text(text):
+    """Tekst do porównania: małe litery, bez znaków spoza liter i cyfr, pojedyncze spacje."""
+    t = re.sub(r"[^\w]+", " ", str(text or "").lower(), flags=re.U)
+    return re.sub(r"\s+", " ", t.replace("_", " ")).strip()
 
 
 def ad_task_code(t):

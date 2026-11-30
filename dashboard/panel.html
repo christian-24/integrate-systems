@@ -3209,6 +3209,9 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 .okp-stpost small{color:var(--mx-white);font-weight:600}
 @media (max-width:820px){.okp-cols{grid-template-columns:minmax(0,1fr)}.okp-l .os-phone{max-width:420px;width:100%;margin:0 auto}}
 @media (max-width:620px){.os-ov:has(.okp-dlg){padding:0;place-items:stretch}.okp-dlg{border-radius:0;max-height:100vh;min-height:100%}.okp-top{padding-top:var(--g-s)}}
+.okp-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.okp-qp{margin:0;padding-left:18px;font-size:var(--fs-sm);color:var(--ink-2)}
+.okp-oc{margin-left:4px}
 .os-pl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .os-pi{display:flex;gap:10px;align-items:center;width:100%;min-height:56px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r);padding:6px;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .os-pi:hover{border-color:var(--accent)}
@@ -5907,7 +5910,7 @@ const pjxConHref=h=>{const m=/^(#p-[^?]*?)(?:-(?:plan|tablica|wskazniki|etapy|ks
    (szuflada) i w odbiorze pracy; dotyczy projektu (przy projekcie z częściami całości albo wybranej części) albo projektu
    otwartego zadania. „Zapytaj o to zadanie” dodaje odnośnik do zadania (PJD.ref, serwer dokleja kontekst zadania),
    „Wskaż” na Stronie dodaje załącznik (PJD.att: podstrona, widok, element). Stan otwarcia w PF.more['pj-chat']. */
-const PJD={ref:null,att:null};
+const PJD={ref:null,att:null,post:''};   // post: id publikacji z „Porozmawiaj o poście” (rozmowa także poza stroną projektu)
 function pjChatOf(p){
   const t=topP(p),multi=t.partsL&&t.partsL.length;
   if(p.partOf)return {id:p.id,label:p.name};
@@ -5917,6 +5920,7 @@ function pjChatOf(p){
 function taskChatOf(t){const p=P(t.project);if(!p)return null;
   if(p.partOf)return {id:p.id,label:p.name};const top=topP(p);return {id:t.project,label:top.partsL&&top.partsL.length?top.name+' · '+(p.own?p.own.name:p.name):top.name}}
 function dockTarget(r){
+  if(PJD.post&&!(r&&r.v==='projekt')){const t=D&&D.tasks.find(x=>x.id===PJD.post);if(t&&taskChatOf(t))return taskChatOf(t)}
   if(DR&&DR.kind==='task'){const t=D&&D.tasks.find(x=>x.id===DR.id);if(t)return taskChatOf(t)}
   if(r&&r.v==='odbior'&&typeof OD!=='undefined'&&OD.m&&OD.m.task){const t=D.tasks.find(x=>x.id===OD.m.task.id)||OD.m.task;if(t.project)return taskChatOf(t)}
   if(r&&r.v==='projekt'&&r.p)return pjChatOf(r.p);
@@ -5988,6 +5992,7 @@ function scrollLockSync(){
 }
 addEventListener('resize',()=>scrollLockSync());
 function pjdSet(open){
+  if(!open&&PJD.post){PJD.post='';setTimeout(()=>renderDock(CUR),0)}
   PF.more['pj-chat']=!!open;savePF();renderDock(CUR);
   const n=open?$('#pjdock textarea'):[...document.querySelectorAll('[data-pjd="open"]')].find(b=>b.offsetParent);if(n)n.focus({preventScroll:true});
 }
@@ -6880,7 +6885,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
    Reklama Meta: „Połącz z reklamą” wybiera reklamę z konta reklamowego projektu (GET /api/wyniki/reklamy-api)
    i zapisuje w polu link: link Menedżera reklam (selected_ad_ids); wyniki tej reklamy po id (reklamyId z /api/wyniki/os).
    Kliknięcie otwiera podgląd jak w aplikacji Meta (Facebook, Instagram, Story). ---------- */
-const OS={d:{},busy:{},open:'',tab:'fb',txt:{},pick:'',posts:{},old:{},sub:{},adpick:'',ads:{},vr:{},vsel:{},vb:{},adinfo:{}};
+const OS={d:{},busy:{},open:'',tab:'fb',txt:{},pick:'',posts:{},old:{},sub:{},adpick:'',ads:{},vr:{},vsel:{},vb:{},adinfo:{},q:{}};
 /* id połączonej reklamy Meta z pola link: (link Menedżera reklam) albo '' */
 const osAdId=t=>{const m=/^https:\/\/adsmanager\.facebook\.com\/adsmanager\/manage\/ads\?(?:[^#\s]*&)?selected_ad_ids=(\d{1,30})(?:[&#]|$)/.exec(String((t.detail||{}).link||'').trim());return m?m[1]:''};
 const OSTYP={film:['Film','os-film'],post:['Post','os-post'],meta:['Reklama Meta','os-meta'],google:['Reklama Google','os-google']};
@@ -6929,12 +6934,17 @@ function osSpark(ser){
 }
 /* połączenie bez wyświetleń: „połączona: <nazwa> · <stan> · brak wyświetleń” (reklama Meta) albo „połączony: post …” */
 function osLinkTxt(t){
-  const link=String((t.detail||{}).link||'').trim(),aid=osAdId(t),auto=(t.detail||{}).linkAuto?' · połączono automatycznie':'';
+  const link=String((t.detail||{}).link||'').trim(),aid=osAdId(t),auto=osAuto(t)?' · połączono automatycznie':'';
   if(aid){const A=((OS.d[t.project]||{}).reklamyId||{})[aid]||{},I=OS.adinfo[aid]||{};
     return 'połączona: '+[A.nazwa||I.nazwa||'reklama '+aid,A.stan||I.stan||'',A.error?'błąd odczytu':'brak wyświetleń'].filter(Boolean).join(' · ')+auto}
   if(!/^https:\/\//.test(link))return '';
   return 'połączony: post '+(/instagram\.com/.test(link)?'Instagram':/linkedin\.com/.test(link)?'LinkedIn':'Facebook')+' · brak wyświetleń'+auto;
 }
+/* połączenie zrobione automatycznie (stan wyników: autoLinks), dopóki link się nie zmienił */
+const osAuto=t=>{const l=String((t.detail||{}).link||'').trim();return !!l&&((OS.d[t.project]||{}).auto||{})[t.id]===l};
+/* ostatnia ocena właściciela z marketing/recenzje.md (klucz: dzień|tytuł) */
+const OKP_OC={'tak, w tę stronę':['green','tak'],'do poprawy':['yellow','do poprawy'],'odrzucam':['red','odrzucona']};
+const osRev=t=>((OS.d[t.project]||{}).recenzje||{})[t.date.slice(0,10)+'|'+String(t.title||'').replace(/\|/g,'/').replace(/\s+/g,' ').trim()]||'';
 /* zapis połączenia (pole link:): od razu w wierszu i w oknie, potem odczyt wyników tej pozycji z API */
 function osSetLink(t,v,msg){
   if(!LIVE){say(PRV);return}
@@ -6965,7 +6975,7 @@ function osRow(t,many){
   return '<li class="os-r"><button type="button" class="os-main" data-osopen="'+esc(t.id)+'" data-k="os:'+esc(t.id)+'">'+
     '<span class="os-b '+T[1]+'">'+T[0]+'</span><span class="os-tt"><b>'+esc(name||t.title)+'</b><small>'+
     esc([many?pShort(P(t.project)):'',t.channel||'',osCode(t)].filter(Boolean).join(' · '))+'</small></span>'+
-    '<span class="lz '+st[0]+'">'+st[1]+'</span></button><span class="os-right">'+right+'</span>'+
+    '<span class="lz '+st[0]+'">'+st[1]+'</span>'+(osRev(t)?'<span class="lz '+OKP_OC[osRev(t)][0]+' okp-oc" title="Recenzja właściciela">'+OKP_OC[osRev(t)][1]+'</span>':'')+'</button><span class="os-right">'+right+'</span>'+
     (S&&S.err&&S.err.length?'<p class="warn os-err">'+esc(S.err.join('; '))+'</p>':'')+'</li>';
 }
 function osView(pids){
@@ -6996,7 +7006,7 @@ function osParse(raw){
 /* ---------- okno publikacji (prefiks okp): po lewej podgląd telefonu, po prawej grupy Treść, Połączenie, Recenzja,
    Wyniki; na górze zakładki Facebook / Instagram / Story i jeden przycisk „Wyślij” (lista kanałów z pola kanał:,
    jedno potwierdzenie; reklam Meta i Google panel nie tworzy) ---------- */
-const OKP={send:'',step:0,sel:{},when:{},more:{},edv:{}};
+const OKP={send:'',step:0,sel:{},when:{},more:{},edv:{},rev:{}};
 /* sekcja „## Nazwa” z post.md (ten sam podział co post_info na serwerze) */
 function okpSec(raw,name){const m=new RegExp('(?:^|\\n)## '+name+'[ \\t]*\\n([\\s\\S]*?)(?=\\n## |$)').exec(String(raw||''));return m?m[1].trim():''}
 /* tekst w podglądzie: sekcja platformy (Facebook; Instagram i Story: Instagram), inaczej treść jak dotąd */
@@ -7098,11 +7108,16 @@ function osModal(){
       (!noFilm&&typ!=='film'&&!story?'<p class="note">Brak grafika-story.png: Story pokaże post na tle, jak udostępnienie posta.</p>':'');
   }
   const S=osStats(t),link=(t.detail||{}).link||'',aid=osAdId(t),A=aid&&(OS.d[t.project]||{}).reklamyId?OS.d[t.project].reklamyId[aid]:null,I=aid?OS.adinfo[aid]||{}:{};
-  const auto=(t.detail||{}).linkAuto,sb=OKP.send===t.id;
+  const auto=osAuto(t),sb=OKP.send===t.id;
+  /* kontrola jakości i recenzje (GET /api/post/stan): grafika po miejscach publikacji, kontrola.md, recenzje */
+  if(OS.q[t.id]===undefined&&LIVE&&!ad){OS.q[t.id]=null;fetch('/api/post/stan?'+postQ(t.project,day,t.id),{cache:'no-store'}).then(r=>r.json())
+    .then(j=>{OS.q[t.id]=j;render(true)}).catch(()=>{OS.q[t.id]={ok:false}})}
+  const Q=OS.q[t.id];
   /* Treść: kopiowanie i opis posta (sekcje Facebook i Instagram z post.md, zapis od razu odświeża podgląd) */
   const btns='<div class="okp-btns"><button type="button" class="btn sec sm" data-ostxt="'+esc(t.id)+'" data-k="ostxt">Kopiuj tekst</button>'+
     '<button type="button" class="btn sec sm" data-oscopy="'+esc(t.id)+'" data-k="oscopy">Kopiuj obraz</button>'+
-    (X&&X.scenario?'<button type="button" class="btn sec sm" data-osscen="'+esc(t.id)+'" data-k="osscen">Kopiuj scenariusz</button>':'')+'</div>';
+    (X&&X.scenario?'<button type="button" class="btn sec sm" data-osscen="'+esc(t.id)+'" data-k="osscen">Kopiuj scenariusz</button>':'')+
+    (LIVE&&t.kind==='publikacja'&&taskChatOf(t)?'<button type="button" class="btn sec sm" data-okpchat="'+esc(t.id)+'" data-k="okpchat">Porozmawiaj o poście</button>':'')+'</div>';
   let ed='';
   if(!ad&&LIVE&&X&&X.ok!==false){
     const secs=['Facebook','Instagram'];
@@ -7120,14 +7135,27 @@ function osModal(){
     (link&&LIVE?'<button type="button" class="btn sec sm" data-osadunlink="'+esc(t.id)+'" data-k="osadunlink">Odłącz</button>':'')+'</div>';
   const res=S&&S.n!=null&&(S.n||!aid)?'<p><b class="num">'+fmtN(S.n)+'</b> wyświetleń · '+esc(S.src)+(S.extra.length?' · '+esc(S.extra.join(' · ')):'')+'</p>'+osSpark(S.ser):
     '<p class="muted">'+esc(osLinkTxt(t)||'Brak wyświetleń z API.')+'</p>';
+  /* kontrola przy „Wyślij”: wynik twardej kontroli grafiki i kontrola.md (agent), przycisk „Sprawdź post” */
+  const qk=Q&&Q.ok?Q.kontrola:null,qg=Q&&Q.ok?Q.grafika||[]:[];
+  const qline=ad||!LIVE?'':'<div class="okp-q">'+(!Q?'<small class="muted">Sprawdzam grafikę…</small>':
+    qg.length?qg.map(g=>'<span class="lz '+(g.ok?'green':'red')+'">'+esc(g.opis)+'</span>').join(''):'<small class="muted">Grafika: brak pliku do sprawdzenia</small>')+
+    (qk&&qk.ocena?'<span class="lz '+(qk.ocena==='ok'?'green':'yellow')+'" title="'+esc((qk.punkty||[]).join('; '))+'">Kontrola: '+esc(qk.ocena)+'</span>':'')+
+    '<button type="button" class="btn sec sm" data-okpcheck="'+esc(t.id)+'" data-k="okpcheck">Sprawdź post</button></div>'+
+    (qk&&qk.punkty&&qk.punkty.length&&qk.ocena!=='ok'?'<ul class="okp-qp">'+qk.punkty.slice(0,5).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'');
+  /* Recenzja: Tak, w tę stronę / Do poprawy / Odrzucam i „Dlaczego” (wymagane przy poprawie i odrzuceniu) */
+  const rv=Q&&Q.ok&&Q.recenzje||[],lr=rv[rv.length-1],R=OKP.rev[t.id]||'';
+  const rb=(k,n)=>'<button type="button" class="btn '+(k==='tak'?'':'sec ')+'sm" data-okprev="'+k+'" data-id="'+esc(t.id)+'">'+n+'</button>';
+  const revh=(lr?'<p>Ostatnia: <span class="lz '+OKP_OC[lr.ocena][0]+'">'+esc(lr.ocena)+'</span> <small class="muted">'+esc(dd(lr.data))+'</small>'+(lr.dlaczego?' · '+esc(lr.dlaczego):'')+'</p>':'<p class="muted">Brak recenzji.</p>')+
+    (LIVE?'<label class="fl"><span>Dlaczego (jedno zdanie; wymagane przy poprawie i odrzuceniu)</span><input class="fi" maxlength="300" data-okpwhy="'+esc(t.id)+'" data-k="okpwhy" value="'+esc(R)+'"></label>'+
+    '<div class="okp-btns">'+rb('tak','Tak, w tę stronę')+rb('popraw','Do poprawy')+rb('odrzuc','Odrzucam')+'</div>':'');
   const grp=(id,h,b)=>'<section class="okp-g" aria-labelledby="okp-'+id+'"><h3 id="okp-'+id+'">'+h+'</h3>'+b+'</section>';
   return '<div class="os-ov" data-osclose="1"><div class="os-dlg okp-dlg" role="dialog" aria-modal="true" aria-label="Podgląd publikacji">'+
     '<div class="okp-top"><div class="os-dh"><b>'+esc(t.title)+'</b><button type="button" class="btn sec sm" data-osclose="1" aria-label="Zamknij">✕</button></div>'+
     '<div class="okp-bar"><div class="row os-tabs" role="group" aria-label="Widok">'+tab('fb','Facebook')+tab('ig','Instagram')+tab('st','Story')+'</div>'+
     '<button type="button" class="btn sm okp-sendb" data-okpsend="'+esc(t.id)+'" aria-expanded="'+sb+'" data-k="okpsend">Wyślij</button></div>'+
-    (sb?okpSendBox(t):'')+'</div>'+
+    (sb?okpSendBox(t):'')+'</div>'+qline+
     '<div class="okp-cols"><div class="okp-l"><div class="os-phone">'+ph+'</div>'+vh+'</div>'+
-    '<div class="okp-r">'+grp('tr','Treść',btns+ed)+grp('pl','Połączenie',conn)+grp('wy','Wyniki',res)+
+    '<div class="okp-r">'+grp('tr','Treść',btns+ed)+grp('pl','Połączenie',conn)+(ad?'':grp('rc','Recenzja',revh))+grp('wy','Wyniki',res)+
     (OS.draft&&OS.draft[t.id]?'<p class="note">Szkic wysłany. <a href="'+esc(OS.draft[t.id])+'" target="_blank" rel="noopener noreferrer">Otwórz szkice w Meta Business Suite</a></p>':'')+
     '</div></div></div></div>';
 }
@@ -7281,7 +7309,23 @@ document.addEventListener('change',ev=>{const el=ev.target;if(!el.closest||!el.c
   if(el.hasAttribute('data-okptime'))okpWhen(t).time=el.value;
   render(true);
 });
-document.addEventListener('input',ev=>{const el=ev.target;if(el.dataset&&el.dataset.okpta)OKP.edv[el.dataset.okpta]=el.value});
+document.addEventListener('input',ev=>{const el=ev.target;if(el.dataset&&el.dataset.okpta)OKP.edv[el.dataset.okpta]=el.value;if(el.dataset&&el.dataset.okpwhy)OKP.rev[el.dataset.okpwhy]=el.value});
+/* recenzja, „Sprawdź post”, „Porozmawiaj o poście” */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-okprev],[data-okpcheck],[data-okpchat]');if(!b)return;
+  const t=D.tasks.find(x=>x.id===(b.dataset.id||b.dataset.okpcheck||b.dataset.okpchat));if(!t)return;
+  if(b.dataset.okpchat){const g=taskChatOf(t);if(!g)return;PJD.post=t.id;PJD.ref={chat:g.id,id:t.id};PJD.att=null;OS.open='';OKP.send='';render(true);pjdSet(true);
+    say('Rozmowa z kontekstem posta: tekst, grafika i recenzje. Poproś o zmianę, agent poprawi post w jego folderze.');return}
+  if(!LIVE){say(PRV);return}
+  if(b.dataset.okpcheck){b.disabled=true;enqueue(async()=>{const r=await post('/api/post/sprawdz',{project:t.project,date:t.date.slice(0,10),id:t.id});
+    say(r.ok?'Agent sprawdza post'+(r.data.started?'':' (uruchomi go Automat)')+'. Wynik pojawi się przy „Wyślij”.':failMsg(r,'Nie uruchomiono kontroli.'));delete OS.q[t.id];render(true)});return}
+  const k=b.dataset.okprev,why=String(OKP.rev[t.id]||'').trim();
+  if(k!=='tak'&&why.length<3){say('Napisz jednym zdaniem, dlaczego.');const i=document.querySelector('[data-okpwhy]');if(i)i.focus();return}
+  b.disabled=true;
+  enqueue(async()=>{const r=await post('/api/post/recenzja',{project:t.project,id:t.id,ocena:k,dlaczego:why});
+    if(r.ok){delete OKP.rev[t.id];delete OS.q[t.id];say(k==='popraw'?'Zapisano. Agent poprawi post'+(r.data.started?' (już pracuje).':' (uruchomi go Automat).'):k==='odrzuc'?'Zapisano recenzję i decyzję w DECYZJE.md.':'Zapisano recenzję.');osLoad(t.project,true)}
+    else if(r.status!==401)say(r.error||'Nie zapisano recenzji.');render(true)});
+});
 document.addEventListener('toggle',ev=>{const d=ev.target;if(d.dataset&&d.dataset.okpedd)OKP.edOpen=d.open?d.dataset.okpedd:''},true);
 async function okpGo(t){
   const W=okpWhen(t),pick=okpChans(t).filter(c=>okpOn(t,c));if(!pick.length)return;

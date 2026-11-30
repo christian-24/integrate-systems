@@ -334,6 +334,27 @@ licznika (`resultManual`: sam ręczny wynik, `counterMetric`: nazwa licznika alb
 - 2026-11-21 · przyjęte 3 · Sprawdź przyjęte zaproszenia z partii 1
 ```
 
+### Recenzje postów i kontrola przed wysłaniem
+
+Recenzję posta właściciel daje w oknie publikacji (Marketing → Oś czasu): „Tak, w tę stronę”, „Do poprawy” albo
+„Odrzucam” z jednym zdaniem „dlaczego” (wymaganym przy poprawie i odrzuceniu). Panel dopisuje wiersz do
+`marketing/recenzje.md` obok `KARTA.md` (plik powstaje przy pierwszej recenzji, najnowsze na dole):
+
+```
+- 2026-11-30 | 2026-12-01 | Opublikuj post S9 „Cisza w drzwiach” | odrzucam | Za dużo tekstu na grafice.
+```
+
+Pola: data recenzji, dzień publikacji, tytuł publikacji, ocena (`tak, w tę stronę`, `do poprawy`, `odrzucam`),
+dlaczego. „Odrzucam” dopisuje też wpis `## RRRR-MM-DD: Odrzucony post „…”` w `DECYZJE.md` (`- Kto: właściciel`),
+„Do poprawy” zakłada zadanie agenta `Popraw post na …` z uwagą w `poprawka:`. Agenci przygotowujący posty, posty dnia
+i plan publikacji czytają `marketing/recenzje.md` i trzymają się kierunku z recenzji.
+
+Kontrolę modelem („Sprawdź post” albo agent na końcu przygotowania posta) agent zapisuje w `kontrola.md` w folderze
+posta: pierwszy wiersz `ocena: ok` albo `ocena: do poprawy`, pod nim punkty `- …`. Twardą kontrolę grafiki
+(rozdzielczość, ostrość, kadr 4:5, `grafika-story.png` 1080×1920 przy story i Instagramie) robi
+`python3 dashboard/kontrola.py <folder posta> "<kanał>"`. „Wyślij” przy uwagach z którejkolwiek kontroli wymaga
+potwierdzenia „Wyślij mimo uwag”.
+
 ## Scenariusz nagrania
 
 Film, który nagrywa właściciel (karta z `- nagrywa: ty`), ma scenariusz w pliku `scenariusz.md` w folderze posta
