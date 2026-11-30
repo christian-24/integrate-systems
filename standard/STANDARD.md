@@ -37,6 +37,7 @@ zadanie agenta „Przygotuj posty dnia na <dni> (po 4 warianty)” na brakujące
 otwarte zadanie agenta o postach dnia (`dashboard/AGENCI.md`, „Automat”). Nic nie publikuje.
 `- grafiki: tylko zdjęcia`: agenci (Codex) nie generują obrazów ($imagegen), tylko obrabiają prawdziwe zdjęcia z projektu (kadr,
 tekst, logo). To samo w jednym zadaniu daje zapis „bez $imagegen” albo „Zachowaj zdjęcie” w tytule lub szczegółach.
+Zdjęcia z Google Drive projektu są w `media/drive` obok `KARTA.md` (tylko do odczytu) i mają pierwszeństwo przed grafikami AI.
 
 `- strona: site`: projekt ma stronę WWW w tym folderze (względem folderu projektu, `.` to sam folder). Panel pokazuje
 wtedy zakładkę „Strona”: podgląd, uwagi do agenta i zlecenie według koncepcji (`site` w danych projektu; opis

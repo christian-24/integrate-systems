@@ -36,6 +36,8 @@ FOLDER_RE = re.compile(r"^[A-Za-z0-9_-]{10,200}$")
 PID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 ACC_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,30}$")
 ACC_PREFIX = "gdrive-"              # wpis rclone konta Google: gdrive-<id>
+WHOLE = "/"                         # folder projektu „Cały dysk”: korzeń konta (pusty folder = bez folderu)
+WHOLE_LABEL = "Cały dysk"
 BACK_KEYS = {"state", "code", "scope", "authuser", "prompt", "hd", "iss"}
 REDIRECT_URI = "https://2-29-181-133.sslip.io/api/drive/powrot"
 SCOPE = "https://www.googleapis.com/auth/drive.readonly"
@@ -213,8 +215,9 @@ class Drive:
     def _project_group(self, pid):
         return [pid, *self.parts(pid)] if pid else []
 
-    def migrate_accounts(self):
-        """Zapisuje przypisania sprzed wdrożenia i ponawia niedokończone odłączenia."""
+    def migrate_accounts(self, background=False):
+        """Zapisuje przypisania sprzed wdrożenia, ustawia „Cały dysk” (_migrate_whole) i ponawia niedokończone
+        odłączenia. background: montowania „Całego dysku” w wątku (start panelu nie czeka na rclone)."""
         if not self.rclone:
             return
         with self.lock:
@@ -242,6 +245,10 @@ class Drive:
                     changed = True
             if changed:
                 self._accounts_write(meta)
+            mounts = self._migrate_whole(meta)
+            if mounts:
+                job = lambda: [self._helper(pid, self.card_dir(pid)) for pid in mounts]  # noqa: E731
+                threading.Thread(target=job, daemon=True).start() if background else job()
             for acc, m in meta.items():
                 report = m.get("migration")
                 if not report:
@@ -251,6 +258,32 @@ class Drive:
                         continue
                     report["pending"].remove(pid)
                     self._accounts_write(meta)
+
+    def _migrate_whole(self, meta):
+        """Jednorazowo (znacznik migration.whole): projekty przypisane do konta przy migracji 25.11, które nie mają
+        wybranego folderu, dostają „Cały dysk” (przed migracją widziały całe konto). Części projektów i projekty
+        z wybranym folderem bez zmian. Wywołanie pod self.lock. Zwraca projekty do zamontowania."""
+        mounts = []
+        for acc, m in meta.items():
+            report = m.get("migration")
+            if not report or "whole" in report:
+                continue
+            after = [p for p in report.get("after", []) if p in m.get("projects", [])]
+            parts = {x for p in after for x in self.parts(p)}
+            done = []
+            for pid in after:
+                side = self._side_read(pid)
+                if pid in parts or side.get("folder") or not self.card_dir(pid) or pid in report.get("pending", []):
+                    continue
+                if not self._write_alias(pid, self._alias_target(acc, WHOLE)):
+                    continue
+                self._side_write(pid, {"account": acc, "folder": WHOLE, "path": "",
+                                       "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+                done.append(pid)
+            report["whole"] = sorted(done)
+            self._accounts_write(meta)
+            mounts += done
+        return mounts
 
     def retry_migration(self):
         self.migrate_accounts()
@@ -296,6 +329,11 @@ class Drive:
 
     def folder_allowed(self, pid):
         return self._allowed_side(pid, self._side_read(pid))
+
+    def choice(self, pid):
+        """(folder, czas wyboru) projektu: klucz pamięci listy plików Drive w panelu."""
+        side = self._side_read(pid) if isinstance(pid, str) and PID_RE.fullmatch(pid) else {}
+        return str(side.get("folder") or ""), str(side.get("at") or "")
 
     def _mnt(self, pid):
         card = self.card_dir(pid)
@@ -511,6 +549,12 @@ class Drive:
             out["accounts"].append({"id": acc, "label": str(m.get("label") or acc), "at": str(m.get("at") or ""),
                                     "connected": (ACC_PREFIX + acc) in remotes,
                                     "projects": [pid] if pid else m.get("projects", [])})
+            if not pid:
+                sides = self._project_sides()
+                out["accounts"][-1]["folders"] = {
+                    p: (WHOLE_LABEL if sides[p].get("folder") == WHOLE else str(sides[p].get("path") or "folder z linku"))
+                    for p in m.get("projects", []) if p in sides and sides[p].get("account") == acc
+                    and sides[p].get("folder")}
             if not pid and m.get("migration"):
                 out["accounts"][-1]["migration"] = m["migration"]
         if not pid:
@@ -753,6 +797,8 @@ class Drive:
     # ---------- folder projektu ----------
     @staticmethod
     def _alias_target(acc, fid):
+        if ACC_RE.fullmatch(acc) and fid == WHOLE:
+            return "%s%s:" % (ACC_PREFIX, acc)         # korzeń konta (Mój dysk), montowany tylko do odczytu
         if ACC_RE.fullmatch(acc) and FOLDER_RE.fullmatch(fid):
             return "%s%s,root_folder_id=%s:" % (ACC_PREFIX, acc, fid)
         return ""
@@ -812,14 +858,14 @@ class Drive:
             meta = self._accounts_read()
             if not self._project_access(meta.get(acc, {}), pid):
                 return 404, "Konto nie jest przypisane do projektu.", {}
-            fid = folder_id(folder)
+            fid = WHOLE if str(folder or "").strip() == WHOLE else folder_id(folder)
             if not fid:
                 return 400, "Wybierz folder z listy albo wklej link do folderu (…/drive/folders/…).", {}
             remotes = self._remotes()
             if (ACC_PREFIX + acc) not in remotes:
                 return 409, "Brak połączenia z kontem na serwerze. Połącz konto ponownie.", {}
             known = {f["id"]: f["path"] for f in (self._folders.get(acc) or (0, {"folders": []}))[1]["folders"]}
-            path = known.get(fid) or re.sub(r"[\x00-\x1f]", "", str(path or "")).strip()[:500]
+            path = "" if fid == WHOLE else known.get(fid) or re.sub(r"[\x00-\x1f]", "", str(path or "")).strip()[:500]
             lg = self._login_alive()
             if lg and lg["kind"] == "project" and lg["key"] == pid:
                 self._stop_login()
@@ -839,7 +885,7 @@ class Drive:
         if not PID_RE.match(pid) or not self.card_dir(pid):
             return 404, "Nie ma tego projektu.", {}
         out = {"available": bool(self.rclone), "connected": False, "mounted": False, "files": None, "folder": "",
-               "login": False, "account": "", "accountLabel": "", "path": "", "legacy": False}
+               "login": False, "account": "", "accountLabel": "", "path": "", "legacy": False, "whole": False}
         if not self.rclone:
             return 200, "", out
         side = self._side_read(pid)
@@ -849,6 +895,7 @@ class Drive:
         out["folder"] = str(side.get("folder") or "")
         out["account"] = str(side.get("account") or "")
         out["path"] = str(side.get("path") or "")
+        out["whole"] = out["folder"] == WHOLE and bool(out["account"])
         if out["account"]:
             out["accountLabel"] = str(self._accounts_read().get(out["account"], {}).get("label") or out["account"])
         out["legacy"] = out["connected"] and not out["account"]
