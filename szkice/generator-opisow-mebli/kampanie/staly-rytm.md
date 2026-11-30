@@ -43,25 +43,25 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: marketing/plan-10-kont.md#6
   - [ ] obejrzyj film nagrany przez panel (Marketing → post z 20.11) i zamknij zadanie albo napisz w „Co poprawić”, co zmienić
   Film nagrywa panel ze scenariusza posta (studio filmów, szablon „Pokaz generatora”); nie nagrywasz ekranu ręcznie. Film o zmianie modelu nie nadaje się na slot A.
-- [ ] Opublikuj film A „Opis mebla po polsku i niemiecku w 10 sekund” | kto: ty | kiedy: 2026-11-27 | czas: 15 | kanał: linkedin, facebook, reels | po: Obejrzyj film A, Potwierdź DPA
+- [-] Opublikuj film A „Opis mebla po polsku i niemiecku w 10 sekund” | kto: ty | kiedy: 2026-11-27 | czas: 15 | kanał: linkedin, facebook, reels | po: Obejrzyj film A, Potwierdź DPA | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
   cel: pokazać w krótkim filmie (do 60 s) drogę od atrybutów mebla do opisu PL i DE
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: posty/2026-11-20-film-a-opis-pl-de/post.md
   materiał: marketing/plan-10-kont.md#6
   Opis pod filmem ze slotu A (punkt 6) jest w post.md.
-- [ ] Opublikuj post „Cztery elementy opisu mebla na Allegro” | kto: ty | kiedy: 2026-11-27 | czas: 15 | kanał: linkedin | po: Potwierdź DPA
+- [-] Opublikuj post „Cztery elementy opisu mebla na Allegro” | kto: ty | kiedy: 2026-11-27 | czas: 15 | kanał: linkedin | po: Potwierdź DPA | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
   cel: pokazać sprzedawcy, z czego składa się dobry opis na Allegro, i skierować do darmowego konta
   gotowe gdy: post opublikowany w kanałach z wiersza, link do opisarnia.pl w pierwszym komentarzu
   materiał: marketing/linkedin/drafts/2026-06-10-opis-pod-allegro-jak-pisac.md
   materiał: marketing/plan-10-kont.md#4
   Post 2 z planu. Agent przy przygotowaniu: ostatni akapit zamiast „Buduję narzędzie…” zdanie z punktu 4 planu (post 2), grafika z listą 4 punktów.
-- [ ] Opublikuj post „Rachunek ryzyka eksportu mebli do Niemiec” | kto: ty | kiedy: 2026-11-27 | czas: 15 | kanał: linkedin | po: Potwierdź DPA
+- [-] Opublikuj post „Rachunek ryzyka eksportu mebli do Niemiec” | kto: ty | kiedy: 2026-11-27 | czas: 15 | kanał: linkedin | po: Potwierdź DPA | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
   cel: pokazać ryzyko opisu tylko po polsku przy eksporcie do DE i zaprosić do sprawdzenia na jednym meblu
   gotowe gdy: post opublikowany w kanałach z wiersza, link do opisarnia.pl w pierwszym komentarzu
   materiał: marketing/linkedin/drafts/2026-06-26-eksport-de-rachunek-ryzyka.md
   materiał: marketing/plan-10-kont.md#4
   Post 3 z planu. Agent przy przygotowaniu: ostatni akapit zamiast „Buduję narzędzie… docelowo od razu PL i DE” zdanie z punktu 4 planu (post 3).
-- [ ] Opublikuj post „Copywriter czy narzędzie: rachunek kosztu opisów” | kto: ty | kanał: linkedin | kiedy: 2026-11-27 | czas: 15 | po: Potwierdź DPA
+- [-] Opublikuj post „Copywriter czy narzędzie: rachunek kosztu opisów” | kto: ty | kanał: linkedin | kiedy: 2026-11-27 | czas: 15 | po: Potwierdź DPA | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
   cel: porównać koszt opisów od copywritera i z Opisarni oraz podać cenę po darmowym limicie
   gotowe gdy: post opublikowany w kanałach z wiersza, link do opisarnia.pl w pierwszym komentarzu
   materiał: marketing/linkedin/drafts/2026-07-15-rachunek-copywriter-vs-narzedzie.md

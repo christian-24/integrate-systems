@@ -9,10 +9,10 @@ Przed oddaniem połóż swoją grafikę obok wzoru i porównaj: logo, kroje, kol
 ## Zasady
 
 - **Zdjęcie:** materiał fotograficzny zajmuje co najmniej połowę kadru. Grafiki postów generujemy w Codexie
-  przez `$imagegen` zgodnie z decyzją z 30.11.2026. Używamy fotorealistycznych ilustracji aut i części,
+  przez `$imagegen` zgodnie z decyzją z 30.11.2026. Używamy fotorealistycznych grafik aut i części,
   bez logo marek samochodowych, tablic i twarzy. Napisy nakładamy po wygenerowaniu obrazu, zgodnie z układem marki.
-  Realizacje pokazujemy wyłącznie na prawdziwych zdjęciach z `media/` lub `posty/`. Ilustracji AI nie podpisujemy
-  jako realizacji ani zdjęcia auta klienta lub studia. Bez grafik z samego tekstu i bez kolorowych teł.
+  Realizacje pokazujemy wyłącznie na prawdziwych zdjęciach z `media/` lub `posty/`. Grafika AI nie jest realizacją ani naszym autem.
+  Grafiki AI nie przedstawiamy też jako zdjęcia auta klienta. Bez grafik z samego tekstu i bez kolorowych teł.
 - **Jasny układ (domyślny):** tło kość słoniowa #F5F3EF; na górze pasek z logo „SHIELD & SILENT STUDIO” (tarcza, mały
   napis wersalikami); zdjęcie; pod nim albo na jasnej karcie z cieniem: nadtytuł wersalikami z rozstrzeleniem
   w złocie (#9A7B4F, np. „DRZWI PRZÓD”), tytuł krojem szeryfowym (Playfair Display), druga część tytułu kursywą
@@ -32,4 +32,4 @@ Przed oddaniem połóż swoją grafikę obok wzoru i porównaj: logo, kroje, kol
 
 ## Decyzja z 30.11.2026 o grafikach postów
 
-Do postów i story tworzymy fotorealistyczne ilustracje aut i części w Codexie przez `$imagegen`. Obraz generujemy bez napisów, logo marek samochodowych, tablic i twarzy. Napisy oraz znak Shield & Silent Studio nakładamy później w układzie marki. Proces można zilustrować grafiką AI. Realizacje i auta klientów pokazujemy wyłącznie na prawdziwych zdjęciach.
+Do postów i story tworzymy fotorealistyczne grafiki aut i części w Codexie przez `$imagegen`. Obraz generujemy bez napisów, logo marek samochodowych, tablic i twarzy. Napisy oraz znak Shield & Silent Studio nakładamy później w układzie marki. Proces można pokazać na grafice AI. Grafika AI nie jest realizacją ani naszym autem. Realizacje i auta klientów pokazujemy wyłącznie na prawdziwych zdjęciach.

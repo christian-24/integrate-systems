@@ -22,7 +22,7 @@ Widzisz, jak woda układa się w krople? To jeden z efektów, których szukamy p
 
 ### Wariant 3 · Proces wygłuszania
 
-Cisza ma kolor: matowa czerń. Ilustracja pokazuje jeden etap pracy z drzwiami, czyli dociskanie maty wałkiem. Napisz model auta, jeśli ciekawi Cię, jak wygląda cały proces.
+Cisza ma kolor: matowa czerń. Jednym z etapów wygłuszania drzwi jest dociskanie maty wałkiem. Napisz model auta, jeśli ciekawi Cię, jak wygląda cały proces.
 
 #wygłuszaniesamochodu #caraudio
 

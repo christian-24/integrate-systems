@@ -35,8 +35,8 @@ analitycznych (poziom profilu). Nie widzieliśmy zasięgów konkretnych postów.
 - Algorytm: czas oglądania, polubienia/zasięg, **wysłania do znajomych**; promuje treści oryginalne.
 - **Hashtagi: maks. 5** (limit od 12.2025). Zestaw: #wygłuszanie #wygłuszaniesamochodu #caraudio #detailingwrocław #wrocław.
 - Godziny do testu: 14–16 oraz dni robocze 18–21.
-- **Grafiki AI:** posty z genAI mogą dostać etykietę „AI info”. Grafika AI to ilustracja: nigdy nie podpisywać jej jako
-  „realizacja” ani „nasze auto”; realizacje tylko z prawdziwych zdjęć.
+- **Grafiki AI:** posty z genAI mogą dostać etykietę „AI info”. Grafika AI nie jest realizacją ani naszym autem.
+  Realizacje pokazujemy wyłącznie na prawdziwych zdjęciach.
 
 ## Zasady dla postów Shield & Silent (wynikają z researchu)
 

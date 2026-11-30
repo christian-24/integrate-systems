@@ -632,7 +632,7 @@
   - [x] Usuń „Wszystko zostaje u Ciebie” i podobne obietnice własności we wszystkich językach; zamiast tego jedno prawdziwe zdanie zgodne z decyzją o licencji albo nic
   - [x] To samo w DE, IT, EN; zbuduj, zrób zrzuty całej strony, obejrzyj każdą sekcję, policz słowa
   wynik: strona główna PL/DE/IT/EN (site/src/Strona.jsx, site/src/jezyki/tresc-pl.js, tresc-de.js, tresc-it.js, tresc-en.js, site/src/strona.css). Było: Hero → „Oferta: Cztery rzeczy, które robimy” (4 kafelki) → „Jak to działa: Cztery kroki” + „Zamiast raportów na 20 stron: krótka wiadomość” z telefonem i przykładową rozmową → „Ile to kosztuje” → „Bez ryzyka: Najpierw widzisz, potem płacisz” (4 punkty, w tym „Wszystko zostaje u Ciebie”) → „Zanim zadzwonisz” → Kontakt → stopka. Jest: Hero → „Jak to działa: Od wyceny do opieki” (4 kroki: wycena, demo, wdrożenie, opieka; pod nimi „Co robimy” i 4 kafelki z linkami do podstron) → „Ile to kosztuje” → „Bez ryzyka” (4. punkt to teraz „Licencja na piśmie: Z programu korzystasz na licencji, a jej zasady spisujemy w umowie, zanim zaczniemy.”) → „Zanim zadzwonisz” → Kontakt → stopka. Z sekcji o raportach zostało jedno zdanie w kroku wdrożenia, a zdanie „Dzwonisz i odbiera Paweł albo Krystian” trafiło do kroku opieki. Z kroków usunąłem też „Pliki i dostępy od początku są u Ciebie” i „instrukcję i dostępy masz u siebie”. W żadnym języku nie ma już „Wszystko zostaje u Ciebie” (DE „Alles bleibt bei Ihnen”, IT „Tutto resta a te”, EN „Everything stays with you”) ani „program jest Twój”. Słowa strony głównej PL (treść główna razem z odpowiedziami w pytaniach, bez żółtych pól): ok. 871 przed → ok. 758 po. Strona się buduje. Zrzuty całej strony głównej 390 i 1440 px w PL, DE, IT, EN obejrzane: jest jedna sekcja z krokami, kafelki pod nimi, wygląd i kolory bez zmian
-- [~] Przygotować post na 2026-12-01: Opublikuj mem „Plik zamowienia_FINAL_v7_poprawione.xlsx” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
+- [x] Przygotować post na 2026-12-01: Opublikuj mem „Plik zamowienia_FINAL_v7_poprawione.xlsx” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
   cel: post na 2026-12-01 (facebook, linkedin): Opublikuj mem „Plik zamowienia_FINAL_v7_poprawione.xlsx”, do zatwierdzenia przez właściciela
   gotowe gdy: obok KARTA.md jest folder posty/2026-12-01-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png (mem: grafika z krótkim, lekkim tekstem dla grupy docelowej z kampanii, bez prawdziwych osób i bez cudzych znaków towarowych; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md bez grafiki to za mało; przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json albo objaśnienie {"typ": "objasnienie", "plansze": [{"tekst", "podpis", "czas"}]}), film nagrywa panel sam
   materiał: kampanie/staly-rytm.md
@@ -640,7 +640,7 @@
   wynik: Podpisy i tekst alternatywny (posty/2026-12-01-plik-zamowienia-final/post.md), mem 1080×1080 (posty/2026-12-01-plik-zamowienia-final/grafika.png, posty/2026-12-01-plik-zamowienia-final/wariant-1.png).
   decyzja: Zatwierdź mem i podpisy do publikacji 1 grudnia na Facebooku i LinkedInie.
   zostało: Zgoda właściciela i publikacja na Facebooku i LinkedInie.
-- [~] Przygotować post na 2026-12-03: Opublikuj przeróbkę „Jedno zamówienie przepisane trzy razy” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
+- [x] Przygotować post na 2026-12-03: Opublikuj przeróbkę „Jedno zamówienie przepisane trzy razy” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
   cel: post na 2026-12-03 (facebook, linkedin): Opublikuj przeróbkę „Jedno zamówienie przepisane trzy razy”, do zatwierdzenia przez właściciela
   gotowe gdy: obok KARTA.md jest folder posty/2026-12-03-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png (przeróbka: przed i po na jednej grafice (np. słaby opis albo ręczna praca przed, dobre rozwiązanie po) albo znany format memu przerobiony na temat projektu, bez prawdziwych osób i cudzych znaków; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md bez grafiki to za mało; przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json albo objaśnienie {"typ": "objasnienie", "plansze": [{"tekst", "podpis", "czas"}]}), film nagrywa panel sam
   materiał: kampanie/staly-rytm.md
@@ -648,7 +648,7 @@
   wynik: Podpisy i tekst alternatywny w posty/2026-12-03-jedno-zamowienie/post.md, przeróbka przed i po 1080×1080 w posty/2026-12-03-jedno-zamowienie/grafika.png i posty/2026-12-03-jedno-zamowienie/wariant-1.png.
   decyzja: Zatwierdź grafikę i podpisy do publikacji 3 grudnia na Facebooku i LinkedInie.
   zostało: Odbiór i zgoda na publikację, a następnie publikacja na Facebooku i LinkedInie. Lokalny commit pominięty z powodu braku uprawnień zapisu w repozytorium.
-- [~] Przygotować post na 2026-12-04: Opublikuj post „Zamówienie z Allegro bez przepisywania do Subiekta” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
+- [x] Przygotować post na 2026-12-04: Opublikuj post „Zamówienie z Allegro bez przepisywania do Subiekta” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
   cel: post na 2026-12-04 (linkedin, facebook): Opublikuj post „Zamówienie z Allegro bez przepisywania do Subiekta”, do zatwierdzenia przez właściciela
   gotowe gdy: obok KARTA.md jest folder posty/2026-12-04-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.svg albo grafika.png; przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json albo objaśnienie {"typ": "objasnienie", "plansze": [{"tekst", "podpis", "czas"}]}), film nagrywa panel sam
   materiał: kampanie/staly-rytm.md
@@ -656,7 +656,7 @@
   wynik: Teksty i opis alternatywny w posty/2026-12-04-allegro-subiekt/post.md, grafika 1080×1080 w posty/2026-12-04-allegro-subiekt/grafika.png i posty/2026-12-04-allegro-subiekt/wariant-1.png.
   decyzja: Zatwierdź teksty i grafikę oraz wyraź zgodę na publikację 4 grudnia na Facebooku i LinkedInie.
   zostało: Odbiór, zgoda i publikacja. Lokalny commit pominięty z powodu braku uprawnień zapisu do metadanych repozytorium.
-- [~] Przygotować post na 2026-12-05: Opublikuj mem „Integracja znowu nie działa” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
+- [x] Przygotować post na 2026-12-05: Opublikuj mem „Integracja znowu nie działa” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
   cel: post na 2026-12-05 (facebook, linkedin): Opublikuj mem „Integracja znowu nie działa”, do zatwierdzenia przez właściciela
   gotowe gdy: obok KARTA.md jest folder posty/2026-12-05-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png (mem: grafika z krótkim, lekkim tekstem dla grupy docelowej z kampanii, bez prawdziwych osób i bez cudzych znaków towarowych; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md bez grafiki to za mało; przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json albo objaśnienie {"typ": "objasnienie", "plansze": [{"tekst", "podpis", "czas"}]}), film nagrywa panel sam
   materiał: kampanie/staly-rytm.md
@@ -664,7 +664,7 @@
   wynik: Podpisy i opis alternatywny w posty/2026-12-05-integracja-znowu-nie-dziala/post.md, mem 1080×1080 w posty/2026-12-05-integracja-znowu-nie-dziala/grafika.png i posty/2026-12-05-integracja-znowu-nie-dziala/wariant-1.png.
   decyzja: Zatwierdź podpisy i grafikę oraz wyraź zgodę na publikację 5 grudnia na Facebooku i LinkedInie.
   zostało: Odbiór i publikacja po zgodzie. Pominięto lokalny commit z powodu braku uprawnień zapisu do metadanych repozytorium.
-- [~] Przygotować post na 2026-12-06: Opublikuj post „Prosty moduł zamiast wielkiego ERP-a” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
+- [x] Przygotować post na 2026-12-06: Opublikuj post „Prosty moduł zamiast wielkiego ERP-a” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
   cel: post na 2026-12-06 (linkedin, facebook): Opublikuj post „Prosty moduł zamiast wielkiego ERP-a”, do zatwierdzenia przez właściciela
   gotowe gdy: obok KARTA.md jest folder posty/2026-12-06-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.svg albo grafika.png; przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json albo objaśnienie {"typ": "objasnienie", "plansze": [{"tekst", "podpis", "czas"}]}), film nagrywa panel sam
   materiał: kampanie/staly-rytm.md

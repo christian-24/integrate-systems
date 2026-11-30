@@ -43,7 +43,7 @@ termin: 2026-11-22
   materiał: google-wizytowka/README.md
 - [ ] Zapisać, ilu klientów było przed startem reklam (punkt odniesienia) | kto: ty | kiedy: 2026-11-22 | czas: 10
   pyta: Liczba klientów przed startem reklam [liczba]
-- [ ] Nagraj filmy tygodnia 16 lis – 22 lis | kto: ty | kiedy: 2026-11-27 | czas: 90
+- [-] Nagraj filmy tygodnia 16 lis – 22 lis | kto: ty | kiedy: 2026-11-27 | czas: 90 | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
   cel: filmy z planu na ten tydzień nagrane i zmontowane, CTA „Napisz model auta”; publikację (18:00–20:00) odhaczasz osobno przy każdym filmie w harmonogramie kampanii „Zima bez kompromisów”
   materiał: Plan-filmow-do-28-stycznia.md
 - [x] Przygotuj post „Tak wygląda wygłuszenie od środka” | kto: claude | gdzie: chmura | kiedy: 2026-11-22 | czas: 30
@@ -66,7 +66,7 @@ termin: 2026-11-29
 - [x] Usunąć adres z kodu strony (stopka, mapa, opis Kontaktu, dane dla Google) | kto: ty | kiedy: 2026-11-29 | czas: 30
 - [ ] Mini-kontrola | kto: ty | kiedy: 2026-11-29 | czas: 10
   cel: Nd 29 lis, mini-kontrola: czy są pierwsze zapytania (cel: 4+ w 10 dni)? Jeśli 0, sprawdzamy, czy reklamy w ogóle się wyświetlają
-- [ ] Nagraj filmy tygodnia 23 lis – 29 lis | kto: ty | kiedy: 2026-11-29 | czas: 90
+- [-] Nagraj filmy tygodnia 23 lis – 29 lis | kto: ty | kiedy: 2026-11-29 | czas: 90 | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
   cel: filmy z planu na ten tydzień nagrane i zmontowane, CTA „Napisz model auta”; publikację (18:00–20:00) odhaczasz osobno przy każdym filmie w harmonogramie kampanii „Zima bez kompromisów”
   materiał: Plan-filmow-do-28-stycznia.md
 - [x] Uzupełnij scenariusz zdjęcia do reklamy B1 „Bon na ciszę” | kto: agent | gdzie: chmura | kiedy: 2026-11-29
@@ -184,7 +184,13 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
-- [ ] Przerób mem z wariantu 4 (30.11) i grafiki Grand Silent Auto (6.12) na jasny układ marki | kto: agent | kiedy: 2026-11-30 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
+- [~] Usuń słowo „ilustracja” i napis „Ilustracja AI” z materiałów marketingowych | kto: agent | gdzie: chmura | kiedy: 2026-11-30
+  cel: w materiałach dla odbiorców (grafiki, podpisy, post.md, opisy alt, teksty reklam, wpisy w harmonogramach) nie ma słowa „ilustracja” ani napisu „Ilustracja AI”; grafiki AI zostają, ale bez tego napisu; zostaje zasada, że grafiki AI nie są podpisane jako realizacja ani nasze auto
+  gotowe gdy: w posty/ (post.md, opis.md, wariant-N*.png, grafika*.png) i w kampanie/ nie ma „ilustracja”, „ilustracji”, „ilustracje” ani napisu „Ilustracja AI” na grafikach (grafiki z takim napisem przerobione bez niego, stare wersje w stare/); w KARTA.md, marketing/wyglad-grafik.md i marketing/research-instagram-2026-11-30.md zasada brzmi „grafika AI nie jest realizacją ani naszym autem” bez słowa „ilustracja”; nic nie opublikowano
+  materiał: DECYZJE.md#2026-11-30: Bez słowa „ilustracja” w marketingu
+  materiał: marketing/wyglad-grafik.md
+  materiał: KARTA.md
+- [~] Przerób mem z wariantu 4 (30.11) i grafiki Grand Silent Auto (6.12) na jasny układ marki | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12 | wymaga: odbiór
   cel: wszystkie grafiki w jednym jasnym układzie marki (spójna siatka profilu); ciemny układ (grafitowe tło, biały pogrubiony tytuł, pomarańczowy akcent) nie jest używany; wolno tylko przesunąć blok tekstu (wyżej, niżej, lewa, prawa, pasek albo jasna karta), logo, kroje, kolory i proporcje jak we wzorze posty/2026-11-30-post-dnia/wariant-1.png … wariant-3.png
   gotowe gdy: posty/2026-11-30-post-dnia/wariant-4.png i wariant-4-story.png (mem „Ja: kupuję nowe auto. Drzwi: brzęęęk.”, to samo zdjęcie i ten sam tekst) oraz posty/2026-12-06-grand-silent-auto/ (grafika.png, zdjecie-2.png, zdjecie-3.png: te same prawdziwe zdjęcia przed i po i ten sam żart „Grand Silent Auto V / VI”) są w jasnym układzie marki; stare wersje w podfolderze stare/ każdego folderu; każda nowa grafika porównana obok wzoru (wynik porównania w „wynik:”); nic nie opublikowano
   materiał: marketing/wyglad-grafik.md
@@ -192,6 +198,10 @@ termin: 2027-01-28
   materiał: posty/2026-11-30-post-dnia/wariant-1.png
   materiał: posty/2026-11-30-post-dnia/wariant-2.png
   materiał: posty/2026-11-30-post-dnia/wariant-3.png
+  poprawka: Poprzednie uruchomienie przerwał restart panelu (2026-11-30 19:00). Twoja dotychczasowa praca jest na gałęzi agent/2026-11-30-przerob-mem-z-wariantu-4-30-11-i-grafiki: sprawdź ją (git log, git diff) i dokończ zadanie.
+  wynik: posty/2026-11-30-post-dnia/wariant-4.png, posty/2026-11-30-post-dnia/wariant-4-story.png, posty/2026-12-06-grand-silent-auto/grafika.png, posty/2026-12-06-grand-silent-auto/zdjecie-2.png, posty/2026-12-06-grand-silent-auto/zdjecie-3.png. Każdy PNG porównano obok jasnego wzoru: zgodne logo, kroje, kolory i proporcje formatu; karuzela ma jasne marginesy, które zachowują całe kadry przed i po. Ciemne wersje są w stare/ obu folderów. Nic nie opublikowano.
+  zmiany: wznowienie po restarcie: zrobione, obie gałęzie wskazują ten sam zapis; mem i story: zrobione, zachowano ilustrację i tekst; karuzela: zrobione, zachowano zdjęcia przed i po oraz żart V / VI.
+  zostało: Pełny przegląd poprzedniego zapisu był niedostępny po restarcie. Grafiki i archiwa sprawdzono bezpośrednio w folderach postów.
 - [ ] Zapisz zasady świątecznych akcentów promocji ŚWIĘTA i zastosuj je w materiałach | kto: agent | kiedy: 2026-11-30 | po: Przerób plan promocji grudniowej
   cel: zasady wyglądu świątecznych akcentów (decyzja właściciela z 30.11, zgodne ze stroną) zapisane w marketing/wyglad-grafik.md i w meta-ads/Styl-reklam-i-zasady.md oraz zastosowane w grafikach postów, story i reklam o promocji ŚWIĘTA (w tym G1); bez publikowania
   gotowe gdy: oba pliki mają sekcję „Świąteczne akcenty (promocja ŚWIĘTA do 31.12)” z zasadami z DECYZJE.md, 2026-11-30: Zasady wyglądu świątecznych akcentów; grafiki o promocji (G1, post i story z ogłoszeniem, posty dnia o kodzie) mają paletę, ozdoby i czcionki z tych zasad, a materiały bez promocji nie mają akcentów świątecznych; nic nie opublikowano
@@ -206,7 +216,7 @@ termin: 2027-01-28
   materiał: KARTA.md
   wynik: plan rabatu 10%, cennik, próg 12 rezerwacji i teksty reklam w kampanie/grudzien-rabat-na-wygluszenia.md; powiązania w kampanie/zima-bez-kompromisow.md; szkice posta, story i zapowiedzi wraz ze źródłami HTML w posty/2026-12-02-grudzien-kod/, posty/2026-12-01-mem-kod-wkrotce/ i posty/2026-12-01-luzne-memy-i-story/.
   zostało: eksport aktualnych grafik G1, posta i story do PNG (renderer niedostępny) oraz aktualizacja wyjątku „Poza zakresem” w KARTA.md (instrukcja zezwala tylko na dopisanie pytania).
-- [~] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | wymaga: odbiór
+- [x] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30
   cel: na każdy z 3 dni folder posty/<data>-post-dnia/ z 4 gotowymi wariantami zwykłego posta (bez filmów), każdy z innym tematem (wygłuszanie, detailing albo ceramika, realizacja z media/, porada zimowa albo mem); oddaj te dni najpierw, bez czekania na resztę
   gotowe gdy: w posty/2026-11-30-post-dnia/, posty/2026-12-01-post-dnia/ i posty/2026-12-02-post-dnia/ jest wariant-1.png … wariant-4.png (1080×1350), grafika.png (= wariant-1), grafika-story.png (1080×1920 z wariantu 1) i post.md z „# …”, „## Post” (podpis wariantu 1) i „## Warianty” (4 podpisy, po jednym na wariant, z „Napisz model auta”); w kampanie/zima-bez-kompromisow.md jest na każdy dzień wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” | kto: ty | kanał: instagram, facebook | czas: 10 z materiałem posty/<folder>/post.md; nic nie opublikowano
   materiał: marketing/wyglad-grafik.md

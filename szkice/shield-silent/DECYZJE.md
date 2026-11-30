@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-11-30: Bez słowa „ilustracja” w marketingu
+
+- Kontekst: na poście pojawił się napis „Ilustracja AI”, a podpisy mówiły „na ilustracji pokazujemy”.
+- Decyzja: słowo „ilustracja” (i napis „Ilustracja AI”) nie występuje w materiałach marketingowych: na grafikach, w podpisach, opisach alt i tekstach reklam. Grafiki AI zostają, ale nie podpisujemy ich jako realizacja ani nasze auto; realizacje tylko z prawdziwych zdjęć.
+- Skutki: zasady w KARTA.md i marketing/wyglad-grafik.md bez tego słowa; istniejące materiały do poprawy (zadanie agenta).
+- Kto: właściciel
+
 ## 2026-11-30: Jeden jasny układ marki we wszystkich grafikach
 
 - Kontekst: profil ma być spójny w siatce; część grafik (mem w wariancie 4, Grand Silent Auto) miała ciemny układ.

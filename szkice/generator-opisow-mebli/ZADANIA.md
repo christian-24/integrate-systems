@@ -341,7 +341,7 @@ termin: 2026-11-30
   wynik: posty/2026-12-02-wymiary/post.md, posty/2026-12-02-wymiary/grafika.png i posty/2026-12-02-wymiary/wariant-1.png. Podpisy na Facebooka i LinkedIna, alt i mem 1080 × 1080.
   decyzja: zatwierdź podpisy i mem do publikacji 2 grudnia na Facebooku i LinkedInie.
   zostało: publikacja po zgodzie właściciela.
-- [~] Przygotować post na 2026-12-04: Opublikuj przeróbkę „Komoda: opis z jednego zdania przed i po (PL i DE)” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór, zgoda
+- [x] Przygotować post na 2026-12-04: Opublikuj przeróbkę „Komoda: opis z jednego zdania przed i po (PL i DE)” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
   cel: post na 2026-12-04 (facebook, linkedin): Opublikuj przeróbkę „Komoda: opis z jednego zdania przed i po (PL i DE)”, do zatwierdzenia przez właściciela
   wynik: posty/2026-12-04-komoda/post.md i posty/2026-12-04-komoda/wariant-1.png. Podpisy na Facebook i LinkedIn, alt oraz grafika przed i po (PL i DE).
   decyzja: zatwierdź przykładowe opisy, podpisy i grafikę do publikacji 4 grudnia na Facebooku i LinkedInie.

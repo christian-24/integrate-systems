@@ -1,6 +1,6 @@
 # S5 · Cennik wyciszenia (reklama Meta, statyczna)
 
-Plansza cennika ze zdjęciem z AI (ilustracja, decyzja właściciela 26.11). Pliki: grafika.png 1080×1350, grafika-story.png 1080×1920.
+Plansza cennika ze zdjęciem z AI (decyzja właściciela 26.11). Pliki: grafika.png 1080×1350, grafika-story.png 1080×1920.
 Warunek startu: te same ceny na shieldnsilent.pl/wygluszanie.html.
 
 Stan 26.11: wersja robocza w Menedżerze reklam (kampania „Wiadomości - Cisza”, zestaw „Wrocław 40 km - 25-60”, 12 zł/dzień). Tekst skrócony na prośbę właściciela.
