@@ -2,7 +2,7 @@
 
 ## Post
 
-Zapukaj w środek drzwi swojego auta. Jeśli brzmi jak puszka, blacha drga i przenosi hałas do kabiny. Napisz w komentarzu, jak brzmią Twoje drzwi, i dodaj model auta.
+Delikatnie stuknij w blachę drzwi i posłuchaj, jak długo wybrzmiewa. Jak brzmią Twoje drzwi? Dopisz model auta w komentarzu.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
@@ -10,7 +10,7 @@ Zapukaj w środek drzwi swojego auta. Jeśli brzmi jak puszka, blacha drga i prz
 
 ### Wariant 1 · Test pukania · Rysunek (test pukania w drzwi)
 
-Zapukaj w środek drzwi swojego auta. Jeśli brzmi jak puszka, blacha drga i przenosi hałas do kabiny. Napisz w komentarzu, jak brzmią Twoje drzwi, i dodaj model auta.
+Delikatnie stuknij w blachę drzwi i posłuchaj, jak długo wybrzmiewa. Jak brzmią Twoje drzwi? Dopisz model auta w komentarzu.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
@@ -25,5 +25,11 @@ W wielu autach fabryczne wyciszenie drzwi to kilka łatek maty na gołej blasze.
 Mata musi przylegać do blachy na całej powierzchni, inaczej nie tłumi drgań. Tak wygląda to od środka. Napisz model auta, jeśli chcesz wycenę.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
+
+### Wariant 4 · Bon do koperty
+
+Kierowca, który ma już komplet gadżetów? Podaruj mu bon na wygłuszenie, dostępny do 21.12. Napisz BON.
+
+#wygłuszanie #wrocław #pomysłnaprezent
 
 Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

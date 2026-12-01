@@ -259,7 +259,7 @@ termin: 2027-01-28
   materiał: posty/2026-12-01-post-dnia/wariant-1.png
   materiał: posty/2026-12-02-post-dnia/wariant-1.png
   wynik: 1.12 wieczorem (shield-tydzien, po 3 warianty według zasady z 1.12): posty/2026-12-03-post-dnia/ … posty/2026-12-08-post-dnia/, wpisy „Opublikuj post dnia d.12 (wybierz 1 z 3)” w kampanie/zima-bez-kompromisow.md. Uruchomienie Codex z 1.12 00:00 nie zapisało plików.
-- [ ] Zaplanuj publikacje 8.12–24.12 i przygotuj posty dnia do 14.12 | kto: agent | kiedy: 2026-12-02 | po: Przygotuj posty dnia na 3.12–7.12
+- [~] Zaplanuj publikacje 8.12–24.12 i przygotuj posty dnia do 14.12 | kto: agent | gdzie: chmura | kiedy: 2026-12-02 | po: Przygotuj posty dnia na 3.12–7.12
   cel: plan świąteczny 8–24.12 w harmonogramie kampanii (bony do 21.12, przerwa świąteczna według KARTA.md, pytanie 1) oraz grafiki AI i podpisy po 4 warianty na dzień do 14.12, z pomysłami z researchu
   gotowe gdy: w kampanie/zima-bez-kompromisow.md jest wpis na każdy dzień 8–24.12 (przerwa świąteczna i bony do 21.12 uwzględnione; tytuł posta dnia: „Opublikuj post „Post dnia”: wybierz 1 z 4”); foldery posty/<data>-post-dnia/ na 8–14.12 mają komplet w formacie z zadania na 30.11–2.12 (wariant-N.png, wariant-N-story.png, post.md z „### Wariant N · <temat>”, inny hook z researchu w każdym wariancie); grafiki AI według decyzji z 2026-11-30; bez rabatu grudniowego do zatwierdzenia przez właściciela; nic nie opublikowano
   materiał: marketing/research-instagram-2026-11-30.md

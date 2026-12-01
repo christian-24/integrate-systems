@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Szkic z kopii na Macu; źródła: decyzje/decyzje.json i docs/adr/ (ADR 0001–0030). Uzupełnione danymi z PC (audyt 2026-11-14).
 
+## 2026-12-02: Zgoda na maile aktywacyjne i powiadomienie o limicie
+- Kontekst: forma D przyjęta w pytaniu 14 obejmuje instrukcje aktywacyjne i komunikat o wykorzystaniu limitu.
+- Decyzja: uzależnić dwie instrukcje od udokumentowanej zgody na e-mail marketingowy. W trzecim mailu podać wyłącznie stan limitu, a wysyłkę uzależnić od testu równowagi.
+- Skutki: konta bez zgody nie otrzymają instrukcji e-mailem. Komunikat o limicie kieruje do licznika. Cena planu Solo i link do zakupu pozostają poza tym szablonem.
+- Kto: agent
+
 ## 2026-12-01: Źródło rejestracji w pomiarze kanałów
 - Kontekst: po checkpoincie pytanie 12 przewiduje liczenie kont według kanału pozyskania.
 - Decyzja: zapisywać oddzielnie opcjonalny parametr `utm_source` i odpowiedź z listy w formularzu. Link może prowadzić na stronę główną lub do rejestracji. Przy nawigacji bez przeładowania strona przechowuje UTM w pamięci. W zestawieniu pierwszeństwo ma UTM, potem odpowiedź z formularza.

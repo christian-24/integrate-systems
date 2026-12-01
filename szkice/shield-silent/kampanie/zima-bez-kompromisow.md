@@ -94,7 +94,7 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
 - [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10
   materiał: posty/2026-12-02-post-dnia/post.md
 
-### Posty dnia · 3–8 grudnia
+### Posty dnia · 3–7 grudnia
 
 Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i bonów z rysunkiem jako pierwszym wariantem, bo na Drive nie ma zdjęć wygłuszania).
 
@@ -108,8 +108,54 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
   materiał: posty/2026-12-06-post-dnia/post.md
 - [ ] Opublikuj post dnia 7.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-07 | czas: 10
   materiał: posty/2026-12-07-post-dnia/post.md
-- [ ] Opublikuj post dnia 8.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-08 | czas: 10
+
+### Posty dnia · 8–24 grudnia
+
+Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy 15–23.12 mają tematy do późniejszego przygotowania. Pozycje reklamowe opisują przerwę potwierdzoną w KARTA.md (pytanie 1).
+
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-08 | czas: 10
   materiał: posty/2026-12-08-post-dnia/post.md
+  Test pukania, fabryczne maty, proces montażu i bon na wygłuszenie.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-09 | czas: 10
+  materiał: posty/2026-12-09-post-dnia/post.md
+  Źródła szumu opon i przednie nadkola. Wariant prezentowy z bonem.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-10 | czas: 10
+  materiał: posty/2026-12-10-post-dnia/post.md
+  Test audio na tych samych ustawieniach i brzęczenie boczka. Wariant prezentowy z bonem.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-11 | czas: 10
+  materiał: posty/2026-12-11-post-dnia/post.md
+  Mit absolutnej ciszy i dobór zakresu. Wariant prezentowy z bonem.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-12 | czas: 10
+  materiał: posty/2026-12-12-post-dnia/post.md
+  Quiz o zimowych dźwiękach. Wariant prezentowy z bonem.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-13 | czas: 10
+  materiał: posty/2026-12-13-post-dnia/post.md
+  Nadkole od środka, fabryczne tłumienie i test balansu. Wariant prezentowy z bonem.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-14 | czas: 10
+  materiał: posty/2026-12-14-post-dnia/post.md
+  Zakresy wygłuszenia i przypomnienie: tydzień do końca sprzedaży bonów.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 10
+  FAQ o bonie na wygłuszenie. CTA „Napisz BON”; dostępność do 21.12.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-16 | czas: 10
+  Co sprawdzić, kiedy szum rośnie na chropowatym asfalcie?
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-17 | czas: 10
+  Gdzie szukać źródła brzęczenia przy basie? CTA „Napisz model auta”.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-18 | czas: 10
+  Prezent dla kierowcy, który podgłaśnia radio na trasie. CTA „Napisz BON”; dostępność do 21.12.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-19 | czas: 10
+  Quiz do komentarzy: opony, wiatr czy boczek drzwi?
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-20 | czas: 10
+  Jutro ostatni dzień na zakup bonu na wygłuszenie. CTA „Napisz BON”.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-21 | czas: 10
+  Ostatni dzień sprzedaży bonów. CTA „Napisz BON”.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-22 | czas: 10
+  Po zakończeniu sprzedaży bonów: krótki poradnik „Drzwi czy nadkola?”. CTA „Napisz model auta”.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-23 | czas: 10
+  Spokojny post z życzeniami i pytaniem o ulubioną trasę na święta, bez oferty bonów. Publikacja organiczna przed przerwą reklamową.
+- [ ] Przerwa świąteczna w reklamach | kiedy: 2026-12-23
+  Google i Meta: wstrzymanie wieczorem 23.12, wznowienie rano 27.12.
+- [ ] Wigilia · przerwa świąteczna | kiedy: 2026-12-24
+  Bez publikacji organicznej. Przerwa reklamowa trwa.
 
 ### Animacje · pętle z rysunków marki
 

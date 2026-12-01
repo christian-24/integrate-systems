@@ -287,9 +287,12 @@ termin: 2026-11-30
   Gdy brak uprawnienia do wyszukiwania w sieci: [!] z blokadą „brak wyszukiwania w sieci”.
   wynik: marketing/grupy-facebook.md — cztery grupy, odnośniki i zweryfikowane informacje publiczne.
   zostało: potwierdzenie liczby członków trzech grup oraz zasad autopromocji i linkowania w czterech grupach.
-- [ ] Przygotuj teksty 3 maili aktywacyjnych z oceną RODO | kto: claude | gdzie: chmura | kiedy: 2026-12-02
+- [~] Przygotuj teksty 3 maili aktywacyjnych z oceną RODO | kto: claude | gdzie: chmura | kiedy: 2026-12-02 | wymaga: odbiór
   z pytania 14, 2026-11-21
   Porządki 2026-11-21: ocena RODO obejmuje sprawdzenie w sieci aktualnych przepisów o mailach marketingowych (zgoda na komunikację handlową), przeniesione z zadania „Dokończ: nazw i regulaminów grup…”.
+  wynik: docs/maile-aktywacyjne.md — trzy szablony, warunki wysyłki i ocena RODO oraz PKE na podstawie aktualnych przepisów.
+  decyzja: akceptacja tekstów, w tym powiadomienia o limicie bez oferty planu Solo.
+  zostało: przed wysyłką uzyskać zgody marketingowe na maile 1–2, udokumentować test równowagi dla maila 3 i uzyskać zgodę właściciela na uruchomienie wysyłki.
 - [x] Dokończ: nazw i regulaminów grup na Facebooku oraz przepisów o mailach marketingowych nie sprawdziłem w sieci (brak upra | kto: claude
   cel: nazw i regulaminów grup na Facebooku oraz przepisów o mailach marketingowych nie sprawdziłem w sieci (brak uprawnienia do wyszukiwania); szacunki kont to założenia, nie pomiary; plik leży w folderze karty, więc w repozytorium nie ma commita
   wynik: zamknięte przy porządkach 2026-11-21 (dubel: grupy i regulaminy są w „Wybierz 3–5 grup sprzedawców na Facebooku…”, przepisy o mailach w „Przygotuj teksty 3 maili aktywacyjnych z oceną RODO”)
