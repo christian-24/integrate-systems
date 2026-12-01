@@ -4690,6 +4690,8 @@ class Manager:
                 post = films.get(t["id"])       # folder filmu niezależnie od daty (scenariusz.assign)
                 if post and os.path.isfile(os.path.join(post, scenariusz.FILE)):
                     continue
+                if post and any(os.path.isfile(os.path.join(post, n)) for n in ("film.mp4", "film.mov")):
+                    continue                    # film już jest (np. animacja z rysunku): bez nagrania właściciela
                 key = "%s|%s" % (pid, day)
                 with self._lock:
                     way = ways.get(key)

@@ -170,6 +170,21 @@ class PoDacie(Serwer):
         self.assertFalse(self.manager._plan_scripts(data, index, TODAY))
         self.assertEqual(len([t for t in self.data()["tasks"] if t["title"].startswith(scenariusz.PREP_TASK)]), 1)
 
+    def test_gotowy_film_bez_scenariusza_nagrania(self):
+        """Animacja z rysunku (shield-tydzien 1.12): folder ma film.mp4, więc Automat nie zakłada scenariusza nagrania."""
+        os.remove(os.path.join(self.folder, "posty", DIR_B, "scenariusz.md"))
+        path = os.path.join(self.folder, "kampanie", "zima.md")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        line = next(x for x in text.split("\n") if x.startswith("- [ ] " + FILM_B))
+        write(path, text.replace(line, line + "\n  materiał: posty/%s/post.md" % DIR_B, 1))
+        write(os.path.join(self.folder, "posty", DIR_B, "post.md"), "# Film\n")
+        with open(os.path.join(self.folder, "posty", DIR_B, "film.mp4"), "wb") as f:
+            f.write(b"x")
+        data, index = server.load_projects()
+        self.assertFalse(self.manager._plan_scripts(data, index, TODAY))
+        self.assertFalse([t for t in self.data()["tasks"] if t["title"].startswith(scenariusz.PREP_TASK)])
+
     def test_krotszy_tekst_nie_kasuje_po_cichu(self):
         info = self.info(FILM_B)
         path = os.path.join(self.folder, "posty", DIR_B, "scenariusz.md")
