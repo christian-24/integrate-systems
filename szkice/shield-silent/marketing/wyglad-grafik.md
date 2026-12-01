@@ -22,7 +22,7 @@ Każdy post dostaje do 3 propozycji, w tej kolejności pierwszeństwa:
    z dołączonym zdjęciem), np. inna pora roku, inne tło, usunięta tablica, znaczek marki albo napisy z opony. Zawsze
    wiarygodne, według „Zasad zdjęć” poniżej. Wzór: posty/2026-12-01-post-dnia/wariant-2.png.
 3. **Rysunek**: rysunek techniczny cienką czarną kreską na złamanej bieli z delikatną siatką, akcenty w złocie marki
-   (wzór: marketing/wzory/rysunek-techniczny.png, posty/2026-11-30-post-dnia/grafika.png) albo płaska ilustracja
+   (wzór: marketing/wzory/rysunek-techniczny.png, posty/2026-11-30-post-dnia/grafika.png) albo płaska grafika
    (wzór: marketing/wzory/ilustracja.png). Zawsze, gdy zdjęcie nie pokazuje jasno tematu posta; poza tym jako
    alternatywa. Dobra alternatywa jest też zdjęcie studyjne produktu (wzór: marketing/wzory/zdjecie-studyjne.png).
 
@@ -47,7 +47,7 @@ Mercedes A220, Ford Fusion, BMW: wnętrza i nadwozia przed i po, felgi, auta w s
 Nie ma zdjęć wygłuszania drzwi, maty ani bonu: te tematy dostają rysunek albo zdjęcie z `media/` (wygłuszenie od
 środka z 22.11).
 
-**Więcej rysunków (właściciel 1.12.2026):** przy tematach wygłuszania, audio i bonów rysunek albo ilustracja
+**Więcej rysunków (właściciel 1.12.2026):** przy tematach wygłuszania, audio i bonów rysunek albo płaska grafika
 jest pierwszym wariantem (Drive nie ma takich zdjęć); zdjęcie z Drive zostaje pierwsze przy detailingu i myciu. Nowe
 zdjęcie z Drive panel sam dokłada jako wariant „Nowe zdjęcie z Drive (<folder>)” do najbliższego posta (indeks
 `media/indeks-drive.json`).
@@ -78,7 +78,7 @@ posty/2026-12-05-animacja-warstwy-drzwi/ (drzwi składają się po kolei: blacha
   nadtytuł, tytuł Playfair z kursywą w złocie i jedno zdanie. Etykiety w ruchu: krótkie wersaliki („MATA”, „2 · MATA”).
 - **Pętla:** koniec wraca do pierwszej klatki (warstwy znikają albo fale wracają), bez cięcia.
 - **Bez:** napisów udających dane (decybele, procenty, „-50% hałasu”), cen spoza cennika, logo marek aut, ludzi i
-  podpisu „realizacja”. Animacja to ilustracja.
+  podpisu „realizacja”.
 
 Jak zrobić kolejną:
 1. Rysunek bazowy bez złota i bez fal (1536×1024, styl rysunku technicznego) do `marketing/wzory/animacje/`
@@ -114,7 +114,7 @@ Cel: zdjęcie nie może wyglądać jak AI. Ma wyglądać jak praca dobrego fotog
 - **Jasny układ (domyślny):** tło kość słoniowa #F5F3EF; na górze pasek z logo „SHIELD & SILENT STUDIO” (tarcza, mały
   napis wersalikami); obraz; pod nim albo na jasnej karcie z cieniem: nadtytuł wersalikami z rozstrzeleniem
   w złocie (#9A7B4F, np. „DRZWI PRZÓD”), tytuł krojem szeryfowym (Playfair Display), druga część tytułu kursywą
-  w złocie, pod spodem jedno zdanie drobnym bezszeryfowym (Inter), grafit #1C1C1C. Bez napisu „ILUSTRACJA AI”.
+  w złocie, pod spodem jedno zdanie drobnym bezszeryfowym (Inter), grafit #1C1C1C. Bez dodatkowej etykiety na projekcie graficznym.
 - **Obraz** zajmuje co najmniej połowę kadru. Bez grafik z samego tekstu i bez kolorowych teł.
 - **Bez ciemnego układu.** Grafitowe tło z białym pogrubionym tytułem i pomarańczowym akcentem (stary styl memów
   i „Grand Silent Auto”) nie jest już używane w nowych grafikach.
@@ -132,5 +132,5 @@ Cel: zdjęcie nie może wyglądać jak AI. Ma wyglądać jak praca dobrego fotog
 ## Decyzja z 30.11.2026 o grafikach postów (zastąpiona 1.12.2026)
 
 Fotorealistyczne grafiki AI jako domyślny obraz posta zastępuje kolejność z „Propozycji grafiki posta” powyżej.
-Zostaje: obraz bez napisów, logo marek, tablic i twarzy; napisy i znak marki nakładamy w układzie marki; grafika AI
-nie jest realizacją ani naszym autem; realizacje i auta klientów tylko na prawdziwych zdjęciach.
+Zostaje: obraz bez napisów, logo marek, tablic i twarzy; napisy i znak marki nakładamy w układzie marki.
+Grafika AI nie jest realizacją ani naszym autem. Realizacje i auta klientów pokazujemy wyłącznie na prawdziwych zdjęciach.

@@ -47,3 +47,7 @@ Na 28.01.2027: 60+ zapytań z reklam łącznie, 11+ nowych klientów z marketing
    skutek: kiedy: 2026-12-23 → Wstrzymać wszystkie reklamy
    skutek: kiedy: 2026-12-27 → Włączyć z powrotem Google i Meta
    Odpowiedź: tak, wstrzymanie 23 grudnia i włączenie 27 grudnia; przy terminie 3 stycznia reklamy stoją tydzień dłużej (ok. 315 zł budżetu bez wyświetleń, mniej zapytań przed kontrolą 2)
+
+2. Czy zezwalasz na aktualizację zapisu o grafikach AI w KARTA.md?
+   termin: 2026-12-02
+   propozycja: Zachować wymóg grafik bez logo, tablic i twarzy oraz dodać zdanie „Grafika AI nie jest realizacją ani naszym autem”. Realizacje pokazujemy na prawdziwych zdjęciach.

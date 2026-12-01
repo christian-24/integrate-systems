@@ -26,4 +26,4 @@ Podłoga kierowcy przed i po czyszczeniu. Zimą piach i sól z butów zostają w
 
 #detailingwrocław #zimowapielęgnacja
 
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki to ilustracje, nie realizacje. Źródła składu w zrodla/.
+Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

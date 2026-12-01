@@ -13,4 +13,4 @@ Co jest w drzwiach po wygłuszeniu? Warstwa po warstwie: blacha, mata, pianka i 
 - grafika.png i grafika-story.png: okładka (klatka z 7. sekundy)
 - źródła: zrodla/animacja.html, zrodla/animacja-4x5.html, zrodla/rysunek.png; generator marketing/uklad/animacja.py (warstwy)
 
-Rysunek i animacja to ilustracja, nie realizacja. Ścieżka dźwięku jest cicha: muzykę dodaj w Instagramie.
+Rysunek i animacja pokazują schemat wygłuszenia. Ścieżka dźwięku jest cicha: muzykę dodaj w Instagramie.

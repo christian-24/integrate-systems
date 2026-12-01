@@ -26,4 +26,4 @@ Mata musi przylegać do blachy na całej powierzchni, inaczej nie tłumi drgań.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki to ilustracje, nie realizacje. Źródła składu w zrodla/.
+Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

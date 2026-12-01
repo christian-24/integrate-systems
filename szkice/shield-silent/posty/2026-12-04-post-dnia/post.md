@@ -26,4 +26,4 @@ Sól i pył z klocków najszybciej osiadają na felgach. W weekend umyj koła os
 
 #detailingwrocław #zimowapielęgnacja
 
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki to ilustracje, nie realizacje. Źródła składu w zrodla/.
+Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

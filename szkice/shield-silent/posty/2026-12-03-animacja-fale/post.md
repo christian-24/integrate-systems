@@ -13,4 +13,4 @@ Skąd w aucie szum? Najwięcej wchodzi przez nadkola i drzwi. Mata tłumi go tam
 - grafika.png i grafika-story.png: okładka (klatka z 5. sekundy)
 - źródła: zrodla/animacja.html, zrodla/animacja-4x5.html, zrodla/rysunek.png; generator marketing/uklad/animacja.py (fale)
 
-Rysunek i animacja to ilustracja, nie realizacja. Ścieżka dźwięku jest cicha: muzykę dodaj w Instagramie.
+Rysunek i animacja pokazują schemat wygłuszenia. Ścieżka dźwięku jest cicha: muzykę dodaj w Instagramie.

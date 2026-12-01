@@ -2,9 +2,11 @@
 
 ## Post
 
-Nadkola, dół drzwi, podszybie, bagażnik: zimą te miejsca słychać bardziej. Który dźwięk słyszysz u siebie najczęściej? Napisz w komentarzu i dodaj model auta.
+Po jeździe w solance najwięcej soli zostaje na dole drzwi i na progach. Przy myciu zacznij od tych miejsc. Napisz model auta, jeśli chcesz umówić mycie.
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#detailingwrocław #zimowapielęgnacja
+
+Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.
 
 ## Warianty
 
@@ -26,4 +28,4 @@ Po jeździe w solance najwięcej soli zostaje na dole drzwi i na progach. Przy m
 
 #detailingwrocław #zimowapielęgnacja
 
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki to ilustracje, nie realizacje. Źródła składu w zrodla/.
+Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

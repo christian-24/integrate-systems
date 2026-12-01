@@ -1,0 +1,6 @@
+ocena: do poprawy
+- W pierwszym wierszu post.md zmień tytuł promocji na tytuł o ceramice zimą. Sekcja „Post” oraz obie wybrane grafiki dotyczą ceramiki. W podpisie nie znalazłem literówek, cen, liczb ani opinii klientów.
+- W grafika.png i grafika-story.png zastąp „Tylko w hali” hasłem o suchym lakierze i warunkach aplikacji. Materiały nie potwierdzają wymogu hali. Obraz w obu kadrach pokazuje auto pod mocnym, efektowym światłem, bez śladu aplikacji powłoki. Wybierz naturalne zdjęcie ze studia pokazujące aplikację albo ilustrację tego procesu, zgodnie z marketing/wyglad-grafik.md. Recenzja właściciela w marketing/recenzje.md dotyczy terminu nagrania innego materiału.
+- W wariantach 1 i 5 w post.md potwierdź historię cen przed użyciem określenia „najniższe ceny z 30 dni przed obniżką”. DECYZJE.md z 30.11 potwierdza 1 590 zł i 2 790 zł jako ceny zwykłe, a podane ceny promocyjne i warunki kodu zgadzają się z tą decyzją.
+- Obie grafiki przeszły kontrolę ostrości (próg 400): 1097,3 dla posta 1080 × 1350 i 758,7 dla story 1080 × 1920. Przy szerokości 360 px napisy są czytelne i mieszczą się w obu kadrach. W story napis logo zaczyna się tuż poniżej górnych 250 px, a podpis kończy się przed dolną strefą 340 px.
+- W projekcie brak STYL.md. Jasny układ, typografię i marginesy oceniono według marketing/wyglad-grafik.md oraz KARTA.md.

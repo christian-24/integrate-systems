@@ -26,4 +26,4 @@ Najlepszy prezent dla kierowcy to ten, którego nie słychać w trasie. Bony na 
 
 #bonnaprezent #wygłuszanie #wrocław
 
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki to ilustracje, nie realizacje. Źródła składu w zrodla/.
+Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

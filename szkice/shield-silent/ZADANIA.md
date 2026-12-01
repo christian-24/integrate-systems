@@ -193,14 +193,14 @@ termin: 2027-01-28
   materiał: posty/2026-11-26-reklama-s5/post.md
   materiał: posty/2026-11-29-reklama-b1/scenariusz-zdjecia.md
   materiał: media
-- [!] Usuń słowo „ilustracja” i napis „Ilustracja AI” z materiałów marketingowych | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | blokada: aktywne grafiki wymagają wyboru wariantu, a instrukcja ogranicza edycję KARTA.md do pytania
+- [!] Usuń słowo „ilustracja” i napis „Ilustracja AI” z materiałów marketingowych | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | blokada: aktualizacja zasady w KARTA.md wymaga zgody właściciela
   cel: w materiałach dla odbiorców (grafiki, podpisy, post.md, opisy alt, teksty reklam, wpisy w harmonogramach) nie ma słowa „ilustracja” ani napisu „Ilustracja AI”; grafiki AI zostają, ale bez tego napisu; zostaje zasada, że grafiki AI nie są podpisane jako realizacja ani nasze auto
   gotowe gdy: w posty/ (post.md, opis.md, wariant-N*.png, grafika*.png) i w kampanie/ nie ma „ilustracja”, „ilustracji”, „ilustracje” ani napisu „Ilustracja AI” na grafikach (grafiki z takim napisem przerobione bez niego, stare wersje w stare/); w KARTA.md, marketing/wyglad-grafik.md i marketing/research-instagram-2026-11-30.md zasada brzmi „grafika AI nie jest realizacją ani naszym autem” bez słowa „ilustracja”; nic nie opublikowano
   materiał: DECYZJE.md#2026-11-30: Bez słowa „ilustracja” w marketingu
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
-  wynik: Poprawione podpisy: posty/{2026-11-26-reklama-s1,2026-11-26-reklama-s4,2026-11-26-reklama-s5,2026-11-30-post-dnia,2026-12-01-post-dnia,2026-12-02-post-dnia}/post.md. W posty/{2026-11-30-post-dnia,2026-12-01-post-dnia,2026-12-02-post-dnia}/ są warianty 5–8 (wariant-N.png i wariant-N-story.png), poprawione dotychczasowe warianty i archiwum stare/przed-usunieciem-etykiety/. Zasada jest w marketing/wyglad-grafik.md i marketing/research-instagram-2026-11-30.md. Sprawdzono wzrokowo 24 nowe PNG. Nic nie opublikowano.
-  zostało: Wybrać czysty wariant w edytorze każdego z trzech postów dnia, aby podmienić aktywną grafikę i relację. Ujednolicić zasadę w KARTA.md po dopuszczeniu zmiany istniejącego wpisu.
+  wynik: Oczyszczono posty/{2026-12-03,2026-12-04,2026-12-05,2026-12-06,2026-12-07,2026-12-08}-post-dnia/post.md, posty/2026-12-03-animacja-fale/post.md i posty/2026-12-05-animacja-warstwy-drzwi/post.md. Potwierdzono czyste aktywne grafiki i relacje dla 30.11, 1.12 i 2.12. Poprzednią grafikę z etykietą przeniesiono do posty/2026-12-02-post-dnia/stare/grafika-poprzednia-20261201-160107.png. Zweryfikowano teksty w posty/ i kampanie/ oraz zapis zasady w marketing/wyglad-grafik.md i marketing/research-instagram-2026-11-30.md. Nic nie opublikowano.
+  zostało: Ujednolicić zasadę w KARTA.md po zgodzie na zmianę istniejącego zapisu. Pytanie z propozycją jest w karcie.
 - [x] Przerób mem z wariantu 4 (30.11) i grafiki Grand Silent Auto (6.12) na jasny układ marki | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | po: Przygotuj posty dnia na 30.11, 1.12 i 2.12
   cel: wszystkie grafiki w jednym jasnym układzie marki (spójna siatka profilu); ciemny układ (grafitowe tło, biały pogrubiony tytuł, pomarańczowy akcent) nie jest używany; wolno tylko przesunąć blok tekstu (wyżej, niżej, lewa, prawa, pasek albo jasna karta), logo, kroje, kolory i proporcje jak we wzorze posty/2026-11-30-post-dnia/wariant-1.png … wariant-3.png
   gotowe gdy: posty/2026-11-30-post-dnia/wariant-4.png i wariant-4-story.png (mem „Ja: kupuję nowe auto. Drzwi: brzęęęk.”, to samo zdjęcie i ten sam tekst) oraz posty/2026-12-06-grand-silent-auto/ (grafika.png, zdjecie-2.png, zdjecie-3.png: te same prawdziwe zdjęcia przed i po i ten sam żart „Grand Silent Auto V / VI”) są w jasnym układzie marki; stare wersje w podfolderze stare/ każdego folderu; każda nowa grafika porównana obok wzoru (wynik porównania w „wynik:”); nic nie opublikowano
@@ -219,14 +219,20 @@ termin: 2027-01-28
   materiał: DECYZJE.md#2026-11-30: Zasady wyglądu świątecznych akcentów
   materiał: marketing/wyglad-grafik.md
   materiał: meta-ads/Styl-reklam-i-zasady.md
-- [!] Przerób plan promocji grudniowej na rabat 10% i kod ŚWIĘTA | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | blokada: brak eksportu grafik PNG i aktualizacji wyjątku w KARTA.md
+  materiał: kampanie/grudzien-rabat-na-wygluszenia.md
+  materiał: kampanie/zima-bez-kompromisow.md
+  materiał: posty/2026-12-02-grudzien-kod/grafika.png
+  materiał: posty/2026-12-02-grudzien-kod/post.md
+  materiał: posty/2026-12-02-post-dnia/post.md
+  materiał: posty/2026-12-01-mem-kod-wkrotce/post.md
+- [!] Przerób plan promocji grudniowej na rabat 10% i kod ŚWIĘTA | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | blokada: brak kompletu aktualnych grafik PNG i uprawnień do zmiany wyjątku w KARTA.md
   cel: plan kampanii „Grudzień: rabat na wygłuszenia z kodem”, reklama G1, post i story z ogłoszeniem oraz wszystkie posty i story o kodzie (także posty dnia) zgodne z decyzją właściciela z DECYZJE.md, 2026-11-30: rabat 10%, kod ŚWIĘTA, ceny z kodem z tabeli, bez wariantów 20% i 30%; bez publikowania i bez zmian w reklamach
   gotowe gdy: w kampanie/grudzien-rabat-na-wygluszenia.md nie ma „20%”, „30%” ani „ZIMOWACISZA” poza zapisem historii, a opisy, szablony odpowiedzi, teksty Google Ads, G1, post (2.12, tytuł „Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA”) i story mają 10%, kod ŚWIĘTA (SWIETA działa też) i ceny z kodem; zasady kodu: tylko wygłuszanie z cennika, bez łączenia z pakietami, rezerwacje do 31.12, odbiór gratis od 1 000 zł, poniżej 99 zł; cel liczbowy kampanii i tabela opłacalności przeliczone dla 10%; w KARTA.md wyjątek „Poza zakresem” opisuje rabat 10% i kod ŚWIĘTA; w pozostałych plikach nic nie opublikowano
   materiał: DECYZJE.md#2026-11-30: Promocja grudniowa: rabat 10%, kod ŚWIĘTA
   materiał: kampanie/grudzien-rabat-na-wygluszenia.md
   materiał: KARTA.md
-  wynik: plan rabatu 10%, cennik, próg 12 rezerwacji i teksty reklam w kampanie/grudzien-rabat-na-wygluszenia.md; powiązania w kampanie/zima-bez-kompromisow.md; szkice posta, story i zapowiedzi wraz ze źródłami HTML w posty/2026-12-02-grudzien-kod/, posty/2026-12-01-mem-kod-wkrotce/ i posty/2026-12-01-luzne-memy-i-story/.
-  zostało: eksport aktualnych grafik G1, posta i story do PNG (renderer niedostępny) oraz aktualizacja wyjątku „Poza zakresem” w KARTA.md (instrukcja zezwala tylko na dopisanie pytania).
+  wynik: kampanie/grudzien-rabat-na-wygluszenia.md i kampanie/zima-bez-kompromisow.md zawierają plan 10%, kod ŚWIĘTA i próg 12 rezerwacji. Sprawdzono posty/2026-12-02-grudzien-kod/grafika.png i grafika-story.png. Uzupełniono opisy w posty/2026-12-02-grudzien-kod/post.md, posty/2026-12-02-post-dnia/post.md, posty/2026-12-01-mem-kod-wkrotce/post.md i posty/2026-12-01-luzne-memy-i-story/{opis,scenariusze}.md. Wycofane wersje przeniesiono do posty/2026-12-02-grudzien-kod/{stare,zrodla/stare}/.
+  zostało: osobne PNG G1 oraz aktualne PNG zapowiedzi i przypomnień do story, ponieważ renderer nie startuje. Wyjątek „Poza zakresem” w KARTA.md wymaga dopisania 10% i kodu ŚWIĘTA, a zasady pozwalają tylko dopisać pytanie i jedno jest już otwarte.
 - [x] Przygotuj posty dnia na 30.11, 1.12 i 2.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-11-30
   cel: na każdy z 3 dni folder posty/<data>-post-dnia/ z 4 gotowymi wariantami zwykłego posta (bez filmów), każdy z innym tematem (wygłuszanie, detailing albo ceramika, realizacja z media/, porada zimowa albo mem); oddaj te dni najpierw, bez czekania na resztę
   gotowe gdy: w posty/2026-11-30-post-dnia/, posty/2026-12-01-post-dnia/ i posty/2026-12-02-post-dnia/ jest wariant-1.png … wariant-4.png (1080×1350), grafika.png (= wariant-1), grafika-story.png (1080×1920 z wariantu 1) i post.md z „# …”, „## Post” (podpis wariantu 1) i „## Warianty” (4 podpisy, po jednym na wariant, z „Napisz model auta”); w kampanie/zima-bez-kompromisow.md jest na każdy dzień wpis „Opublikuj post dnia (wybierz 1 z 4 wariantów)” | kto: ty | kanał: instagram, facebook | czas: 10 z materiałem posty/<folder>/post.md; nic nie opublikowano
@@ -478,3 +484,13 @@ termin: 2027-01-28
   materiał: kampanie/zima-bez-kompromisow.md
   materiał: Plan-filmow-do-28-stycznia.md
   materiał: Plan-filmow-iteracje.md
+- [x] Sprawdź post na 2026-12-02: Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: claude | gdzie: chmura | kiedy: 2026-12-01
+  cel: kontrola posta posty/2026-12-02-post-dnia przed wysłaniem: oceń tekst i grafikę według STYL.md, KARTA.md i marketing/recenzje.md: literówki, zgodność z kierunkiem z recenzji właściciela, czytelność napisu na grafice na telefonie, ostrość, czy kadr 4:5 i story 9:16 nie ucinają treści, czy nie ma wymyślonych danych (ceny, liczby, opinie spoza KARTA.md i materiałów)
+  gotowe gdy: w posty/2026-12-02-post-dnia/kontrola.md jest pierwszy wiersz „ocena: ok” albo „ocena: do poprawy”, a pod nim punkty „- …” (konkretnie: co i gdzie; przy „ok” najwyżej 2 uwagi); post.md i grafik nie zmieniasz; twarda kontrola grafiki: python3 /home/panel/IntegrateSystems/dashboard/kontrola.py /home/panel/IntegrateSystems/szkice/shield-silent/posty/2026-12-02-post-dnia "instagram, facebook"
+  materiał: posty/2026-12-02-post-dnia/post.md
+  materiał: posty/2026-12-02-post-dnia/grafika.png
+  materiał: posty/2026-12-02-post-dnia/grafika-story.png
+  materiał: KARTA.md
+  materiał: marketing/recenzje.md
+  wynik: posty/2026-12-02-post-dnia/kontrola.md — ocena do poprawy.
+  zostało: ocena według STYL.md, którego nie ma w projekcie.
