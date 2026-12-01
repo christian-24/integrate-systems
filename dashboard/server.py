@@ -2319,9 +2319,10 @@ def _post_project_name(pid):
     return p.get("alias") or p.get("name") or pid
 
 
-def graphic_state(pid, day, tid=""):
-    """GET /api/post/warianty: warianty, obrazy do wyboru, zlecenia Codex i stan Codexa dla edytora posta."""
-    folder = find_post(pid, day, tid)
+def graphic_state(pid, day, tid="", code=""):
+    """GET /api/post/warianty: warianty, obrazy do wyboru, zlecenia Codex i stan Codexa dla edytora posta.
+    kod (reklama Meta na osi czasu): folder reklamy jak /api/reklama/grafika (post_or_ad_folder)."""
+    folder = post_or_ad_folder(pid, day, code, tid) if code else find_post(pid, day, tid)
     if not folder:
         return 404, "Nie ma posta na ten dzień.", {}
     names = grafiki.variants(folder)
@@ -2354,8 +2355,9 @@ def graphic_order(body):
 
 def graphic_variant(body):
     """POST /api/post/wariant {project, date, name, akcja}: oczekująca wersja z rozmowy: akceptuj | odrzuc | karuzela;
-    dowolny wariant: grafika | usun."""
-    folder = find_post(str(body.get("project") or ""), str(body.get("date") or ""), str(body.get("id") or ""))
+    dowolny wariant: grafika | usun. kod: wariant grafiki reklamy (folder jak /api/reklama/grafika)."""
+    pid, day, tid, code = (str(body.get(k) or "") for k in ("project", "date", "id", "kod"))
+    folder = post_or_ad_folder(pid, day, code, tid) if code else find_post(pid, day, tid)
     if not folder:
         return 404, "Nie ma posta na ten dzień."
     do = {"akceptuj": grafiki.accept, "odrzuc": grafiki.reject, "karuzela": grafiki.to_carousel,
@@ -4987,7 +4989,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/post/warianty":
             q = parse_qs(url.query)
             code, err, extra = graphic_state((q.get("project") or [""])[0], (q.get("date") or [""])[0],
-                                             (q.get("id") or [""])[0])
+                                             (q.get("id") or [""])[0], (q.get("kod") or [""])[0])
             return self._send(code, json.dumps(dict(extra, ok=code == 200, error=err), ensure_ascii=False),
                               "application/json; charset=utf-8", [("Cache-Control", "no-store")])
         if path == "/api/reklama/podglad":         # jeden PNG: Facebook, Instagram i Story obok siebie („Kopiuj obraz”)

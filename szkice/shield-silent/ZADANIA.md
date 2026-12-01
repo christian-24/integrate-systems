@@ -184,6 +184,15 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
+- [ ] Nowe propozycje grafik reklam S1, S4, S5 i B1 z prawdziwych zdjęć | kto: codex | gdzie: chmura | kiedy: 2026-12-01
+  cel: grafiki reklam Meta z prawdziwych zdjęć studia zamiast obrazów AI (w komentarzach pod reklamą ktoś wytknął, że wygląda na AI); właściciel wybiera propozycję w oknie podglądu reklamy w panelu i sam wgrywa ją w Menedżerze reklam
+  gotowe gdy: w posty/2026-11-26-reklama-s1/, -s4/, -s5/ i posty/2026-11-29-reklama-b1/ są po 2–3 propozycje: wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), każda z innego prawdziwego zdjęcia z media/ (wygłuszanie: media/2026-11-22-wygluszenie-od-srodka-1…5.jpg) albo z Google Drive projektu (media/drive/); zdjęcia tylko przycięte i lekko poprawione (kadr, ekspozycja, balans bieli), bez generowania i bez upiększania AI, tablice i twarze rozmyte; skład w układzie marki (marketing/wyglad-grafik.md, skrypt marketing/uklad/sklad.py), napisy z post.md reklamy (nagłówek, cena) bez zmian; obecna grafika.png i grafika-story.png zostają (reklama działa); w post.md każdej reklamy sekcja „## Propozycje grafik” z listą: wariant, plik zdjęcia, co widać; każdy PNG obejrzany obok wzoru; nic nie publikowane i nic nie zmienione w reklamach
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-11-26-reklama-s1/post.md
+  materiał: posty/2026-11-26-reklama-s4/post.md
+  materiał: posty/2026-11-26-reklama-s5/post.md
+  materiał: posty/2026-11-29-reklama-b1/scenariusz-zdjecia.md
+  materiał: media
 - [!] Usuń słowo „ilustracja” i napis „Ilustracja AI” z materiałów marketingowych | kto: agent | gdzie: chmura | kiedy: 2026-11-30 | blokada: aktywne grafiki wymagają wyboru wariantu, a instrukcja ogranicza edycję KARTA.md do pytania
   cel: w materiałach dla odbiorców (grafiki, podpisy, post.md, opisy alt, teksty reklam, wpisy w harmonogramach) nie ma słowa „ilustracja” ani napisu „Ilustracja AI”; grafiki AI zostają, ale bez tego napisu; zostaje zasada, że grafiki AI nie są podpisane jako realizacja ani nasze auto
   gotowe gdy: w posty/ (post.md, opis.md, wariant-N*.png, grafika*.png) i w kampanie/ nie ma „ilustracja”, „ilustracji”, „ilustracje” ani napisu „Ilustracja AI” na grafikach (grafiki z takim napisem przerobione bez niego, stare wersje w stare/); w KARTA.md, marketing/wyglad-grafik.md i marketing/research-instagram-2026-11-30.md zasada brzmi „grafika AI nie jest realizacją ani naszym autem” bez słowa „ilustracja”; nic nie opublikowano

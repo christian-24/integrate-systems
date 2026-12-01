@@ -92,3 +92,23 @@ class WyborWariantu(Serwer):
         self.assertIn("wariant-1.png", names)
         self.assertIn("wariant-2.png", names)
         self.assertFalse([n for n in names if n.startswith("grafika-poprzednia")])   # grafika była kopią wariantu 1
+
+    def test_warianty_grafiki_reklamy_po_kodzie(self):
+        """1.12: propozycje grafik reklamy Meta (folder posty/<dzień>-reklama-s9) wybierane w oknie podglądu."""
+        ad = os.path.join(self.folder, "posty", TODAY + "-reklama-s9")
+        png = b"\x89PNG\r\n\x1a\n"
+        write(os.path.join(ad, "post.md"), "# S9 · Test\n\n**Tekst główny:** Tekst.\n")
+        write(os.path.join(ad, "grafika.png"), png + b"old")
+        write(os.path.join(ad, "wariant-1.png"), png + b"a1")
+        write(os.path.join(ad, "wariant-2.png"), png + b"a2")
+        status, _, text = self.request("GET", "/api/post/warianty?project=%s&date=%s&kod=S9" % (self.pid, TODAY))
+        self.assertEqual(status, 200, text)
+        d = json.loads(text)
+        self.assertEqual((d["folder"], [v["name"] for v in d["variants"]]), (TODAY + "-reklama-s9", ["wariant-1.png", "wariant-2.png"]))
+        status, out = self.post("/api/post/wariant", {"project": self.pid, "date": TODAY, "kod": "S9",
+                                                      "name": "wariant-2.png", "akcja": "grafika", "zostaw": True})
+        self.assertEqual(status, 200, out)
+        with open(os.path.join(ad, "grafika.png"), "rb") as f:
+            self.assertTrue(f.read().endswith(b"a2"))
+        self.assertTrue(os.path.isfile(os.path.join(ad, "wariant-2.png")))
+        self.assertTrue([n for n in os.listdir(ad) if n.startswith("grafika-poprzednia")])   # stara grafika reklamy zostaje

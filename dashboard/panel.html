@@ -7110,11 +7110,11 @@ function osModal(){
   const ini=esc(nm.split(/\s+/).filter(w=>/^[A-Za-zĄĆĘŁŃÓŚŹŻ&]/.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase());
   const vb=OS.vb[t.id]?'&v='+OS.vb[t.id]:'',img='/api/reklama/grafika?'+q+vb,story=X&&X.story?img+'&wersja=story':'';
   /* warianty posta (wariant-N.png w folderze posta): wybór od razu w podglądzie */
-  if(!ad&&typ!=='film'&&OS.vr[t.id]===undefined&&LIVE){OS.vr[t.id]=null;fetch('/api/post/warianty?'+postQ(t.project,day,t.id),{cache:'no-store'})
+  if((typ==='meta'||!ad)&&typ!=='film'&&OS.vr[t.id]===undefined&&LIVE){OS.vr[t.id]=null;fetch('/api/post/warianty?'+postQ(t.project,day,t.id)+(typ==='meta'&&kod?'&kod='+encodeURIComponent(kod):''),{cache:'no-store'})
     .then(r=>r.json()).then(j=>{OS.vr[t.id]=j&&j.ok!==false&&j.variants?j:{variants:[]};render(true)}).catch(()=>{OS.vr[t.id]={variants:[]}})}
   const VV=OS.vr[t.id],vs=VV&&VV.variants||[];
-  const vh=vs.length>1?'<div class="os-wyb"><p class="note">Wybierz wariant. Grafika, tekst i story posta zmienią się od razu.</p><div class="os-wybrow" role="group" aria-label="Warianty posta">'+
-    vs.map(v=>{const n=v.name.replace(/\.\w+$/,'').replace('-',' ');return '<button type="button" class="os-wybv" data-osvar="'+esc(v.name)+'" data-osvid="'+esc(t.id)+'" aria-pressed="'+(OS.vsel[t.id]===v.name)+'" aria-label="'+esc(n)+'">'+
+  const vh=vs.length>1?'<div class="os-wyb"><p class="note">'+(ad?'Wybierz grafikę reklamy. Podgląd zmieni się od razu; nową grafikę wgrywasz w Menedżerze reklam.':'Wybierz wariant. Grafika, tekst i story posta zmienią się od razu.')+'</p><div class="os-wybrow" role="group" aria-label="Warianty posta">'+
+    vs.map(v=>{const n=v.name.replace(/\.\w+$/,'').replace('-',' ');return '<button type="button" class="os-wybv" data-osvar="'+esc(v.name)+'" data-osvid="'+esc(t.id)+'" data-oskod="'+esc(typ==='meta'?kod:'')+'" aria-pressed="'+(OS.vsel[t.id]===v.name)+'" aria-label="'+esc(n)+'">'+
       '<img src="/api/media/plik?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent('posty/'+VV.folder+'/'+v.name)+'&v='+v.at+'" alt="" loading="lazy"><span>'+esc(n)+'</span></button>'}).join('')+'</div></div>':'';
   const noFilm=typ==='film'&&X&&!X.film;
   const media=noFilm?osStory(t,X,nm,ini):typ==='film'?'<video class="os-media" src="/api/post/film?'+postQ(t.project,day,t.id)+'" controls playsinline preload="metadata"></video>':
@@ -7389,7 +7389,7 @@ async function okpGo(t){
 /* wybór wariantu w podglądzie: wariant-N.png staje się grafiką, podpis „### Wariant N” tekstem posta */
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-osvar]');if(!b)return;
   ev.preventDefault();const t=D.tasks.find(x=>x.id===b.dataset.osvid),name=b.dataset.osvar;if(!t)return;if(!LIVE){say(PRV);return}
-  enqueue(async()=>{const x=await post('/api/post/wariant',{project:t.project,date:t.date.slice(0,10),id:t.id,name:name,akcja:'grafika',zostaw:true});
+  enqueue(async()=>{const x=await post('/api/post/wariant',{project:t.project,date:t.date.slice(0,10),id:t.id,name:name,akcja:'grafika',zostaw:true,kod:b.dataset.oskod||''});
     delete OS.vr[t.id];   /* lista wariantów od nowa: miniatury zawsze z plików, które są */
     if(x.ok){OS.vsel[t.id]=name;OS.vb[t.id]=Date.now();delete OS.txt[t.id];say('Wybrany '+name.replace(/\.\w+$/,'').replace('-',' ')+'. Post ma teraz tę grafikę i tekst.');render(true)}
     else if(x.status!==401)say(x.error||'Nie zapisano wyboru.')})});
