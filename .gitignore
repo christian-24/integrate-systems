@@ -32,3 +32,6 @@ credentials*
 szkice/*/posty/**/*.mp4
 szkice/*/posty/**/*.mov
 szkice/*/media/
+
+# zmniejszone podglądy grafik (miniatury.py): pamięć podręczna panelu, odtwarzana z oryginałów
+.podglad/

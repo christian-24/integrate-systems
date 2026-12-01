@@ -151,6 +151,8 @@ import drive  # noqa: E402  (Google Drive projektu tylko do odczytu, rclone)
 import glos  # noqa: E402  (rozpoznawanie mowy dla asystenta, pracownik glos_stt.py)
 import udostepnij  # noqa: E402  (ręczne udostępnienie posta przez rozszerzenie Chrome: IG, FB, LinkedIn, TikTok)
 import grafiki  # noqa: E402  (grafiki do postów przez Codex: warianty w folderze posta)
+import miniatury  # noqa: E402  (zmniejszone podglądy grafik: okno publikacji, oś czasu, warianty)
+import wyslane  # noqa: E402  (wysłana wersja posta: wyslane.json, archiwum wariantów)
 import kopie  # noqa: E402  (kopia projektu a GitHub: stan, wysłanie, klon, kosz)
 SHARES = udostepnij.Shares()
 COSTS = koszty.Costs()
@@ -2440,6 +2442,33 @@ def _pub_task(pid, tid):
     if t:
         t = dict(t, date=resolve_date(t.get("date") or ""))
     return t, data, index
+
+
+def post_sent(pid, tid, folder, t=None):
+    """Wysłana wersja posta (wyslane.py): zapis z wyslane.json, a gdy pola zadania mówią „wysłane”, a folder ma jeszcze
+    warianty albo nie ma zapisu, najpierw porządek (warianty do stare/). None: publikacja nie jest wysłana."""
+    if t is None:
+        t = _pub_task(pid, tid)[0]
+    if not t or not folder or t.get("kind") != "publikacja":
+        return None
+    with _write_lock:
+        try:
+            return wyslane.ensure(folder, t, post_info(folder), publikacja.caption)
+        except OSError:
+            return wyslane.read(folder)
+
+
+def migrate_sent():
+    """Przy starcie panelu: wysłane i zaplanowane posty bez wyslane.json albo z wariantami porządkuje wyslane.migrate
+    (pliki tylko się przenoszą do stare/). [(id publikacji, folder, archiwum)]."""
+    try:
+        data, index = load_projects(resolve=False)
+    except (OSError, ValueError):
+        return []
+    tasks = [dict(t, date=resolve_date(t.get("date") or "")) for t in data["tasks"] if t.get("kind") == "publikacja"]
+    with _write_lock:
+        return wyslane.migrate(tasks, lambda t: find_post(t["project"], str(t.get("date") or "")[:10], t["id"], data, index),
+                               post_info, publikacja.caption)
 
 
 def post_state(pid, day, tid):
@@ -4974,6 +5003,8 @@ class Handler(BaseHTTPRequestHandler):
             fpath = media_file((q.get("project") or [""])[0], (q.get("path") or [""])[0])
             if not fpath:
                 return self._send(404, "Nie znaleziono", "text/plain; charset=utf-8")
+            if not (q.get("pobierz") or [""])[0] and self._send_small(fpath, q):
+                return
             return self._send_file(fpath, MEDIA_TYPES[os.path.splitext(fpath)[1].lower()], bool((q.get("pobierz") or [""])[0]))
         if path == "/api/scenariusz":
             q = parse_qs(url.query)
@@ -5008,13 +5039,21 @@ class Handler(BaseHTTPRequestHandler):
             folder = post_or_ad_folder((q.get("project") or [""])[0], (q.get("date") or [""])[0],
                                        (q.get("kod") or [""])[0], (q.get("id") or [""])[0])   # post z id: jego folder
             text, scen = "", ""
+            tid = (q.get("id") or [""])[0]
+            sent = post_sent((q.get("project") or [""])[0], tid, folder) if folder and tid else None   # może zmienić post.md
             if folder and os.path.isfile(os.path.join(folder, "post.md")):
                 with open(os.path.join(folder, "post.md"), encoding="utf-8", errors="replace") as f:
                     text = f.read(20000)
             if folder and os.path.isfile(os.path.join(folder, "scenariusz.md")):   # film bez nagrania: story ze scenariusza
                 with open(os.path.join(folder, "scenariusz.md"), encoding="utf-8", errors="replace") as f:
                     scen = f.read(20000)
+            ver = {}
+            if folder:
+                g = os.path.join(folder, "grafika.png")
+                ver = {"grafika": miniatury.tag(g) or miniatury.tag(os.path.join(folder, "grafika.svg")),
+                       "story": miniatury.tag(os.path.join(folder, "grafika-story.png"))}
             return self._send(200 if folder else 404, json.dumps({"ok": bool(folder), "text": text, "scenario": scen,
+                              "ver": ver, "sent": sent,
                               "film": bool(folder and any(os.path.isfile(os.path.join(folder, n)) for n in ("film.mp4", "film.mov"))),
                               "story": bool(folder and os.path.isfile(os.path.join(folder, "grafika-story.png")))},
                               ensure_ascii=False), "application/json; charset=utf-8", [("Cache-Control", "no-store")])
@@ -5027,6 +5066,8 @@ class Handler(BaseHTTPRequestHandler):
                 png = os.path.join(folder, "grafika-story.png")
             if not png:
                 return self._send(404, "Brak grafiki", "text/plain; charset=utf-8")
+            if self._send_small(png, q):
+                return
             with open(png, "rb") as f:
                 return self._send(200, f.read(), "image/png", [("Cache-Control", "no-store")])
         if path in ("/api/post", "/api/post/grafika", "/api/post/film", "/api/post/bladfilmu", "/api/post/napisy"):
@@ -5261,6 +5302,25 @@ class Handler(BaseHTTPRequestHandler):
                                            "z panelu jeszcze raz."}, ensure_ascii=False),
                           "application/json; charset=utf-8", cors)
 
+    def _send_small(self, fpath, q):
+        """rozmiar=240|540|720: zmniejszony JPEG (miniatury.py) z ETag; z v= (wersja pliku w adresie) przeglądarka trzyma
+        go rok bez pytania, bez v= pyta za każdym razem (304). False: bez rozmiar= albo nie da się zmniejszyć (oryginał)."""
+        w = miniatury.width((q.get("rozmiar") or [""])[0])
+        small = miniatury.small(fpath, w) if w else None
+        if not small:
+            return False
+        etag = '"%s"' % os.path.basename(small)[:-4]
+        cache = "private, max-age=31536000, immutable" if (q.get("v") or [""])[0] else "private, no-cache"
+        if (self.headers.get("If-None-Match") or "").strip() == etag:
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", cache)
+            self.end_headers()
+            return True
+        with open(small, "rb") as f:
+            self._send(200, f.read(), "image/jpeg", [("Cache-Control", cache), ("ETag", etag)])
+        return True
+
     def _send_file(self, fpath, ctype, download=False, extra=()):
         """Plik z obsługą Range (Safari na iPhonie odtwarza wideo tylko z odpowiedzi 206)."""
         size = os.path.getsize(fpath)
@@ -5397,6 +5457,7 @@ if __name__ == "__main__":
     get_drive().migrate_accounts(background=True)
     get_agents().start()                        # dopiero po zajęciu portu: drugi egzemplarz nie rusza rekordów
     get_publisher().start()
+    threading.Thread(target=migrate_sent, daemon=True).start()   # wysłane posty: warianty do stare/ (wyslane.py)
     get_wyniki().start()
     get_versions().start()                      # numer wersji i zmiany z historii git, w tle
     try:
