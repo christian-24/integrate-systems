@@ -100,6 +100,19 @@ def _json(status, body, what):
     return data
 
 
+GENERAL_SECTIONS = ("Post", "Tekst", "Treść", "Opis posta")   # wspólny tekst (posty z wariantami), jak osParse w panelu
+
+
+def caption(info, *names):
+    """Opis kanału: pierwsza niepusta sekcja z names, potem wspólna sekcja posta („## Post”), na końcu tytuł.
+    Bez wspólnej sekcji post z wariantami (tylko „## Post” i „## Warianty”) szedł na Instagram bez opisu (1.12)."""
+    s = info.get("sections") or {}
+    for n in tuple(names) + GENERAL_SECTIONS:
+        if (s.get(n) or "").strip():
+            return s[n].strip()
+    return info.get("title", "")
+
+
 class Publisher:
     def __init__(self, load_projects, write_lock, projekt, post_folder, post_info, post_image, notify=None,
                  data_dir=None, http_call=None, now=None):
@@ -382,7 +395,7 @@ class Publisher:
     # ---------- Facebook ----------
     def _facebook(self, t, pf, info):
         page = self._page(t["project"])
-        text = info["sections"].get("Facebook") or info.get("title", "")
+        text = caption(info, "Facebook")
         film = self.film(pf)
         if film:
             body, ctype = multipart({"description": text, "access_token": page["token"]}, "source", film)
@@ -429,7 +442,7 @@ class Publisher:
     def _reels(self, t, pf, info):
         page = self._page(t["project"])
         film = self.film(pf)
-        text = info["sections"].get("Reels") or info["sections"].get("Facebook") or info.get("title", "")
+        text = caption(info, "Reels", "Facebook")
         form = lambda d: urllib.parse.urlencode(d).encode("utf-8")
         hdr = {"Content-Type": "application/x-www-form-urlencoded"}
         start = _json(*self.http("POST", "%s/%s/video_reels" % (FB, page["id"]), hdr,
@@ -473,7 +486,7 @@ class Publisher:
     def _instagram(self, t, pf, info):
         page = self._page(t["project"])
         ig, token = page["ig"]["id"], page["token"]
-        text = info["sections"].get("Instagram") or info["sections"].get("Reels") or info["sections"].get("Facebook") or ""
+        text = caption(info, "Instagram", "Reels", "Facebook")
         film = self.film(pf)
         form = lambda d: urllib.parse.urlencode(dict(d, access_token=token)).encode("utf-8")
         hdr = {"Content-Type": "application/x-www-form-urlencoded"}
@@ -512,7 +525,7 @@ class Publisher:
     def _linkedin(self, t, pf, info):
         li = self._read("linkedin.json", {})
         token, owner = li["token"], "urn:li:person:" + li["sub"]
-        text = info["sections"].get("LinkedIn") or info.get("title", "")
+        text = caption(info, "LinkedIn")
         post = {"author": owner, "commentary": li_text(text), "visibility": "PUBLIC",
                 "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
                 "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}

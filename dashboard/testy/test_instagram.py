@@ -361,3 +361,16 @@ class NaAtrapie(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OpisZSekcjiPost(unittest.TestCase):
+    def test_post_z_wariantami_ma_opis(self):
+        """1.12: post z „## Post” i „## Warianty” (bez sekcji kanałów) poszedł na Instagram bez opisu."""
+        import publikacja
+        info = {"title": "Post dnia · 2026-12-01",
+                "sections": {"Post": "Prezent dla kogoś, kto ma wszystko.", "Warianty": "### Wariant 1\n\nInny."}}
+        for names in (("Instagram", "Reels", "Facebook"), ("Facebook",), ("Reels", "Facebook"), ("LinkedIn",)):
+            self.assertEqual(publikacja.caption(info, *names), "Prezent dla kogoś, kto ma wszystko.")
+        info["sections"]["Instagram"] = "Tekst IG"
+        self.assertEqual(publikacja.caption(info, "Instagram", "Reels", "Facebook"), "Tekst IG")
+        self.assertEqual(publikacja.caption({"title": "T", "sections": {}}, "Facebook"), "T")
