@@ -2,9 +2,9 @@
 
 ## Post
 
-Gdzie po jeździe w solance widzisz największy nalot: na progach czy w nadkolach? Przy najbliższym myciu sprawdź oba miejsca. Napisz model auta i daj znać w komentarzu, gdzie sól zostaje u Ciebie.
+Prezent dla kogoś, kto ma wszystko… oprócz ciszy w aucie. Bony na wygłuszenie są dostępne do 21 grudnia. Napisz model auta i dodaj BON, jeśli chcesz poznać szczegóły.
 
-#zimowapielęgnacja #detailingwrocław
+#prezentdlakierowcy #wygłuszanie
 
 ## Warianty
 

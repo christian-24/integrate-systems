@@ -85,8 +85,10 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
 
 - [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-11-30 | czas: 10
   materiał: posty/2026-11-30-post-dnia/post.md
-- [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-01 | czas: 10
+- [x] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-01 | czas: 10
   materiał: posty/2026-12-01-post-dnia/post.md
+  link: https://www.instagram.com/p/DgZYLp1iiGZ/
+  wynik: opublikowane 01.12 07:51: instagram https://www.instagram.com/p/DgZYLp1iiGZ/, facebook https://www.facebook.com/1370101546190686_122128409769502924
 - [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10
   materiał: posty/2026-12-02-post-dnia/post.md
 
