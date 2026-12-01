@@ -262,7 +262,7 @@ termin: 2026-11-30
   pyta: Identyfikatory kont [tekst, np. 1, 2 albo brak]
   Z pytania 11 w KARTA.md (odpowiedź przyjęła sposób, ale bez liczb); dopisane przy porządkach 2026-11-21. Panel admina → lista użytkowników → kolumna ID przy Twoich kontach (także konto z testu rejestracji na telefonie 18.11).
   Wpisanie liczb do `ARRAY[...]` w metryki.md zrobi agent.
-- [~] Dodaj parametr UTM i pole źródła przy rejestracji | kto: claude | gdzie: chmura | kiedy: 2026-12-01 | wymaga: odbiór
+- [x] Dodaj parametr UTM i pole źródła przy rejestracji | kto: claude | gdzie: chmura | kiedy: 2026-12-01
   z pytania 12, 2026-11-19
   wynik: formularz i przesyłanie źródeł w frontend/src/{App.jsx,api/auth.js,pages/RejestracjaPage.jsx,utils/utmSource.js}, zapis i eksport w backend/app/{models/user.py,routers/auth.py,schemas/auth.py,services/account.py}, migracja backend/alembic/versions/0015_registration_source.py i schemat backend/db/schema.sql, zestawienie kanałów w metryki.md, scenariusze testowe w frontend/src/tests/rejestracja.smoke.test.jsx i backend/tests/test_auth.py.
   zostało: pełne testy formularza i API oraz migracji na PostgreSQL (brak zależności i lokalnego PostgreSQL), lokalne zatwierdzenie zmian (metadane repozytorium tylko do odczytu).

@@ -2,9 +2,9 @@
 
 ## Post
 
-Twoje auto szumi bardziej niż w lipcu? Zimą zacznij od ustalenia, czy najbardziej słyszysz opony, nadkola czy okolice drzwi. Napisz model auta i źródło szumu w komentarzu.
+Puk-puk: dźwięk gołej blachy bywa zaskakujący. Wystarczy lekko stuknąć w blachę, żeby usłyszeć, jak rezonują drzwi. Napisz model auta, jeśli chcesz porozmawiać o tym, co słychać u Ciebie.
 
-#wygłuszanie #wrocław
+#wygłuszaniesamochodu #caraudio
 
 ## Warianty
 
