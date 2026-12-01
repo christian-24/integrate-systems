@@ -801,6 +801,13 @@ bez „UWAGA”. Zasadę dostają zadania „Przygotować post na”, „Przygot
 wybranych ręcznie — `grafika-poprzednia-*` w folderze albo `stare/` — i postów już przerobionych). Grafiki AI nie
 podpisujemy jako realizacji ani auta klienta. Opis w `standard/STANDARD.md` („Grafiki postów: trzy propozycje”).
 
+Po wysłaniu (właściciel 1.12.2026, `dashboard/wyslane.py`): plan albo publikacja zapisuje w folderze posta
+`wyslane.json` (grafika, story, tekst każdego kanału, kanały, czas, stan `zaplanowane`/`opublikowane`, linki), a warianty
+(`wariant-N*.png`) i sekcję `## Warianty` przenosi do `stare/warianty-<data>/` (sekcja jako `warianty.md`). „Anuluj plan”
+przenosi je z powrotem. Okno publikacji pokazuje wtedy tylko wysłaną wersję. Do wysłanego posta nie dodajesz wariantów;
+panel i tak przeniesie je do archiwum. Podglądy w oknie i na osi czasu to zmniejszone JPEG z `.podglad/`
+(`dashboard/miniatury.py`, parametr `rozmiar=240|540|720`); pełny PNG służy do publikacji, pobrania i „Kopiuj obraz”.
+
 Podział pracy: grafiki (generowanie i poprawianie zdjęć do postów) robi Codex wbudowanym narzędziem obrazów
 (`$imagegen`, model obrazów OpenAI) na logowaniu ChatGPT, bez klucza API; teksty, zadania i resztę dalej Claude.
 Ustawienie: `PANEL_GRAFIKA` (`codex` domyślnie, `wylaczone`). Wybór wykonawcy zadań (`kto:`) się nie zmienia.
