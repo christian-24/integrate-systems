@@ -2,9 +2,9 @@
 
 ## Post
 
-Grudzień: −10% na wygłuszanie z kodem ŚWIĘTA. Kod podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026 (wyłącznie wygłuszanie z cennika, bez łączenia z pakietami). Napisz model auta, jeśli chcesz dobrać zakres.
+Ten sam utwór, ta sama głośność, inne drzwi: tak porównasz brzmienie przed i po wygłuszeniu. Napisz model auta i tytuł utworu, którego użyjesz do testu.
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#caraudio #wygłuszaniesamochodu
 
 ## Warianty
 

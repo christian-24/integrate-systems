@@ -24,6 +24,8 @@ import urllib.parse
 import urllib.request
 import uuid
 
+import wyslane
+
 FB = "https://graph.facebook.com/v26.0"
 FB_VIDEO = "https://graph-video.facebook.com/v26.0"
 FB_RUPLOAD = "https://rupload.facebook.com/video-upload/v26.0"
@@ -274,6 +276,7 @@ class Publisher:
                                          "%s; %s" % (at, ", ".join(chans)))
         if not ok:
             return 409, "Wiersz zmienił się. Odśwież panel."
+        self._record(t, "zaplanowane", at, chans)
         if body.get("now"):
             if self.sync:
                 self.tick()
@@ -287,7 +290,30 @@ class Publisher:
             return 404, "Nie ma tej publikacji."
         with self.write_lock:
             ok = self.projekt.set_detail(folder, t["file"], t["line"], t["title"], "zaplanowane", "")
+        if ok and t.get("kind") == "publikacja":
+            pf = self.post_folder(t["project"], str(t.get("date") or "")[:10], tid=t.get("id", ""))
+            with self.write_lock:
+                try:
+                    if pf:
+                        wyslane.cancel(pf)          # warianty wracają z archiwum
+                except OSError:
+                    pass
         return (200, "") if ok else (409, "Wiersz zmienił się. Odśwież panel.")
+
+    def _record(self, t, state, at, chans, links=None, failed=False):
+        """wyslane.json i archiwum wariantów (wyslane.py). Błąd zapisu nie zatrzymuje publikacji.
+        failed: nic nie wyszło, więc warianty wracają (właściciel wyśle ponownie)."""
+        pf = self.post_folder(t["project"], str(t.get("date") or "")[:10], tid=t.get("id", ""))
+        if not pf:
+            return
+        with self.write_lock:
+            try:
+                if failed:
+                    wyslane.cancel(pf)
+                    return
+                wyslane.sent(pf, self.post_info(pf), chans, state, at, caption, links)
+            except OSError:
+                pass
 
     def check(self, t, chans):
         """Powód, dla którego publikacja nie wyjdzie, albo ""."""
@@ -376,6 +402,11 @@ class Publisher:
                 state[key] = done
                 self._write("stan.json", state)
         links = ["%s %s" % (ch, done[ch]["link"]) for ch in chans if (done.get(ch) or {}).get("ok")]
+        ok_links = {ch: done[ch]["link"] for ch in chans if (done.get(ch) or {}).get("ok")}
+        if ok_links:
+            self._record(t, "opublikowane", self.now().strftime("%Y-%m-%d %H:%M"), list(ok_links), ok_links)
+        else:
+            self._record(t, "", "", chans, failed=True)
         with self.write_lock:
             f = (folder, t["file"], t["line"], t["title"])
             self.projekt.set_detail(*f, "zaplanowane", "")

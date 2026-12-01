@@ -1347,6 +1347,27 @@ class Wyniki:
         st["autoDay"] = today
         self._save_state(st)
 
+    def sent_versions(self, pid, data, index):
+        """Oś czasu: {id publikacji: {stan, czas, v}} wysłanych postów (wyslane.json); v: wersja grafiki do miniatury."""
+        import miniatury
+        import wyslane
+        out = {}
+        if not self.post_folder:
+            return out
+        for t in data.get("tasks") or []:
+            if t.get("project") != pid or not wyslane.task_state(t)[0]:
+                continue
+            try:
+                folder = self.post_folder(pid, str(t.get("date") or "")[:10], index, t["id"])
+            except (OSError, ValueError):
+                folder = None
+            d = wyslane.read(folder) if folder else None
+            if d:
+                img = os.path.join(folder, d.get("grafika") or "grafika.png")
+                out[t["id"]] = {"stan": d.get("stan", ""), "czas": d.get("czas", ""),
+                                "v": miniatury.tag(img) if d.get("grafika") else ""}
+        return out
+
     def api_get(self, path, query):
         """GET: (kod, obiekt) albo None, gdy ścieżka nie należy do wyników."""
         one = lambda k: (query.get(k) or [""])[0]
@@ -1359,7 +1380,8 @@ class Wyniki:
             if path == "/api/wyniki/reklamy-api":
                 return self.api_ads(p["id"])
             data, index = self.load_projects(resolve=False)
-            return 200, dict(self.timeline(p["id"], data, index, one("odswiez")), ok=True)
+            return 200, dict(self.timeline(p["id"], data, index, one("odswiez")), ok=True,
+                             wyslane=self.sent_versions(p["id"], data, index))
         if path in ("/api/wyniki", "/api/wyniki/historia"):
             p, _ = self._project(one("project"))
             if not p:

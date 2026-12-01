@@ -3183,6 +3183,8 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 .os-txt{margin:0;padding:0 12px 10px;white-space:normal;overflow-wrap:anywhere}.os-more{background:none;border:0;padding:0;font:inherit;color:var(--mx-mute);font-weight:600;cursor:pointer}
 .os-media{display:block;width:100%;height:auto;background:var(--mx-sunk)}
 .os-wyb{margin:0 0 10px}.os-wyb .note{margin:0 0 6px}
+.os-th{flex:none;width:40px;height:40px;object-fit:cover;border-radius:6px;background:var(--mx-sunk)}
+.okp-sent{margin:0 0 10px}.okp-sent p{margin:0 0 6px}.okp-sent .note{margin:6px 0 0}
 .os-wybrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .os-wybv{flex:0 0 78px;display:flex;flex-direction:column;gap:3px;padding:3px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer;font:inherit;font-size:12px}
 .os-wybv img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--mx-sunk)}
@@ -6414,7 +6416,7 @@ function mkAds(c){
   return '<div class="mk-blk"><h3 class="mk-h3">Reklamy <span class="cnt">'+L.length+'</span><small>'+esc(sum)+'</small></h3><ul class="mk-ads" role="list">'+
     '<li class="mk-adh" aria-hidden="true"><span></span><span>Kod</span><span>Hasło</span><span>Cena</span><span>Stan</span></li>'+L.map(a=>{
     const t=D.tasks.find(x=>x.id===a.taskId),day=isDay(a.date)?a.date.slice(0,10):'';
-    const th=a.image&&LIVE?'<img class="mk-th" loading="lazy" alt="" src="/api/reklama/grafika?project='+encodeURIComponent(c.project)+'&date='+encodeURIComponent(day)+'&kod='+encodeURIComponent(a.code)+'">':'<span class="mk-th mk-noth" aria-hidden="true">'+(a.format==='film'?'▶':'—')+'</span>';
+    const th=a.image&&LIVE?'<img class="mk-th" loading="lazy" alt="" src="/api/reklama/grafika?project='+encodeURIComponent(c.project)+'&date='+encodeURIComponent(day)+'&kod='+encodeURIComponent(a.code)+'&rozmiar=240">':'<span class="mk-th mk-noth" aria-hidden="true">'+(a.format==='film'?'▶':'—')+'</span>';
     const zl=t&&a.state==='do zrobienia'&&LIVE?(t.materialTask?mkAssign(t):t.missingMaterial?'<button type="button" class="btn sec sm" data-mkassign="'+esc(t.id)+'" aria-label="'+esc('Zleć grafikę reklamy '+a.code)+'"'+(MKJ[t.id]?.busy?' disabled':'')+'>Zleć grafikę</button>':''):'';
     return '<li>'+th+'<b class="mk-code">'+esc(a.code||'—')+'</b><span class="mk-adt">'+(t?'<button type="button" class="lk" data-task="'+esc(t.id)+'" data-k="mka:'+esc(t.id)+'">'+esc(a.title)+'</button>':esc(a.title))+
       '<small class="muted">'+(a.format==='film'?'film':'grafika')+(day?' · '+esc(ddl(day)):'')+'</small></span><span class="num mk-pr">'+esc(a.price||'—')+'</span>'+
@@ -6984,7 +6986,9 @@ function osState(t){
     if(st&&st.n)return ['green','w reklamie'];
     return t.state==='done'?['blue','gotowa do wgrania']:day<D.todayKey?['red','po terminie']:['grey','w przygotowaniu'];
   }
+  const W=((OS.d[t.project]||{}).wyslane||{})[t.id];
   if(t.state==='done')return ['green','opublikowane'];
+  if(W&&W.stan==='zaplanowane')return ['blue','zaplanowane '+okpAt(W.czas)];
   if(osSkip(t))return ['grey','pominięte'];
   return day<D.todayKey?['yellow','nieopublikowane']:day===D.todayKey?['yellow','dziś']:['grey','zaplanowane'];
 }
@@ -6998,7 +7002,10 @@ function osRow(t,many){
   else if(pub&&LIVE)right='<button type="button" class="btn sec sm" data-ospick="'+esc(t.id)+'" data-k="ospick:'+esc(t.id)+'">Połącz z postem</button>';
   else if(typ==='meta'&&LIVE&&(t.state==='done'||t.date.slice(0,10)<=D.todayKey))right='<button type="button" class="btn sec sm" data-osadpick="'+esc(t.id)+'" data-k="osadpick:'+esc(t.id)+'">Połącz z reklamą</button>';
   else right='<span class="os-v muted"><small>'+(typ==='meta'||typ==='google'?'brak danych z reklamy':'po publikacji')+'</small></span>';
-  return '<li class="os-r"><button type="button" class="os-main" data-osopen="'+esc(t.id)+'" data-k="os:'+esc(t.id)+'">'+
+  /* wysłana wersja (wyslane.json): miniatura grafiki, która wyszła albo wyjdzie (240 px, adres z wersją pliku) */
+  const W=((OS.d[t.project]||{}).wyslane||{})[t.id];
+  const th=W&&W.v&&LIVE?'<img class="os-th" loading="lazy" alt="" src="/api/reklama/grafika?project='+encodeURIComponent(t.project)+'&date='+t.date.slice(0,10)+'&kod=&id='+encodeURIComponent(t.id)+'&rozmiar=240&v='+encodeURIComponent(W.v)+'">':'';
+  return '<li class="os-r"><button type="button" class="os-main" data-osopen="'+esc(t.id)+'" data-k="os:'+esc(t.id)+'">'+th+
     '<span class="os-b '+T[1]+'">'+T[0]+'</span><span class="os-tt"><b>'+esc(name||t.title)+'</b><small>'+
     esc([many?pShort(P(t.project)):'',t.channel||'',osCode(t)].filter(Boolean).join(' · '))+'</small></span>'+
     '<span class="lz '+st[0]+'">'+st[1]+'</span>'+(osRev(t)?'<span class="lz '+OKP_OC[osRev(t)][0]+' okp-oc" title="Recenzja właściciela">'+OKP_OC[osRev(t)][1]+'</span>':'')+'</button><span class="os-right">'+right+'</span>'+
@@ -7105,22 +7112,29 @@ document.addEventListener('load',ev=>{const el=ev.target;if(el&&el.dataset&&el.d
 function osModal(){
   const t=OS.open&&D.tasks.find(x=>x.id===OS.open);if(!t)return '';
   const typ=osTyp(t),ad=typ==='meta'||typ==='google',day=t.date.slice(0,10),kod=osCode(t),q='project='+encodeURIComponent(t.project)+'&date='+day+'&kod='+encodeURIComponent(kod)+'&id='+encodeURIComponent(t.id);
-  const X=OS.txt[t.id];if(X===undefined&&LIVE){OS.txt[t.id]=null;fetch('/api/reklama/tekst?'+q,{cache:'no-store'}).then(r=>r.json()).then(j=>{OS.txt[t.id]=j;render(true)}).catch(()=>{OS.txt[t.id]={text:''}})}
+  /* tekst, wersje plików (ver) i wysłana wersja (sent, wyslane.json); zmiana stanu, planu albo wyniku zadania: od nowa */
+  const sig=t.state+'|'+((t.detail||{}).scheduled||'')+'|'+((t.detail||{}).result||'');
+  if(OS.txt[t.id]&&OS.txt[t.id].sig!==sig){delete OS.txt[t.id];delete OS.vr[t.id]}
+  const X=OS.txt[t.id];if(X===undefined&&LIVE){OS.txt[t.id]=null;fetch('/api/reklama/tekst?'+q,{cache:'no-store'}).then(r=>r.json()).then(j=>{j.sig=sig;OS.txt[t.id]=j;render(true)}).catch(()=>{OS.txt[t.id]={text:'',sig:sig}})}
+  const SN=X&&X.sent||null,SV=X&&X.ver||{};
   const tx=osParse(X&&X.text),pg=((D.publish||{}).fb||{pages:[]}).pages.find(g=>g.project===t.project),nm=pg?pg.name:pShort(P(t.project));
   const ini=esc(nm.split(/\s+/).filter(w=>/^[A-Za-zĄĆĘŁŃÓŚŹŻ&]/.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase());
-  const vb=OS.vb[t.id]?'&v='+OS.vb[t.id]:'',img='/api/reklama/grafika?'+q+vb,story=X&&X.story?img+'&wersja=story':'';
+  /* podgląd: zmniejszony JPEG (rozmiar=720) pod stałym adresem z wersją pliku: render(true) nie pobiera go ponownie */
+  const img='/api/reklama/grafika?'+q+'&rozmiar=720&v='+encodeURIComponent(SV.grafika||OS.vb[t.id]||''),
+    story=X&&X.story?'/api/reklama/grafika?'+q+'&wersja=story&rozmiar=720&v='+encodeURIComponent(SV.story||''):'';
   /* warianty posta (wariant-N.png w folderze posta): wybór od razu w podglądzie */
-  if((typ==='meta'||!ad)&&typ!=='film'&&OS.vr[t.id]===undefined&&LIVE){OS.vr[t.id]=null;fetch('/api/post/warianty?'+postQ(t.project,day,t.id)+(typ==='meta'&&kod?'&kod='+encodeURIComponent(kod):''),{cache:'no-store'})
+  if((typ==='meta'||!ad)&&typ!=='film'&&OS.vr[t.id]===undefined&&LIVE&&X&&!SN){OS.vr[t.id]=null;fetch('/api/post/warianty?'+postQ(t.project,day,t.id)+(typ==='meta'&&kod?'&kod='+encodeURIComponent(kod):''),{cache:'no-store'})
     .then(r=>r.json()).then(j=>{OS.vr[t.id]=j&&j.ok!==false&&j.variants?j:{variants:[]};render(true)}).catch(()=>{OS.vr[t.id]={variants:[]}})}
-  const VV=OS.vr[t.id],vs=VV&&VV.variants||[];
+  const VV=SN?null:OS.vr[t.id],vs=VV&&VV.variants||[];
   const vh=vs.length>1?'<div class="os-wyb"><p class="note">'+(ad?'Wybierz grafikę reklamy. Podgląd zmieni się od razu; nową grafikę wgrywasz w Menedżerze reklam.':'Wybierz wariant. Grafika, tekst i story posta zmienią się od razu.')+'</p><div class="os-wybrow" role="group" aria-label="Warianty posta">'+
     vs.map(v=>{const n=v.name.replace(/\.\w+$/,'').replace('-',' ');return '<button type="button" class="os-wybv" data-osvar="'+esc(v.name)+'" data-osvid="'+esc(t.id)+'" data-oskod="'+esc(typ==='meta'?kod:'')+'" aria-pressed="'+(OS.vsel[t.id]===v.name)+'" aria-label="'+esc(n)+'">'+
-      '<img src="/api/media/plik?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent('posty/'+VV.folder+'/'+v.name)+'&v='+v.at+'" alt="" loading="lazy"><span>'+esc(n)+'</span></button>'}).join('')+'</div></div>':'';
+      '<img src="/api/media/plik?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent('posty/'+VV.folder+'/'+v.name)+'&rozmiar=240&v='+v.at+'" alt="" loading="lazy"><span>'+esc(n)+'</span></button>'}).join('')+'</div></div>':'';
   const noFilm=typ==='film'&&X&&!X.film;
-  const media=noFilm?osStory(t,X,nm,ini):typ==='film'?'<video class="os-media" src="/api/post/film?'+postQ(t.project,day,t.id)+'" controls playsinline preload="metadata"></video>':
+  const media=LIVE&&!X&&typ!=='film'?'<div class="os-media os-nomedia" aria-busy="true">Wczytuję…</div>':noFilm?osStory(t,X,nm,ini):typ==='film'?'<video class="os-media" src="/api/post/film?'+postQ(t.project,day,t.id)+'" controls playsinline preload="metadata"></video>':
     '<img class="os-media" src="'+esc(img)+'" alt="" data-okpfit="1" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'os-media os-nomedia\',textContent:\'Grafika jeszcze nie jest gotowa\'}))">';
   /* „Wyświetl więcej”: klik rozwija cały tekst, drugi klik zwija (jak w aplikacji) */
-  const body=(ad?tx.body:okpBody(X&&X.text,OS.tab))||'Tekst posta pojawi się po przygotowaniu.',open=OKP.more[t.id],lim=OS.tab==='fb'?250:125;
+  const sT=SN&&SN.tekst||{},sB=SN?(OS.tab==='fb'?sT.facebook:sT.instagram)||Object.values(sT).find(Boolean)||'':'';
+  const body=(sB||(ad?tx.body:okpBody(X&&X.text,OS.tab)))||'Tekst posta pojawi się po przygotowaniu.',open=OKP.more[t.id],lim=OS.tab==='fb'?250:125;
   const more=(n,full)=>'<button type="button" class="os-more" data-okpmore="'+esc(t.id)+'" aria-expanded="'+!!full+'">'+n+'</button>';
   const short=body.length>lim?(open?esc(body)+' '+more('Zwiń',1):esc(body.slice(0,lim))+'… '+more('Wyświetl więcej')):esc(body);
   const tab=(k,n)=>'<button type="button" class="seg" data-ostab="'+k+'" aria-pressed="'+(OS.tab===k)+'">'+n+'</button>';
@@ -7136,7 +7150,7 @@ function osModal(){
   else{
     /* Story: grafika-story.png na cały ekran; bez niej post udostępniony w Story: cały obraz na tle, bez przycinania */
     const inner=noFilm?osStory(t,X,nm,ini,true):typ==='film'?media:story?'<img class="os-stimg" src="'+esc(story)+'" alt="">':
-      '<div class="okp-stpost"><img src="'+esc(img)+'" alt=""><small>'+igName+'</small></div>';
+      '<div class="okp-stpost"><img src="'+esc(img)+'" alt="" loading="lazy"><small>'+igName+'</small></div>';
     ph='<div class="os-st">'+inner+(noFilm?'':'<div class="os-stbar"><i></i></div><div class="os-sthd"><span class="os-av">'+ini+'</span><b>'+esc(nm)+'</b><small>'+(ad?'Sponsorowane':'')+'</small></div>'+
       (ad?'<div class="os-stcta"><span>⌃</span>'+esc(tx.cta)+'</div>':''))+'</div>'+
       (!noFilm&&typ!=='film'&&!story?'<p class="note">Brak grafika-story.png: Story pokaże post na tle, jak udostępnienie posta.</p>':'');
@@ -7153,7 +7167,7 @@ function osModal(){
     (X&&X.scenario?'<button type="button" class="btn sec sm" data-osscen="'+esc(t.id)+'" data-k="osscen">Kopiuj scenariusz</button>':'')+
     (LIVE&&t.kind==='publikacja'&&taskChatOf(t)?'<button type="button" class="btn sec sm" data-okpchat="'+esc(t.id)+'" data-k="okpchat">Porozmawiaj o poście</button>':'')+'</div>';
   let ed='';
-  if(!ad&&LIVE&&X&&X.ok!==false){
+  if(!ad&&LIVE&&X&&X.ok!==false&&!SN){
     const secs=['Facebook','Instagram'];
     ed='<details class="okp-ed"'+(OKP.edOpen===t.id?' open':'')+' data-okpedd="'+esc(t.id)+'"><summary>Opis posta</summary>'+secs.map(n=>{
       const cur=okpSec(X.text,n),k=t.id+'|'+n,v=OKP.edv[k]!=null?OKP.edv[k]:(cur||(n==='Facebook'?osParse(X.text).body:''));
@@ -7171,7 +7185,7 @@ function osModal(){
     '<p class="muted">'+esc(osLinkTxt(t)||'Brak wyświetleń z API.')+'</p>';
   /* kontrola przy „Wyślij”: wynik twardej kontroli grafiki i kontrola.md (agent), przycisk „Sprawdź post” */
   const qk=Q&&Q.ok?Q.kontrola:null,qg=Q&&Q.ok?Q.grafika||[]:[];
-  const qline=ad||!LIVE?'':'<div class="okp-q">'+(!Q?'<small class="muted">Sprawdzam grafikę…</small>':
+  const qline=ad||!LIVE||SN?'':'<div class="okp-q">'+(!Q?'<small class="muted">Sprawdzam grafikę…</small>':
     qg.length?qg.map(g=>'<span class="lz '+(g.ok?'green':'red')+'">'+esc(g.opis)+'</span>').join(''):'<small class="muted">Grafika: brak pliku do sprawdzenia</small>')+
     (qk&&qk.ocena?'<span class="lz '+(qk.ocena==='ok'?'green':'yellow')+'" title="'+esc((qk.punkty||[]).join('; '))+'">Kontrola: '+esc(qk.ocena)+'</span>':'')+
     '<button type="button" class="btn sec sm" data-okpcheck="'+esc(t.id)+'" data-k="okpcheck">Sprawdź post</button></div>'+
@@ -7186,15 +7200,27 @@ function osModal(){
   return '<div class="os-ov" data-osclose="1"><div class="os-dlg okp-dlg" role="dialog" aria-modal="true" aria-label="Podgląd publikacji">'+
     '<div class="okp-top"><div class="os-dh"><b>'+esc(t.title)+'</b><button type="button" class="btn sec sm" data-osclose="1" aria-label="Zamknij">✕</button></div>'+
     '<div class="okp-bar"><div class="row os-tabs" role="group" aria-label="Widok">'+tab('fb','Facebook')+tab('ig','Instagram')+tab('st','Story')+'</div>'+
-    (OKP.busy[t.id]?'<button type="button" class="btn sm okp-sendb" disabled aria-busy="true"><span class="od-spin" aria-hidden="true"></span>Wysyłam…</button>':
+    (SN&&!OKP.busy[t.id]?'':OKP.busy[t.id]?'<button type="button" class="btn sm okp-sendb" disabled aria-busy="true"><span class="od-spin" aria-hidden="true"></span>Wysyłam…</button>':
       '<button type="button" class="btn '+(OKP.res[t.id]&&OKP.res[t.id].ok?'sec ':'')+'sm okp-sendb" data-okpsend="'+esc(t.id)+'" aria-expanded="'+sb+'" data-k="okpsend">'+(OKP.res[t.id]&&OKP.res[t.id].ok?'Wysłane ✓':'Wyślij')+'</button>')+'</div>'+
-    (sb?okpSendBox(t):'')+okpResBox(t)+'</div>'+qline+
-    '<div class="okp-cols"><div class="okp-l"><div class="os-phone">'+ph+'</div>'+vh+'</div>'+
+    (sb&&!SN?okpSendBox(t):'')+okpResBox(t)+'</div>'+qline+
+    '<div class="okp-cols"><div class="okp-l">'+okpSent(t,SN)+'<div class="os-phone">'+ph+'</div>'+vh+'</div>'+
     '<div class="okp-r">'+grp('tr','Treść',btns+ed)+grp('pl','Połączenie',conn)+(ad?'':grp('rc','Recenzja',revh))+grp('wy','Wyniki',res)+
     (OS.draft&&OS.draft[t.id]?'<p class="note">Szkic wysłany. <a href="'+esc(OS.draft[t.id])+'" target="_blank" rel="noopener noreferrer">Otwórz szkice w Meta Business Suite</a></p>':'')+
     '</div></div></div></div>';
 }
 const name0=t=>t.title.replace(/^(Opublikuj|Przygotuj)\s+\S+\s*/i,'');
+/* „RRRR-MM-DD GG:MM” z wyslane.json → „pon 1.12, 07:51” */
+const okpAt=c=>{const m=/^(\d{4}-\d\d-\d\d)(?: (\d\d:\d\d))?/.exec(String(c||''));return m?ddl(m[1])+(m[2]?', '+m[2]:''):''};
+/* wysłana wersja (wyslane.json): stan, czas, kanały, linki; przy planie „Anuluj plan” (warianty wracają z archiwum) */
+function okpSent(t,SN){
+  if(!SN)return '';
+  const pub=SN.stan==='opublikowane',L=SN.linki||{};
+  const ln=Object.keys(L).filter(k=>/^https:\/\//.test(L[k])).map(k=>'<a class="btn sec sm" href="'+esc(L[k])+'" target="_blank" rel="noopener noreferrer">'+esc(PUBN[k]||k)+'</a>').join('');
+  return '<div class="okp-sent" role="status"><p><span class="lz '+(pub?'green':'blue')+'">'+(pub?'opublikowane':'zaplanowane na')+'</span> '+esc(okpAt(SN.czas))+
+    ((SN.kanaly||[]).length?' · '+esc(SN.kanaly.map(c=>PUBN[c]||c).join(', ')):'')+'</p>'+
+    (ln||(!pub&&LIVE)?'<div class="okp-btns">'+ln+(!pub&&LIVE?'<button type="button" class="btn sec sm" data-pub="cancel" data-id="'+esc(t.id)+'" data-k="okpcancel">Anuluj plan</button>':'')+'</div>':'')+
+    '<p class="note">'+(pub?'Pokazuję wysłaną wersję. Warianty są w archiwum posta.':'Ta wersja wyjdzie o czasie. Po „Anuluj plan” warianty wrócą.')+'</p></div>';
+}
 /* film bez nagrania: krótkie story ze scenariusza (hak, ujęcie, napis, wezwanie), plansze przełączane jak w Stories.
    Warianty A/B/C ze scenariusza („- A · Hak: …”, „- A · Nagraj: …”, „- A · Napis: …”), „## Na koniec” jako wezwanie */
 function osScen(raw){
@@ -7384,6 +7410,7 @@ async function okpGo(t){
       else{bad=true;if(r.status!==401)out.push(n+': '+(r.error||'nie zaplanowano'))}}
     }catch(e){bad=true;out.push('Brak połączenia z panelem. Sprawdź sieć i spróbuj jeszcze raz.')}
     delete OKP.busy[t.id];OKP.res[t.id]={ok:!bad,lines:out.length?out:[bad?'Nie wysłano.':'Wysłane.']};
+    if(pick.some(c=>okpAct(c,W)==='plan')){delete OS.txt[t.id];delete OS.vr[t.id]}
     if(out.length)say(out.join(' · '),12000);render(true)});
 }
 /* wybór wariantu w podglądzie: wariant-N.png staje się grafiką, podpis „### Wariant N” tekstem posta */
@@ -10215,7 +10242,8 @@ function nwRepub(el){
 function pubAct(el){
   const id=el.dataset.id||'',t=D.tasks.find(x=>x.id===id),a=el.dataset.pub;
   if(!LIVE){say(PRV);return}
-  if(a==='cancel'&&t){enqueue(async()=>{const x=await post('/api/publikacja/anuluj',{id:t.id,title:t.title});say(x.ok?'Plan publikacji anulowany.':failMsg(x,'Nie anulowano.'))});return}
+  if(a==='cancel'&&t){enqueue(async()=>{const x=await post('/api/publikacja/anuluj',{id:t.id,title:t.title});say(x.ok?'Plan publikacji anulowany.':failMsg(x,'Nie anulowano.'));
+    if(x.ok){delete OS.txt[t.id];delete OS.vr[t.id];delete OKP.res[t.id];render(true)}});return}
   if((a==='plan'||a==='now')&&t){
     const f=PL[t.id]||{ch:{}},box=el.closest('.pubplan'),ch=[...box.querySelectorAll('[data-pch]')].filter(x=>x.checked).map(x=>x.dataset.pch);
     const day=(box.querySelector('[data-pday]')||{}).value||'',time=(box.querySelector('[data-ptime]')||{}).value||'';
