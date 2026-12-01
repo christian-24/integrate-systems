@@ -792,6 +792,15 @@ w panelu, a agent ogląda plik PNG narzędziem Read.
 Zdjęcia z Google Drive projektu są w `media/drive` folderu karty (wybrany folder albo cały dysk, tylko do odczytu) i mają
 pierwszeństwo przed grafikami AI; ścieżkę dostają instrukcja zadania i Rozmowa w projekcie.
 
+Grafiki postów (właściciel 1.12.2026, `agents.GRAPHIC_RULE`): do 3 propozycji w kolejności zdjęcie z Drive (lekko
+poprawione), zdjęcie zmienione (zdjęcie z Drive zmienione `$imagegen`, wiarygodne), rysunek (rysunek techniczny albo
+ilustracja; zawsze, gdy zdjęcie nie pokazuje tematu). Każda jako `wariant-N.png` i `wariant-N-story.png`, w `post.md`
+nagłówek `### Wariant N · <rodzaj> …`, `grafika.png` = pierwsza; kontrola `kontrola.py <folder> "<kanał>" --warianty`
+bez „UWAGA”. Zasadę dostają zadania „Przygotować post na”, „Przygotuj posty dnia na” i „Przerób grafiki posta”
+(`dashboard/przerob_grafiki.py`, `agents.plan_redo`: posty nieopublikowane w zakresie dat, bez reklam, filmów, grafik
+wybranych ręcznie — `grafika-poprzednia-*` w folderze albo `stare/` — i postów już przerobionych). Grafiki AI nie
+podpisujemy jako realizacji ani auta klienta. Opis w `standard/STANDARD.md` („Grafiki postów: trzy propozycje”).
+
 Podział pracy: grafiki (generowanie i poprawianie zdjęć do postów) robi Codex wbudowanym narzędziem obrazów
 (`$imagegen`, model obrazów OpenAI) na logowaniu ChatGPT, bez klucza API; teksty, zadania i resztę dalej Claude.
 Ustawienie: `PANEL_GRAFIKA` (`codex` domyślnie, `wylaczone`). Wybór wykonawcy zadań (`kto:`) się nie zmienia.

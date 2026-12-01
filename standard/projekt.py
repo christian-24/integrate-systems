@@ -1383,7 +1383,7 @@ MARKETING_TITLES = ("Przygotować post na ", "Przygotuj posty dnia na ", "Popraw
                     "Przygotuj publikację na ", "Przygotuj scenariusz nagrania na ", "Popraw scenariusz nagrania na ",
                     "Zrób film według scenariusza na ", "Zmień studio filmów: ", "Wpisz wynik publikacji ",
                     "Obejrzyj film", "Przygotuj grafikę do posta", "Przygotuj grafiki do posta",
-                    "Przygotuj wersje posta")
+                    "Przygotuj wersje posta", "Przerób grafiki posta")
 SKIP_REASON = "termin minął, nieopublikowane"
 SKIP_DAYS = 2           # publikacja starsza o więcej dni i niezrobiona: [-] z powodem SKIP_REASON (pominięta)
 

@@ -353,8 +353,55 @@ def git_numstat(top, base, branch):
 CODEX_IMAGE_RULES = [
     "- Grafiki i zdjęcia twórz i poprawiaj wbudowanym narzędziem obrazów ($imagegen), bez klucza API. Wynik zapisz "
     "jako PNG w folderze posta (posty/<dzień>-<nazwa>/) pod nazwą wariant-<n>.png z kolejnym wolnym numerem; "
-    "nie nadpisuj grafika.png ani zdjęć (właściciel wybiera wariant w edytorze posta).",
+    "nie nadpisuj zdjęć, a grafika.png zmieniaj tylko wtedy, gdy zadanie tego wymaga (poprzednią przenieś do stare/; "
+    "właściciel wybiera wariant w oknie publikacji).",
+    "- Obraz pokazuje to, o czym mówi tekst posta. Zdjęcie wygenerowane albo zmienione ma wyglądać naturalnie; gdy "
+    "się nie da, zamiast niego zrób rysunek albo ilustrację. Grafiki AI nie podpisuj jako realizacji ani auta klienta.",
 ]
+
+# Grafiki postów (właściciel 1.12.2026): do 3 propozycji w tej kolejności pierwszeństwa. Nazwy rodzajów idą do
+# nagłówków „### Wariant N · <rodzaj> …” w post.md; kolejność decyduje, który wariant jest grafika.png.
+GRAPHIC_KINDS = ("Zdjęcie z Drive", "Zdjęcie zmienione", "Rysunek")
+GRAPHIC_RULE = (
+    "grafika: do 3 propozycji w kolejności pierwszeństwa, każda jako wariant-N.png (1080×1350) i wariant-N-story.png "
+    "(1080×1920) w folderze posta, a w post.md w sekcji „## Warianty” nagłówek z rodzajem, np. „### Wariant 1 · "
+    "Zdjęcie z Drive (Cupra)”, pod nim podpis posta: "
+    "1) Zdjęcie z Drive: prawdziwe zdjęcie właściciela (Google Drive projektu, także klatka z jego filmu) pasujące do "
+    "tematu, tylko lekko poprawione (kadr pod 4:5 i 9:16, ekspozycja, balans bieli, prostowanie; bez upiększania AI "
+    "i bez zmiany treści zdjęcia), w układzie marki; "
+    "2) Zdjęcie zmienione, gdy prawdziwe nie pasuje wprost: zdjęcie z Drive zmienione narzędziem obrazów (np. inne "
+    "tło, zimowa pora, usunięta tablica albo znaczek), zawsze wiarygodne, według zasad zdjęć z wyglądu grafik "
+    "projektu; "
+    "3) Rysunek: rysunek techniczny cienką kreską w kolorach marki albo płaska ilustracja; zawsze, gdy zdjęcie nie "
+    "pokazuje jasno tematu posta, a poza tym jako alternatywa. "
+    "Obraz musi pokazywać to, o czym mówi tekst posta; zamiast zdjęcia AI, które nie wygląda naturalnie, daj rysunek. "
+    "Bez widocznych marek aut, aut na jezdni (tylko parking), kolaży i zagadek bez związku z tekstem, samego auta, "
+    "które nic nie mówi o temacie, i napisów na oponach. Gdy żadne zdjęcie z Drive nie pasuje do tematu, pomiń 1) "
+    "i 2) i napisz to wprost w wyniku zadania, nie naciągaj. grafika.png i grafika-story.png = pierwsza propozycja "
+    "w tej kolejności, „## Post” = jej podpis. Zdjęć AI ani zmienionych nie podpisuj jako realizacji ani auta "
+    "klienta. Mem tekstowy (sam tekst w układzie marki) zostaje tekstowy; rysunek zamiast udawanego zdjęcia "
+    "obowiązuje także w nim")
+
+
+# Szczegóły zadania mają limit 1000 znaków na pole: tam idzie skrót, pełna zasada trafia do polecenia (graphic_rules).
+GRAPHIC_SHORT = ("grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): "
+                 "1) Zdjęcie z Drive, 2) Zdjęcie zmienione, 3) Rysunek; każda jako wariant-N.png (1080×1350) "
+                 "i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; "
+                 "obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku")
+
+
+def graphic_check(channel=""):
+    """Kontrola każdego wariantu z okna publikacji (kontrola.py --warianty)."""
+    return ("każdy wariant przechodzi kontrolę jakości: python3 %s <folder posta> \"%s\" --warianty kończy się bez "
+            "„UWAGA” (ostry, 1080×1350 i story 1080×1920, kadr 4:5 nie ucina treści); inaczej popraw wariant"
+            % (KONTROLA_PY, channel or "facebook, instagram, instagram story"))
+
+
+def graphic_rules(title):
+    """Pełna zasada grafik w poleceniu dla agenta: zadania postów, postów dnia, poprawek, grafik i przeróbki."""
+    if str(title or "").startswith((POST_TASK, FIX_POST_TASK, DAILY_TASK, REDO_TASK, "Przygotuj grafik")):
+        return ["- Grafiki postów (właściciel 1.12.2026): %s. Na koniec %s." % (GRAPHIC_RULE, graphic_check())]
+    return []
 # Projekt z polem karty „- grafiki: tylko zdjęcia” (albo zadanie z „bez $imagegen” / „Zachowaj zdjęcie”): Codex
 # nie generuje obrazów, tylko obrabia prawdziwe zdjęcia (decyzja właściciela 2026-11-25, reklamy Shield & Silent).
 CODEX_PHOTO_RULES = [
@@ -1621,7 +1668,7 @@ class Manager:
             "- Możesz dopisać pod zadaniem jeden wiersz `  następne: Tytuł | kto: … | kiedy: RRRR-MM-DD` z propozycją "
             "kolejnego zadania. Nowych zadań nie zakładaj.",
             FIELDS_RULE,
-        ] + git_rules + self.part_rules(parts) + drive_rules(drive) + film_rules(title) + list(site_rules) + (self._image_rules(file, title, detail) if tool == "codex" else []) + OWNER_RULES
+        ] + git_rules + self.part_rules(parts) + drive_rules(drive) + film_rules(title) + graphic_rules(title) + list(site_rules) + (self._image_rules(file, title, detail) if tool == "codex" else []) + OWNER_RULES
             + self.render_rules() + [
             "- Pytania do właściciela dopisz jako kolejny punkt „1. pytanie” w sekcji „## Pytania do właściciela” "
             "w KARTA.md (załóż sekcję na końcu pliku, gdy jej nie ma); termin odpowiedzi jako wcięty wiersz "
@@ -4384,7 +4431,9 @@ class Manager:
                               "(1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” "
                               "(podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); "
                               "w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj "
-                              "post „Post dnia”: wybierz 1 z %d” (jeśli go nie ma); nic nie opublikowano"
+                              "post „Post dnia”: wybierz 1 z %d” (jeśli go nie ma); nic nie opublikowano; obraz "
+                              "wariantu według zasady trzech propozycji z polecenia, rodzaj w nagłówku („### Wariant 2 "
+                              "· Zimowa porada · Zdjęcie z Drive (Cupra)”); kontrola z --warianty bez „UWAGA”"
                               % (folders, n, n),
                 "materiał": refs}
 
@@ -4449,16 +4498,17 @@ class Manager:
                     "po) albo znany format memu przerobiony na temat projektu, bez prawdziwych osób i cudzych znaków")
             image = ("grafika.png (%s; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem "
                      "rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md "
-                     "bez grafiki to za mało" % what)
+                     "bez grafiki to za mało; gdy mem ma obraz (zdjęcie albo rysunek): %s" % (what, GRAPHIC_SHORT))
         else:
-            image = "grafika.svg albo grafika.png"
+            image = "grafika.png (%s)" % GRAPHIC_SHORT
         story = ""
         low = str(channel or "").lower()
         if "story" in low or "instagram" in low:
             story = "; grafika-story.png 1080×1920 (cała treść w kadrze 9:16, nic nie ucięte)"
         check = ("; grafika przechodzi twardą kontrolę: python3 %s <folder posta> \"%s\" kończy się bez „UWAGA” "
                  "(ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści); inaczej zrób grafikę ponownie "
-                 "w wyższej rozdzielczości i sprawdź jeszcze raz; na końcu kontrola.md w folderze posta: %s — %s"
+                 "w wyższej rozdzielczości i sprawdź jeszcze raz (warianty: z --warianty); na końcu kontrola.md "
+                 "w folderze posta: %s — %s"
                  % (KONTROLA_PY, channel or "facebook, instagram", POST_CHECK_GOAL, POST_CHECK_FILE))
         return {"cel": "post na %s%s: %s, do zatwierdzenia przez właściciela; przeczytaj %s (recenzje właściciela) "
                        "i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił"
@@ -6459,7 +6509,134 @@ def daily_ready(cards, day, variants):
     base = os.path.join(cards, "posty", "%s-post-dnia" % day.isoformat())
     return os.path.isfile(os.path.join(base, "post.md")) and all(
         os.path.isfile(os.path.join(base, "wariant-%d.png" % i)) for i in range(1, variants + 1))
-FIX_POST_TASK = "Popraw post na "   # zadanie z „Co poprawić” w poście (server.fix_post)
+
+
+# ---------- przeróbka grafik postów (właściciel 1.12.2026: zdjęcie z Drive, zdjęcie zmienione, rysunek) ----------
+REDO_TASK = "Przerób grafiki posta "     # „Przerób grafiki posta <dzień>: <tytuł publikacji bez „Opublikuj”>”
+REDO_DAYS = 14
+SCRIPT_REF = re.compile(r"(^|/)scenariusz[^/]*\.md(#.*)?$", re.I)
+
+
+def owner_picked(folder):
+    """Czy właściciel wybrał grafikę posta ręcznie: grafika-poprzednia-* (grafiki.use_as_graphic, „Użyj jako
+    grafiki” w oknie publikacji) w folderze posta albo w stare/. Takiej grafiki przeróbka nie rusza."""
+    for base in (folder, os.path.join(folder, "stare")):
+        try:
+            if any(n.startswith("grafika-poprzednia-") for n in os.listdir(base)):
+                return True
+        except OSError:
+            pass
+    return False
+
+
+def post_has_image(folder):
+    """Czy w folderze posta jest jakikolwiek obraz (grafika.png, wariant-N.png, grafika-20.png, story-2.png …)."""
+    try:
+        return any(n.lower().endswith(grafiki.IMAGE_EXT) and os.path.isfile(os.path.join(folder, n))
+                   for n in os.listdir(folder))
+    except OSError:
+        return False
+
+
+REDONE_RE = re.compile(r"^###\s+Wariant\s+\d+\s*·.*(%s)" % "|".join(re.escape(k) for k in GRAPHIC_KINDS), re.M | re.I)
+
+
+def post_redone(folder):
+    """Czy post ma już warianty według trzech propozycji (nagłówek „### Wariant N · … Zdjęcie z Drive|Zdjęcie
+    zmienione|Rysunek” w post.md)."""
+    try:
+        with open(os.path.join(folder, "post.md"), encoding="utf-8", errors="replace") as f:
+            return bool(REDONE_RE.search(f.read(200000)))
+    except OSError:
+        return False
+
+
+def redo_targets(pubs, cards, start, days=REDO_DAYS):
+    """Posty do przeróbki grafik: [(publikacja, folder posta)] po dacie. Bierze publikacje projektu z datą od start
+    przez days dni, nieopublikowane (bez stanu zrobione i anulowane), bez reklam i kroków właściciela
+    (scenariusz.post_row), bez filmów (scenariusz.is_film albo materiał tylko ze scenariuszem nagrania), z folderem
+    posta (scenariusz.assign_posts), w którym jest obraz, bez grafiki wybranej ręcznie (owner_picked) i bez
+    wariantów już zrobionych według trzech propozycji (post_redone).
+    Folder wspólny dla kilku publikacji idzie raz (pierwsza data)."""
+    end = start + datetime.timedelta(days=days)
+    folders = scenariusz.assign_posts(cards, pubs)
+    out, seen = [], set()
+    for p in sorted(pubs, key=lambda p: (str(p.get("date") or "")[:10], str(p.get("id") or ""))):
+        try:
+            day = datetime.date.fromisoformat(str(p.get("date") or "")[:10])
+        except ValueError:
+            continue
+        if p.get("kind") != "publikacja" or not start <= day < end or p.get("state") in ("done", "cancelled") \
+                or not scenariusz.post_row(p) or scenariusz.is_film(p):
+            continue
+        refs = [str(r.get("path") if isinstance(r, dict) else r) for r in (p.get("detail") or {}).get("refs") or []]
+        if refs and all(SCRIPT_REF.search(r.strip().strip("`")) for r in refs):
+            continue                            # story albo reel ze scenariusza nagrania to film
+        folder = folders.get(p.get("id"))
+        if not folder or folder in seen or not post_has_image(folder) or owner_picked(folder) \
+                or post_redone(folder):
+            continue
+        seen.add(folder)
+        out.append((p, folder))
+    return out
+
+
+def redo_title(pub):
+    """„Przerób grafiki posta 2026-12-02: post dnia (wybierz 1 z 4 wariantów)”."""
+    name = re.sub(r"(?i)^opublikuj\s+", "", str(pub.get("title") or "").strip())
+    return "%s%s: %s" % (REDO_TASK, str(pub.get("date") or "")[:10], name)
+
+
+def redo_detail(cards, folder, pub):
+    """Szczegóły zadania przeróbki grafik posta: cel, gotowe gdy (GRAPHIC_RULE, kontrola wariantów), materiał."""
+    rel = os.path.relpath(folder, cards).replace(os.sep, "/")
+    refs = [r for r in (rel + "/post.md", "marketing/wyglad-grafik.md", REVIEW_FILE, "KARTA.md")
+            if os.path.isfile(os.path.join(cards, r))]
+    channel = str(pub.get("channel") or "")
+    return {"cel": "przerób grafiki posta z %s „%s” w %s/ według zasady trzech propozycji (zdjęcie z Drive, zdjęcie "
+                   "zmienione, rysunek) z marketing/wyglad-grafik.md; stare grafiki (grafika.png, grafika-story.png, "
+                   "wariant-*.png) przenieś do %s/stare/ bez kasowania i bez nadpisywania plików, które już tam są; "
+                   "tekst posta zostaw, zmień tylko podpisy wariantów, gdy obraz pokazuje inny temat z posta; napisy na "
+                   "grafice (tytuł, cena, kod, termin) przenieś bez zmian; karuzela (zdjecie-N): propozycje dotyczą "
+                   "pierwszego slajdu, kolejne zrób tym samym rodzajem obrazu; skład w układzie marki według "
+                   "marketing/wyglad-grafik.md (gotowy skrypt, gdy jest: marketing/uklad/sklad.py)"
+                   % (str(pub.get("date") or "")[:10], pub.get("title") or "", rel, rel),
+            "gotowe gdy": "w %s/: %s; %s; nic nie opublikowano i nic nie wysłano" % (rel, GRAPHIC_SHORT,
+                                                                                    graphic_check(channel)),
+            "materiał": refs}
+
+
+def add_task_with(projekt_mod, folder, pid, title, changes, detail=None):
+    """Nowe zadanie w „Do rozplanowania” z polami i szczegółami (to samo co Manager._add_task, bez zarządcy)."""
+    projekt_mod.add_task(folder, title)
+    task = next(t for t in projekt_mod.read_project(folder, pid)["tasks"] if t["title"] == title)
+    projekt_mod.update_task(folder, task["file"], task["line"], title, changes)
+    for key, value in (detail or {}).items():
+        projekt_mod.set_detail(folder, task["file"], task["line"], title, key, value)
+
+
+def plan_redo(projekt_mod, folder, pid, start, days=REDO_DAYS, today=None, write=True, machine="cloud"):
+    """Zadania „Przerób grafiki posta …” (kto: codex, kiedy: dziś) dla redo_targets, najbliższe daty najpierw.
+    Tytuł, który już jest w projekcie, pomija. write=False: sama lista. Zwraca listę tytułów (nowych)."""
+    cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+    tasks = projekt_mod.read_project(folder, pid)["tasks"]
+    titles = {t["title"] for t in tasks}
+    pubs = [t for t in tasks if t.get("kind") == "publikacja"]
+    out = []
+    for pub, post in redo_targets(pubs, cards, start, days):
+        title = projekt_mod._clean(redo_title(pub), 160)
+        if title in titles:
+            continue
+        if write:
+            add_task_with(projekt_mod, folder, pid, title,
+                          {"executor": "codex", "machine": machine, "date": (today or start).isoformat()},
+                          redo_detail(cards, post, pub))
+        titles.add(title)
+        out.append(title)
+    return out
+
+
+FIX_POST_TASK ="Popraw post na "   # zadanie z „Co poprawić” w poście (server.fix_post)
 FILM_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "film.py")   # sprawdzanie scenariusza
 KONTROLA_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kontrola.py")   # twarda kontrola grafiki posta
 STUDIO_DIR = "studio"               # studio filmów obok KARTA.md (film.py): marka.json i szablony/

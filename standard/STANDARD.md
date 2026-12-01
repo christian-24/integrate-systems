@@ -276,7 +276,7 @@ to propozycje: widać je na Osi czasu i w oknie publikacji, a właściciel zmien
 - Zadania agenta przy postach (tytuł zaczyna się od „Przygotować post na”, „Przygotuj posty dnia na”, „Popraw post na”,
   „Zaplanuj publikacje na”, „Przygotuj publikację na”, „Przygotuj scenariusz nagrania na”, „Popraw scenariusz
   nagrania na”, „Zrób film według scenariusza na”, „Zmień studio filmów:”, „Przygotuj grafikę do posta”,
-  „Przygotuj wersje posta”) kończą się `[x]` bez `wymaga: odbiór`. Panel usuwa odbiór, gdy agent go dopisał.
+  „Przygotuj wersje posta”, „Przerób grafiki posta”) kończą się `[x]` bez `wymaga: odbiór`. Panel usuwa odbiór, gdy agent go dopisał.
 - Publikacje (wiersze `row: publikacja`) i te zadania nie są sprawami właściciela: nie dają decyzji, odbiorów,
   „po terminie” ani „czeka na Ciebie” w raporcie PM i na Asystencie (`projekt.is_marketing`). Zostaje sekcja
   „Dziś do publikacji” i Oś czasu.
@@ -287,6 +287,26 @@ to propozycje: widać je na Osi czasu i w oknie publikacji, a właściciel zmien
   „pominięte”. Projekty wstrzymane i w backlogu zostają bez zmian.
 - Reklamy (`row: reklama`), kroki właściciela (`row: zadanie`, np. wgranie reklamy, nagranie), przeglądy i zadania
   „Nagraj według scenariusza…” pozostają zwykłymi zadaniami: kosztują pieniądze albo wymagają właściciela.
+
+### Grafiki postów: trzy propozycje
+
+Właściciel 1.12.2026. Każdy post z obrazem dostaje do 3 propozycji grafiki, w tej kolejności pierwszeństwa:
+
+1. **Zdjęcie z Drive**: prawdziwe zdjęcie właściciela (Google Drive projektu w `media/drive`, także klatka z jego filmu)
+   pasujące do tematu, tylko lekko poprawione (kadr 4:5 i 9:16, ekspozycja, balans bieli, prostowanie), w układzie marki.
+2. **Zdjęcie zmienione**, gdy prawdziwe nie pasuje wprost: zdjęcie z Drive zmienione generowaniem obrazów (inne tło,
+   zimowa pora, usunięta tablica albo znaczek), zawsze wiarygodne.
+3. **Rysunek**: rysunek techniczny cienką kreską w kolorach marki albo ilustracja; zawsze, gdy zdjęcie nie pokazuje
+   jasno tematu, a poza tym jako alternatywa.
+
+Pliki: `wariant-N.png` (1080×1350) i `wariant-N-story.png` (1080×1920) w folderze posta, w `post.md` w „## Warianty”
+nagłówek z rodzajem, np. `### Wariant 1 · Zdjęcie z Drive (Cupra)`. `grafika.png` to pierwsza propozycja. Każdy wariant
+przechodzi `python3 dashboard/kontrola.py <folder posta> "<kanał>" --warianty`. Obraz pokazuje to, o czym mówi tekst;
+grafiki AI nie podpisujemy jako realizacji ani auta klienta. Mem tekstowy zostaje tekstowy, ale zamiast udawanego
+zdjęcia jest rysunek. Zadanie „Przerób grafiki posta <dzień>: <tytuł>” robi to dla gotowego posta (stare grafiki
+do `stare/`); zakłada je `python3 dashboard/przerob_grafiki.py <folder projektu> --od <dzień> --dni 14 --zapisz`
+(pomija reklamy, filmy, opublikowane, posty z grafiką wybraną ręcznie i już przerobione). Szczegóły marki:
+`marketing/wyglad-grafik.md` projektu.
 
 ### Rodzaje wierszy harmonogramu
 
