@@ -1,5 +1,19 @@
 # Decyzje: Oprogramowani – strona WWW
 
+## 2026-12-01: Grafiki w wyglądzie strony, rytm bez wymuszonych memów
+
+- Kontekst: Właściciel 1.12: marketing ma wyglądać jak strona, mem z plikami „zamowienia_FINAL_v7_poprawione.xlsx” nie ma sensu, na tydzień brakuje grafik.
+- Decyzja: Grafiki postów i story składamy z HTML w kolorach, kroju Inter, kartach, krokach i oknach programu ze strony (marketing/wyglad-grafik.md, marketing/uklad/). Rytm kampanii „Stały rytm”: przeróbki 2, produkt 2, mem 1; mem tylko z oceną drugiego modelu co najmniej 7/10 (STYL.md). Post 1.12 to przeróbka „Integrator: jakieś 3 miesiące”; stary mem w posty/2026-12-01-plik-zamowienia-final/stare/.
+- Skutki: Posty 1–6.12 mają nowe grafika.png, grafika-story.png i 2 warianty; stare grafiki w stare/ każdego posta.
+- Kto: agent
+
+## 2026-12-01: Jedno zadanie z danymi do strony
+
+- Kontekst: Dane firmy do strony były w dwóch zadaniach z 11 i 15 polami (standard: najwyżej 8 pól), oba po terminie 27.11.
+- Decyzja: Pytania połączone w zadanie „Oprogramowani: dane do strony i decyzje” (8 pól, pola opcjonalne pominięte); oba stare zadania anulowane jako zastąpione, „Strona: wpisz dane firmy…” czeka na nowe zadanie.
+- Skutki: Pominięte pola opcjonalne (Subiekt GT czy nexo, platformy sklepów, nazwisko i forma Pawła, demo, referencje, ryczałt opieki, dopłaty) zostają puste; strona buduje się bez nich.
+- Kto: agent
+
 ## 2026-11-30: Tablica zleceń w poście na 6 grudnia
 
 - Kontekst: Post „Prosty moduł zamiast wielkiego ERP-a” ma pokazać jeden program dla małej firmy.

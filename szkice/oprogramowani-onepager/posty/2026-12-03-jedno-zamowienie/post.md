@@ -16,4 +16,18 @@ Które dane z zamówień wciąż przepisujecie ręcznie? Jeśli chcecie uprości
 
 ## Alt
 
-Po lewej trzy okna pokazują ręczne kopiowanie zamówienia ze sklepu przez arkusz do programu sprzedaży, a po prawej jedna strzałka pokazuje automatyczne przesłanie zamówienia ze sklepu prosto do programu sprzedaży.
+Pod pytaniem „Ile razy przepisujesz to samo zamówienie?” biała karta „Dziś: trzy razy, ręcznie” z trzema przekreślonymi krokami (ze sklepu do Excela, z Excela do programu sprzedaży, sprawdzanie ilości i adresu) i ciemna karta „Po połączeniu: raz, klient wpisuje je w sklepie”.
+
+## Warianty
+
+### Wariant 1 · Przed i po (dwie karty jak na stronie)
+
+Zamówienie wpada do sklepu, a potem ktoś przepisuje je do Excela i do programu sprzedaży. Po połączeniu sklepu z programem sprzedaży dane zamówienia trafiają tam automatycznie.
+
+oprogramowani.com
+
+### Wariant 2 · Cytat
+
+Każde ręczne przeklejenie zamówienia ze sklepu do Excela i dalej do programu sprzedaży to kolejna okazja, żeby pomylić ilość albo adres. Po połączeniu sklepu z programem sprzedaży zamówienie nie wymaga przepisywania.
+
+oprogramowani.com

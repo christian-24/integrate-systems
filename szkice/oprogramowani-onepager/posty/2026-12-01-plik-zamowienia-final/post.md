@@ -1,19 +1,33 @@
 ## Facebook
 
-Kiedy ktoś prosi o aktualną listę zamówień, a w folderze są trzy wersje. Spokojnie, ta z dopiskiem „poprawione” była aktualna. Wczoraj.
+Integrator mówi: „jakieś 3 miesiące”. Przez ten czas wszystkie zamówienia dalej przepisujesz ręcznie. Nie trzeba czekać na cały system: można zacząć od jednej rzeczy, która zabiera najwięcej czasu.
 
 oprogramowani.com
 
 ## LinkedIn
 
-W sklepie przybywa zamówień. W folderze przybywa plików z dopiskiem „FINAL”.
+„Termin? Jakieś 3 miesiące.” Tak często kończy się pierwsza rozmowa o integracji.
 
-Gdy biuro i magazyn otwierają różne wersje arkusza, trzeba jeszcze ustalić, z której listy pakować.
+Przez te 3 miesiące w biurze nic się nie zmienia: zamówienia dalej przepisuje się ręcznie, a pomyłki w ilościach i adresach poprawia się po fakcie.
 
-oprogramowani.com
+Długi termin zwykle bierze się z dużego zakresu. Jeśli najwięcej czasu zabiera przepisywanie zamówień ze sklepu albo z Allegro do Subiekta, można zacząć od tego jednego połączenia, a resztę dołożyć później.
 
-Jak u Was nazywa się najnowszy „finalny” plik?
+Od czego zaczęlibyście, gdyby trzeba było wybrać jedną rzecz? Napiszcie do nas przez oprogramowani.com.
 
 ## Alt
 
-Pod pytaniem „Który plik jest aktualny?” są trzy ikony arkuszy z nazwami zamowienia.xlsx, zamowienia_FINAL.xlsx i wyróżnioną na żółto zamowienia_FINAL_v7_poprawione.xlsx.
+Cytat „Termin? Jakieś 3 miesiące.” z podpisem „Integrator, przy pierwszej rozmowie”, pod nim biała karta „Przez te 3 miesiące: wszystko po staremu” i ciemna karta „Inaczej: jedna rzecz naraz”.
+
+## Warianty
+
+### Wariant 1 · Przed i po (cytat i karty jak na stronie)
+
+Integrator mówi: „jakieś 3 miesiące”. Przez ten czas wszystkie zamówienia dalej przepisujesz ręcznie. Nie trzeba czekać na cały system: można zacząć od jednej rzeczy, która zabiera najwięcej czasu.
+
+oprogramowani.com
+
+### Wariant 2 · Mem tekstowy (ocena 8/10)
+
+Integrator mówi: „jakieś 3 miesiące”. Zamówienia do przepisania ręcznie w tym czasie: wszystkie. Można zacząć od jednej rzeczy, która zabiera najwięcej czasu.
+
+oprogramowani.com

@@ -4,7 +4,7 @@
 - priorytet: 2
 - maszyna: chmura
 - nagrywa: ty
-- posty dnia: 7 dni, 4 warianty
+- posty dnia: 7 dni, 3 warianty
 - repozytorium: /home/panel/projekty/shield-silent (lokalne, bez GitHuba)
 - założono: 2026-11-20
 - grafiki: AI dozwolone (ilustracje bez logo, tablic i twarzy; realizacje ze zdjęć)

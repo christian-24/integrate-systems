@@ -49,6 +49,7 @@ termin: 2026-12-18
   wynik: nic nie powstało: na serwerze nie ma folderu Reaserch/ ani żadnego pliku z listą LeadyV2 (sprawdzone 2026-11-27 w folderze projektu i w folderze karty); jest tylko research/ z analizami rynku, bez listy firm
   zostało: 10 firm i szkice wiadomości: nie zrobione, bo brak listy; zadanie „Podłącz dysk z kopią PC do Maca” jest odhaczone, ale folder Reaserch nie dotarł na serwer. Firm nie wybierałem z pamięci ani z sieci, żeby nie zgadywać nazw spoza listy LeadyV2
   następne: Wgraj folder Reaserch (lista LeadyV2) z dysku Migracja-PC-2026-11 na serwer | kto: ty | kiedy: 2026-11-28
+  1.12: folderu Reaserch/LeadyV2 nadal nie ma na serwerze, choć „Podłącz dysk…” jest zamknięte. Decyzja w zadaniu „Oprogramowani: dane do strony i decyzje” (Strona WWW, pole „Lista firm LeadyV2”).
 - [ ] Napisz do 10 wybranych firm z listy LeadyV2 | kto: ty | kiedy: 2026-11-25 | czas: 30 | po: Wybierz 10 firm z listy LeadyV2
   cel: pierwsza wiadomość do 10 firm wysłana nowym kanałem właściciela
   gotowe gdy: 10 firm dostało pierwszą wiadomość bez ceny; data i kanał zapisane w notatce pod tym zadaniem
@@ -185,6 +186,7 @@ termin: 2026-12-18
   zostało: strony nie zbudowałem i nie obejrzałem zrzutów 390 i 1440 px (brak uprawnień), więc nie sprawdziłem, czy film i żółte miejsca wyglądają dobrze ani czy reszta wersji na komputer jest bez zmian; zmiana w kodzie strony czeka na zatwierdzenie. Wersja produkcyjna zbuduje się dopiero, gdy w danych strony będą m.in. VAT, adres z CEIDG, ceny, gwarancja i okresy RODO (23 pola)
   zmiany: dodany blok filmu z polem DANE.film (plik, plakat, napisy); dokładniejszy opis żółtego miejsca na zdjęcie we wszystkich językach; poprawka „Zrób to”: zrobione w kodzie, bez builda i zrzutów
   następne: Zbuduj wersję roboczą strony, obejrzyj zrzuty 390 i 1440 px z filmem i zatwierdź zmianę w repozytorium strony | kto: agent | kiedy: 2026-11-26
+  1.12: blokada npm jest nieaktualna (panel instaluje zależności strony od 27.11), ale 26.11 właściciel kazał usunąć sekcję „Dwie osoby” ze zdjęciami, LinkedIn i filmem (Strona WWW, ZADANIA.md: „Strona: scal ofertę… usuń sekcję o osobach”). Przed uruchomieniem potrzebna decyzja właściciela, czy wracać do tych miejsc.
 - [ ] Zaudytuj stronę dwoma agentami i poprawiaj do oceny 9/10 | kto: agent | kiedy: 2026-11-25 | po: Dodaj na stronie miejsca na zdjęcia, LinkedIn, dane firmy i film
   cel: strona oprogramowani-onepager w ocenie dwóch audytorów ma co najmniej 9/10: (1) właściciel firmy meblarskiej 10–50 osób (czy rozumie ofertę i chce się umówić na rozmowę), (2) sceptyczny klient (czy wierzy, że firma jest prawdziwa i rzetelna)
   gotowe gdy: obaj audytorzy dają co najmniej 9/10 na zrzutach 390 i 1440 px, a po każdej rundzie poprawki są zbudowane i obejrzane; najwyżej 3 rundy; w wynik: ocena każdego audytora w każdej rundzie z powodami; ocena zakłada, że miejsca [UZUPEŁNIJ] zostaną wypełnione; czego nie da się poprawić bez danych właściciela, trafia do zostało:; nie dopisuje wymyślonych opinii, liczb ani klientów; nic nie publikuje

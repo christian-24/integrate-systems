@@ -25,11 +25,11 @@ termin: 2026-11-22
   wynik: zamknięte przy porządkach 2026-11-21 (połączone z zadaniem „Konto Google Ads i program Google Ads Editor”, kroki przeniesione tam)
 - [x] Śledzenie: konwersja „połączenie z reklamy” | kto: ty | kiedy: 2026-11-22
   wynik: zamknięte przy porządkach 2026-11-21 (połączone z zadaniem „Konto Google Ads i program Google Ads Editor”)
-- [ ] Wybrać 1 istniejący film z Instagrama o wygłuszaniu (najlepiej z dźwiękiem przed i po) do reklamy Meta | kto: ty | kiedy: 2026-11-22 | czas: 10
+- [x] Wybrać 1 istniejący film z Instagrama o wygłuszaniu (najlepiej z dźwiękiem przed i po) do reklamy Meta | kto: ty | kiedy: 2026-11-22 | czas: 10 | wynik: zamknięte na polecenie właściciela 1.12
   pyta: Link do wybranego filmu [link]
 - [x] Statyw z lampą, ceramika na pół maski Cupry (czw 19 lis) i puk-puk na tylnych drzwiach Cupry | kto: ty | kiedy: 2026-11-19 | czas: 90
   cel: Statyw z lampą, ceramika na pół maski Cupry (czw 19 lis) i puk-puk na tylnych drzwiach Cupry. Szczegóły: Plan-filmow-do-28-stycznia.md, sekcja 1
-- [ ] Usunąć „Piława” z opisów na Instagramie | kto: ty | kiedy: 2026-11-22 | czas: 10
+- [x] Usunąć „Piława” z opisów na Instagramie | kto: ty | kiedy: 2026-11-22 | czas: 10 | wynik: zamknięte na polecenie właściciela 1.12
 - [x] Google: włączyć Wygłuszanie 18 zł + Detailing 10 zł. Ceny w reklamach (drzwi od 1 590 zł, pakiet 2 790 zł,… | kto: ty | kiedy: 2026-11-19 | czas: 10
   cel: Google: włączyć Wygłuszanie 18 zł + Detailing 10 zł. Ceny w reklamach (drzwi od 1 590 zł, pakiet 2 790 zł, korekta od 750 zł) zgadzają się z obecną stroną
 - [ ] Meta: reklama z celem „Wiadomości”, 12 zł/dzień, wybrany film z Instagrama, Wrocław + 40 km, wiek 25–60.… | kto: ty | kiedy: 2026-11-27 | czas: 15
@@ -38,10 +38,10 @@ termin: 2026-11-22
   cel: Od tego dnia każdego pytającego zapisujesz: skąd przyszedł (Google, Instagram, TikTok, polecenie)
   pyta: Źródło pytania [wybór: Google | Instagram | TikTok | polecenie]
   odpowiedź: Źródło pytania = polecenie
-- [ ] Konto TikTok i kanał YouTube | kto: ty | kiedy: 2026-11-22 | czas: 20
-- [ ] Wizytówka: logo, zdjęcie w tle, 8+ zdjęć prac, prośba o opinię do dotychczasowych klientów | kto: ty | kiedy: 2026-11-22 | czas: 30
+- [x] Konto TikTok i kanał YouTube | kto: ty | kiedy: 2026-11-22 | czas: 20 | wynik: zamknięte na polecenie właściciela 1.12
+- [x] Wizytówka: logo, zdjęcie w tle, 8+ zdjęć prac, prośba o opinię do dotychczasowych klientów | kto: ty | kiedy: 2026-11-22 | czas: 30 | wynik: zamknięte na polecenie właściciela 1.12
   materiał: google-wizytowka/README.md
-- [ ] Zapisać, ilu klientów było przed startem reklam (punkt odniesienia) | kto: ty | kiedy: 2026-11-22 | czas: 10
+- [x] Zapisać, ilu klientów było przed startem reklam (punkt odniesienia) | kto: ty | kiedy: 2026-11-22 | czas: 10 | wynik: zamknięte na polecenie właściciela 1.12
   pyta: Liczba klientów przed startem reklam [liczba]
 - [-] Nagraj filmy tygodnia 16 lis – 22 lis | kto: ty | kiedy: 2026-11-27 | czas: 90 | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
   cel: filmy z planu na ten tydzień nagrane i zmontowane, CTA „Napisz model auta”; publikację (18:00–20:00) odhaczasz osobno przy każdym filmie w harmonogramie kampanii „Zima bez kompromisów”
@@ -461,3 +461,15 @@ termin: 2027-01-28
   materiał: posty/2026-12-01-mem-kod-wkrotce/grafika-story.png
   materiał: KARTA.md
   materiał: marketing/recenzje.md
+- [x] Przygotuj scenariusz nagrania na 2026-12-03: Animację „Hałas przez nadkola i drzwi” | kto: claude | gdzie: chmura | kiedy: 2026-12-01
+  cel: scenariusz nagrania filmu do publikacji „Animację „Hałas przez nadkola i drzwi”” z 2026-12-03 (reels, instagram story): co nagrać, jak i po co; właściciel nagrywa sam telefonem 2026-12-02, więc pisz praktycznie i konkretnie (przeczytaj kampanię, plan filmów i dokumenty projektu)
+  gotowe gdy: obok KARTA.md jest plik posty/2026-12-03-animacje-halas-przez-nadkola-i-drzwi/scenariusz.md w układzie: „# Scenariusz nagrania: <tytuł>”, pola „- stan: propozycja”, „- publikacja: 2026-12-03”, „- nagranie: 2026-12-02”, „- sposób: ty”, sekcje ## Po co (cel, dla kogo), ## Co nagrać (wiersze „- [ ] opis ujęcia / 5 s”), ## Jak (miejsce, światło, kadr, telefon pionowo albo poziomo, rekwizyty), ## Co powiedzieć (tekst albo punkty), ## Na koniec (wezwanie do działania), ## Gotowe gdy; każda sekcja wypełniona; post.md i zadania nagrania bez zmian
+  materiał: kampanie/zima-bez-kompromisow.md
+  materiał: Plan-filmow-do-28-stycznia.md
+  materiał: Plan-filmow-iteracje.md
+- [~] Przygotuj scenariusz nagrania na 2026-12-05: Animację „Drzwi warstwa po warstwie” | kto: claude | gdzie: chmura | kiedy: 2026-12-01
+  cel: scenariusz nagrania filmu do publikacji „Animację „Drzwi warstwa po warstwie”” z 2026-12-05 (reels, instagram story): co nagrać, jak i po co; właściciel nagrywa sam telefonem 2026-12-04, więc pisz praktycznie i konkretnie (przeczytaj kampanię, plan filmów i dokumenty projektu)
+  gotowe gdy: obok KARTA.md jest plik posty/2026-12-05-animacje-drzwi-warstwa-po-warstwie/scenariusz.md w układzie: „# Scenariusz nagrania: <tytuł>”, pola „- stan: propozycja”, „- publikacja: 2026-12-05”, „- nagranie: 2026-12-04”, „- sposób: ty”, sekcje ## Po co (cel, dla kogo), ## Co nagrać (wiersze „- [ ] opis ujęcia / 5 s”), ## Jak (miejsce, światło, kadr, telefon pionowo albo poziomo, rekwizyty), ## Co powiedzieć (tekst albo punkty), ## Na koniec (wezwanie do działania), ## Gotowe gdy; każda sekcja wypełniona; post.md i zadania nagrania bez zmian
+  materiał: kampanie/zima-bez-kompromisow.md
+  materiał: Plan-filmow-do-28-stycznia.md
+  materiał: Plan-filmow-iteracje.md

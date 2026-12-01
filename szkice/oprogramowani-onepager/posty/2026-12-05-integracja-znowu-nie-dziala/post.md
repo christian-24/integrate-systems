@@ -1,19 +1,33 @@
 ## Facebook
 
-Telefon tuż przed weekendem. Zamówienia zatrzymały się w sklepie i znów trzeba je przepisać ręcznie. Brzmi znajomo?
+Integracja jest, tylko zamówienia znowu nie przeszły do programu sprzedaży i ktoś przepisuje je ręcznie. Jeśli znasz ten stan, napisz, gdzie u Was najczęściej się zatrzymuje.
 
 oprogramowani.com
 
 ## LinkedIn
 
-Piątek, 16:59. Dzwoni telefon, bo zamówienia ze sklepu znów nie trafiły do programu sprzedaży.
+Na papierze sklep i program sprzedaży są połączone. W praktyce co jakiś czas synchronizacja staje, a zamówienia trzeba przepisać ręcznie.
 
-Ktoś musi sprawdzić, których brakuje, i wpisać je ręcznie.
+Często wychodzi to dopiero wtedy, gdy klient pyta, gdzie jest paczka.
 
-Więcej o integracjach na oprogramowani.com.
+Integracja, która znowu nie działa, kosztuje więcej niż sama praca: czas biura, pomyłki przy przepisywaniu i nerwy.
 
-Gdzie u Was najczęściej zatrzymują się zamówienia?
+Gdzie u Was najczęściej zatrzymują się zamówienia? Napiszcie do nas przez oprogramowani.com.
 
 ## Alt
 
-Obok stosu zamówień dzwoni telefon, a nad i pod ilustracją widnieją napisy „Piątek, 16:59” oraz „Integracja znowu nie działa”.
+Okno programu „Synchronizacja zamówień” ze stanem „Zatrzymana” i ostatnią udaną synchronizacją „w piątek”; pod oknem duży napis „Zintegrowane. Teoretycznie.”
+
+## Warianty
+
+### Wariant 1 · Mem: fragment programu (ocena 8/10)
+
+Integracja jest, tylko zamówienia znowu nie przeszły do programu sprzedaży i ktoś przepisuje je ręcznie. Jeśli znasz ten stan, napisz, gdzie u Was najczęściej się zatrzymuje.
+
+oprogramowani.com
+
+### Wariant 2 · Cytat
+
+Integracja, która znowu nie działa, kosztuje więcej niż sama praca: czas biura, ręczne przepisywanie i telefony od klientów, którzy czekają na paczkę.
+
+oprogramowani.com

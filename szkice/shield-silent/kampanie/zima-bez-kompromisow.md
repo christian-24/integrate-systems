@@ -98,6 +98,32 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
   wyświetlenia: 347
   kliknięcia: 0
 
+### Posty dnia · 3–8 grudnia
+
+Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i bonów z rysunkiem jako pierwszym wariantem, bo na Drive nie ma zdjęć wygłuszania).
+
+- [ ] Opublikuj post dnia 3.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-03 | czas: 10
+  materiał: posty/2026-12-03-post-dnia/post.md
+- [ ] Opublikuj post dnia 4.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-04 | czas: 10
+  materiał: posty/2026-12-04-post-dnia/post.md
+- [ ] Opublikuj post dnia 5.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10
+  materiał: posty/2026-12-05-post-dnia/post.md
+- [ ] Opublikuj post dnia 6.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10
+  materiał: posty/2026-12-06-post-dnia/post.md
+- [ ] Opublikuj post dnia 7.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-07 | czas: 10
+  materiał: posty/2026-12-07-post-dnia/post.md
+- [ ] Opublikuj post dnia 8.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-08 | czas: 10
+  materiał: posty/2026-12-08-post-dnia/post.md
+
+### Animacje · pętle z rysunków marki
+
+- [ ] Opublikuj animację „Hałas przez nadkola i drzwi” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-03 | czas: 10
+  materiał: posty/2026-12-03-animacja-fale/post.md
+  materiał: posty/2026-12-03-animacje-halas-przez-nadkola-i-drzwi/scenariusz.md
+- [ ] Opublikuj animację „Drzwi warstwa po warstwie” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-05 | czas: 10
+  materiał: posty/2026-12-05-animacja-warstwy-drzwi/post.md
+  materiał: posty/2026-12-05-animacje-drzwi-warstwa-po-warstwie/scenariusz.md
+
 ### Story, posty i krótkie filmy · luźna seria grudniowa
 
 - [ ] Opublikuj post „Balet z drapaczką” i story „Sól na drodze” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-11-30 | czas: 10

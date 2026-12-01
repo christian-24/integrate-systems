@@ -1,0 +1,214 @@
+/* ============================================================
+   OPROGRAMOWANI — grafiki postów (1080×1350) i story (1080×1920)
+   Tokeny 1:1 ze strony: site/src/strona.css (:root, .btn, .karta,
+   .kroki, .krok-odp, .ptaszki, .logo, .cytat, .hero .plama).
+   Wymiary w px na płótnie 1080 px (ok. 2,5 × wersja na telefonie).
+   Opis: marketing/wyglad-grafik.md
+   ============================================================ */
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --tlo: #ffffff;
+  --tlo2: #f5f4f0;
+  --karta: #ffffff;
+  --tekst: #1d1b18;
+  --szary: #5c5750;
+  --szary2: #6b655d;
+  --linia: rgba(29, 27, 24, 0.1);
+  --red: #d93425;
+  --red-ciemny: #b92a1d;
+  --red-na-ciemnym: #ff7a6b;
+  --ciemne: #141210;
+  --ciemne2: #211e1b;
+  --ciemne-tekst: #f5f2ec;
+  --ciemne-szary: #a8a096;
+  --zielony: #2e7d4f;
+  /* cień karty ze strony ×2,5 */
+  --cien: 0 2px 5px rgba(29, 27, 24, 0.04), 0 30px 100px rgba(29, 27, 24, 0.10);
+  --promien: 56px;          /* 28 px na stronie ×2 (karty na grafice są węższe niż na komputerze) */
+  --pad: 88px;              /* margines płótna */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Inter Variable", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  color: var(--tekst);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: #ddd;
+}
+
+/* ---------- płótno ---------- */
+.plotno {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: 1080px; display: flex; flex-direction: column;
+  padding: var(--pad); background: var(--tlo);
+  font-size: 34px; line-height: 1.45;
+}
+.plotno.post { height: 1350px; }
+.plotno.story { height: 1920px; padding: 150px var(--pad) 170px; }   /* bezpieczne pola story: góra i dół */
+.plotno.jasne2 { background: var(--tlo2); }
+.plotno.ciemne { background: var(--ciemne); color: var(--ciemne-tekst); }
+
+/* tło jak wstęp strony: miękkie plamy (czerwona i beżowa), bez ruchu */
+.plotno::before, .plotno::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+.plotno::before { width: 1300px; height: 1300px; left: -560px; top: -620px; background: radial-gradient(circle, rgba(217, 52, 37, 0.12), rgba(217, 52, 37, 0) 68%); }
+.plotno::after { width: 1400px; height: 1400px; right: -720px; bottom: -700px; background: radial-gradient(circle, rgba(222, 205, 180, 0.55), rgba(222, 205, 180, 0) 66%); }
+.plotno.bez-plam::before, .plotno.bez-plam::after { display: none; }
+.plotno.ciemne::before { background: radial-gradient(circle, rgba(217, 52, 37, 0.22), rgba(217, 52, 37, 0) 68%); }
+.plotno.ciemne::after { background: radial-gradient(circle, rgba(222, 205, 180, 0.10), rgba(222, 205, 180, 0) 66%); }
+
+/* ---------- logo i stopka ---------- */
+.gora { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-weight: 800; font-size: 38px; letter-spacing: -0.01em; white-space: nowrap; display: inline-flex; align-items: center; }
+.logo span { background: var(--red); color: #fff; padding: 2px 12px; margin: 0 5px; border-radius: 10px; display: inline-block; transform: rotate(-4deg); font-size: 0.8em; }
+.plotno.ciemne .logo { color: var(--ciemne-tekst); }
+.gora .etykieta { font-size: 26px; font-weight: 600; color: var(--szary2); }
+.plotno.ciemne .gora .etykieta { color: var(--ciemne-szary); }
+
+.srodek { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: 48px 0; }
+.dol { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.dol .adres { font-weight: 600; font-size: 28px; color: var(--szary); white-space: nowrap; }
+.plotno.ciemne .dol .adres { color: var(--ciemne-szary); }
+
+/* ---------- typografia ---------- */
+.eyebrow { margin: 0 0 26px; font-size: 36px; font-weight: 600; color: var(--red); letter-spacing: -0.01em; }
+.plotno.ciemne .eyebrow, .karta.ciemna .eyebrow { color: var(--red-na-ciemnym); }
+h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
+h1 { font-size: 104px; line-height: 1.02; letter-spacing: -0.045em; }
+h2 { font-size: 76px; line-height: 1.05; letter-spacing: -0.04em; }
+h3 { font-size: 48px; line-height: 1.12; letter-spacing: -0.03em; }
+.lead { margin: 30px 0 0; font-size: 38px; line-height: 1.42; color: var(--szary); font-weight: 450; text-wrap: pretty; }
+.plotno.ciemne .lead { color: var(--ciemne-szary); }
+.czerw { color: var(--red); }
+.szary { color: var(--szary2); }
+.wysrodkuj { text-align: center; align-items: center; }
+
+/* ---------- przyciski (.btn ze strony) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 104px; padding: 26px 52px; border-radius: 999px; background: var(--tekst); color: #fff; font-weight: 600; font-size: 36px; letter-spacing: -0.01em; white-space: nowrap; }
+.btn.czerwony { background: var(--red); }
+.btn.jasny { background: #fff; color: var(--tekst); }
+.btn.obrys { background: transparent; color: var(--tekst); box-shadow: inset 0 0 0 3px rgba(29, 27, 24, 0.25); }
+.btn.maly { min-height: 80px; padding: 18px 38px; font-size: 30px; }
+.link-strz { color: var(--red); font-weight: 600; font-size: 36px; }
+
+/* ---------- karta (.karta, .karta-tag, .ptaszki) ---------- */
+.karta { background: var(--karta); border-radius: var(--promien); padding: 64px 64px; box-shadow: var(--cien); }
+.karta.ciemna { background: var(--ciemne); color: var(--ciemne-tekst); box-shadow: 0 50px 120px rgba(20, 18, 16, 0.25); }
+.karta-tag { margin: 0 0 22px; font-weight: 600; font-size: 32px; color: var(--red); }
+.karta.ciemna .karta-tag { color: var(--red-na-ciemnym); }
+.karta h3 { font-size: 58px; line-height: 1.08; letter-spacing: -0.035em; }
+.karta-p { margin: 24px 0 0; color: var(--szary); font-size: 34px; line-height: 1.5; }
+.karta.ciemna .karta-p { color: var(--ciemne-szary); }
+.ptaszki, .krzyzyki { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+.ptaszki li, .krzyzyki li { position: relative; padding-left: 64px; font-weight: 500; font-size: 34px; line-height: 1.35; }
+.ptaszki li::before { content: ""; position: absolute; left: 6px; top: 0.36em; width: 30px; height: 15px; border-left: 4px solid var(--red); border-bottom: 4px solid var(--red); transform: rotate(-45deg); }
+.karta.ciemna .ptaszki li::before { border-color: var(--red-na-ciemnym); }
+.krzyzyki li { color: var(--szary); }
+.krzyzyki li::before, .krzyzyki li::after { content: ""; position: absolute; left: 4px; top: 0.66em; width: 32px; height: 4px; border-radius: 2px; background: #b5aea4; transform: rotate(45deg); }
+.krzyzyki li::after { transform: rotate(-45deg); }
+.karta-dol { margin-top: 40px; padding-top: 32px; border-top: 2px solid var(--linia); font-weight: 600; font-size: 34px; }
+.karta.ciemna .karta-dol { border-color: rgba(255, 255, 255, 0.12); }
+
+/* ---------- porównanie: dwie karty jedna pod drugą albo obok ---------- */
+.porownanie { display: flex; flex-direction: column; gap: 24px; margin-top: 48px; }
+.porownanie.obok { flex-direction: row; }
+.porownanie.obok > .karta { flex: 1; padding: 52px 44px; }
+.porownanie .karta { padding: 40px 52px; }
+.porownanie .karta h3 { font-size: 44px; }
+.porownanie .karta-tag { margin-bottom: 14px; }
+.porownanie .ptaszki, .porownanie .krzyzyki { margin-top: 26px; gap: 14px; }
+.porownanie li { font-size: 31px; }
+
+/* ---------- kroki (.kroki, .krok, .krok-nr, .krok-odp) ---------- */
+.kroki { list-style: none; margin: 60px 0 0; padding: 0; display: flex; flex-direction: column; gap: 44px; }
+.krok { position: relative; padding-top: 30px; border-top: 4px solid var(--tekst); display: grid; grid-template-columns: 96px 1fr; column-gap: 20px; }
+.plotno.ciemne .krok { border-color: var(--ciemne-tekst); }
+.krok-nr { font-size: 30px; font-weight: 600; color: var(--szary2); font-variant-numeric: tabular-nums; padding-top: 8px; }
+.krok h3 { font-size: 46px; }
+.krok p { margin: 10px 0 0; color: var(--szary); font-size: 32px; line-height: 1.45; grid-column: 2; }
+.plotno.ciemne .krok p { color: var(--ciemne-szary); }
+.krok-odp { margin: 44px 0 0; padding-top: 32px; border-top: 2px solid var(--linia); color: var(--tekst); font-weight: 600; font-size: 38px; line-height: 1.4; }
+.krok-odp::before { content: "→ "; color: var(--red); }
+.plotno.ciemne .krok-odp { color: var(--ciemne-tekst); border-color: rgba(255, 255, 255, 0.14); }
+.plotno.ciemne .krok-odp::before { color: var(--red-na-ciemnym); }
+
+/* ---------- cytat (.cytat) i karta „Brzmi znajomo?” ---------- */
+.cytat { margin: 0; font-size: 72px; line-height: 1.14; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+.cytat .cudzy { color: var(--red); }
+.cytat-kto { margin: 36px 0 0; font-size: 32px; font-weight: 600; color: var(--szary2); }
+
+/* ---------- fragment UI prostego programu ---------- */
+.okno { background: #fff; border-radius: 32px; box-shadow: var(--cien), inset 0 0 0 2px var(--linia); overflow: hidden; color: var(--tekst); }
+.okno-gora { display: flex; align-items: center; gap: 22px; padding: 26px 34px; background: var(--tlo2); border-bottom: 2px solid var(--linia); font-size: 28px; font-weight: 600; }
+.kontrolki { display: flex; gap: 10px; }
+.kontrolki i { width: 18px; height: 18px; border-radius: 50%; background: #d9d3ca; }
+.okno-gora .tytul { flex: 1; }
+.okno-gora .stan { font-weight: 600; font-size: 26px; color: var(--zielony); display: inline-flex; align-items: center; gap: 10px; }
+.okno-gora .stan::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+.okno-gora .stan.zle { color: var(--red); }
+.okno-tresc { padding: 18px 34px 30px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 29px; }
+.tabela th { text-align: left; font-size: 24px; font-weight: 600; color: var(--szary2); padding: 18px 8px; border-bottom: 2px solid var(--linia); }
+.tabela td { padding: 22px 8px; border-bottom: 2px solid var(--linia); vertical-align: middle; }
+.tabela tr:last-child td { border-bottom: 0; }
+.tabela .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.chip { display: inline-block; padding: 6px 18px; border-radius: 999px; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.chip.ok { background: #e3f1e8; color: var(--zielony); }
+.chip.czeka { background: #f9eee0; color: #694018; }
+.chip.blad { background: #fbe4e1; color: var(--red-ciemny); }
+.chip.szary { background: var(--tlo2); color: var(--szary); }
+.komunikat { margin: 24px 0 0; padding: 22px 28px; border-radius: 22px; background: #fbe4e1; color: var(--red-ciemny); font-weight: 600; font-size: 29px; }
+.komunikat.ok { background: #e3f1e8; color: var(--zielony); }
+
+/* tablica (kolumny jak w programie do zleceń) */
+.tablica { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.kol { background: var(--tlo2); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.kol b { font-size: 24px; color: var(--szary2); font-weight: 600; padding: 4px 6px 6px; }
+.zlec { background: #fff; border-radius: 16px; padding: 18px 20px; font-size: 26px; font-weight: 600; line-height: 1.3; box-shadow: 0 1px 2px rgba(29, 27, 24, 0.06), 0 6px 18px rgba(29, 27, 24, 0.06); }
+.zlec small { display: block; margin-top: 6px; font-size: 22px; font-weight: 500; color: var(--szary2); }
+.zlec.akcent { box-shadow: inset 6px 0 0 var(--red), 0 6px 18px rgba(29, 27, 24, 0.08); }
+
+/* ---------- rozmowa (dymki jak .tel-msg ze strony) ---------- */
+.rozmowa { display: flex; flex-direction: column; gap: 22px; }
+.dymek { max-width: 86%; padding: 26px 34px; border-radius: 44px; border-bottom-left-radius: 12px; background: #fff; font-size: 36px; line-height: 1.38; box-shadow: 0 2px 3px rgba(29, 27, 24, 0.05), 0 12px 30px rgba(29, 27, 24, 0.06); align-self: flex-start; }
+.dymek b { display: block; font-size: 26px; color: var(--red); margin-bottom: 4px; }
+.dymek.ja { align-self: flex-end; background: var(--tekst); color: #fff; border-radius: 44px; border-bottom-right-radius: 12px; }
+.dymek.ja b { color: var(--red-na-ciemnym); }
+
+/* ---------- story 1080×1920: więcej powietrza, większe nagłówki ---------- */
+.plotno.story { font-size: 36px; }
+.plotno.story h2 { font-size: 92px; }
+.plotno.story .eyebrow { font-size: 40px; margin-bottom: 32px; }
+.plotno.story .lead { font-size: 42px; }
+.plotno.story .porownanie { gap: 36px; margin-top: 72px; }
+.plotno.story .porownanie .karta { padding: 56px 60px; }
+.plotno.story .porownanie .karta h3 { font-size: 52px; }
+.plotno.story .porownanie li { font-size: 35px; }
+.plotno.story .kroki { gap: 60px; margin-top: 80px; }
+.plotno.story .krok h3 { font-size: 52px; }
+.plotno.story .krok p { font-size: 35px; }
+.plotno.story .cytat { font-size: 88px; }
+.plotno.story .okno { margin-top: 24px; }
+.plotno.story .podpis { font-size: 96px; }
+.plotno.story .dol { flex-direction: column; align-items: flex-start; gap: 28px; }
+
+/* podpis mema: krótki, duży, pod oknem albo kartą */
+.podpis { margin: 56px 0 0; font-size: 84px; line-height: 1.04; font-weight: 700; letter-spacing: -0.045em; text-wrap: balance; }
+.podpis .czerw { color: var(--red); }

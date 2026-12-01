@@ -16,4 +16,18 @@ Opowiedz nam, jak dziś śledzicie zlecenia. Napisz do nas przez oprogramowani.c
 
 ## Alt
 
-Pod hasłem „Prosty moduł zamiast wielkiego ERP-a” widać tablicę produkcji z kartami zleceń w trzech kolumnach „Do zrobienia”, „W toku” i „Gotowe”.
+Pod nagłówkiem „Biuro i hala widzą tę samą kolejkę.” okno „Tablica zleceń” z kolumnami Do zrobienia, W toku i Gotowe oraz kartami zleceń, np. szafa na wymiar, fronty kuchenne, blat dębowy.
+
+## Warianty
+
+### Wariant 1 · Fragment programu (tablica zleceń)
+
+Plan produkcji rano jest aktualny, a po południu biuro dzwoni na halę, żeby sprawdzić, które zlecenia są gotowe. W takiej sytuacji może wystarczyć prosta tablica zleceń, na której biuro i hala widzą tę samą kolejkę i etap każdej pracy. Robimy takie dodatki dla małych firm.
+
+oprogramowani.com
+
+### Wariant 2 · Porównanie
+
+Nie każda firma potrzebuje całego ERP-a. Zamiast licencji, wdrożenia i konsultantów można zacząć od jednego prostego modułu, np. tablicy zleceń, obok programów, które już macie.
+
+oprogramowani.com
