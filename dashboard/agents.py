@@ -32,6 +32,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import agent_progress
 import asystent  # noqa: E402  (stała sesja asystenta)
+import drive_indeks  # noqa: E402  (indeks zdjęć z Drive projektu)
 import glos  # noqa: E402  (rozpoznawanie mowy)
 import grafiki  # noqa: E402  (grafiki do postów przez Codex)
 import karty  # noqa: E402  (karty asystenta: katalog, sprawdzenie, biblioteka)
@@ -399,7 +400,8 @@ def graphic_check(channel=""):
 
 def graphic_rules(title):
     """Pełna zasada grafik w poleceniu dla agenta: zadania postów, postów dnia, poprawek, grafik i przeróbki."""
-    if str(title or "").startswith((POST_TASK, FIX_POST_TASK, DAILY_TASK, REDO_TASK, "Przygotuj grafik")):
+    if str(title or "").startswith((POST_TASK, FIX_POST_TASK, DAILY_TASK, REDO_TASK, "Przygotuj grafik",
+                                    drive_indeks.TASK_PREFIX)):
         return ["- Grafiki postów (właściciel 1.12.2026): %s. Na koniec %s." % (GRAPHIC_RULE, graphic_check())]
     return []
 # Projekt z polem karty „- grafiki: tylko zdjęcia” (albo zadanie z „bez $imagegen” / „Zachowaj zdjęcie”): Codex
@@ -540,6 +542,23 @@ def _card_dirs(folder):
         if os.path.exists(target) and os.path.commonpath([root, target]) != root and where not in dirs:
             dirs.append(where)
     return [x for d in dirs for x in ("--add-dir", d)]
+
+
+def codex_dirs(extra, mnt):
+    """Argumenty --add-dir dla Codex bez katalogu Drive (mnt): Codex i tak czyta cały dysk, a zapisywalny katalog
+    na montowaniu tylko do odczytu blokuje piaskownicę („Can't mkdir …/.git: Read-only file system”)."""
+    if not mnt:
+        return list(extra)
+    out, i = [], 0
+    while i < len(extra):
+        if extra[i] == "--add-dir" and i + 1 < len(extra):
+            if os.path.realpath(extra[i + 1]) != os.path.realpath(mnt):
+                out += extra[i:i + 2]
+            i += 2
+        else:
+            out.append(extra[i])
+            i += 1
+    return out
 
 
 def drive_dir(folder):
@@ -1866,6 +1885,9 @@ class Manager:
                                   git=info, site_rules=(self.site.rules(site, cwd, t["tool"]) + self.site.mcp_rules(priv))
                                   if site else (), drive=mnt, parts=parts)
         if t["tool"] == "codex":
+            # Codex czyta cały dysk; --add-dir to katalog do zapisu, a na Drive (montowanie tylko do odczytu) bwrap nie
+            # utworzy osłony .git i każde polecenie agenta pada (1.12: posty dnia 3.12–7.12 bez plików)
+            extra = codex_dirs(extra, mnt)
             args = _command(t["path"]) + ["exec", "--json", "--sandbox", "workspace-write", "--skip-git-repo-check",
                                           "-c", "sandbox_workspace_write.network_access=false",
                                           "-c", "features.multi_agent=false", "-c", "features.multi_agent_v2=false",
@@ -4409,6 +4431,63 @@ class Manager:
                 self._save_state()
         return added
 
+    def _drive_photos(self, data, index, now):
+        """Indeks zdjęć z Drive projektu (drive_indeks): najwyżej co 30 min skan zamontowanego Drive; każde nowe zdjęcie
+        dostaje zadanie Codex „Nowe zdjęcie z Drive: <plik> → post <dzień>” przy najbliższym nieopublikowanym poście
+        (od jutra) i jest w indeksie oznaczone jako użyte w tym poście; jedno powiadomienie ntfy dziennie z liczbą
+        nowych zdjęć. Tylko węzeł domyślny (serwer). True, gdy dodano zadanie."""
+        if not self.default_node:
+            return False
+        added = False
+        for p in data["projects"]:
+            pid = p["id"]
+            folder = index.get(pid)
+            if not folder or p.get("state") in self.projekt.QUIET_STATES:
+                continue
+            mnt = self.drive_mount(pid, folder)
+            if not mnt or not os.path.isdir(mnt):
+                continue
+            cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+            idx = drive_indeks.read(cards)
+            if not drive_indeks.due(idx, now):
+                continue
+            files = drive_indeks.scan(mnt)
+            if not files and idx.get("pliki"):
+                continue                        # pusty katalog: Drive odmontowany, nie oznaczaj zdjęć jako usuniętych
+            new = drive_indeks.update(idx, files, now)
+            if new:
+                tasks = [t for t in data["tasks"] if t["project"] == pid]
+                target = next_post([t for t in tasks if t.get("kind") == "publikacja"], cards, now.date())
+                titles = {t["title"] for t in tasks}
+                for rel in new:
+                    if not target:
+                        break
+                    pub, pf = target
+                    day = str(pub.get("date") or "")[:10]
+                    post_rel = os.path.relpath(pf, cards).replace(os.sep, "/")
+                    title = self.projekt._clean(drive_indeks.task_title(rel, day), 150)
+                    if title not in titles:
+                        try:
+                            with self.write_lock:
+                                self._add_task(folder, pid, title, {"executor": "codex", "machine": self.machine,
+                                                                    "date": now.date().isoformat()},
+                                               drive_indeks.task_detail(rel, os.path.relpath(mnt, cards).replace(os.sep, "/")
+                                                                        if mnt.startswith(cards + os.sep) else mnt,
+                                                                        post_rel, day))
+                        except (ValueError, OSError, StopIteration) as e:
+                            log("Nowe zdjęcie z Drive (%s): %s" % (pid, e))
+                            continue
+                        titles.add(title)
+                        added = True
+                    drive_indeks.mark_used(idx, rel, post_rel, day, title)
+                drive_indeks.count_pending(idx, new)
+            n = drive_indeks.pending_notice(idx, now.date())
+            if n:
+                self._send_ntfy(drive_indeks.notice_text(n, p.get("name") or pid), "#marketing")
+                drive_indeks.mark_notified(idx, now.date())
+            drive_indeks.write(cards, idx)
+        return added
+
     def daily_detail(self, folder, days, cfg):
         """Szczegóły zadania „Przygotuj posty dnia na …”: cel, gotowe gdy (format dnia), materiał projektu."""
         n = cfg["variants"]
@@ -6090,6 +6169,11 @@ class Manager:
             if rec["state"] not in LIVE or priv.get("finishing"):
                 return
             priv["finishing"] = True
+        if rec["kind"] == "task" and state == "done":
+            missing = self._missing_done(rec, priv)
+            if missing:
+                state, error = "error", _short("Brak plików z „gotowe gdy”: %s. Zadanie wraca do zrobienia."
+                                               % ", ".join(missing), 300)
         if rec["kind"] == "task":                      # wiersz zadania przed ogłoszeniem stanu końcowego
             self._close_task(rec, state, priv.get("git"), priv.get("parts"))
         if rec["kind"] == "task" and state == "done":
@@ -6142,6 +6226,32 @@ class Manager:
         self._login_alert()
         self.refresh_tools(force=True)
         self._pump()
+
+    def _missing_done(self, rec, priv):
+        """Marketing bez odbioru (post, posty dnia, grafika) kończy się [x] bez oglądania przez właściciela, więc
+        sukces wymaga plików z „gotowe gdy” (1.12: Codex nie zapisał postów 3.12–7.12, a zadania dostały [x]).
+        Szuka w folderze projektu, folderze karty i katalogach roboczych uruchomienia (przed ich usunięciem)."""
+        try:
+            if not self.projekt.is_marketing({"title": rec.get("title") or ""}):
+                return []
+            task = (priv.get("task") or {})
+            done_when = (task.get("detail") or {}).get("doneWhen") or ""
+            _, index = self.load_projects(resolve=False)
+            folder = index.get(rec["project"])
+            if not done_when:
+                found, _, _ = self._find_task(key=(rec["project"], rec["file"], rec["title"]))
+                done_when = ((found or {}).get("detail") or {}).get("doneWhen") or ""
+            if not folder or not done_when:
+                return []
+            roots = [folder, os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))]
+            git = priv.get("git")
+            if git and git.get("worktree"):
+                roots.append(git["worktree"] if git.get("rel") in (None, ".") else os.path.join(git["worktree"], git["rel"]))
+            roots += [x["worktree"] for x in priv.get("parts") or [] if x.get("worktree")]
+            return self.projekt.missing_done(done_when, roots)
+        except Exception as e:  # noqa: BLE001  (kontrola nie zatrzymuje zakończenia)
+            log("Pliki z gotowe gdy: %s" % e)
+            return []
 
     def _close_task(self, rec, state, git=None, parts=None):
         """Koniec zadania: wiersz zadania, gałąź uruchomienia (commit, changes, katalog roboczy), materiał dla
@@ -6387,6 +6497,11 @@ class Manager:
         data, index = self.load_projects()
         if data["projectsSource"] != "registry":
             return started
+        try:
+            if self._drive_photos(data, index, now):
+                data, index = self.load_projects()
+        except Exception as e:  # noqa: BLE001  (indeks Drive nie zatrzymuje Automatu)
+            log("Indeks Drive: %s" % e)
         if not paused:
             added = self._plan_posts(data, index, now.date())
             added = self._plan_rhythm(data, index, now.date()) or added
@@ -6579,6 +6694,27 @@ def redo_targets(pubs, cards, start, days=REDO_DAYS):
         seen.add(folder)
         out.append((p, folder))
     return out
+
+
+def next_post(pubs, cards, today):
+    """Najbliższy nieopublikowany post od jutra: (publikacja, folder posta) albo None. Bez reklam, kroków właściciela,
+    filmów (także story i reel ze scenariusza nagrania) i postów bez post.md."""
+    folders = scenariusz.assign_posts(cards, pubs)
+    for p in sorted(pubs, key=lambda p: (str(p.get("date") or "")[:10], str(p.get("id") or ""))):
+        try:
+            day = datetime.date.fromisoformat(str(p.get("date") or "")[:10])
+        except ValueError:
+            continue
+        if p.get("kind") != "publikacja" or day <= today or p.get("state") in ("done", "cancelled") \
+                or not scenariusz.post_row(p) or scenariusz.is_film(p):
+            continue
+        refs = [str(r.get("path") if isinstance(r, dict) else r) for r in (p.get("detail") or {}).get("refs") or []]
+        if refs and all(SCRIPT_REF.search(r.strip().strip("`")) for r in refs):
+            continue
+        folder = folders.get(p.get("id"))
+        if folder and os.path.isfile(os.path.join(folder, "post.md")):
+            return p, folder
+    return None
 
 
 def redo_title(pub):

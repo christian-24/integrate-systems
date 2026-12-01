@@ -4470,13 +4470,17 @@ function nwAuto(){
 const nwSchedAt=sc=>{const d=fromKey(sc.day),m=/^(\d\d):(\d\d)$/.exec(sc.time);if(m)d.setHours(+m[1],+m[2],0,0);return d};
 const nwChOff=x=>x.sc.ch.filter(c=>!chanOk(x.t,c));
 function nwPubs(){return D?nwMemo('pubs',nwPubs0):{now:[],soon:[],old:0,later:[]}}
+/* stan publikatora: klucz projekt|plik|tytuł|dzień; stary klucz bez dnia tylko przy jedynym wierszu o tym tytule
+   (posty dnia mają ten sam tytuł, wpis z 1.12 nie może trafić do 30.11 i 2.12) */
+function pubSt(ps,t){ps=ps||{};const k=t.project+'|'+t.file+'|'+t.title,n=ps[k+'|'+String(t.date||'').slice(0,10)];if(n)return n;
+  return D&&D.tasks.filter(x=>x.kind==='publikacja'&&x.project===t.project&&x.file===t.file&&x.title===t.title).length>1?null:ps[k]||null}
 function nwPubs0(){
   const out={now:[],soon:[],old:0,later:[]};if(!D)return out;
   const ps=D.publish&&D.publish.state||{},now=Date.now();
   D.tasks.forEach(t=>{
     if(t.kind!=='publikacja'||t.state==='done')return;
     const sc=parseSched(t.detail.scheduled);if(!sc)return;
-    const at=+nwSchedAt(sc),st=ps[t.project+'|'+t.file+'|'+t.title]||{};
+    const at=+nwSchedAt(sc),st=pubSt(ps,t)||{};
     const bad=sc.ch.filter(c=>st[c]&&st[c].ok===false),good=sc.ch.filter(c=>st[c]&&st[c].ok);
     if(bad.length||(good.length&&good.length===sc.ch.length))return;
     const x={t:t,sc:sc,at:at};
@@ -4588,10 +4592,11 @@ function nwDone(){return nwMemo('done',nwDone0)}
 function nwDone0(){
   const out=[],A2=nwAct(),ps=D.publish&&D.publish.state||{},joined={},pubBad={},now=new Date();
   const K=(p,f,t)=>p+'|'+f+'|'+t,lastAt=L=>L.slice().sort().slice(-1)[0];
-  Object.keys(ps).forEach(k=>{const st=ps[k];if(!st||typeof st!=='object')return;
-    const i=k.indexOf('|'),j=k.indexOf('|',i+1);if(i<0||j<0)return;
+  Object.keys(ps).forEach(k0=>{const st=ps[k0];if(!st||typeof st!=='object')return;
+    const i=k0.indexOf('|'),j=k0.indexOf('|',i+1);if(i<0||j<0)return;
     const ch=Object.keys(st).filter(c=>st[c]&&typeof st[c]==='object'&&nwFresh(st[c].at));if(!ch.length)return;
-    const pid=k.slice(0,i),title=k.slice(j+1),t=nwTask(pid,k.slice(i+1,j),title),ok=ch.filter(c=>st[c].ok),bad=ch.filter(c=>!st[c].ok);
+    const dm=/\|(\d{4}-\d\d-\d\d)$/.exec(k0),k=dm?k0.slice(0,dm.index):k0,day=dm?dm[1]:'';
+    const pid=k.slice(0,i),title=k.slice(j+1),fl=k.slice(i+1,j),t=(day&&D.tasks.find(x=>x.project===pid&&x.file===fl&&x.title===title&&String(x.date||'').slice(0,10)===day))||nwTask(pid,fl,title),ok=ch.filter(c=>st[c].ok),bad=ch.filter(c=>!st[c].ok);
     if(ok.length){joined[k]=1;const at=lastAt(ok.map(c=>st[c].at));
       out.push({at:+tOf(at),err:0,h:nwRow(nwLz('green','opublikowano'),nwTitle(title,{task:t,href:'#marketing',k:'done'}),[nwM([nwProj(pid),'<span>'+esc(ok.map(c=>PUBN[c]||c).join(', '))+'</span>'])],esc(whenT(at)))})}
     if(bad.length){pubBad[k]=1;const at=lastAt(bad.map(c=>st[c].at)),why=bad.map(c=>(PUBN[c]||c)+': '+(st[c].error||'błąd')).join('; ');
@@ -6992,6 +6997,9 @@ function osState(t){
   if(osSkip(t))return ['grey','pominięte'];
   return day<D.todayKey?['yellow','nieopublikowane']:day===D.todayKey?['yellow','dziś']:['grey','zaplanowane'];
 }
+/* indeks Drive: nowe zdjęcie dołożone do tego posta jako wariant (drive_indeks.py) */
+function osNew(t){const L=((OS.d[t.project]||{}).noweZdjecia||{})[t.id];
+  return L&&L.length?'<span class="lz blue" title="'+esc('Nowe zdjęcie z Drive: '+L.join(', '))+'">nowe zdjęcie</span>':''}
 function osRow(t,many){
   const typ=osTyp(t),T=OSTYP[typ],st=osState(t),S=osStats(t),pub=t.state==='done'&&(typ==='post'||typ==='film');
   const name=t.title.replace(/^(Opublikuj|Przygotuj)\s+(post|film|reklamę|reklame)?\s*/i,'').replace(/^[:\s]+/,'');
@@ -7008,7 +7016,7 @@ function osRow(t,many){
   return '<li class="os-r"><button type="button" class="os-main" data-osopen="'+esc(t.id)+'" data-k="os:'+esc(t.id)+'">'+th+
     '<span class="os-b '+T[1]+'">'+T[0]+'</span><span class="os-tt"><b>'+esc(name||t.title)+'</b><small>'+
     esc([many?pShort(P(t.project)):'',t.channel||'',osCode(t)].filter(Boolean).join(' · '))+'</small></span>'+
-    '<span class="lz '+st[0]+'">'+st[1]+'</span>'+(osRev(t)?'<span class="lz '+OKP_OC[osRev(t)][0]+' okp-oc" title="Recenzja właściciela">'+OKP_OC[osRev(t)][1]+'</span>':'')+'</button><span class="os-right">'+right+'</span>'+
+    '<span class="lz '+st[0]+'">'+st[1]+'</span>'+osNew(t)+(osRev(t)?'<span class="lz '+OKP_OC[osRev(t)][0]+' okp-oc" title="Recenzja właściciela">'+OKP_OC[osRev(t)][1]+'</span>':'')+'</button><span class="os-right">'+right+'</span>'+
     (S&&S.err&&S.err.length?'<p class="warn os-err">'+esc(S.err.join('; '))+'</p>':'')+'</li>';
 }
 function osView(pids){
@@ -10121,7 +10129,7 @@ function mkState(t,day,fs){
 function mkTodo(items){
   let h='';
   const P=D.publish;
-  if(LIVE&&P){const bad=items.filter(t=>{const st=P.state[t.project+'|'+t.file+'|'+t.title];return st&&Object.keys(st).some(c=>st[c]&&!st[c].ok&&PUBN[c])}).length;
+  if(LIVE&&P){const bad=items.filter(t=>{const st=pubSt(P.state,t);return st&&Object.keys(st).some(c=>st[c]&&!st[c].ok&&PUBN[c])}).length;
     if(bad)h+='<p class="warn mk-pub">Publikacja automatyczna nie powiodła się: '+bad+' '+pl(bad,'post','posty','postów')+'. <a class="navlk" href="#marketing" data-nwchan>Kanały publikacji</a></p>'}
   return h?'<div class="mk-todo">'+h+'</div>':'';
 }
@@ -10211,7 +10219,7 @@ const chanOk=(t,c)=>{const P=D.publish;return !!P&&(c==='linkedin'?P.li.connecte
 function pubPlanBox(t,day,d){
   const P=D.publish;if(!P||!LIVE)return '';
   const want=String(t.channel||'').toLowerCase().split(/[,\s]+/).filter(c=>PUBN[c]),list=PUBCH.filter(([c])=>!want.length||want.indexOf(c)>=0);
-  const avail=list.filter(([c])=>chanOk(t,c)),sc=parseSched(t.detail.scheduled),st=P.state[t.project+'|'+t.file+'|'+t.title]||{};
+  const avail=list.filter(([c])=>chanOk(t,c)),sc=parseSched(t.detail.scheduled),st=pubSt(P.state,t)||{};
   let h='<div class="pubplan"><h3>Panel opublikuje sam</h3>';
   if(!avail.length)return h+'<p class="note">Połącz '+esc(list.map(x=>x[1]).join(' i ')||'kanały')+' w <a href="#marketing" data-nwchan>Marketing → Kanały publikacji</a>. Potem panel opublikuje post sam o wybranej godzinie.</p></div>';
   const vid=list.some(([c])=>c==='reels'),film=d.film;
