@@ -85,8 +85,6 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
 
 - [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-11-30 | czas: 10
   materiał: posty/2026-11-30-post-dnia/post.md
-  wyświetlenia: 329
-  kliknięcia: 0
 - [x] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-01 | czas: 10
   materiał: posty/2026-12-01-post-dnia/post.md
   wyświetlenia: 335
@@ -95,8 +93,6 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
   wynik: opublikowane 01.12 07:51: instagram https://www.instagram.com/p/DgZYLp1iiGZ/, facebook https://www.facebook.com/1370101546190686_122128409769502924
 - [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10
   materiał: posty/2026-12-02-post-dnia/post.md
-  wyświetlenia: 347
-  kliknięcia: 0
 
 ### Posty dnia · 3–8 grudnia
 
@@ -119,10 +115,8 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
 
 - [ ] Opublikuj animację „Hałas przez nadkola i drzwi” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-03 | czas: 10
   materiał: posty/2026-12-03-animacja-fale/post.md
-  materiał: posty/2026-12-03-animacje-halas-przez-nadkola-i-drzwi/scenariusz.md
 - [ ] Opublikuj animację „Drzwi warstwa po warstwie” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-05 | czas: 10
   materiał: posty/2026-12-05-animacja-warstwy-drzwi/post.md
-  materiał: posty/2026-12-05-animacje-drzwi-warstwa-po-warstwie/scenariusz.md
 
 ### Story, posty i krótkie filmy · luźna seria grudniowa
 
