@@ -467,7 +467,7 @@ termin: 2027-01-28
   materiał: kampanie/zima-bez-kompromisow.md
   materiał: Plan-filmow-do-28-stycznia.md
   materiał: Plan-filmow-iteracje.md
-- [~] Przygotuj scenariusz nagrania na 2026-12-05: Animację „Drzwi warstwa po warstwie” | kto: claude | gdzie: chmura | kiedy: 2026-12-01
+- [x] Przygotuj scenariusz nagrania na 2026-12-05: Animację „Drzwi warstwa po warstwie” | kto: claude | gdzie: chmura | kiedy: 2026-12-01
   cel: scenariusz nagrania filmu do publikacji „Animację „Drzwi warstwa po warstwie”” z 2026-12-05 (reels, instagram story): co nagrać, jak i po co; właściciel nagrywa sam telefonem 2026-12-04, więc pisz praktycznie i konkretnie (przeczytaj kampanię, plan filmów i dokumenty projektu)
   gotowe gdy: obok KARTA.md jest plik posty/2026-12-05-animacje-drzwi-warstwa-po-warstwie/scenariusz.md w układzie: „# Scenariusz nagrania: <tytuł>”, pola „- stan: propozycja”, „- publikacja: 2026-12-05”, „- nagranie: 2026-12-04”, „- sposób: ty”, sekcje ## Po co (cel, dla kogo), ## Co nagrać (wiersze „- [ ] opis ujęcia / 5 s”), ## Jak (miejsce, światło, kadr, telefon pionowo albo poziomo, rekwizyty), ## Co powiedzieć (tekst albo punkty), ## Na koniec (wezwanie do działania), ## Gotowe gdy; każda sekcja wypełniona; post.md i zadania nagrania bez zmian
   materiał: kampanie/zima-bez-kompromisow.md

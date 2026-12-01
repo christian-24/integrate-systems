@@ -1,0 +1,67 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../marketing/uklad/marka.css">
+<style>
+ body{margin:0} .c{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--paper)}
+ .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(28,28,28,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(28,28,28,.035) 1px,transparent 1px);background-size:36px 36px}
+ .bar{position:absolute;left:76px;top:270px}
+ .stage{position:absolute;left:-110px;top:340px;width:1300px;height:866px}
+ .stage img,.stage svg{position:absolute;left:0;top:0;width:100%;height:100%}
+ .copy{position:absolute;left:80px;right:80px;top:1240px}
+ .t1,.t2{font-size:84px} .eyebrow{margin-bottom:22px} .helper{margin-top:22px}
+</style></head><body>
+<div class="c"><div class="grid"></div>
+ <div class="bar logo"><svg viewBox="285 222 510 593" width="47" height="54"><defs><filter id="g" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.11  0 0 0 0 0.11  1.2 2.3 0.5 0 -0.45"/></filter></defs><image href="../../../media/2026-11-18-wizytowka-logo.jpg" x="0" y="0" width="1080" height="1080" filter="url(#g)"/></svg><div><div class="n">SHIELD &amp; SILENT</div><div class="s">STUDIO</div></div></div>
+ <div class="stage"><img src="rysunek.png" alt="">
+  <svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet">
+<defs>
+ <pattern id="h" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="14" stroke="#9A7B4F" stroke-width="2.2"/></pattern>
+ <pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse">
+  <circle cx="4" cy="4" r="2.2" fill="#9A7B4F" opacity=".55"/><circle cx="12" cy="12" r="2.2" fill="#9A7B4F" opacity=".55"/></pattern>
+ <clipPath id="c1"><rect id="r1" x="420" y="420" width="0" height="480"/></clipPath>
+ <clipPath id="c2"><rect id="r2" x="420" y="420" width="0" height="480"/></clipPath>
+</defs>
+<g id="mata" clip-path="url(#c1)">
+ <path d="M 448 462 L 1040 446 L 1092 470 L 1092 862 L 440 872 Z" fill="rgba(154,123,79,.14)"/>
+ <path d="M 448 462 L 1040 446 L 1092 470 L 1092 862 L 440 872 Z" fill="url(#h)" stroke="#9A7B4F" stroke-width="2.5"/>
+ <circle cx="518" cy="748" r="58" fill="#F5F3EF" stroke="#9A7B4F" stroke-width="2"/>
+</g>
+<g id="pianka" clip-path="url(#c2)">
+ <path d="M 600 480 L 1000 472 L 1000 840 L 600 846 Z" fill="rgba(245,243,239,.82)"/>
+ <path d="M 600 480 L 1000 472 L 1000 840 L 600 846 Z" fill="url(#d)" stroke="#9A7B4F" stroke-width="2" stroke-dasharray="8 6"/>
+</g>
+<g id="boczek">
+ <path d="M 396 438 Q 396 420 414 420 L 1118 404 Q 1140 404 1140 426 L 1128 880 Q 1126 908 1100 908 L 418 912 Q 392 912 392 888 Z"
+  fill="#EEEBE5" stroke="#2A2A2A" stroke-width="3"/>
+ <path d="M 430 470 L 1100 456" stroke="#6D6A64" stroke-width="2" fill="none"/>
+ <path d="M 640 610 Q 820 560 1080 590 L 1080 640 Q 820 615 650 660 Z" fill="#E2DED6" stroke="#2A2A2A" stroke-width="2.5"/>
+ <rect x="880" y="508" width="120" height="34" rx="12" fill="none" stroke="#2A2A2A" stroke-width="2.5"/>
+ <circle cx="518" cy="748" r="74" fill="none" stroke="#2A2A2A" stroke-width="2.5"/>
+ <g id="grill"></g>
+</g>
+<g font-family="Inter" font-weight="600" font-size="30" letter-spacing="7" fill="#9A7B4F">
+ <text id="lab" x="768" y="985" text-anchor="middle"></text></g>
+</svg></div>
+ <div class="copy"><div class="eyebrow">Wygłuszanie drzwi</div><div class="t1">Warstwa</div><div class="t2">po warstwie.</div>
+  <div class="helper">Blacha, mata, pianka i boczek.</div></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg',G=document.getElementById('grill');
+for(let r=14;r<70;r+=14){for(let a=0;a<360;a+=360/Math.round(r/2.2)){const c=document.createElementNS(NS,'circle');
+ c.setAttribute('cx',518+r*Math.cos(a*Math.PI/180));c.setAttribute('cy',748+r*Math.sin(a*Math.PI/180));c.setAttribute('r',2.4);
+ c.setAttribute('fill','#6D6A64');G.appendChild(c)}}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function draw(t){
+ const back=ease((t-8.8)/1.0);                                    // na końcu wszystko wraca do blachy (pętla)
+ document.getElementById('r1').setAttribute('width',(ease((t-1.3)/1.4)*700).toFixed(1));
+ document.getElementById('r2').setAttribute('width',(ease((t-3.4)/1.4)*700).toFixed(1));
+ document.getElementById('mata').setAttribute('opacity',(1-back).toFixed(3));
+ document.getElementById('pianka').setAttribute('opacity',(1-back).toFixed(3));
+ const b=ease((t-5.5)/1.3)*(1-back),B=document.getElementById('boczek');
+ B.setAttribute('opacity',b.toFixed(3));B.setAttribute('transform','translate('+((1-b)*260).toFixed(1)+' 0)');
+ const L=t<1.3?'1 · BLACHA':t<3.4?'2 · MATA':t<5.5?'3 · PIANKA':t<8.8?'4 · BOCZEK':'';
+ const lab=document.getElementById('lab');lab.textContent=L;
+ const edges=[0,1.3,3.4,5.5,8.8],k=edges.filter(e=>t>=e).pop(),inn=ease((t-k)/0.35),outE=edges.find(e=>e>t);
+ lab.setAttribute('opacity',(inn*(outE?ease((outE-t)/0.3):1)).toFixed(3));
+}
+</script></body></html>

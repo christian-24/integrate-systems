@@ -47,6 +47,11 @@ Mercedes A220, Ford Fusion, BMW: wnętrza i nadwozia przed i po, felgi, auta w s
 Nie ma zdjęć wygłuszania drzwi, maty ani bonu: te tematy dostają rysunek albo zdjęcie z `media/` (wygłuszenie od
 środka z 22.11).
 
+**Więcej rysunków (właściciel 1.12.2026):** przy tematach wygłuszania, audio i bonów rysunek albo ilustracja
+jest pierwszym wariantem (Drive nie ma takich zdjęć); zdjęcie z Drive zostaje pierwsze przy detailingu i myciu. Nowe
+zdjęcie z Drive panel sam dokłada jako wariant „Nowe zdjęcie z Drive (<folder>)” do najbliższego posta (indeks
+`media/indeks-drive.json`).
+
 ## Skład
 
 Gotowy skład bez Pillow: `marketing/uklad/sklad.py` (HTML + `dashboard/html-do-pdf.py`, czcionki i style
@@ -59,6 +64,34 @@ python3 marketing/uklad/sklad.py posty/<dzień>-<nazwa> 1 obraz.jpg --rodzaj zdj
 ```
 
 `--rodzaj rysunek` kładzie rysunek na papierze bez przyciemnień. Źródła zostają w `zrodla/` folderu posta.
+
+## Animacje (właściciel 1.12.2026)
+
+Krótkie animowane posty z rysunków marki, bo nie mamy zdjęć klientów przy wygłuszaniu. Wzory:
+posty/2026-12-03-animacja-fale/ (fale dźwięku wchodzą przez nadkole i drzwi, gasną po położeniu maty) i
+posty/2026-12-05-animacja-warstwy-drzwi/ (drzwi składają się po kolei: blacha, mata, pianka, boczek).
+
+- **Format:** pętla 6–10 s, `film.mp4` 1080×1920 (Reels i Story; górne 250 px i dolne 340 px bez napisów) i
+  `film-4x5.mp4` 1080×1350 (feed), 30 kl./s, cicha ścieżka dźwięku (muzykę właściciel dodaje w Instagramie).
+- **Wygląd:** jasny układ marki jak w postach: pasek z logo, rysunek techniczny na papierze z delikatną siatką, ruch
+  tylko w złocie #9A7B4F (fale jako cienkie łuki, mata jako złote kreskowanie, pianka jako złote kropki), pod spodem
+  nadtytuł, tytuł Playfair z kursywą w złocie i jedno zdanie. Etykiety w ruchu: krótkie wersaliki („MATA”, „2 · MATA”).
+- **Pętla:** koniec wraca do pierwszej klatki (warstwy znikają albo fale wracają), bez cięcia.
+- **Bez:** napisów udających dane (decybele, procenty, „-50% hałasu”), cen spoza cennika, logo marek aut, ludzi i
+  podpisu „realizacja”. Animacja to ilustracja.
+
+Jak zrobić kolejną:
+1. Rysunek bazowy bez złota i bez fal (1536×1024, styl rysunku technicznego) do `marketing/wzory/animacje/`
+   (generowanie: `codex exec … image_generation`, opis sceny „bez złotych akcentów, bez fal, bez kreskowania”). Gotowe:
+   `auto-z-boku.png`, `drzwi-bez-boczka.png`.
+2. Wpis w `ANIM` w `marketing/uklad/animacja.py`: plik rysunku, czas, tekst (nadtytuł, tytuł, kursywa, zdanie),
+   warstwy SVG we współrzędnych rysunku (1536×1024) i funkcja `draw(t)` w JS, która ustawia położenie i
+   przezroczystość warstw w chwili `t` sekund.
+3. Render: `/home/agent/narzedzia/pw/bin/python marketing/uklad/animacja.py <nazwa> posty/<dzień>-animacja-<temat>`
+   (źródła HTML i rysunek trafiają do `zrodla/`), obejrzyj klatki (`ffmpeg -ss 2 -i film.mp4 -frames:v 1 klatka.png`).
+4. `post.md` z „## Post” (1–3 zdania, CTA, maks. 5 hashtagów) i wiersz publikacji w kampanii:
+   `- [ ] Opublikuj animację „…” | kto: ty | kanał: reels, instagram story | kiedy: … | czas: 10` z
+   `materiał: posty/<folder>/post.md`.
 
 ## Zasady zdjęć (zdjęcie zmienione i każde zdjęcie AI)
 

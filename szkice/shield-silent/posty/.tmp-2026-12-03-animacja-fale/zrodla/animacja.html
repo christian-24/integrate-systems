@@ -1,0 +1,57 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../marketing/uklad/marka.css">
+<style>
+ body{margin:0} .c{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--paper)}
+ .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(28,28,28,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(28,28,28,.035) 1px,transparent 1px);background-size:36px 36px}
+ .bar{position:absolute;left:76px;top:270px}
+ .stage{position:absolute;left:-110px;top:340px;width:1300px;height:866px}
+ .stage img,.stage svg{position:absolute;left:0;top:0;width:100%;height:100%}
+ .copy{position:absolute;left:80px;right:80px;top:1240px}
+ .t1,.t2{font-size:84px} .eyebrow{margin-bottom:22px} .helper{margin-top:22px}
+</style></head><body>
+<div class="c"><div class="grid"></div>
+ <div class="bar logo"><svg viewBox="285 222 510 593" width="47" height="54"><defs><filter id="g" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.11  0 0 0 0 0.11  1.2 2.3 0.5 0 -0.45"/></filter></defs><image href="../../../media/2026-11-18-wizytowka-logo.jpg" x="0" y="0" width="1080" height="1080" filter="url(#g)"/></svg><div><div class="n">SHIELD &amp; SILENT</div><div class="s">STUDIO</div></div></div>
+ <div class="stage"><img src="rysunek.png" alt="">
+  <svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet">
+<defs>
+ <pattern id="h" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <line x1="0" y1="0" x2="0" y2="14" stroke="#9A7B4F" stroke-width="2.2"/></pattern>
+ <clipPath id="wipe"><rect id="wr" x="250" y="380" width="0" height="420"/></clipPath>
+</defs>
+<g id="mat" clip-path="url(#wipe)">
+ <path d="M 262 665 A 138 138 0 0 1 538 665 L 514 665 A 114 114 0 0 0 286 665 Z" fill="rgba(154,123,79,.22)"/>
+ <path d="M 262 665 A 138 138 0 0 1 538 665 L 514 665 A 114 114 0 0 0 286 665 Z" fill="url(#h)" stroke="#9A7B4F" stroke-width="3"/>
+ <path d="M 548 482 L 850 468 L 848 668 L 556 676 Z" fill="rgba(154,123,79,.10)"/>
+ <path d="M 548 482 L 850 468 L 848 668 L 556 676 Z" fill="url(#h)" stroke="#9A7B4F" stroke-width="2"/>
+</g>
+<g id="waves"></g>
+<g font-family="Inter" font-weight="600" font-size="34" letter-spacing="7" fill="#9A7B4F">
+ <text id="l1" x="330" y="500">NADKOLE</text><text id="l2" x="640" y="440">DRZWI</text>
+ <text id="l3" x="560" y="740" opacity="0">MATA</text></g>
+</svg></div>
+ <div class="copy"><div class="eyebrow">Wygłuszanie</div><div class="t1">Hałas wchodzi przez</div><div class="t2">nadkola i drzwi.</div>
+  <div class="helper">Mata tłumi go tam, gdzie wchodzi.</div></div>
+</div>
+<script>
+const W=document.getElementById('waves'),NS='http://www.w3.org/2000/svg';
+const arcs=[];for(const k of ['n','d'])for(let i=0;i<4;i++){const p=document.createElementNS(NS,k=='n'?'path':'circle');
+ p.setAttribute('fill','none');p.setAttribute('stroke','#9A7B4F');p.setAttribute('stroke-linecap','round');W.appendChild(p);arcs.push([k,i,p])}
+function arc(x,y,r,a0,a1){const f=a=>[x+r*Math.cos(a*Math.PI/180),y+r*Math.sin(a*Math.PI/180)],p=f(a0),q=f(a1);
+ return 'M '+p[0].toFixed(1)+' '+p[1].toFixed(1)+' A '+r+' '+r+' 0 0 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)}
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function draw(t){
+ const m=ease((t-2.6)/1.6);document.getElementById('wr').setAttribute('width',(m*700).toFixed(1));  // mata wjeżdża
+ const out=ease((t-7.2)/0.8);document.getElementById('mat').setAttribute('opacity',(1-out).toFixed(3));
+ const s=1-0.9*ease((t-3.2)/2.4)+0.9*out;                  // fale słabną po położeniu maty, wracają przed pętlą
+ arcs.forEach(([k,i,p])=>{const ph=((t*0.75+i/4)%1),a=Math.sin(Math.PI*ph);
+  if(k=='n'){const r=40+200*ph;                            // od opony w górę do nadkola
+   p.setAttribute('d',arc(400,775,r.toFixed(1),-150,-30));p.setAttribute('opacity',(a*(r>150?s:1)).toFixed(3))}
+  else{const r=190-150*ph;                                  // z zewnątrz do środka drzwi
+   p.setAttribute('cx',700);p.setAttribute('cy',575);p.setAttribute('r',r.toFixed(1));p.setAttribute('opacity',(a*s).toFixed(3))}
+  p.setAttribute('stroke-width','6')});
+ const lab=1-ease((t-2.4)/0.6)+ease((t-7.4)/0.6);
+ document.getElementById('l1').setAttribute('opacity',cl(lab,0,1).toFixed(3));
+ document.getElementById('l2').setAttribute('opacity',cl(lab,0,1).toFixed(3));
+ document.getElementById('l3').setAttribute('opacity',(ease((t-3.6)/0.6)*(1-out)).toFixed(3));
+}
+</script></body></html>
