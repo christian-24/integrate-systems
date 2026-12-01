@@ -3204,7 +3204,11 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 .okp-dlg{width:min(980px,100%);padding-top:0}
 .okp-top{position:sticky;top:0;z-index:2;background:var(--surface);display:grid;gap:var(--g-s);padding:var(--g-m) 0 var(--g-s);border-bottom:1px solid var(--line)}
 .okp-bar{display:flex;align-items:center;gap:var(--g-s);flex-wrap:wrap}.okp-bar .os-tabs{flex:1 1 auto}
-.okp-sendb{min-width:112px}
+.okp-sendb{min-width:112px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.okp-res{border-radius:var(--r);padding:var(--g-s) var(--g-m);font-size:var(--fs-sm);display:grid;gap:4px;border:1px solid var(--line)}
+.okp-res.ok{background:var(--l-green-bg);color:var(--l-green)}
+.okp-res.err{background:var(--l-red-bg);color:var(--l-red)}
+.okp-res ul{margin:0;padding-left:18px}
 .okp-send{display:grid;gap:var(--g-s);background:var(--sunk);border:1px solid var(--line);border-radius:var(--r);padding:var(--g-s) var(--g-m)}
 .okp-send p{margin:0}
 .okp-sl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.okp-sl li{display:grid;gap:2px}.okp-sl small{color:var(--ink-3);padding-left:26px}
@@ -7028,7 +7032,7 @@ function osParse(raw){
 /* ---------- okno publikacji (prefiks okp): po lewej podgląd telefonu, po prawej grupy Treść, Połączenie, Recenzja,
    Wyniki; na górze zakładki Facebook / Instagram / Story i jeden przycisk „Wyślij” (lista kanałów z pola kanał:,
    jedno potwierdzenie; reklam Meta i Google panel nie tworzy) ---------- */
-const OKP={send:'',step:0,sel:{},when:{},more:{},edv:{},rev:{}};
+const OKP={send:'',step:0,sel:{},when:{},more:{},edv:{},rev:{},busy:{},res:{}};
 /* sekcja „## Nazwa” z post.md (ten sam podział co post_info na serwerze) */
 function okpSec(raw,name){const m=new RegExp('(?:^|\\n)## '+name+'[ \\t]*\\n([\\s\\S]*?)(?=\\n## |$)').exec(String(raw||''));return m?m[1].trim():''}
 /* tekst w podglądzie: sekcja platformy (Facebook; Instagram i Story: Instagram), inaczej treść jak dotąd */
@@ -7182,8 +7186,9 @@ function osModal(){
   return '<div class="os-ov" data-osclose="1"><div class="os-dlg okp-dlg" role="dialog" aria-modal="true" aria-label="Podgląd publikacji">'+
     '<div class="okp-top"><div class="os-dh"><b>'+esc(t.title)+'</b><button type="button" class="btn sec sm" data-osclose="1" aria-label="Zamknij">✕</button></div>'+
     '<div class="okp-bar"><div class="row os-tabs" role="group" aria-label="Widok">'+tab('fb','Facebook')+tab('ig','Instagram')+tab('st','Story')+'</div>'+
-    '<button type="button" class="btn sm okp-sendb" data-okpsend="'+esc(t.id)+'" aria-expanded="'+sb+'" data-k="okpsend">Wyślij</button></div>'+
-    (sb?okpSendBox(t):'')+'</div>'+qline+
+    (OKP.busy[t.id]?'<button type="button" class="btn sm okp-sendb" disabled aria-busy="true"><span class="od-spin" aria-hidden="true"></span>Wysyłam…</button>':
+      '<button type="button" class="btn '+(OKP.res[t.id]&&OKP.res[t.id].ok?'sec ':'')+'sm okp-sendb" data-okpsend="'+esc(t.id)+'" aria-expanded="'+sb+'" data-k="okpsend">'+(OKP.res[t.id]&&OKP.res[t.id].ok?'Wysłane ✓':'Wyślij')+'</button>')+'</div>'+
+    (sb?okpSendBox(t):'')+okpResBox(t)+'</div>'+qline+
     '<div class="okp-cols"><div class="okp-l"><div class="os-phone">'+ph+'</div>'+vh+'</div>'+
     '<div class="okp-r">'+grp('tr','Treść',btns+ed)+grp('pl','Połączenie',conn)+(ad?'':grp('rc','Recenzja',revh))+grp('wy','Wyniki',res)+
     (OS.draft&&OS.draft[t.id]?'<p class="note">Szkic wysłany. <a href="'+esc(OS.draft[t.id])+'" target="_blank" rel="noopener noreferrer">Otwórz szkice w Meta Business Suite</a></p>':'')+
@@ -7357,21 +7362,29 @@ document.addEventListener('click',ev=>{
     else if(r.status!==401)say(r.error||'Nie zapisano recenzji.');render(true)});
 });
 document.addEventListener('toggle',ev=>{const d=ev.target;if(d.dataset&&d.dataset.okpedd)OKP.edOpen=d.open?d.dataset.okpedd:''},true);
+/* wynik ostatniego „Wyślij” w oknie (zostaje do zamknięcia okna; dymek łatwo przegapić) */
+function okpResBox(t){
+  if(OKP.busy[t.id])return '<div class="okp-res" role="status"><b>Wysyłam…</b> Nie zamykaj okna, wynik pojawi się tutaj.</div>';
+  const R=OKP.res[t.id];if(!R)return '';
+  return '<div class="okp-res '+(R.ok?'ok':'err')+'" role="status"><b>'+(R.ok?'Wysłane':'Nie wszystko się udało')+'</b><ul>'+R.lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+}
 async function okpGo(t){
   const W=okpWhen(t),pick=okpChans(t).filter(c=>okpOn(t,c)&&okpAct(c,W));if(!pick.length)return;
   if(W.mode==='plan'&&pick.some(c=>okpAct(c,W)==='plan')&&W.day+' '+W.time<D.todayKey+' '+new Date().toTimeString().slice(0,5)){say('Ta godzina już minęła. Wybierz późniejszą albo „Teraz”.');return}
-  OKP.send='';OKP.step=0;render(true);
-  enqueue(async()=>{const out=[];
+  OKP.send='';OKP.step=0;OKP.busy[t.id]=true;delete OKP.res[t.id];render(true);
+  enqueue(async()=>{const out=[];let bad=false;try{
     if(pick.some(c=>okpAct(c,W)==='draft')){
       const r=await post('/api/reklama/draft',{project:t.project,date:t.date.slice(0,10),kod:osCode(t),id:t.id});
       if(r.ok){OS.draft=OS.draft||{};OS.draft[t.id]=r.data.link||'';out.push('Facebook: szkic w Meta Business Suite'+(r.data.page?' (strona '+r.data.page+')':''))}
-      else if(r.status!==401)out.push('Facebook: '+(r.error||'nie utworzono szkicu'))}
+      else{bad=true;if(r.status!==401)out.push('Facebook: '+(r.error||'nie utworzono szkicu'))}}
     const pl=pick.filter(c=>okpAct(c,W)==='plan').map(c=>c.k);
     if(pl.length){const r=await post('/api/publikacja/plan',{id:t.id,title:t.title,channels:pl,at:W.day+' '+W.time,now:W.mode==='now'});
       const n=pl.map(c=>PUBN[c]||c).join(', ');
       if(r.ok)out.push(n+': '+(W.mode==='now'?'publikuję teraz, wynik przyjdzie w powiadomieniu':'zaplanowane na '+ddl(W.day)+', '+W.time));
-      else if(r.status!==401)out.push(n+': '+(r.error||'nie zaplanowano'))}
-    if(out.length)say(out.join(' · '),12000)});
+      else{bad=true;if(r.status!==401)out.push(n+': '+(r.error||'nie zaplanowano'))}}
+    }catch(e){bad=true;out.push('Brak połączenia z panelem. Sprawdź sieć i spróbuj jeszcze raz.')}
+    delete OKP.busy[t.id];OKP.res[t.id]={ok:!bad,lines:out.length?out:[bad?'Nie wysłano.':'Wysłane.']};
+    if(out.length)say(out.join(' · '),12000);render(true)});
 }
 /* wybór wariantu w podglądzie: wariant-N.png staje się grafiką, podpis „### Wariant N” tekstem posta */
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-osvar]');if(!b)return;
