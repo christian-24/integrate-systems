@@ -332,8 +332,26 @@ def _check(folder, name):
     return ""
 
 
-def use_as_graphic(folder, name):
+def _same_as_variant(folder, path):
+    """Czy plik ma tę samą treść co któryś wariant (kopia z wcześniejszego wyboru)."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+        for n in variants(folder):
+            q = os.path.join(folder, n)
+            if os.path.getsize(q) == len(data):
+                with open(q, "rb") as f:
+                    if f.read() == data:
+                        return True
+    except OSError:
+        pass
+    return False
+
+
+def use_as_graphic(folder, name, keep=False):
     """Wariant staje się grafika.png; poprzednia grafika (i grafika.svg) zostaje jako grafika-poprzednia-<czas>.
+    keep=True (wybór wariantu w oknie publikacji): wariant zostaje na liście, a poprzednia grafika, która jest kopią
+    któregoś wariantu, nie trafia do grafika-poprzednia (przełączanie między wariantami niczego nie gubi).
     (kod, błąd, dane)."""
     bad = _check(folder, name)
     if bad:
@@ -350,13 +368,14 @@ def use_as_graphic(folder, name):
         return 400, "Ten wariant nie jest w formacie PNG, a na tym komputerze brakuje programu do zmiany formatu " \
                     "(ffmpeg). Poproś Codexa o wersję PNG.", {}
     kept = ""
-    if _plain(folder, "grafika.png"):
+    if _plain(folder, "grafika.png") and not (keep and _same_as_variant(folder, png)):
         kept = _free(folder, base, ".png")
         os.replace(png, os.path.join(folder, kept))
     if _plain(folder, "grafika.svg"):           # inaczej panel odtworzy grafika.png z SVG
         os.replace(os.path.join(folder, "grafika.svg"), os.path.join(folder, _free(folder, base, ".svg")))
     os.replace(staged, png)
-    os.remove(src)
+    if not keep:
+        os.remove(src)
     return 200, "", {"previous": kept}
 
 

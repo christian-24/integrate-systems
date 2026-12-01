@@ -79,3 +79,16 @@ class WyborWariantu(Serwer):
         self.assertTrue(self.read("grafika.png").endswith(b"w2"))
         self.assertTrue(self.read("grafika-story.png").endswith(b"s1"))
         self.assertEqual(self.read("post.md", "r"), "# Post\n\n## Post\n\nStały tekst.\n")
+
+    def test_przelaczanie_wariantow_niczego_nie_gubi(self):
+        """Okno publikacji (zostaw): wariant zostaje na liście, kolejne kliknięcia przełączają (iPhone 1.12:
+        po wyborze miniatury innych wariantów znikały, bo plik wariantu był przenoszony)."""
+        for name, tail in (("wariant-2.png", b"w2"), ("wariant-1.png", b"w1"), ("wariant-2.png", b"w2")):
+            status, out = self.post("/api/post/wariant", {"project": self.pid, "date": TODAY, "id": self.pub["id"],
+                                                          "name": name, "akcja": "grafika", "zostaw": True})
+            self.assertEqual(status, 200, out)
+            self.assertTrue(self.read("grafika.png").endswith(tail))
+        names = sorted(os.listdir(self.dir))
+        self.assertIn("wariant-1.png", names)
+        self.assertIn("wariant-2.png", names)
+        self.assertFalse([n for n in names if n.startswith("grafika-poprzednia")])   # grafika była kopią wariantu 1

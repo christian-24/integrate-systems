@@ -7376,7 +7376,8 @@ async function okpGo(t){
 /* wybór wariantu w podglądzie: wariant-N.png staje się grafiką, podpis „### Wariant N” tekstem posta */
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-osvar]');if(!b)return;
   ev.preventDefault();const t=D.tasks.find(x=>x.id===b.dataset.osvid),name=b.dataset.osvar;if(!t)return;if(!LIVE){say(PRV);return}
-  enqueue(async()=>{const x=await post('/api/post/wariant',{project:t.project,date:t.date.slice(0,10),id:t.id,name:name,akcja:'grafika'});
+  enqueue(async()=>{const x=await post('/api/post/wariant',{project:t.project,date:t.date.slice(0,10),id:t.id,name:name,akcja:'grafika',zostaw:true});
+    delete OS.vr[t.id];   /* lista wariantów od nowa: miniatury zawsze z plików, które są */
     if(x.ok){OS.vsel[t.id]=name;OS.vb[t.id]=Date.now();delete OS.txt[t.id];say('Wybrany '+name.replace(/\.\w+$/,'').replace('-',' ')+'. Post ma teraz tę grafikę i tekst.');render(true)}
     else if(x.status!==401)say(x.error||'Nie zapisano wyboru.')})});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(OS.open||OS.pick||OS.adpick)){if(OS.adpick)OS.adpick='';else if(OS.pick)OS.pick='';else if(OKP.send){OKP.send='';OKP.step=0}else OS.open='';render(true)}});

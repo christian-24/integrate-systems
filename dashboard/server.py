@@ -2360,6 +2360,8 @@ def graphic_variant(body):
         return 404, "Nie ma posta na ten dzień."
     do = {"akceptuj": grafiki.accept, "odrzuc": grafiki.reject, "karuzela": grafiki.to_carousel,
           "grafika": grafiki.use_as_graphic, "usun": grafiki.remove}.get(str(body.get("akcja") or ""))
+    if do is grafiki.use_as_graphic and body.get("zostaw"):       # okno publikacji: przełączanie wariantów
+        do = lambda folder, name: grafiki.use_as_graphic(folder, name, keep=True)
     if not do:
         return 400, "Nieznana akcja."
     with _write_lock:
