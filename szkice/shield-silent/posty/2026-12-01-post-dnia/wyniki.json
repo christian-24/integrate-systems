@@ -5,15 +5,15 @@
    "kind": "post",
    "id": "18653309491039202",
    "reels": false,
-   "at": "2026-12-01T14:12:04",
+   "at": "2026-12-01T20:09:26",
    "liczby": {
-    "zasieg": 153,
-    "wyswietlenia": 330,
-    "reakcje": 6,
+    "zasieg": 284,
+    "wyswietlenia": 547,
+    "reakcje": 8,
     "komentarze": 0,
-    "udostepnienia": 4,
+    "udostepnienia": 5,
     "zapisania": 0,
-    "interakcje": 12
+    "interakcje": 16
    },
    "error": "",
    "stop": false,
@@ -37,6 +37,16 @@
      "zapisania": 0,
      "interakcje": 12,
      "at": "2026-12-01T14:12:04"
+    },
+    {
+     "zasieg": 284,
+     "wyswietlenia": 547,
+     "reakcje": 8,
+     "komentarze": 0,
+     "udostepnienia": 5,
+     "zapisania": 0,
+     "interakcje": 16,
+     "at": "2026-12-01T20:09:26"
     }
    ]
   },
