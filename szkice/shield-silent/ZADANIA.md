@@ -259,13 +259,14 @@ termin: 2027-01-28
   materiał: posty/2026-12-01-post-dnia/wariant-1.png
   materiał: posty/2026-12-02-post-dnia/wariant-1.png
   wynik: 1.12 wieczorem (shield-tydzien, po 3 warianty według zasady z 1.12): posty/2026-12-03-post-dnia/ … posty/2026-12-08-post-dnia/, wpisy „Opublikuj post dnia d.12 (wybierz 1 z 3)” w kampanie/zima-bez-kompromisow.md. Uruchomienie Codex z 1.12 00:00 nie zapisało plików.
-- [~] Zaplanuj publikacje 8.12–24.12 i przygotuj posty dnia do 14.12 | kto: agent | gdzie: chmura | kiedy: 2026-12-02 | po: Przygotuj posty dnia na 3.12–7.12
+- [x] Zaplanuj publikacje 8.12–24.12 i przygotuj posty dnia do 14.12 | kto: agent | gdzie: chmura | kiedy: 2026-12-02 | po: Przygotuj posty dnia na 3.12–7.12
   cel: plan świąteczny 8–24.12 w harmonogramie kampanii (bony do 21.12, przerwa świąteczna według KARTA.md, pytanie 1) oraz grafiki AI i podpisy po 4 warianty na dzień do 14.12, z pomysłami z researchu
   gotowe gdy: w kampanie/zima-bez-kompromisow.md jest wpis na każdy dzień 8–24.12 (przerwa świąteczna i bony do 21.12 uwzględnione; tytuł posta dnia: „Opublikuj post „Post dnia”: wybierz 1 z 4”); foldery posty/<data>-post-dnia/ na 8–14.12 mają komplet w formacie z zadania na 30.11–2.12 (wariant-N.png, wariant-N-story.png, post.md z „### Wariant N · <temat>”, inny hook z researchu w każdym wariancie); grafiki AI według decyzji z 2026-11-30; bez rabatu grudniowego do zatwierdzenia przez właściciela; nic nie opublikowano
   materiał: marketing/research-instagram-2026-11-30.md
   materiał: DECYZJE.md#2026-11-30: Grafiki postów generujemy AI
   materiał: marketing/wyglad-grafik.md
   materiał: KARTA.md
+  wynik: kampanie/zima-bez-kompromisow.md (17 dni, bony do 21.12, przerwa reklamowa 23.12 wieczorem–27.12 rano) oraz posty/2026-12-08-post-dnia/ … posty/2026-12-14-post-dnia/ (28 podpisów, 56 sprawdzonych PNG). Dodano 25 ilustracji imagegen. Na Drive brak zdjęć pasujących do wygłuszania, audio i bonów. Materiały bez rabatu, nic nie opublikowano.
 - [-] Dorabiaj brakujące dni, żeby posty były gotowe 7 dni do przodu | kto: agent | kiedy: 2026-12-03 | po: Przygotuj posty dnia na 3.12–7.12 | anulowano: 2026-11-30 | powód: robi to Automat panelu (pole karty „posty dnia: 7 dni, 4 warianty”)
   cel: zadanie powtarzane codziennie od 3.12: sprawdź, czy na najbliższe 7 dni są gotowe 4 warianty grafik na dzień, podpisy, scenariusze filmów i media; dorób brakujące dni według decyzji z DECYZJE.md z 2026-11-30
   gotowe gdy: na każdy z najbliższych 7 dni jest posty/<data>-post-dnia/ z kompletem w formacie z zadania na 30.11–2.12 (wariant-1…4.png, wariant-N-story.png, post.md z „## Post” i „### Wariant N · <temat>”; grafiki AI i hooki z researchu) i wpis „Opublikuj post „Post dnia”: wybierz 1 z 4” w harmonogramie kampanii; scenariusze filmów z tego okna istnieją; nic nie opublikowano
@@ -448,7 +449,7 @@ termin: 2027-01-28
   materiał: marketing/wyglad-grafik.md
   materiał: marketing/recenzje.md
   materiał: KARTA.md
-- [ ] Przerób grafiki posta 2026-12-06: post „Grand Silent Auto V / VI” (karuzela 3 grafik) | kto: codex | gdzie: chmura | kiedy: 2026-12-01
+- [~] Przerób grafiki posta 2026-12-06: post „Grand Silent Auto V / VI” (karuzela 3 grafik) | kto: codex | gdzie: chmura | kiedy: 2026-12-01
   cel: przerób grafiki posta z 2026-12-06 „Opublikuj post „Grand Silent Auto V / VI” (karuzela 3 grafik)” w posty/2026-12-06-grand-silent-auto/ według zasady trzech propozycji (zdjęcie z Drive, zdjęcie zmienione, rysunek) z marketing/wyglad-grafik.md; stare grafiki (grafika.png, grafika-story.png, wariant-*.png) przenieś do posty/2026-12-06-grand-silent-auto/stare/ bez kasowania i bez nadpisywania plików, które już tam są; tekst posta zostaw, zmień tylko podpisy wariantów, gdy obraz pokazuje inny temat z posta; napisy na grafice (tytuł, cena, kod, termin) przenieś bez zmian; karuzela (zdjecie-N): propozycje dotyczą pierwszego slajdu, kolejne zrób tym samym rodzajem obrazu; skład w układzie marki według marketing/wyglad-grafik.md (gotowy skrypt, gdy jest: marketing/uklad/sklad.py)
   gotowe gdy: w posty/2026-12-06-grand-silent-auto/: grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): 1) Zdjęcie z Drive, 2) Zdjęcie zmienione, 3) Rysunek; każda jako wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku; każdy wariant przechodzi kontrolę jakości: python3 /home/panel/IntegrateSystems/dashboard/kontrola.py <folder posta> "instagram, facebook" --warianty kończy się bez „UWAGA” (ostry, 1080×1350 i story 1080×1920, kadr 4:5 nie ucina treści); inaczej popraw wariant; nic nie opublikowano i nic nie wysłano
   materiał: posty/2026-12-06-grand-silent-auto/post.md

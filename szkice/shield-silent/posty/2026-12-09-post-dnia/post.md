@@ -16,7 +16,7 @@ Szum na chropowatym asfalcie rośnie wraz z prędkością? Przednie nadkola to j
 
 ### Wariant 2 · Test stuknięcia
 
-Delikatnie stuknij w blachę drzwi i posłuchaj, jak długo wybrzmiewa. Ten prosty test pokazuje drgania panelu. Jak brzmią Twoje drzwi?
+Krótki stuk czy długie brzmienie? Na przykładzie stuknięcia łatwo porównać, jak długo wybrzmiewa blacha. Jak brzmią Twoje drzwi?
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 

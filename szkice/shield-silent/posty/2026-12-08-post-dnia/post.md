@@ -16,13 +16,13 @@ Delikatnie stuknij w blachę drzwi i posłuchaj, jak długo wybrzmiewa. Jak brzm
 
 ### Wariant 2 · Fabryczne wyciszenie · Rysunek (drzwi z fabrycznymi łatkami maty)
 
-W wielu autach fabryczne wyciszenie drzwi to kilka łatek maty na gołej blasze. Napisz model auta, sprawdzimy, jak to wygląda u Ciebie.
+Ile blachy przykrywa fabryczne tłumienie? Rozmieszczenie łat zależy od konstrukcji drzwi. Napisz model auta, jeśli chcesz omówić wyciszenie.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ### Wariant 3 · Proces wygłuszania · Zdjęcie z media (mata od środka, 22.11)
 
-Mata musi przylegać do blachy na całej powierzchni, inaczej nie tłumi drgań. Tak wygląda to od środka. Napisz model auta, jeśli chcesz wycenę.
+Po co dociskać matę wałkiem? Dokładne przyleganie maty do blachy pomaga ograniczyć drgania panelu. Napisz model auta, jeśli chcesz wycenę.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 

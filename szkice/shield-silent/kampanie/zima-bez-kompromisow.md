@@ -152,8 +152,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   Po zakończeniu sprzedaży bonów: krótki poradnik „Drzwi czy nadkola?”. CTA „Napisz model auta”.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-23 | czas: 10
   Spokojny post z życzeniami i pytaniem o ulubioną trasę na święta, bez oferty bonów. Publikacja organiczna przed przerwą reklamową.
-- [ ] Przerwa świąteczna w reklamach | kiedy: 2026-12-23
-  Google i Meta: wstrzymanie wieczorem 23.12, wznowienie rano 27.12.
+  Przerwa reklamowa Google i Meta: wstrzymanie wieczorem 23.12, wznowienie rano 27.12.
 - [ ] Wigilia · przerwa świąteczna | kiedy: 2026-12-24
   Bez publikacji organicznej. Przerwa reklamowa trwa.
 

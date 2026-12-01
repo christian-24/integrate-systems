@@ -16,7 +16,7 @@ Wygłuszenie przednich drzwi kosztuje 1 590 zł. Napisz model auta, a omówimy, 
 
 ### Wariant 2 · Drzwi i nadkola
 
-Pakiet przednich drzwi i przednich nadkoli kosztuje 2 790 zł. Napisz model auta i wskaż, kiedy hałas najbardziej Ci przeszkadza.
+Czy do drzwi dodać przednie nadkola? Pakiet obejmujący oba elementy z przodu kosztuje 2 790 zł. Napisz model auta i wskaż, kiedy hałas najbardziej Ci przeszkadza.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
