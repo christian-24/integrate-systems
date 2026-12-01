@@ -228,11 +228,56 @@ def add_decision(cards, day, title, why, today, write=None):
             f.write(new)
 
 
+VARIANT = re.compile(r"^wariant-(\d{1,3})\.png$", re.I)
+
+
+def check_variants(folder, channel=""):
+    """Twarda kontrola każdego wariantu posta (wariant-N.png i wariant-N-story.png), tak jak grafiki po wyborze
+    wariantu w oknie publikacji: [{"plik", "ok", "opis", …}]. Brak wariantów: []."""
+    try:
+        names = sorted((n for n in os.listdir(folder) if VARIANT.match(n)), key=lambda n: int(VARIANT.match(n).group(1)))
+    except OSError:
+        return []
+    from PIL import Image
+    story = "story" in places(channel)
+    out = []
+    for name in names:
+        x = check_image(os.path.join(folder, name))
+        with Image.open(os.path.join(folder, name)) as im:
+            cut = feed_cut(im)
+        hit = [n for n, d in cut if d > KRAWEDZ]
+        if hit:
+            x.update(ok=False, opis="%s: kadr 4:5 może uciąć treść (%s)" % (name, ", ".join(hit)))
+        else:
+            x["opis"] = "%s: %s" % (name, x["opis"])
+        out.append(x)
+        st = name[:-4] + "-story.png"
+        if os.path.isfile(os.path.join(folder, st)):
+            y = check_image(os.path.join(folder, st), story=True)
+            out.append(dict(y, opis="%s: %s" % (st, y["opis"])))
+        elif story:
+            out.append({"plik": st, "ok": False, "opis": "%s: brak (story 1080×1920)" % st})
+    return out
+
+
 def main(argv):
-    """python3 kontrola.py <folder posta> [kanał]: twarda kontrola grafiki; kod 1, gdy coś nie przechodzi."""
+    """python3 kontrola.py <folder posta> [kanał] [--warianty]: twarda kontrola grafiki (z --warianty: każdego
+    wariantu); kod 1, gdy coś nie przechodzi."""
+    variants = "--warianty" in argv
+    argv = [a for a in argv if a != "--warianty"]
     if not argv:
-        print("Użycie: python3 kontrola.py <folder posta> [kanał, np. \"instagram, facebook, instagram story\"]")
+        print("Użycie: python3 kontrola.py <folder posta> [kanał, np. \"instagram, facebook, instagram story\"] "
+              "[--warianty]")
         return 2
+    if variants:
+        res = check_variants(argv[0], " ".join(argv[1:]))
+        if not res:
+            print("Brak wariant-N.png w folderze posta.")
+            return 1
+        for r in res:
+            print(("OK    " if r["ok"] else "UWAGA ") + r["opis"]
+                  + ("" if "ostrosc" not in r else " (ostrość %s, próg %d)" % (r["ostrosc"], OSTROSC)))
+        return 0 if all(r["ok"] for r in res) else 1
     res = check_post(argv[0], " ".join(argv[1:]))
     if not res:
         print("Brak grafika.png w folderze posta.")
