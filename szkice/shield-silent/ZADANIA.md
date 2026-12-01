@@ -184,7 +184,7 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
-- [~] Nowe propozycje grafik reklam S1, S4, S5 i B1 z prawdziwych zdjęć | kto: codex | gdzie: chmura | kiedy: 2026-12-01 | wymaga: odbiór
+- [x] Nowe propozycje grafik reklam S1, S4, S5 i B1 z prawdziwych zdjęć | kto: codex | gdzie: chmura | kiedy: 2026-12-01
   cel: grafiki reklam Meta z prawdziwych zdjęć studia zamiast obrazów AI (w komentarzach pod reklamą ktoś wytknął, że wygląda na AI); właściciel wybiera propozycję w oknie podglądu reklamy w panelu i sam wgrywa ją w Menedżerze reklam
   gotowe gdy: w posty/2026-11-26-reklama-s1/, -s4/, -s5/ i posty/2026-11-29-reklama-b1/ są po 2–3 propozycje: wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), każda z innego prawdziwego zdjęcia z media/ (wygłuszanie: media/2026-11-22-wygluszenie-od-srodka-1…5.jpg) albo z Google Drive projektu (media/drive/); zdjęcia tylko przycięte i lekko poprawione (kadr, ekspozycja, balans bieli), bez generowania i bez upiększania AI, tablice i twarze rozmyte; skład w układzie marki (marketing/wyglad-grafik.md, skrypt marketing/uklad/sklad.py), napisy z post.md reklamy (nagłówek, cena) bez zmian; obecna grafika.png i grafika-story.png zostają (reklama działa); w post.md każdej reklamy sekcja „## Propozycje grafik” z listą: wariant, plik zdjęcia, co widać; każdy PNG obejrzany obok wzoru; nic nie publikowane i nic nie zmienione w reklamach
   materiał: marketing/wyglad-grafik.md

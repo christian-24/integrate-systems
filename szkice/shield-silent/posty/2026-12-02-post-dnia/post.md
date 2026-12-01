@@ -2,9 +2,9 @@
 
 ## Post
 
-Ten sam utwór, ta sama głośność, inne drzwi: tak porównasz brzmienie przed i po wygłuszeniu. Napisz model auta i tytuł utworu, którego użyjesz do testu.
+Czy wygłuszenie samych przednich drzwi ma sens? Zależy od źródła hałasu: rezonans drzwi i szum opon to dwa różne problemy. Napisz model auta i zagłosuj w komentarzu: drzwi czy opony?
 
-#caraudio #wygłuszaniesamochodu
+#wygłuszanie #wrocław
 
 ## Warianty
 
