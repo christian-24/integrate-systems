@@ -369,7 +369,7 @@ wstrzymany i backlog), zadania trafiają do „Do rozplanowania”:
 - Rytm, scenariusze nagrania i „Zleć” (`/api/post/zlec`) dotyczą tylko reklam i publikacji (`row` w STANDARD.md,
   „Rodzaje wierszy harmonogramu”); kroki właściciela („Wgraj B1 do kampanii…”) i przeglądy pomijają (`material_row`).
 
-Posty dnia (pole karty `- posty dnia: 7 dni, 4 warianty`, STANDARD.md), przy każdym przebiegu, tylko na węźle domyślnym
+Posty dnia (pole karty `- posty dnia: 7 dni, 3 warianty`, STANDARD.md), przy każdym przebiegu, tylko na węźle domyślnym
 (serwer), dla projektów z rejestru z tym polem (poza stanem wstrzymany i backlog), najwyżej jedno zadanie na projekt
 dziennie (dzień w `postyDnia` w `stan.json`):
 - dzień od jutra do N dni naprzód bez kompletu w `posty/<RRRR-MM-DD>-post-dnia/` obok `KARTA.md` (`post.md`
@@ -384,6 +384,23 @@ dziennie (dzień w `postyDnia` w `stan.json`):
   wybierz 1 z M” w harmonogramie kampanii, nic nie opublikowano), `materiał:` `KARTA.md`, `DECYZJE.md`, najnowsze
   `marketing/research*.md` i `marketing/wyglad*.md`, `STYL.md` i plan marketingu, gdy istnieją. Tytuł zamkniętego
   zadania się nie powtarza (dopisek „ponownie <dziś>”).
+
+Zdjęcia z Drive (`drive_indeks.py`, zlecenie 1.12.2026), przy każdym przebiegu, najwyżej co 30 min na projekt, tylko na
+węźle domyślnym, dla projektów z zamontowanym Drive (`media/drive`):
+- indeks `media/indeks-drive.json` obok `KARTA.md` (ścieżka, rozmiar, czas zmiany, `dodano`, `nowe`, `post`, `dzien`,
+  `zadanie`); pierwszy skan to baza (nic nie jest nowe), pusty katalog (Drive odmontowany) nic nie zmienia;
+- każde nowe zdjęcie (jpg, jpeg, png, heic, heif, webp, dng) dostaje zadanie „Nowe zdjęcie z Drive: <plik> → post
+  <dzień>” (`kto: codex`, `kiedy:` dziś) przy najbliższym nieopublikowanym poście od jutra (bez reklam, filmów i story
+  ze scenariusza; folder z `post.md`): wariant „### Wariant N · <temat> · Nowe zdjęcie z Drive (<folder>)”; w indeksie
+  zdjęcie ma `post` i `zadanie`, a Oś czasu pokazuje przy tym poście znaczek „nowe zdjęcie” (`noweZdjecia`
+  w `/api/wyniki/os`);
+- jedno powiadomienie ntfy dziennie z liczbą nowych zdjęć (`powiadomienie`, `doPowiadomienia` w indeksie).
+
+Zadanie marketingowe (bez odbioru, `projekt.is_marketing`) kończy się `[x]` tylko wtedy, gdy istnieją ścieżki
+z `gotowe gdy:` (`projekt.done_paths`: względne, z „/”, folder z „/” na końcu, plik z rozszerzeniem; szukane w folderze
+projektu, karty i katalogu roboczym uruchomienia). Brak: uruchomienie ma błąd „Brak plików z „gotowe gdy”: …”, a zadanie
+wraca do `[ ]`. Codex nie dostaje Drive przez `--add-dir` (czyta cały dysk; katalog do zapisu na montowaniu tylko do
+odczytu blokował piaskownicę).
 
 ### Powiadomienia (ntfy)
 

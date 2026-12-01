@@ -360,6 +360,50 @@ DONE_ENTRY = re.compile(r"\bwpis", re.I)
 DONE_AND = re.compile(r"\b(i|oraz|a)\b|;", re.I)
 
 
+DONE_PATH = re.compile(r"^[\w][\w.-]*(?:/[\w.-]+)*/?$")
+DONE_PATH_EXT = re.compile(r"\.[A-Za-z0-9]{1,5}$")
+
+
+def done_paths(text):
+    """Konkretne ścieżki plików i folderów z „gotowe gdy” (względne, z „/”): „posty/2026-12-03-post-dnia/”,
+    „kampanie/zima.md”. Bez wzorów („<folder>”, „…”, „*”), adresów i ścieżek bezwzględnych. Folder kończy „/”,
+    plik ma rozszerzenie; „tak/nie” i „media/drive” bez „/” na końcu nie są ścieżkami."""
+    out = []
+    for raw in str(text or "").split():
+        tok = raw.strip(",;:()[]„”\"'`«»")
+        if tok.endswith(".") and not tok.endswith("/."):
+            tok = tok[:-1]
+        if "/" not in tok or "//" in tok or not DONE_PATH.match(tok):
+            continue
+        if not (tok.endswith("/") or DONE_PATH_EXT.search(tok.rsplit("/", 1)[-1])):
+            continue
+        if tok not in out:
+            out.append(tok)
+    return out
+
+
+def missing_done(text, roots):
+    """Ścieżki z „gotowe gdy”, których nie ma w żadnym z katalogów roots (folder projektu, folder karty, katalog
+    roboczy uruchomienia). Folder z „/” musi istnieć i nie być pusty."""
+    roots = [r for r in roots if r and os.path.isdir(r)]
+    if not roots:
+        return []
+    missing = []
+    for rel in done_paths(text):
+        found = False
+        for root in roots:
+            full = os.path.join(root, rel.rstrip("/"))
+            if rel.endswith("/") and os.path.isdir(full) and os.listdir(full):
+                found = True
+            elif not rel.endswith("/") and os.path.isfile(full):
+                found = True
+            if found:
+                break
+        if not found:
+            missing.append(rel)
+    return missing
+
+
 def weak_done(text):
     """„gotowe gdy” niesprawdzalne: z wyjątkiem „albo w zostało” albo będące jedynie wpisem do tabeli."""
     s = str(text or "")
@@ -1383,7 +1427,7 @@ MARKETING_TITLES = ("Przygotować post na ", "Przygotuj posty dnia na ", "Popraw
                     "Przygotuj publikację na ", "Przygotuj scenariusz nagrania na ", "Popraw scenariusz nagrania na ",
                     "Zrób film według scenariusza na ", "Zmień studio filmów: ", "Wpisz wynik publikacji ",
                     "Obejrzyj film", "Przygotuj grafikę do posta", "Przygotuj grafiki do posta",
-                    "Przygotuj wersje posta", "Przerób grafiki posta")
+                    "Przygotuj wersje posta", "Przerób grafiki posta", "Nowe zdjęcie z Drive: ")
 SKIP_REASON = "termin minął, nieopublikowane"
 SKIP_DAYS = 2           # publikacja starsza o więcej dni i niezrobiona: [-] z powodem SKIP_REASON (pominięta)
 

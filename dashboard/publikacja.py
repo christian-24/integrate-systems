@@ -41,6 +41,31 @@ SCHED = re.compile(r"^(\d{4}-\d\d-\d\d) (\d\d:\d\d)(?:;\s*(.*))?$")
 LI_RESERVED = re.compile(r"([\\|{}@\[\]()<>#*_~])")
 
 
+def pub_key(t):
+    """Klucz stanu publikatora: projekt|plik|tytuł|dzień. Kilka publikacji ma ten sam tytuł w jednym pliku (posty
+    dnia „Opublikuj post dnia (wybierz 1 z 4 wariantów)” 30.11, 1.12 i 2.12), więc sam tytuł nie rozróżnia wierszy."""
+    return "%s|%s|%s|%s" % (t.get("project"), t.get("file"), t.get("title"), str(t.get("date") or "")[:10])
+
+
+def legacy_key(t):
+    return "%s|%s|%s" % (t.get("project"), t.get("file"), t.get("title"))
+
+
+def pub_state(state, t, tasks=()):
+    """Wpis stanu publikatora tej publikacji ({kanał: {ok, link, at}}). Stary klucz bez dnia tylko wtedy, gdy żadna
+    inna publikacja w tasks nie ma tego samego projektu, pliku i tytułu (inaczej wpis jednego dnia trafiał do
+    wszystkich: 1.12 dostał link, a 30.11 i 2.12 jego liczby i grafikę)."""
+    st = state.get(pub_key(t))
+    if isinstance(st, dict):
+        return st
+    old = legacy_key(t)
+    same = [x for x in tasks or () if x.get("kind") == "publikacja" and legacy_key(x) == old]
+    if len(same) > 1:
+        return {}
+    st = state.get(old)
+    return st if isinstance(st, dict) else {}
+
+
 class ApiError(Exception):
     pass
 
@@ -365,20 +390,20 @@ class Publisher:
             sched = parse_schedule((t.get("detail") or {}).get("scheduled"))
             if not sched or sched[0] > now:
                 continue
-            key = "%s|%s|%s" % (t["project"], t["file"], t["title"])
+            key = pub_key(t)
             with self.lock:
                 if key in self.busy:
                     continue
                 self.busy.add(key)
             try:
-                self.publish(t, index.get(t["project"]), key, sched[1])
+                self.publish(t, index.get(t["project"]), key, sched[1], data["tasks"])
             finally:
                 with self.lock:
                     self.busy.discard(key)
 
-    def publish(self, t, folder, key, chans):
+    def publish(self, t, folder, key, chans, tasks=()):
         state = self._read("stan.json", {})
-        done = state.get(key, {})
+        done = dict(pub_state(state, t, tasks))
         waits = self.projekt.waiting_titles(t)
         errors = []
         if waits:

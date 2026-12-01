@@ -176,7 +176,8 @@ i tekstem, `GET /api/post/film`) i „Kopiuj i otwórz LinkedIn” (edytor z wpi
   `zaplanowane: RRRR-MM-DD GG:MM; kanały`. Pętla co 30 s publikuje tekst z `post.md` (sekcje Facebook, LinkedIn,
   Reels, Instagram) z `grafika.png` albo `film.mp4|mov` (wgranie w poście, `POST /api/post/film`, do 300 MB).
   Po sukcesie: link, wynik, stan zrobione i powiadomienie; po błędzie `zostało:` i powiadomienie; opublikowany
-  kanał nie wychodzi drugi raz (`stan.json`).
+  kanał nie wychodzi drugi raz (`stan.json`, klucz `projekt|plik|tytuł|dzień`; stary klucz bez dnia tylko dla tytułu,
+  który w pliku występuje raz).
 - Folder posta: trasy posta i filmu (`/api/post*`, `/api/film/nagraj`, `/api/film/zmien`, `/api/post/popraw`) biorą
   parametr `id` publikacji i szukają folderu jak scenariusz (`materiał:`, nazwa i tytuł, data tylko bez wątpliwości),
   także po zmianie `kiedy:`. Bez `id` sama data działa tylko wtedy, gdy tego dnia jest jeden post. Zmiana daty albo

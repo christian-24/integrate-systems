@@ -13,9 +13,11 @@ import threading
 import urllib.parse
 
 import klienci
+import scenariusz
 import kontrola
 import wyniki_google as google
 import wyniki_meta as meta
+import publikacja
 from publikacja import LI, LI_VERSION, PUBLIC_URL, ApiError, http as default_http
 
 ORG_FAST_HOURS = 6          # odczyt postu co 6 h przez pierwsze 3 dni
@@ -812,7 +814,7 @@ class Wyniki:
             if not re.match(r"^\d{4}-\d\d-\d\d$", day):
                 continue
             links = {}
-            for ch, v in (st.get("%s|%s|%s" % (t["project"], t["file"], t["title"])) or {}).items():
+            for ch, v in publikacja.pub_state(st, t, data.get("tasks") or ()).items():
                 if isinstance(v, dict) and v.get("ok") and str(v.get("link") or "").startswith("https://"):
                     name = "instagram" if ch == "instagram" else "facebook" if ch in ("facebook", "reels") else ""
                     if name and name not in links:
@@ -1039,7 +1041,29 @@ class Wyniki:
         for r in kontrola.read_reviews(cards) if cards else []:
             last["%s|%s" % (r["dzien"], r["tytul"])] = r["ocena"]
         return {"posty": posts, "reklamy": out, "reklamyId": self.linked_stats(pid, data, ads, force),
-                "auto": self.auto_links(), "recenzje": last}
+                "auto": self.auto_links(), "recenzje": last, "noweZdjecia": self.new_photos(pid, data, index, cards)}
+
+    def new_photos(self, pid, data, index, cards):
+        """Oś czasu: {id publikacji: [zdjęcie z Drive]} nowych zdjęć, które indeks Drive (drive_indeks) dołożył do
+        posta tej publikacji (znaczek „nowe zdjęcie”)."""
+        import drive_indeks
+        if not cards or not self.post_folder:
+            return {}
+        by_folder = drive_indeks.photos_by_folder(cards)
+        if not by_folder:
+            return {}
+        out = {}
+        for t in data.get("tasks") or []:
+            if t.get("project") != pid or t.get("kind") != "publikacja" or t.get("state") == "cancelled":
+                continue
+            try:
+                folder = self.post_folder(pid, str(t.get("date") or "")[:10], index, t["id"])
+            except (OSError, ValueError):
+                folder = None
+            rel = os.path.relpath(folder, cards).replace(os.sep, "/") if folder else ""
+            if rel in by_folder:
+                out[t["id"]] = sorted(by_folder[rel])
+        return out
 
     # ---------- połączenie pozycji osi z istniejącą reklamą Meta (link Menedżera reklam w polu link:) ----------
     def linked_ads(self, pid, data):
@@ -1246,11 +1270,14 @@ class Wyniki:
 
     def auto_link_posts(self, pid, items, data=None, index=None):
         """Publikacje bez linku łączy z postem z API, gdy początek tekstu z post.md zgadza się z tekstem posta
-        (opis filmu przy Reels) i dzień różni się najwyżej o AUTO_DAYS. Kilka pasujących: nic. Zwraca liczbę połączeń."""
+        (opis filmu przy Reels) i dzień różni się najwyżej o AUTO_DAYS. Łączy tylko pary jednoznaczne: publikacja ma
+        jeden pasujący post, a post pasuje do jednej publikacji (posty dnia o podobnym tekście nie dostają cudzego
+        posta). Film bez pliku filmu w folderze nie dostaje połączenia. Zwraca liczbę połączeń."""
         if data is None:
             data, index = self.load_projects(resolve=False)
         done = 0
         used = {str((t.get("detail") or {}).get("link") or "") for t in data.get("tasks") or []}
+        cands = []
         for t in data.get("tasks") or []:
             if t.get("project") != pid or t.get("kind") != "publikacja" or t.get("state") == "cancelled":
                 continue
@@ -1258,6 +1285,8 @@ class Wyniki:
                 continue
             day = str(t.get("date") or "")[:10]
             if not re.match(r"^\d{4}-\d\d-\d\d$", day):
+                continue
+            if scenariusz.is_film(t) and not self._has_film(t, day, index):
                 continue
             starts = self._post_starts(t, day, index)
             if not starts:
@@ -1275,10 +1304,23 @@ class Wyniki:
                 if len(n) >= MATCH_MIN and any(a[:MATCH_LEN].startswith(n[:MATCH_LEN]) or n[:MATCH_LEN].startswith(a[:MATCH_LEN])
                                                for a in starts):
                     hits.append(x)
-            if len(hits) == 1 and index.get(pid) and self._set_link(t, index[pid], hits[0]["link"]):
+            cands.append((t, hits))
+        count = {}
+        for _, hits in cands:
+            for x in hits:
+                count[x.get("link")] = count.get(x.get("link"), 0) + 1
+        for t, hits in cands:
+            if len(hits) != 1 or count.get(hits[0].get("link")) != 1:
+                continue
+            if index.get(pid) and self._set_link(t, index[pid], hits[0]["link"]):
                 used.add(hits[0]["link"])
                 done += 1
         return done
+
+    def _has_film(self, t, day, index):
+        """Czy folder posta publikacji ma plik filmu (film.mp4 i inne nazwy z publikacja.FILM_NAMES)."""
+        pf = self.post_folder(t["project"], day, index, tid=t.get("id", "")) if self.post_folder else None
+        return bool(pf and any(os.path.isfile(os.path.join(pf, n)) for n in publikacja.FILM_NAMES))
 
     def auto_link_ads(self, pid, items, data=None, index=None):
         """Pozycje „reklama Meta” bez linku łączy z reklamą konta, gdy w nazwie reklamy jest kod pozycji (S4, B1)
@@ -1320,7 +1362,7 @@ class Wyniki:
                 continue
             if t.get("kind") != "publikacja":
                 continue
-            st_pub = pst.get("%s|%s|%s" % (t.get("project"), t.get("file"), t.get("title"))) or {}
+            st_pub = publikacja.pub_state(pst, t, data.get("tasks") or ())
             if any(isinstance(v, dict) and v.get("ok") for v in st_pub.values()):
                 continue                                 # opublikowane przez panel: link jest w stanie publikatora
             try:
