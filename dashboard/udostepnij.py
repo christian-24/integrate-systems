@@ -66,7 +66,8 @@ def media(folder, film, image, platform="instagram"):
 def caption(info, platform="instagram"):
     """Opis dla platformy: jej sekcja post.md, inaczej najbliższa (kolejność jak w podglądzie panelu)."""
     s = info.get("sections") or {}
-    return next((s[n] for n in PLATFORMS[platform]["sections"] if s.get(n)), "")
+    return next((s[n] for n in tuple(PLATFORMS[platform]["sections"]) + ("Post", "Tekst", "Treść", "Opis posta")
+                 if s.get(n)), "")
 
 
 def compose_url(platform, film=False, reels=False, text=""):
