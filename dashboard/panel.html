@@ -956,6 +956,17 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 .mat .mh b{font-size:13px;overflow-wrap:anywhere;min-width:0}
 .mat .mh span{display:flex;gap:6px}
 .sg-md{max-width:72ch;overflow-wrap:anywhere;line-height:1.55}.sg-md h1{font-size:1.25rem;margin:0 0 8px}.sg-md h2{font-size:1.05rem;margin:16px 0 6px}
+.sg-p{padding:12px 14px}.sg-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.sg-top h2{margin:0;font-size:var(--fs-md)}.sg-top .btn{margin-left:auto}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.sg-c{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0;background:var(--surface)}.sg-wide{grid-column:1/-1}
+.sg-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.sg-ch h3{margin:0;font-size:13px;color:var(--ink-2);font-weight:700}
+.sg-big{margin:0 0 6px;font-weight:600;overflow-wrap:anywhere}.sg-m{margin:2px 0;font-size:13.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.sg-txt{font-size:13.5px;overflow-wrap:anywhere;max-height:9.5em;overflow:auto}.sg-txt p{margin:0 0 4px}.sg-none{margin:0;color:var(--ink-3);font-size:13px}
+.sg-bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.sg-bar i{display:block;height:100%;background:var(--accent)}
+.sg-l{margin:4px 0 0;padding-left:18px;font-size:13px}.sg-l li{margin:2px 0;overflow-wrap:anywhere}
+.sg-more{margin-top:10px}.sg-more>summary{cursor:pointer;color:var(--ink-2);font-weight:600;min-height:32px;display:flex;align-items:center}
+.sg-sub{font-size:13px;margin:12px 0 6px}.sg-t{width:100%;border-collapse:collapse;font-size:13px}.sg-t th,.sg-t td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.sg-t th:first-child{text-align:left}
+.sg-ed .sg-f{display:grid;gap:2px;margin-bottom:6px;font-size:12.5px;color:var(--ink-2)}.sg-f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg-ta{width:100%;min-height:6em;font:inherit;font-size:13.5px}
 .mdx{padding:8px 12px 10px;font-size:13.5px;color:var(--ink-2);max-height:360px;overflow:auto;overflow-wrap:anywhere}
 .mdx h3{font-size:12px;margin:10px 0 4px}
 .mdx h3:first-child{margin-top:0}
@@ -2482,6 +2493,7 @@ body.ap-on.as-sc-on .content{padding-bottom:0}
 /* „Dziś do publikacji” na górze strony Asystent (ptHtml): krótka lista, klik otwiera podgląd posta (osModal) */
 .pt{width:min(560px,100%);margin:0 auto;text-align:left}
 .as-home .pt{flex:0 1 auto;max-height:34vh;overflow:auto}
+.pt-gap{margin:0 0 6px;font-size:var(--fs-sm,13px);font-weight:600}.pt-gap a{color:var(--l-yellow,var(--accent))}
 .pt-h{margin:0 0 4px;font-size:var(--fs-md);font-weight:700;color:var(--ink-2);letter-spacing:0}
 .as-home .pt-h{font-size:var(--fs-md)}
 .pt-l{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -3442,6 +3454,8 @@ function normalize(raw){
     version:normVer(raw.version),
     publish:normPublish(raw.publish),
     /* „Dziś do publikacji” (agents.today_publications): id, project, projectName, title, type, date, channels, state */
+    marketingGaps:(Array.isArray(raw.marketingGaps)?raw.marketingGaps:[]).filter(g=>g&&typeof g.project==='string'&&Array.isArray(g.days)&&Array.isArray(g.items))
+      .map(g=>({project:g.project,days:g.days.filter(d=>typeof d==='string'),items:g.items.filter(x=>x&&typeof x.title==='string'&&typeof x.date==='string')})),
     publishToday:(Array.isArray(raw.publishToday)?raw.publishToday:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string').map(x=>({
       id:x.id,project:String(x.project||''),projectName:String(x.projectName||x.project||''),title:x.title,type:String(x.type||'post'),
       date:String(x.date||'').slice(0,10),channels:Array.isArray(x.channels)?x.channels.map(String):[],state:String(x.state||'')})),
@@ -5947,7 +5961,7 @@ const pjxConHref=h=>{const m=/^(#p-[^?]*?)(?:-(?:plan|tablica|wskazniki|etapy|ks
    (szuflada) i w odbiorze pracy; dotyczy projektu (przy projekcie z częściami całości albo wybranej części) albo projektu
    otwartego zadania. „Zapytaj o to zadanie” dodaje odnośnik do zadania (PJD.ref, serwer dokleja kontekst zadania),
    „Wskaż” na Stronie dodaje załącznik (PJD.att: podstrona, widok, element). Stan otwarcia w PF.more['pj-chat']. */
-const PJD={ref:null,att:null,post:''};   // post: id publikacji z „Porozmawiaj o poście” (rozmowa także poza stroną projektu)
+const PJD={ref:null,att:null,post:'',strat:''};   // post: id publikacji z „Porozmawiaj o poście” (rozmowa także poza stroną projektu)
 function pjChatOf(p){
   const t=topP(p),multi=t.partsL&&t.partsL.length;
   if(p.partOf)return {id:p.id,label:p.name};
@@ -5957,6 +5971,7 @@ function pjChatOf(p){
 function taskChatOf(t){const p=P(t.project);if(!p)return null;
   if(p.partOf)return {id:p.id,label:p.name};const top=topP(p);return {id:t.project,label:top.partsL&&top.partsL.length?top.name+' · '+(p.own?p.own.name:p.name):top.name}}
 function dockTarget(r){
+  if(PJD.strat&&!(r&&r.v==='projekt')){const p=P(PJD.strat);if(p)return pjChatOf(p)}
   if(PJD.post&&!(r&&r.v==='projekt')){const t=D&&D.tasks.find(x=>x.id===PJD.post);if(t&&taskChatOf(t))return taskChatOf(t)}
   if(DR&&DR.kind==='task'){const t=D&&D.tasks.find(x=>x.id===DR.id);if(t)return taskChatOf(t)}
   if(r&&r.v==='odbior'&&typeof OD!=='undefined'&&OD.m&&OD.m.task){const t=D.tasks.find(x=>x.id===OD.m.task.id)||OD.m.task;if(t.project)return taskChatOf(t)}
@@ -6097,7 +6112,9 @@ async function sendPChat(f,exec){
   c.spoken=false;
   if(t)mine.task={id:t.id,title:t.title};if(att)mine.attach=att;
   ta.value='';ta.blur();c.messages.push(mine);c.error='';if(exec||att)c.exec=true;else c.pending=true;render(true);
-  const x=await post('/api/project/chat',body);
+  /* „Porozmawiaj o strategii”: pierwsza wiadomość z kontekstem strategii (bez zadania i załącznika) */
+  const strat=PJD.strat===pid&&!t&&!att&&!exec;if(strat)PJD.strat='';
+  const x=await post(strat?'/api/strategia/rozmowa':'/api/project/chat',body);
   c.exec=false;
   if(!x.ok&&x.status!==202){
     if(!exec&&!att)c.pending=false;
@@ -6860,30 +6877,119 @@ const wyZl=n=>{n=+n||0;return (Number.isInteger(n)?String(n):n.toFixed(2).replac
 function wyTab(p){
   const pids=p.mem?[...p.mem]:[p.id];
   const sb=OS.sub['p:'+p.id];
-  return mkSub('p:'+p.id)+(sb==='st'?stView(pids):sb==='sg'?sgView(pids):osView(pids));
+  const mk=pids.filter(id=>(D.campaigns||[]).some(c=>c.project===id)||D.tasks.some(t=>t.project===id&&t.kind==='publikacja'));
+  return mkSub('p:'+p.id)+(sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):osView(pids));
 }
 /* Marketing: zakładki Oś czasu, Statystyki (decyzja właściciela 26.11) i Strategia (2.12) */
 function mkSub(key){
   const cur=OS.sub[key]||'os',b=(k,n)=>'<button type="button" class="seg" data-mksub="'+k+'" data-mkkey="'+esc(key)+'" aria-pressed="'+(cur===k)+'" data-k="mksub:'+k+'">'+n+'</button>';
   return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+b('sg','Strategia')+'</div>';
 }
-/* Strategia marketingowa projektu: plik marketing/STRATEGIA.md w folderze karty (GET /api/plik), tylko do czytania;
-   zmiany przez Rozmowę w projekcie. Projekt z częściami: strategia każdej części, która ją ma. */
-const SG={d:{}},SG_FILE='marketing/STRATEGIA.md';
-function sgLoad(pid){
-  if(SG.d[pid]!==undefined)return;SG.d[pid]=null;
-  fetch('/api/plik?project='+encodeURIComponent(pid)+'&path='+encodeURIComponent(SG_FILE),{cache:'no-store'}).then(r=>r.json())
-    .then(j=>{SG.d[pid]=j&&j.ok?{text:j.text||''}:{none:true};render(true)}).catch(()=>{SG.d[pid]={none:true};render(true)});
+/* Marketing → Strategia (3.12): dla każdego projektu z marketingiem cel i miernik kampanii z wynikiem, grupa docelowa
+   i przekaz, rytm i kanały, kierunek z recenzji właściciela, zasady wyglądu (skrót z linkiem), wyniki 4 tygodni
+   i dokument strategii (marketing/STRATEGIA.md). Dane: GET /api/strategia (strategia.py), zapis: POST /api/strategia
+   z wersją pliku (konflikt = odświeżenie). Brak danych to puste miejsce z podpowiedzią, nie błąd. Kampanie inne niż
+   pierwsza aktywna i dokument są zwinięte w „Szczegóły”. „Porozmawiaj o strategii”: Rozmowa w projekcie, pierwsza
+   wiadomość idzie z kontekstem strategii (POST /api/strategia/rozmowa). */
+const SG={d:{},ed:'',busy:false};
+const SG_PART={cel:'Cel i miernik',grupa:'Grupa docelowa',przekaz:'Przekaz',rytm:'Rytm i kanały',kierunek:'Kierunek z recenzji',wyglad:'Wygląd grafik',dokument:'Dokument strategii'};
+function sgLoad(pid,force){
+  if(SG.d[pid]!==undefined&&!force)return;if(SG.d[pid]===undefined)SG.d[pid]=null;
+  fetch('/api/strategia?project='+encodeURIComponent(pid),{cache:'no-store'}).then(r=>r.json())
+    .then(j=>{SG.d[pid]=j&&j.ok?j:{err:(j&&j.error)||'Nie wczytano strategii.'};render(true)}).catch(()=>{SG.d[pid]={err:'Nie wczytano strategii.'};render(true)});
 }
+const sgEmpty=t=>'<p class="sg-none">'+esc(t)+'</p>';
+const sgKey=(pid,part,file)=>pid+'|'+part+'|'+(file||'');
+function sgEditBtn(pid,part,file,label){
+  return '<button type="button" class="btn sec sm sg-edb" data-sged="'+esc(sgKey(pid,part,file))+'" data-k="sged:'+esc(sgKey(pid,part,file))+'" aria-label="Zmień: '+esc(label||SG_PART[part])+'">Zmień</button>'}
+function sgCard(pid,part,file,body,cls){
+  return '<div class="sg-c'+(cls?' '+cls:'')+'"><div class="sg-ch"><h3>'+esc(SG_PART[part])+'</h3>'+sgEditBtn(pid,part,file)+'</div>'+body+'</div>'}
+const sgNum=v=>v==null?'—':fmtN(Math.round(+v*100)/100);
+const sgZl=v=>v==null?'—':wyZl(v);
+function sgForm(pid,part,file,info){
+  const key=sgKey(pid,part,file),c=info.campaigns.find(x=>x.file===file),F=c?c.fields:{};
+  const inp=(name,lab,v,hint)=>'<label class="sg-f"><span>'+esc(lab)+'</span><input class="fi" data-sgf="'+esc(name)+'" value="'+esc(v||'')+'"'+(hint?' placeholder="'+esc(hint)+'"':'')+' maxlength="400"></label>';
+  let f='';
+  if(part==='cel')f=inp('cel','Cel',F.cel,'np. 40 kont Free do 23.12')+inp('miernik','Miernik',F.miernik,'np. konta')+
+    '<div class="sg-f2">'+inp('cel liczbowy','Cel liczbowy',F['cel liczbowy'],'liczba')+inp('wynik','Wynik (ręcznie)',F.wynik,'liczba')+'</div>';
+  else if(part==='rytm')f=inp('rytm','Rytm (posty w tygodniu)',F.rytm,'memy 2, przeróbki 1, produkt 2')+inp('kanały','Kanały',F['kanały'],'facebook, linkedin');
+  else{const txt=part==='grupa'||part==='przekaz'?(c&&c[part].source===file?c[part].text:''):(info[part]||{}).text||'';
+    f='<textarea class="fi sg-ta" data-sgt rows="'+(part==='grupa'||part==='przekaz'?4:14)+'">'+esc(txt)+'</textarea>'+
+      (part==='grupa'||part==='przekaz'?'<p class="note">Zapis do sekcji „'+esc(SG_PART[part])+'” w '+esc(file)+'.</p>':'<p class="note">Zapis do pliku '+esc((info[part]||{}).file||'')+'.</p>')}
+  return '<form class="sg-c sg-ed" data-sgform="'+esc(key)+'"><div class="sg-ch"><h3>'+esc(SG_PART[part])+'</h3></div>'+f+
+    '<div class="row"><button type="submit" class="btn sm"'+(SG.busy?' disabled':'')+'>Zapisz</button><button type="button" class="btn sec sm" data-sgcancel data-k="sgcancel">Anuluj</button></div></form>'}
+function sgCamp(pid,info,c){
+  const F=c.fields,ed=p=>SG.ed===sgKey(pid,p,c.file);
+  const tgt=c.target!=null?c.target:null,res=c.result!=null?c.result:null,pct=tgt?Math.min(100,Math.round(100*(res||0)/tgt)):null;
+  const cel=ed('cel')?sgForm(pid,'cel',c.file,info):sgCard(pid,'cel',c.file,(F.cel?'<p class="sg-big">'+esc(F.cel)+'</p>':sgEmpty('Kampania nie ma pola „cel”.'))+
+    '<p class="sg-m">Miernik: <b>'+esc(F.miernik||'—')+'</b> · wynik <b>'+esc(res==null?'—':String(res))+'</b>'+(tgt!=null?' z <b>'+esc(String(tgt))+'</b>':'')+'</p>'+
+    (pct!=null?'<div class="sg-bar" role="img" aria-label="Wynik '+pct+'% celu"><i style="width:'+pct+'%"></i></div>':''));
+  const sec=p=>ed(p)?sgForm(pid,p,c.file,info):sgCard(pid,p,c.file,c[p].text?'<div class="sg-txt">'+md(c[p].text)+'</div>'+
+      (c[p].source==='KARTA.md'?'<p class="note">Z KARTA.md (sekcja „'+esc(c[p].cardSection)+'”). Zmiana zapisze ją w kampanii.</p>':''):sgEmpty('Brak opisu w kampanii i w KARTA.md.'));
+  const rh=c.rhythm?Object.entries(c.rhythm).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(' · '):'';
+  const rytm=ed('rytm')?sgForm(pid,'rytm',c.file,info):sgCard(pid,'rytm',c.file,
+    '<p class="sg-m">Posty w tygodniu: <b>'+esc(F.rytm||(rh?rh+' (domyślnie)':'—'))+'</b></p><p class="sg-m">Kanały: <b>'+esc(F['kanały']||'—')+'</b></p>');
+  return cel+sec('grupa')+sec('przekaz')+rytm}
+function sgReviews(pid,info){
+  const K=info.kierunek;if(SG.ed===sgKey(pid,'kierunek',''))return sgForm(pid,'kierunek','',info);
+  if(!K.exists||!K.last.length)return sgCard(pid,'kierunek','',sgEmpty('Brak recenzji. Ocena „Tak, w tę stronę / Do poprawy / Odrzucam” w oknie publikacji zapisze się w '+K.file+'.'));
+  const cnt=Object.entries(K.counts).map(x=>x[0]+' '+x[1]).join(' · ');
+  return sgCard(pid,'kierunek','','<p class="sg-m">'+esc(cnt)+'</p>'+
+    (K.rejected.length?'<p class="sg-m"><b>Odrzucone</b></p><ul class="sg-l">'+K.rejected.slice(0,3).map(r=>'<li>'+esc(r.tytul)+' <span class="muted">· '+esc(r.dlaczego||'bez powodu')+'</span></li>').join('')+'</ul>':'')+
+    '<details class="sg-more"><summary>Szczegóły</summary><ul class="sg-l">'+K.last.map(r=>'<li>'+esc(dd(r.data))+' · '+esc(r.ocena)+' · '+esc(r.tytul)+(r.dlaczego?' <span class="muted">· '+esc(r.dlaczego)+'</span>':'')+'</li>').join('')+'</ul></details>')}
+function sgLook(pid,info){
+  const W=info.wyglad;if(SG.ed===sgKey(pid,'wyglad',''))return sgForm(pid,'wyglad','',info);
+  if(!W.exists)return sgCard(pid,'wyglad','',sgEmpty('Brak pliku '+W.file+'. „Zmień” założy go z Twoimi zasadami.'));
+  return sgCard(pid,'wyglad','','<p class="sg-txt">'+esc(W.summary)+'</p><details class="sg-more"><summary>Cały plik '+esc(W.file)+'</summary><div class="sg-md">'+md(W.text)+'</div></details>')}
+function sgResults(info){
+  const R=info.wyniki;
+  if(!R||R.empty)return '<div class="sg-c"><div class="sg-ch"><h3>Wyniki 4 tygodni</h3></div>'+sgEmpty('Brak danych z ostatnich 4 tygodni (posty bez odczytu wyników, brak reklam).')+'</div>';
+  const W=R.weeks.slice().reverse();
+  return '<div class="sg-c sg-wide"><div class="sg-ch"><h3>Wyniki 4 tygodni</h3></div><div class="tw"><table class="sg-t"><thead><tr><th scope="col">Tydzień</th><th scope="col">Posty</th><th scope="col">Wyświetlenia</th><th scope="col">Kliknięcia</th><th scope="col">Rozmowy</th><th scope="col">Koszt reklam</th></tr></thead><tbody>'+
+    W.map(w=>'<tr><th scope="row">'+esc(dd(w.od)+'–'+dd(w.do))+'</th><td>'+w.posty+'</td><td>'+sgNum(w.wyswietlenia)+'</td><td>'+sgNum(w.klikniecia)+'</td><td>'+sgNum(w.rozmowy)+'</td><td>'+sgZl(w.koszt)+'</td></tr>').join('')+
+    '</tbody></table></div><p class="note">Źródła: '+esc(R.zrodla.join(', '))+'. „—” to brak danych, nie zero.</p></div>'}
+function sgOne(pid,multi){
+  const info=SG.d[pid],p=P(pid);
+  if(!info)return '<p class="muted">Wczytuję strategię…</p>';
+  if(info.err)return '<section class="panel sg-p"><div class="pad"><p class="err">'+esc(info.err)+'</p></div></section>';
+  const C=info.campaigns,main=C.find(c=>/w toku|aktywn/i.test(c.state))||C[0],rest=C.filter(c=>c!==main);
+  let h='<section class="panel sg-p" aria-label="Strategia: '+esc(p?pShort(p):pid)+'"><div class="sg-top">'+(multi?'<h2>'+esc(p?pShort(p):pid)+'</h2>':'')+
+    (main?'<span class="muted">Kampania: '+esc(main.name)+(main.state?' · '+esc(main.state):'')+'</span>':'')+
+    '<button type="button" class="btn sm" data-sgchat="'+esc(pid)+'" data-k="sgchat:'+esc(pid)+'">Porozmawiaj o strategii</button></div><div class="sg-grid">';
+  h+=main?sgCamp(pid,info,main):'<div class="sg-c sg-wide">'+sgEmpty('Projekt nie ma kampanii w kampanie/. Cel, grupę docelową i rytm zapisuje plik kampanii.')+'</div>';
+  h+=sgReviews(pid,info)+sgLook(pid,info)+sgResults(info)+'</div>';
+  const D2=info.dokument,docEd=SG.ed===sgKey(pid,'dokument','');
+  h+='<details class="sg-more" data-pvdet="sg-more:'+esc(pid)+'"'+(PF.more['sg-more:'+pid]||docEd||rest.some(c=>SG.ed.indexOf(pid+'|')===0&&SG.ed.endsWith('|'+c.file))?' open':'')+'><summary>Szczegóły'+(rest.length?': inne kampanie ('+rest.length+')':'')+(D2.exists?' i dokument strategii':'')+'</summary>';
+  rest.forEach(c=>{h+='<h3 class="sg-sub">'+esc(c.name)+' <span class="muted">· '+esc(c.state||'bez stanu')+' · '+esc(c.file)+'</span></h3><div class="sg-grid">'+sgCamp(pid,info,c)+'</div>'});
+  h+=docEd?sgForm(pid,'dokument','',info):sgCard(pid,'dokument','',D2.exists?'<div class="sg-md">'+md(D2.text)+'</div>':sgEmpty('Brak pliku '+D2.file+'. Możesz go napisać tutaj albo w Rozmowie w projekcie.'),'sg-wide');
+  return h+'</details></section>'}
 function sgView(pids){
   if(!LIVE)return '<p class="note">Strategia działa w panelu na serwerze.</p>';
-  pids.forEach(sgLoad);
-  if(pids.some(pid=>SG.d[pid]===null))return '<p class="muted">Wczytuję strategię…</p>';
-  const L=pids.filter(pid=>SG.d[pid]&&SG.d[pid].text);
-  if(!L.length)return '<section class="panel"><div class="pad"><p>'+(pids.length>1?'Żaden projekt nie ma jeszcze strategii marketingowej.':'Ten projekt nie ma jeszcze strategii marketingowej.')+'</p><p class="note">Napisz w Rozmowie w projekcie, co ma w niej być (np. przypadki z Twojego doświadczenia). Agent zapisze ją w pliku '+esc(SG_FILE)+' i pojawi się tutaj.</p></div></section>';
-  return L.map(pid=>'<section class="panel sg-p">'+(pids.length>1?'<h2>'+esc(pShort(P(pid)))+'</h2>':'')+'<div class="pad sg-md">'+md(SG.d[pid].text)+'</div></section>').join('')+
-    '<p class="note">Zmiany strategii: Rozmowa w projekcie. Strategia odświeża się po ponownym otwarciu zakładki.</p>';
+  pids.forEach(pid=>sgLoad(pid));
+  if(!pids.length)return '<section class="panel"><div class="pad">'+sgEmpty('Żaden projekt nie ma jeszcze marketingu.')+'</div></section>';
+  return pids.map(pid=>sgOne(pid,pids.length>1)).join('');
 }
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-sged],[data-sgcancel],[data-sgchat]');if(!b)return;
+  if(b.dataset.sged!=null){if(!LIVE){say(PRV);return}SG.ed=b.dataset.sged;render(true);
+    setTimeout(()=>{const f=document.querySelector('[data-sgform="'+CSS.escape(SG.ed)+'"] input,[data-sgform="'+CSS.escape(SG.ed)+'"] textarea');if(f)f.focus()},0);return}
+  if(b.dataset.sgcancel!=null){const k=SG.ed;SG.ed='';render(true);
+    setTimeout(()=>{const x=document.querySelector('[data-sged="'+CSS.escape(k)+'"]');if(x)x.focus()},0);return}
+  if(b.dataset.sgchat!=null){const p=P(b.dataset.sgchat);if(!p)return;const g=pjChatOf(p);PJD.strat=g.id;PJD.ref=null;PJD.att=null;
+    pjdSet(true);say('Rozmowa o strategii: pierwsza wiadomość pójdzie z celem, rytmem, recenzjami i wynikami projektu.')}
+});
+document.addEventListener('submit',ev=>{
+  const f=ev.target.closest&&ev.target.closest('[data-sgform]');if(!f)return;ev.preventDefault();
+  const [pid,part,file]=f.dataset.sgform.split('|'),info=SG.d[pid];if(!info||SG.busy)return;
+  const body={project:pid,part:part};
+  if(part==='cel'||part==='rytm'){body.fields={};f.querySelectorAll('[data-sgf]').forEach(i=>body.fields[i.dataset.sgf]=i.value.trim())}
+  else body.text=f.querySelector('[data-sgt]').value;
+  if(file){body.file=file;body.wersja=(info.campaigns.find(c=>c.file===file)||{}).wersja||''}else body.wersja=(info[part]||{}).wersja||'';
+  SG.busy=true;
+  enqueue(async()=>{const r=await post('/api/strategia',body);SG.busy=false;
+    if(r.ok){SG.ed='';say('Zapisano: '+SG_PART[part]+'.')}else if(r.status!==401)say(failMsg(r,'Nie zapisano.'));
+    if(r.ok||r.status===409)sgLoad(pid,true);render(true)});
+});
 /* Statystyki: najpierw reklamy (Google Ads, Meta Ads) z /api/wyniki, potem posty Facebook i Instagram z odczytów API (/api/wyniki/os) */
 const stN=v=>v==null||v===''?'—':fmtN(Math.round(+v));
 function stView(pids){
@@ -6933,7 +7039,7 @@ function stOne(pid){
   });
   return h+'</div>';
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;if(b.dataset.mksub==='sg')SG.d={};render(true)});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;if(b.dataset.mksub==='sg'){SG.d={};SG.ed=''}render(true)});
 /* ---------- Oś publikacji (prefiks os): jedyny widok Marketingu (projekt i menu). Wiersz = film, post, reklama Meta
    albo reklama Google z dniem, stanem i wyświetleniami z API (GET /api/wyniki/os). Publikacja bez połączenia:
    „Połącz z postem” wybiera post z API (GET /api/wyniki/posty-api) i zapisuje link w polu link: zadania.
@@ -10109,7 +10215,7 @@ function vMarketing(){
   const pids=[...new Set(D.tasks.filter(t=>t.state!=='cancelled'&&(t.kind==='publikacja'||mkRow(t)==='reklama')).map(t=>t.project))];
   let h='<div class="pagehead"><div class="ph-main"><h1 title="'+esc(VDESC.marketing)+'">Marketing</h1></div></div>'+
     (pids.length>1||fp?'<div class="row mk-bar"><select class="fi md-sel" data-mkp aria-label="Projekt">'+opt([['','Wszystkie projekty']].concat(D.allP.filter(p=>pids.includes(p.id)||p.id===fp).map(p=>[p.id,pShort(p)])),fp)+'</select></div>':'');
-  const key='all',sk=OS.sub[key];h+=mkSub(key)+(sk==='st'?stView(fp?[fp]:pids):sk==='sg'?sgView(fp?[fp]:D.allP.filter(p=>!p.partOf||pids.includes(p.id)).map(p=>p.id)):osView(fp?[fp]:pids));
+  const key='all',sk=OS.sub[key];h+=mkSub(key)+(sk==='st'?stView(fp?[fp]:pids):sk==='sg'?sgView(fp?[fp]:[...new Set(pids.concat((D.campaigns||[]).map(c=>c.project)))].filter(id=>P(id))):osView(fp?[fp]:pids));
   const days=[...Array(7)].map((_,i)=>addK(D.todayKey,i));
   return h+'<details class="pj-fold mk-more" data-pvdet="mk-more"'+(PF.more['mk-more']?' open':'')+'><summary>Kanały i studio</summary>'+pubPanel()+studioHead(days)+'</details>';
 }
@@ -11618,14 +11724,23 @@ function apCard(x){const c=x.c;let body;
    Kopiuj tekst i Kopiuj obraz), nad stroną Asystent w #ptov. */
 const PT_ST={'gotowy':['green','gotowy post'],'do przygotowania':['grey','czeka na przygotowanie'],'po terminie':['red','po terminie'],'opublikowane':['blue','opublikowane']};
 const PT_MAX=6;
+/* kontrola marketingu (3.12): jedna linia, tylko gdy na najbliższe 7 dni brakuje gotowego posta z grafiką
+   (D.marketingGaps z serwera, agents.marketing_gaps); bez braków nic */
+function mkGapText(G){
+  G=(G||[]).filter(g=>g&&g.days&&g.days.length);if(!G.length)return '';
+  return 'Marketing: brakuje grafik na '+G.map(g=>{const p=P(g.project),n=g.days.length;return n+' '+pl(n,'dzień','dni','dni')+' ('+(p?pShort(p):g.project)+')'}).join(', ')}
+function mkGapLine(){
+  const t=mkGapText(D&&D.marketingGaps);if(!t)return '';
+  const G=D.marketingGaps,tip=G.map(g=>g.items.map(x=>dd(x.date)+' '+x.title).join('; ')).join('; ');
+  return '<p class="pt-gap"><a href="#marketing" title="'+esc(tip)+'">'+esc(t)+'</a></p>'}
 function ptHtml(){
-  const L=(D&&D.publishToday)||[];
-  if(!L.length)return '<section class="pt" aria-label="Dziś do publikacji"><p class="pt-none">Dziś nic do publikacji</p></section>';
+  const L=(D&&D.publishToday)||[],gap=mkGapLine();
+  if(!L.length)return '<section class="pt" aria-label="Dziś do publikacji">'+gap+'<p class="pt-none">Dziś nic do publikacji</p></section>';
   const row=x=>{const s=PT_ST[x.state]||['grey',x.state],p=P(x.project);
     return '<li><button type="button" class="pt-r" data-osopen="'+esc(x.id)+'" data-k="pt:'+esc(x.id)+'" title="Podgląd posta: '+esc(x.title)+'">'+
       '<span class="pt-t">'+esc(x.title)+'</span><span class="pt-m">'+esc([p?pShort(p):x.projectName,x.type,(x.channels||[]).join(', '),x.date!==D.todayKey?dd(x.date):''].filter(Boolean).join(' · '))+'</span>'+
       '<span class="lz '+s[0]+'">'+esc(s[1])+'</span></button></li>'};
-  return '<section class="pt" aria-labelledby="pth"><h2 id="pth" class="pt-h">Dziś do publikacji</h2><ul class="pt-l">'+L.slice(0,PT_MAX).map(row).join('')+'</ul>'+
+  return '<section class="pt" aria-labelledby="pth">'+gap+'<h2 id="pth" class="pt-h">Dziś do publikacji</h2><ul class="pt-l">'+L.slice(0,PT_MAX).map(row).join('')+'</ul>'+
     (L.length>PT_MAX?'<p class="pt-more"><a href="#marketing">i '+(L.length-PT_MAX)+' więcej w Marketingu</a></p>':'')+'</section>'}
 function ptModalSync(on){
   let ov=document.getElementById('ptov');

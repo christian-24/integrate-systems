@@ -405,6 +405,8 @@ class RytmMarketingu(Wspolne):
         super().setUp()
         self.write("kampanie/staly-rytm.md", RYTM)
         os.makedirs(os.path.join(self.folder, "posty", day(2) + "-gotowy"))
+        for n in ("post.md", "grafika.png"):         # gotowy post: tekst i grafika (3.12; pusty folder to brak posta)
+            open(os.path.join(self.folder, "posty", day(2) + "-gotowy", n), "w").close()
         self.m = self.new_manager(PANEL_MACHINE="chmura")
 
     def plan(self):

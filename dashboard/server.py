@@ -143,6 +143,7 @@ import wyniki  # noqa: E402  (wyniki marketingu: klienci, posty, reklamy; wyniki
 import konta  # noqa: E402  (logowanie Meta, Google Ads, LinkedIn przez OAuth; konta.py)
 import film  # noqa: E402  (nagrywanie filmów ze scenariusza)
 import scenariusz  # noqa: E402  (scenariusz nagrania filmu właściciela: scenariusz.md w folderze posta)
+import strategia  # noqa: E402  (Marketing → Strategia: cel, grupa, przekaz, rytm, kierunek, wygląd, wyniki)
 import wersje  # noqa: E402  (wersje panelu: numer i zmiany wdrożeń z historii git)
 import kontrola  # noqa: E402  (okno publikacji: twarda kontrola grafiki, kontrola.md, recenzje właściciela)
 import pola  # noqa: E402  (pola formularza zadań właściciela: propozycja modelu, przejście)
@@ -860,6 +861,56 @@ def update_stage(body):
     except OSError:
         return 400, "Nie udało się zapisać zmiany."
     return (200, "") if ok else CONFLICT
+
+
+def strategy_get(query):
+    """GET /api/strategia?project=<id>: strategia marketingu projektu (strategia.read). (kod, odpowiedź)."""
+    pid = (parse_qs(query).get("project") or [""])[0]
+    data, index = load_projects()
+    if pid not in index:
+        return 404, {"ok": False, "error": "Nie ma tego projektu."}
+    w = get_wyniki()
+    _, raw_index = load_projects(resolve=False)
+
+    def organic(t, day):
+        try:
+            return w.organic_record(t, day, raw_index).get("kanaly") or {}
+        except Exception:  # noqa: BLE001  (odczyt wyników nie blokuje strategii)
+            return {}
+    try:
+        ads = w.ads(pid)
+    except Exception:  # noqa: BLE001
+        ads = {}
+    info = strategia.read(pid, index[pid], data, datetime.date.today(), ads, organic)
+    return 200, dict(info, ok=True)
+
+
+def strategy_save(body):
+    """POST /api/strategia {project, part, file?, wersja, fields?|text?}: edycja części strategii w pliku projektu."""
+    pid = str(body.get("project") or "")
+    data, index = load_projects(resolve=False)
+    if pid not in index:
+        return 404, "Nie ma tego projektu."
+    if data.get("projectsSource") != "registry":
+        return 409, "Projekty przykładowe"
+    try:
+        with _write_lock:
+            code, err, extra = strategia.save(index[pid], body, projekt.write_atomic)
+    except OSError:
+        return 400, "Nie udało się zapisać zmiany."
+    return (code, err, extra) if code == 200 else (code, err)
+
+
+def strategy_chat(body):
+    """POST /api/strategia/rozmowa {project, message}: Rozmowa w projekcie z kontekstem strategii przed wiadomością."""
+    pid = str(body.get("project") or "")
+    code, info = strategy_get("project=" + quote(pid))
+    if code != 200:
+        return code, info.get("error", "Nie ma tego projektu.")
+    data, _ = load_projects(resolve=False)
+    name = next((p.get("name") for p in data["projects"] if p["id"] == pid), pid)
+    return get_agents().project_chat_send(pid, body.get("message", ""), spoken=body.get("spoken") is True,
+                                          context=strategia.chat_context(info, name))
 
 
 def update_campaign(body):
@@ -2601,6 +2652,7 @@ def post_chat_context(task, data, index):
 
 # Wiadomość w rozmowie: 2000 znaków w JSON z \uXXXX (np. polskie litery, emoji) przekracza 4 KB.
 CHAT_BODY = 32 * 1024
+STRATEGY_BODY = 192 * 1024     # edycja pliku strategii (wygląd grafik, recenzje) w jednym zapisie
 WRITES = {"/api/task/cancel": cancel_task, "/api/task/restore": lambda b: cancel_task(b, cancel=False),
           "/api/task/skip-cancelled-dependency": skip_cancelled_dependency,
           "/api/task/state": lambda b: change_task(b), "/api/task/update": lambda b: update_task(b),
@@ -2610,6 +2662,7 @@ WRITES = {"/api/task/cancel": cancel_task, "/api/task/restore": lambda b: cancel
           "/api/task/finish": lambda b: finish_task(b), "/api/task/pola": lambda b: task_fields(b),
           "/api/task/add": lambda b: add_task(b), "/api/stage/update": lambda b: update_stage(b),
           "/api/campaign/update": lambda b: update_campaign(b),
+          "/api/strategia": strategy_save, "/api/strategia/rozmowa": strategy_chat,
           "/api/campaign/new": lambda b: create_campaign(b),
           "/api/project/add": lambda b: add_project(b), "/api/project/remove": lambda b: remove_project(b),
           "/api/project/meta": lambda b: update_meta(b),
@@ -3644,6 +3697,9 @@ def build_data():
                                               "explainer": get_recorder().available("objasnienie")},
                        {"available": False, "account": "", "explainer": False})
     out["studio"] = part("studio", lambda: studio_summary(index), {}) if out["projectsSource"] == "registry" else {}
+    # kontrola marketingu: publikacje na 7 dni bez gotowego posta z grafiką (Asystent: „Marketing: brakuje grafik …”)
+    out["marketingGaps"] = part("braki marketingu", lambda: agents.marketing_gaps(out, index, today, projekt.QUIET_STATES),
+                                []) if out["projectsSource"] == "registry" else []
     if out["projectsSource"] == "registry":
         part("filmy zadań", lambda: film_links(out["tasks"], index) or True, False)
         part("scenariusze nagrań", lambda: script_links(out["tasks"], out["projects"], index) or True, False)
@@ -4982,6 +5038,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/informacje":
             code, answer = info_files(url.query)
             return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
+        if path == "/api/strategia":
+            code, answer = strategy_get(url.query)
+            return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
         if path == "/api/plik":
             code, answer = read_project_file(url.query)
             return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
@@ -5154,7 +5213,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/asystent/glos":
             return self._voice_upload(urlparse(self.path).query)
         if path in WRITES:
-            body = self._json_body(wyniki.Wyniki.BODY_LIMITS[path]) if path in wyniki.Wyniki.BODY_LIMITS else self._json_body(CHAT_BODY if path in ("/api/odbior/popraw", "/api/odbior/akceptuj", "/api/project/chat", "/api/asystent", "/api/asystent/karty",
+            body = self._json_body(wyniki.Wyniki.BODY_LIMITS[path]) if path in wyniki.Wyniki.BODY_LIMITS else self._json_body(STRATEGY_BODY) if path == "/api/strategia" else self._json_body(CHAT_BODY if path in ("/api/strategia/rozmowa", "/api/odbior/popraw", "/api/odbior/akceptuj", "/api/project/chat", "/api/asystent", "/api/asystent/karty",
                                                          "/api/film/zmien", "/api/post/tekst", "/api/strona/uwaga", "/api/strona/koncepcja",
                                                          "/api/scenariusz/tekst", "/api/drive/klient", "/api/task/finish") else 4096)
             if body is None:
