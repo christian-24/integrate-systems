@@ -8871,7 +8871,8 @@ function ownMatList(t){
   pre.forEach(x=>{if(!x.detail)return;const br=typeof readBranch==='function'?readBranch(x):'';
     resFiles(x,true).forEach(r=>add(r,x.title,br));(x.detail.refs||[]).forEach(r=>add(r,x.title,br))});
   ((t.detail&&t.detail.refs)||[]).forEach(r=>add(r,''));
-  return out.slice(0,16);
+  /* sama nazwa z wyniku („ze STRATEGIA.md”), gdy ten plik jest na liście ze ścieżką: bez drugiej, błędnej pozycji */
+  return out.filter(r=>r.path.indexOf('/')>=0||!out.some(o=>o!==r&&o.path.toLowerCase().endsWith('/'+r.path.toLowerCase()))).slice(0,16);
 }
 /* nazwa po ludzku: znana nazwa pliku, nagłówek # pliku .md (po wczytaniu), inaczej nazwa pliku bez daty i myślników */
 function moHuman(path){

@@ -92,7 +92,7 @@ function readBranch(){return ''}
 const det=(o)=>Object.assign({goal:'',doneWhen:'',refs:[],steps:[],result:'',left:'',notes:[],fields:[],asks:[],answers:[]},o);
 const pre={id:'a',project:'p',title:'Wybierz 10 firm z nowej listy leadów i przygotuj szkice',state:'done',deps:[],
   detail:det({refs:[{path:'leady/leady.md',anchor:''},{path:'leady/leady.csv',anchor:''},{path:'leady/szkice.md',anchor:''},{path:'Reaserch/LeadyV2',anchor:''}],
-  result:'2 firmy, szkice w leady/szkice.md, podgląd leady/mapa.png'})};
+  result:'2 firmy, szkice w leady/szkice.md, podgląd leady/mapa.png',left:'zdanie ze szkice.md do dopisania'})};
 const old={id:'c',project:'p',title:'Wybierz 10 firm z listy LeadyV2',state:'cancelled',deps:[],detail:det({refs:[{path:'stare.md',anchor:''}]})};
 const own={id:'b',project:'p',title:'Napisz do 10 wybranych firm',state:'todo',executor:'ty',deps:[],
   detail:det({refs:[{path:'KARTA.md',anchor:'Zasady pracy agentów'},{path:'kampanie/pozyskanie.md',anchor:''},{path:'leady/szkice.md',anchor:''}]})};
