@@ -5521,6 +5521,7 @@ if __name__ == "__main__":
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), _stop)
     get_drive().migrate_accounts(background=True)
+    threading.Thread(target=get_drive().watch, daemon=True).start()   # nieczytelny Drive: montowanie od nowa
     get_agents().start()                        # dopiero po zajęciu portu: drugi egzemplarz nie rusza rekordów
     get_publisher().start()
     threading.Thread(target=migrate_sent, daemon=True).start()   # wysłane posty: warianty do stare/ (wyslane.py)
