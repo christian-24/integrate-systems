@@ -57,8 +57,9 @@ termin: 2026-12-18
   materiał: leady/leady-2026-12-03.csv
   materiał: leady/szkice-wiadomosci-2026-12-03.md
   materiał: marketing/STRATEGIA.md
-  wynik: 28 firm (A 10, B 10, C 8; 24 z Dolnego Śląska) z ogłoszeń o pracę na OLX i Jooble (17.11–01.12.2026), stron firm, historii klientów BaseLinkera i referencji partnerów Comarch; 10 szkiców do firm A (Libra SOFA, FRESH, Cucina Gluten Free, Enotech, Shoplet, Medfuture, Puro Cosmetics, Meblobud, Perfekt, Lion's Group), każdy z jednym zdaniem ze źródła, bez ceny, z propozycją bezpłatnej 30-minutowej rozmowy i „najpierw demo”
-  zostało: ogłoszenia mogą być już zamknięte (sprawdzić przed wysłaniem); FRESH: powiązanie ogłoszenia z fresh.wroclaw.pl do potwierdzenia; Shoplet, Medfuture i Meblobud mają tylko telefon albo formularz; zdanie z przypadku ze STRATEGIA.md nie jest dopisane
+  wynik: 27 firm (A 10, B 9, C 8; 23 z Dolnego Śląska) z ogłoszeń o pracę na OLX i Jooble (17.11–01.12.2026), stron firm, historii klientów BaseLinkera i referencji partnerów Comarch; 10 szkiców do firm A (Libra SOFA, FRESH, Cucina Gluten Free, Enotech, Shoplet, COME-ON Tennis, Puro Cosmetics, Meblobud, Perfekt, Lion's Group), każdy z jednym zdaniem ze źródła, bez ceny, z propozycją bezpłatnej 30-minutowej rozmowy i „najpierw demo”
+  zostało: ogłoszenia mogą być już zamknięte (sprawdzić przed wysłaniem); FRESH: powiązanie ogłoszenia z fresh.wroclaw.pl do potwierdzenia; Shoplet i Meblobud mają tylko telefon albo formularz; zdanie z przypadku ze STRATEGIA.md nie jest dopisane
+  2.12: Medfuture usunięte z listy po uwadze właściciela (ogłoszenie dotyczy osoby do aktualizacji ofert, wniosek o zamówieniach szedł za daleko); w jego miejsce COME-ON Tennis
 - [ ] Napisz do 10 wybranych firm z nowej listy leadów | kto: ty | kiedy: 2026-11-25 | czas: 30 | po: Wybierz 10 firm z nowej listy leadów
   cel: pierwsza wiadomość do 10 firm wysłana nowym kanałem właściciela
   gotowe gdy: 10 firm dostało pierwszą wiadomość bez ceny; data i kanał zapisane w notatce pod tym zadaniem
@@ -67,7 +68,7 @@ termin: 2026-12-18
   pyta: Data wysłania [data]; Kanał wysyłki [tekst, np. nazwa kanału]
   Szkice: wynik zadania „Wybierz 10 firm z listy LeadyV2 i przygotuj szkice wiadomości” (panel dopisze plik jako materiał). Oferta z ceną wymaga osobnej zgody.
   Termin 25.11: 4 dni po wyborze firm (21.11), zapas na wgranie listy i przegląd szkiców.
-  3.12: lista LeadyV2 zastąpiona nową listą (leady/leady-2026-12-03.md); szkice do 10 firm A w materiale. Wysyłasz sam: e-mail na adres firmy albo formularz, telefon przy Shoplet, Medfuture i Meblobud.
+  3.12: lista LeadyV2 zastąpiona nową listą (leady/leady-2026-12-03.md); szkice do 10 firm A w materiale. Wysyłasz sam: e-mail na adres firmy albo formularz, telefon przy Shoplet i Meblobud.
 - [ ] Przeprowadź rozmowy z firmami, które odpisały | kto: ty | kiedy: 2026-12-01 | czas: 60 | po: Napisz do 10 wybranych firm | licznik: rozmowy
   cel: z każdą firmą, która odpisała, rozmowa o potrzebie integracji ERP ↔ sprzedaż albo jasna odmowa
   gotowe gdy: każda firma, która odpisała, ma rozmowę za sobą albo odmowę; pod zadaniem po jednej notatce na rozmowę (klient N: potrzeba, ERP, kanały sprzedaży), bez nazwisk

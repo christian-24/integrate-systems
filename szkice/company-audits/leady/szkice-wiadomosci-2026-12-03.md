@@ -1,6 +1,6 @@
 # Szkice pierwszej wiadomości: 10 firm A, 2026-12-03
 
-Wybór: 10 firm z priorytetem A z `leady-2026-12-03.md` (wszystkie z Dolnego Śląska, każda z publicznym kontaktem firmowym).
+Wybór: 10 firm z priorytetem A z `leady-2026-12-03.md` (wszystkie z Dolnego Śląska, każda z publicznym kontaktem firmowym). 2026-12-02: Medfuture usunięte po uwadze właściciela (ogłoszenie dotyczy osoby do ofert, nie problemu z zamówieniami); w jego miejsce COME-ON TENNIS.
 Wysyła tylko właściciel; nic nie zostało wysłane ani wpisane do formularzy.
 
 Zasady szkiców:
@@ -88,19 +88,19 @@ Proponuję bezpłatne 30 minut rozmowy o tym, jak dziś wygląda u Państwa drog
 
 Czy możemy porozmawiać w przyszłym tygodniu?
 
-## 6. Medfuture sp. z o.o., Wrocław
+## 6. COME-ON TENNIS sp. z o.o., Wrocław
 
-- Do: formularz https://www.medfuture.pl/pages/contact albo telefon 71 333 25 33
-- Dlaczego: ogłoszenie z 20.11.2026: aktualizacja ofert w sklepie i na marketplace (Allegro, Amazon DE).
-- Temat: Oferty w sklepie, na Allegro i Amazonie bez ręcznego przenoszenia
+- Do: sklep@come-on.pl
+- Dlaczego: sklep stacjonarny i internetowy; w ogłoszeniu z ok. 23.11.2026 (Jooble) przygotowanie i wysyłka zamówień internetowych, mile widziana znajomość Subiekta GT i BaseLinkera. Czy coś przepisują ręcznie, źródło nie mówi: to pytanie do rozmowy.
+- Temat: Zamówienia ze sklepu internetowego: Subiekt GT i BaseLinker
 
 Dzień dobry,
 
-w ogłoszeniu z 20 listopada szukają Państwo osoby do aktualizacji ofert w sklepie internetowym i na marketplace'ach, takich jak Allegro i Amazon DE.
-Piszemy proste programy dla małych firm i łączymy programy, które firma już ma, tak żeby opis, cena i stan zmieniane w jednym miejscu trafiały do wszystkich kanałów, a zamówienia z nich do jednego miejsca.
-Proponuję bezpłatne 30 minut rozmowy o tym, co dziś robią Państwo ręcznie przy ofertach i zamówieniach. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
+prowadzą Państwo sklep tenisowy stacjonarny i internetowy, a w ogłoszeniu z listopada przy obsłudze zamówień internetowych mile widziana jest znajomość Subiekta GT i BaseLinkera.
+Piszemy proste programy dla małych firm i łączymy programy, które firma już ma. Nie wiem, czy u Państwa coś dziś wymaga ręcznej pracy, dlatego zamiast oferty proponuję bezpłatne 30 minut rozmowy o drodze jednego zamówienia ze sklepu internetowego.
+Jeśli zobaczymy coś do uproszczenia, najpierw pokażemy działające demo, a płacą Państwo dopiero potem.
 
-Czy znajdą Państwo pół godziny w przyszłym tygodniu?
+Czy pasuje Państwu krótka rozmowa w przyszłym tygodniu?
 
 ## 7. Puro Cosmetics, Wrocław
 
