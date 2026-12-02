@@ -612,7 +612,7 @@ class Site:
             return None
         return {"count": len(dirty), "files": [p for _, p in dirty[:6]],
                 "text": "Niezatwierdzone pliki w repozytorium strony: %d (%s). Scalanie pracy agenta i nowy podgląd "
-                        "czekają. W Kod i pliki: „Zatwierdź jako zmiany agenta” albo „Odłóż na bok”."
+                        "czekają. Panel zatwierdzi je sam jako „Zmiany ręczne”."
                         % (len(dirty), ", ".join(p for _, p in dirty[:3]) + (", …" if len(dirty) > 3 else ""))}
 
     # ---------- przeglądarka MCP dla agenta strony ----------
@@ -1020,6 +1020,9 @@ class Site:
             with self._lock:
                 self._finishing.discard(title)
                 self._finishing_p.discard(pid)
+            merger = getattr(self.m, "merger", None)
+            if merger is not None:
+                merger.request(pid)             # scalanie automatyczne: reszta gałęzi i wysłanie na GitHub
 
     def _site_run_end(self, rec, pid, title):
         if rec.get("state") != "done":

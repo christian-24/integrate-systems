@@ -1678,10 +1678,7 @@ video.md-m{background:var(--media-bg);object-fit:cover}
 .gh{display:grid;gap:8px}
 .gh-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}
 .gh-dl dt{color:var(--ink-2)}.gh-dl dd{margin:0;overflow-wrap:anywhere}
-.gh-sel{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 14px}.gh-sel legend{color:var(--ink-2);padding:0;margin-bottom:2px}
 .gh-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.gh-dirty{border-left:3px solid var(--l-yellow);background:var(--l-yellow-bg);padding:8px 10px;border-radius:var(--r-sm);margin:8px 0}
-.gh-dirty p{margin:0 0 8px}
 .gh-stash ul{list-style:none;margin:4px 0 8px;padding:0}
 .gh-stash li{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line)}
 .gh-stash li>span{min-width:0;overflow-wrap:anywhere}
@@ -5844,8 +5841,14 @@ function ghLine(x){
   const g=x.git||{};
   /* zwykłe słowa (WYGLAD.md); gałąź, origin i pole karty są w „Szczegóły” (ghBody) */
   if(!g.repo)return x.github?'kopia na GitHubie, pobierze się przy następnym zadaniu':'<span class="muted">nie połączono z GitHubem</span>';
+  if(x.merge)return mgLine(x.merge);
   if(g.remote==='github')return g.unpushed?'<span class="kp-warn">'+kpN(g.unpushed,'zmiana','zmiany','zmian')+' do wysłania</span>':'zgodne z GitHubem';
   return '<span class="muted">'+(g.remote?'repozytorium poza GitHubem':'tylko na serwerze, bez GitHuba')+'</span>';
+}
+/* scalanie automatyczne (scalanie.py): jeden wiersz stanu, bez gałęzi; „ostatnio” to czas ostatniego scalenia */
+function mgLine(mg){
+  const t=esc(mg.text||'Wszystko scalone')+(mg.state==='ok'&&mg.at?', ostatnio '+esc(whenT(mg.at)):'');
+  return mg.state==='error'||mg.state==='local'?'<span class="kp-warn">'+t+'</span>':t;
 }
 function driveLine(p){
   if(!LIVE)return '<span class="muted">działa w panelu na serwerze</span>';
@@ -6268,8 +6271,8 @@ function wwPaint(pid){
   const fit=q('.ww-fit'),ifr=fit.querySelector('iframe'),em=q('[data-wwempty]');
   const lv=q('[data-wwlive]');lv.hidden=!(d&&d.live);if(d&&d.live)setHtml(lv,wwLiveHtml(pid,s));
   const rb=q('[data-wwrepo]');rb.hidden=!(d&&d.repo);if(d&&d.repo){const pp=P(pid);const n=d.repo.count|0,F=d.repo.files||[];
-    setHtml(rb,'<div class="ww-repo" role="status"><p><b>'+(n?n+' '+pl(n,'plik czeka','pliki czekają','plików czeka'):'Pliki czekają')+' na zatwierdzenie.</b> Do tego czasu podgląd się nie odświeży.</p>'+
-      '<div class="row">'+(pp?'<a class="btn sec sm" href="'+esc(phref(pp))+'" data-pjgo="pcode" title="Zatwierdź jako zmiany agenta albo odłóż na bok">Połączenia</a>':'')+
+    setHtml(rb,'<div class="ww-repo" role="status"><p><b>'+(n?n+' '+pl(n,'plik czeka','pliki czekają','plików czeka'):'Pliki czekają')+' na zatwierdzenie.</b> '+(AUTOMRG()?'Panel zatwierdzi je sam w ciągu kilku minut.':'Do tego czasu podgląd się nie odświeży.')+'</p>'+
+      '<div class="row">'+(pp&&!AUTOMRG()?'<a class="btn sec sm" href="'+esc(phref(pp))+'" data-pjgo="pcode">Połączenia</a>':'')+
       (F.length?'<details><summary>Pliki</summary><ul>'+F.map(f=>'<li><code>'+esc(f)+'</code></li>').join('')+'</ul></details>':'')+'</div></div>')}
   let shown='';
   if(on){shown=d.live.url;const src=d.live.url+'?v='+encodeURIComponent(d.live.builtAt);fit.hidden=false;em.hidden=true;if(ifr._src!==src){ifr._src=src;ifr.src=src}}
@@ -8070,7 +8073,7 @@ function resPanel(){
 }
 /* kopie projektów a GitHub (AGENCI.md „Kopia projektu i GitHub”): stan na żądanie (/api/github/stan), „Sprawdź” (git fetch),
    „Wyślij na GitHub” (push bez --force), „Usuń kopię z serwera” (do kosza, z potwierdzeniem; blokady wymienione) */
-const GHS={},GHM={},GHSEL={};
+const GHS={},GHM={};
 const ghLink=r=>'<a href="https://github.com/'+esc(r)+'" target="_blank" rel="noopener noreferrer">'+esc(r)+'</a>';
 function ghSet(pid,r,okText){
   const d=r.data||{};if(d.state)GHS[pid]=d.state;else if(GHS[pid]===null)GHS[pid]=undefined;
@@ -8081,26 +8084,18 @@ function ghLoad(pid,fetch){
   if(fetch)A.busy['gh:'+pid]='check';else if(GHS[pid]===undefined)GHS[pid]=null;
   post('/api/github/stan',{project:pid,fetch:!!fetch}).then(r=>{if(r.status===401)return;ghSet(pid,r);if(fetch)A.busy['gh:'+pid]='';render(true)});
 }
-/* zmiany niezatwierdzone w kopii: skąd są (przebiegi agentów), „Zatwierdź jako zmiany agenta”, „Odłóż na bok”,
-   odłożone zmiany z „Przywróć” (POST /api/repo/zatwierdz | odloz | przywroc, wykonuje konto panelu) */
+/* zmiany niezatwierdzone w kopii zatwierdza scalanie automatyczne (scalanie.py, „Zmiany ręczne”); tu tylko wcześniej
+   odłożone zmiany z „Przywróć” (POST /api/repo/przywroc, wykonuje konto panelu) */
 function ghDirty(pid,s,busy){
   const id=esc(pid),dis=busy?' aria-disabled="true"':'';let h='';
-  if(s.dirtyCount){
-    const src=s.sources||[];
-    h+='<div class="gh-dirty" role="group" aria-label="Zmiany niezatwierdzone"><p>'+(src.length?'Zmiany zapisał agent w zadaniu '+
-      src.map(x=>'„'+esc(x.title)+'”'+(x.projectName?' ('+esc(x.projectName)+(x.at?', '+esc(whenT(x.at)):'')+')':'')).join('; ')+', poza swoją gałęzią.':
-      'Nie wiadomo, skąd są te zmiany: żaden agent nie zapisywał tych plików w ostatnich dniach.')+
-      ' Dopóki są, panel nie scali pracy agentów w tym repozytorium.</p><div class="gh-acts">'+
-      '<button type="button" class="btn sm" data-ag="gh-commit" data-id="'+id+'" data-k="ghcm:'+id+'"'+dis+' title="Jeden commit na gałęzi '+esc(s.branch||'')+' z opisem, z którego zadania są zmiany">'+(busy==='commit'?'Zatwierdzam…':'Zatwierdź jako zmiany agenta')+'</button>'+
-      '<button type="button" class="btn sec sm" data-ag="gh-stash" data-id="'+id+'" data-k="ghst:'+id+'"'+dis+' title="Schowek git z opisem; przywrócisz je tutaj">'+(busy==='stash'?'Odkładam…':'Odłóż na bok')+'</button></div></div>';
-  }
+  if(s.dirtyCount&&s.autoMerge)h+='<p class="note">Panel zatwierdzi te pliki sam jako „Zmiany ręczne” przy najbliższym scalaniu (sekretów i plików ponad 20 MB nie zatwierdza).</p>';
   const st=s.stashes||[];
   if(st.length)h+='<div class="gh-stash"><div class="sub">Odłożone zmiany</div><ul>'+st.map(x=>'<li><span>'+esc(x.message)+' <span class="muted">· '+esc(whenT(x.at))+' · '+kpN(x.files.length,'plik','pliki','plików')+'</span></span>'+
     '<button type="button" class="btn sec sm" data-ag="gh-restore" data-id="'+id+'" data-ref="'+esc(x.ref)+'" data-k="ghrs:'+id+':'+esc(x.ref)+'"'+dis+(s.dirtyCount?' aria-disabled="true" title="Najpierw zatwierdź albo odłóż obecne zmiany"':'')+'>'+(busy==='restore'?'Przywracam…':'Przywróć')+'</button></li>').join('')+'</ul></div>';
   return h;
 }
 function ghRepo(a,pid,ref){
-  const act={'gh-commit':'commit','gh-stash':'stash','gh-restore':'restore'}[a];
+  const act={'gh-restore':'restore'}[a];
   A.busy['gh:'+pid]=act;GHM[pid]=null;render(true);
   post('/api/repo/'+({commit:'zatwierdz',stash:'odloz',restore:'przywroc'}[act]),{project:pid,ref:ref||''}).then(r=>{if(r.status===401)return;
     A.busy['gh:'+pid]='';ghSet(pid,r);render(true);if(GHM[pid])say(GHM[pid].text,10000);load(true)});
@@ -8108,16 +8103,16 @@ function ghRepo(a,pid,ref){
 function ghAct(a,pid,el){
   if(!LIVE){say(PRV);return}
   if(A.busy['gh:'+pid])return;
-  if(a==='gh-commit'||a==='gh-stash'||a==='gh-restore'){ghRepo(a,pid,el&&el.dataset.ref);return}
+  if(a==='gh-restore'){ghRepo(a,pid,el&&el.dataset.ref);return}
   if(a==='gh-check'){ghLoad(pid,true);render(true);return}
   if(a==='gh-rm'){A.ghConf=pid;render(true);focusK('ghn:'+pid);return}
   if(a==='gh-rm-no'){A.ghConf='';render(true);focusK('ghr:'+pid);return}
   const push=a==='gh-push';
   if(!push&&a!=='gh-rm-yes')return;
   A.ghConf='';A.busy['gh:'+pid]=push?'push':'rm';GHM[pid]=null;render(true);
-  const body=push?{project:pid,branches:Array.from(GHSEL[pid]||[])}:{project:pid,confirm:true};
+  const body=push?{project:pid}:{project:pid,confirm:true};
   post(push?'/api/github/wyslij':'/api/github/usun-kopie',body).then(r=>{if(r.status===401)return;
-    A.busy['gh:'+pid]='';ghSet(pid,r);if(r.ok&&push)GHSEL[pid]=new Set();render(true);if(GHM[pid])say(GHM[pid].text,10000);load(true)});
+    A.busy['gh:'+pid]='';ghSet(pid,r);render(true);if(GHM[pid])say(GHM[pid].text,10000);load(true)});
 }
 function ghSum(p){
   const g=p.git||{},s=GHS[p.id];
@@ -8143,23 +8138,15 @@ function ghBody(p){
   if(s.remoteBranch){if(s.ahead)st.push(s.ahead+' '+pl(s.ahead,'commit','commity','commitów')+' do wysłania');if(s.behind)st.push(s.behind+' '+pl(s.behind,'commit','commity','commitów')+' na GitHubie, których tu nie ma');if(!st.length)st.push('zgodna z '+esc(s.remoteBranch))}
   else st.push('nie ma jej na GitHubie'+(s.ahead?' ('+s.ahead+' '+pl(s.ahead,'commit','commity','commitów')+')':''));
   rows.push(['Gałąź','<b>'+esc(s.branch||'odłączony HEAD')+'</b> · '+st.join(' · ')]);
-  const nb=s.branches.filter(b=>!b.current&&!b.remote),late=s.branches.filter(b=>!b.current&&b.remote&&b.ahead);
-  const bl=L=>L.map(b=>esc(b.name)+(b.unpushed?' <span class="muted num">('+b.unpushed+')</span>':'')).join(', ');
-  const own=nb.filter(b=>!b.agent),ag=nb.filter(b=>b.agent);
-  if(own.length)rows.push(['Gałęzie bez odpowiednika na GitHubie',bl(own)]);
-  if(ag.length)rows.push(['Gałęzie agentów bez odpowiednika',bl(ag)]);
-  if(late.length)rows.push(['Gałęzie przed GitHubem',late.map(b=>esc(b.name)+' <span class="muted num">('+b.ahead+')</span>').join(', ')]);
+  if(s.merge&&s.merge.text)rows.push(['Scalanie',mgLine(s.merge)]);
   rows.push(['Pliki',s.dirtyCount?'<span class="warn">'+s.dirtyCount+' '+pl(s.dirtyCount,'niezatwierdzony albo nieśledzony','niezatwierdzone albo nieśledzone','niezatwierdzonych albo nieśledzonych')+'</span>: '+
     s.dirty.slice(0,8).map(d=>'<code>'+esc(d.path)+'</code>').join(', ')+(s.dirtyCount>8?', …':''):'wszystkie zatwierdzone <span class="muted">(bez .agent/, node_modules/, wyników budowania i .zrzuty/)</span>']);
-  rows.push(['Sprawdzono na GitHubie',s.fetchedAt?esc(whenT(s.fetchedAt)):'jeszcze nie (kliknij „Sprawdź”)']);
+  rows.push(['Sprawdzono na GitHubie',s.fetchedAt?esc(whenT(s.fetchedAt)):s.autoMerge?'jeszcze nie (panel sprawdza sam przy wysyłaniu)':'jeszcze nie (kliknij „Sprawdź”)']);
   h+='<dl class="gh-dl">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>';
   h+=ghDirty(pid,s,busy);
-  /* inne gałęzie do wysłania: wybór zapamiętany w GHSEL (odświeżanie danych go nie kasuje) */
-  const opt=s.branches.filter(b=>!b.current&&b.unpushed),sel=GHSEL[pid]||(GHSEL[pid]=new Set());
-  if(opt.length)h+='<fieldset class="gh-sel"><legend>Wyślij też</legend>'+opt.map(b=>'<label class="prx-chk"><input type="checkbox" data-ghb="'+id+'" value="'+esc(b.name)+'"'+(sel.has(b.name)?' checked':'')+'> '+esc(b.name)+' <span class="muted num">('+b.unpushed+')</span></label>').join('')+'</fieldset>';
   const dis=busy?' aria-disabled="true"':'';
   h+='<div class="gh-acts"><button type="button" class="btn sec sm" data-ag="gh-check" data-id="'+id+'" data-k="ghc:'+id+'"'+dis+' title="git fetch z limitem czasu">'+(busy==='check'?'Sprawdzam…':'Sprawdź')+'</button>'+
-    '<button type="button" class="btn sm" data-ag="gh-push" data-id="'+id+'" data-k="ghp:'+id+'"'+dis+(s.origin?'':' disabled')+' title="push bieżącej gałęzi'+(sel.size?' i wybranych':'')+', bez --force">'+(busy==='push'?'Wysyłam…':'Wyślij na GitHub')+'</button>';
+    '<button type="button" class="btn sm" data-ag="gh-push" data-id="'+id+'" data-k="ghp:'+id+'"'+dis+(s.origin?'':' disabled')+' title="push bieżącej gałęzi, bez --force">'+(busy==='push'?'Wysyłam…':'Wyślij na GitHub')+'</button>';
   if(A.ghConf===pid&&s.removable)h+='<span class="rsn" id="gh-q-'+id+'">Przenieść kopię do kosza na serwerze? Projekt zostaje w panelu, kopia sklonuje się z GitHuba przy następnym zadaniu.</span>'+
     '<button type="button" class="btn danger sm" data-ag="gh-rm-yes" data-id="'+id+'" data-k="ghy:'+id+'" aria-describedby="gh-q-'+id+'">Usuń kopię</button><button type="button" class="btn sec sm" data-ag="gh-rm-no" data-id="'+id+'" data-k="ghn:'+id+'">Anuluj</button>';
   else h+='<button type="button" class="btn sec sm" data-ag="gh-rm" data-id="'+id+'" data-k="ghr:'+id+'"'+(s.removable&&!busy?'':' aria-disabled="true"')+(s.blocks.length?' aria-describedby="gh-b-'+id+'"':'')+'>'+(busy==='rm'?'Usuwam…':'Usuń kopię z serwera')+'</button>';
@@ -8948,6 +8935,7 @@ function savePub(t){
 }
 /* zmiany agenta w gałęzi git: lista plików, diff (GET /api/agent/diff), scalenie do bazy (POST /api/agent/merge) */
 const DF={};
+const AUTOMRG=()=>!!(D&&D.agents&&D.agents.autoMerge);   /* scalanie automatyczne: bez gałęzi i bez „Połącz zmiany” */
 /* gałąź bez zmienionych plików (agent zapisał wynik poza repozytorium, np. w folderze karty) nie jest pokazywana */
 const lastGitRun=t=>runs().find(r=>r.kind==='task'&&!isAct(r)&&sameTask(r,t)&&r.changes.length)||null;
 function chgBlock(r,bare,t){
@@ -8955,13 +8943,14 @@ function chgBlock(r,bare,t){
   const n=r.changes.length,id=esc(r.id),merged=r.merged||!!A.merged[r.id],base=r.base||'bazy',open=diffOpen(r,t);
   const add=r.changes.reduce((a,c)=>a+(c.added||0),0),rem=r.changes.reduce((a,c)=>a+(c.removed||0),0);
   let h='<div class="chg">'+(bare?'':'<div class="sub">Zmiany agenta</div>')+
-    '<div class="br">'+(r.branch?'Gałąź <code>'+esc(r.branch)+'</code>'+(r.base?' od <code>'+esc(r.base)+'</code>':''):'')+
-    (n?(r.branch?' · ':'')+n+' '+pl(n,'plik','pliki','plików')+' · <span class="num ad">+'+add+'</span> <span class="num rm">−'+rem+'</span>':'')+(merged?' <span class="lz green">scalone</span>':'')+'</div>';
+    '<div class="br">'+(r.branch&&!AUTOMRG()?'Gałąź <code>'+esc(r.branch)+'</code>'+(r.base?' od <code>'+esc(r.base)+'</code>':''):'')+
+    (n?(r.branch&&!AUTOMRG()?' · ':'')+n+' '+pl(n,'plik','pliki','plików')+' · <span class="num ad">+'+add+'</span> <span class="num rm">−'+rem+'</span>':'')+(merged?' <span class="lz green">scalone</span>':'')+'</div>';
   h+=r.pseudo?'':n?'<ul class="chl">'+r.changes.map(c=>'<li><code>'+esc(c.path)+'</code><span class="num ad">'+(c.added==null?'plik binarny':'+'+c.added)+'</span><span class="num rm">'+(c.removed==null?'':'−'+c.removed)+'</span></li>').join('')+'</ul>'
     :'<p class="note">Brak zmienionych plików względem '+esc(base)+'.</p>';
   const b=n||r.pseudo?['<button type="button" class="btn sec sm" data-ag="diff" data-id="'+id+'" data-k="diff:'+id+'" aria-expanded="'+open+'">'+(open?'Ukryj zmiany':'Pokaż zmiany')+'</button>']:[];
   let cf='';
-  if(r.branch&&(n||r.pseudo)&&!merged){
+  if(r.branch&&(n||r.pseudo)&&!merged&&AUTOMRG())b.push('<span class="muted">panel scali zmiany sam</span>');
+  else if(r.branch&&(n||r.pseudo)&&!merged){
     if(A.mconf===r.id)cf='<div class="row"><span class="rsn" title="'+esc(r.branch+' → '+base+' (lokalnie, bez wysyłania)')+'">Połączyć zmiany agenta z projektem? Przy konflikcie nic się nie zmieni.</span>'+
       '<button type="button" class="btn sm" data-ag="mrg-yes" data-id="'+id+'" data-k="mrg-yes">Połącz</button><button type="button" class="btn sec sm" data-ag="mrg-no" data-id="'+id+'" data-k="mrg-no">Anuluj</button></div>';
     else b.push('<button type="button" class="btn sec sm" data-ag="mrg" data-id="'+id+'" data-k="mrg:'+id+'"'+(A.busy.merge===r.id?' aria-disabled="true"':'')+'>'+(A.busy.merge===r.id?'Łączę…':'Połącz zmiany')+'</button>');
@@ -13755,8 +13744,6 @@ document.addEventListener('toggle',ev=>{const d=ev.target;if(!d||!d.dataset||!/^
   const pid=d.dataset.agdet.slice(3);(A.agDet||(A.agDet={}))[d.dataset.agdet]=true;if(GHS[pid]===undefined){ghLoad(pid,false);render(true)}},true);
 document.addEventListener('change',ev=>{const c=ev.target;if(!c||!c.dataset||c.dataset.dracc==null)return;
   const pid=c.dataset.dracc,P0=(A.drp||(A.drp={}))[pid]||(A.drp[pid]={});P0.acc=c.value;P0.open={};render(true)});
-document.addEventListener('change',ev=>{const c=ev.target;if(!c||!c.dataset||!c.dataset.ghb)return;
-  const S=GHSEL[c.dataset.ghb]||(GHSEL[c.dataset.ghb]=new Set());if(c.checked)S.add(c.value);else S.delete(c.value)});
 window.addEventListener('hashchange',()=>{pjdMobClose();if(DR){DR=null;$('#drawerHost').innerHTML='';SL.y=0}A.confirm='';A.lo=false;A.mconf='';A.bnMore=false;
   const a=document.activeElement,lost=!a||a===document.body||!document.contains(a)||!!(a.closest&&a.closest('#view,#bnsheet'));
   render(true);window.scrollTo(0,0);
