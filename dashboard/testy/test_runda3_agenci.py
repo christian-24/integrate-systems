@@ -122,7 +122,7 @@ class Galaz(Repo):
         code, err, _ = self.manager.merge(rec["id"])
         self.assertEqual(code, 409)
         self.assertIn("niezatwierdzone zmiany w repozytorium (1: CLAUDE.md)", err)
-        self.assertIn("Zatwierdź jako zmiany agenta", err)
+        self.assertIn("Zatwierdź je", err)
         self.git("checkout", "--", "CLAUDE.md")
         # inna gałąź wybrana w repozytorium
         self.git("switch", "-q", "-c", "inna")

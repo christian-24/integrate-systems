@@ -44,6 +44,8 @@ Zmienne środowiska albo plik `dashboard/panel.env` (wiersze `NAZWA=wartość`, 
 | `PANEL_PM_HOUR` | `7` | godzina dziennego raportu PM w Automacie |
 | `PANEL_GIT_PULL` | `0` | `1`: przed uruchomieniem `git pull --ff-only`, gdy repozytorium jest czyste |
 | `PANEL_AGENT_WORKTREE` | `1` | `0`: zadanie w repozytorium git bez gałęzi uruchomienia (praca w folderze projektu) |
+| `PANEL_SCALANIE` | `1` na serwerze (`cloud`), inaczej `0` | scalanie automatyczne gałęzi agentów („Scalanie automatyczne”); wymaga gałęzi uruchomienia |
+| `PANEL_SCALANIE_CO` | `600` | co tyle sekund przegląd wszystkich repozytoriów projektów |
 | `PANEL_AGENT_USER` | brak | użytkownik systemu dla agentów; polecenie idzie przez `sudo -n -u <użytkownik> --` |
 | `PANEL_LOKALNY_KLUCZ_PLIK` | brak | plik klucza zapisu dla żądań z tego komputera (nagłówek `X-Panel-Klucz`) |
 | `PANEL_DZIEN_MIN` | `120` | dzienna pojemność właściciela w minutach (`dayMinutes` w `/api/data`) |
@@ -260,7 +262,7 @@ repozytorium to nie jest sam folder IntegrateSystems:
 3. Po zakończeniu panel zatwierdza niezatwierdzone zmiany agenta na tej gałęzi (bez `KARTA.md`, `ZADANIA.md`,
    `DECYZJE.md` i pliku zadania; autor z konfiguracji repozytorium, a bez niej „Panel projektów”), zapisuje w rekordzie
    `branch`, `base`, `baseCommit`, `changes`, `commits` i usuwa katalog roboczy. Gałąź zostaje. Gdy agent przełączył
-   katalog na własną gałąź, rekord wskazuje tę gałąź.
+   katalog na własną gałąź, rekord wskazuje tę gałąź. Na serwerze gałąź scala potem sam panel („Scalanie automatyczne”).
 4. Uruchomienie przerwane restartem serwera: to samo przy starcie serwera.
 5. **Ponowne uruchomienie zadania** (np. `[!]` → `[ ]` z `poprawka:`) zaczyna od gałęzi poprzedniej pracy: najpierw
    gałąź z pola `gałąź:` zadania, potem gałęzie wcześniejszych uruchomień tego zadania (najnowsze najpierw). Bierze
@@ -280,13 +282,53 @@ Polecenia git panelu działają bez haków repozytorium (`core.hooksPath` pusty)
 
 ### Zmiany niezatwierdzone w repozytorium projektu
 
-Połączenia → GitHub na stronie projektu (stan z `/api/github/stan`) pokazuje pliki niezatwierdzone, `sources` (uruchomienia z ostatnich 3 dni,
-które zapisywały te pliki narzędziem Edit/Write poza swoim katalogiem roboczym) i `stashes` (schowek git). Działania
-wykonuje proces panelu: `POST /api/repo/zatwierdz {project}` (jeden commit na bieżącej gałęzi, autor „Panel projektów”,
-opis z tytułem zadania i id uruchomienia), `POST /api/repo/odloz {project}` (`git stash push -u` z opisem),
-`POST /api/repo/przywroc {project, ref}` (`git stash apply` i `drop`; tylko przy czystym repozytorium, przy kolizji
-schowek zostaje). Bez katalogów `.agent/`, `node_modules/`, wyników budowania i dowiązań karty. Scalanie przy takich
-zmianach odpowiada 409 z listą plików i nazwą przycisków; zakładka Strona pokazuje to samo (`repo` w `/api/strona`).
+Przy scalaniu automatycznym (niżej) pliki niezatwierdzone zatwierdza sam panel commitem „Zmiany ręczne <data>” i nie
+blokują one scalania; w panelu nie ma do tego przycisków. Połączenia → GitHub → Szczegóły (stan z `/api/github/stan`)
+pokazuje listę plików i `stashes` (schowek git) z „Przywróć”. Żądania (konto panelu) zostają: `POST /api/repo/zatwierdz
+{project}` (jeden commit na bieżącej gałęzi, opis z tytułem zadania), `POST /api/repo/odloz {project}` (`git stash push
+-u`), `POST /api/repo/przywroc {project, ref}` (`git stash apply` i `drop`; tylko przy czystym repozytorium). Bez
+katalogów `.agent/`, `node_modules/`, wyników budowania i dowiązań karty. Bez scalania automatycznego (`PANEL_SCALANIE=0`)
+scalanie przy takich zmianach odpowiada 409 z listą plików; zakładka Strona pokazuje to samo (`repo` w `/api/strona`).
+
+### Scalanie automatyczne
+
+Moduł `dashboard/scalanie.py` (`Manager.merger`). Właściciel nie widzi gałęzi ani konfliktów: praca agentów sama
+trafia do gałęzi bazowej i na GitHub. Przegląd repozytorium: po zakończeniu uruchomienia z gałęzią (zadanie strony: po
+jej scaleniu i podglądzie), pierwszy raz minutę po starcie panelu (sprzątanie starych gałęzi) i co `PANEL_SCALANIE_CO`
+sekund. Jeden wątek, repozytoria po kolei, nigdy dwa scalenia naraz (`_git_lock` i blokada folderu jak przy innych
+operacjach git panelu).
+
+1. Czeka, gdy w projekcie agent pracuje w folderze (bez gałęzi) albo trwa budowanie podglądu; repozytorium bez
+   wybranej gałęzi albo z trwającym scaleniem spoza panelu: stan `error`, nic nie zmienia.
+2. Pliki niezatwierdzone i nieśledzone: commit „Zmiany ręczne RRRR-MM-DD GG:MM” na bieżącej gałęzi. Bez plików
+   standardu (`KARTA.md`, `ZADANIA.md`, `DECYZJE.md`; gdy scalenie by je nadpisało, wchodzą do commita), sekretów
+   (`.env*`, `*.key`, `*.pem`) i plików ponad 20 MB; te zostają na dysku.
+3. Każda gałąź `agent/…` (poza wybranymi w katalogu roboczym, czyli tymi, na których agent pracuje): baza z rekordu
+   uruchomienia, a bez rekordu gałąź spoza `agent/` z najmniejszą liczbą commitów tylko na gałęzi agenta (remis:
+   `main`/`master`, potem bieżąca). Gałąź już zawarta w bazie: tylko usunięcie. Inaczej `git merge --no-ff` („Scalenie
+   <gałąź>: <tytuł zadania>”), w katalogu głównym, gdy baza jest w nim wybrana, albo w tymczasowym katalogu
+   `.agent/scalanie-…`; po scaleniu gałąź jest usuwana, rekord dostaje `merged`, podgląd strony się przebudowuje.
+   Gałąź z plikami sekretów nie jest scalana (stan `error`).
+4. Konflikt (także zatwierdzone znaczniki `<<<<<<<`/`>>>>>>>`): scalenie przerwane, repozytorium bez zmian, gałąź zostaje.
+   W `ZADANIA.md` projektu zadanie `Rozwiąż konflikt scalania <gałąź>` (`kto: claude`, `kiedy:` dziś, `gałąź:` ta
+   gałąź, `cel:` z zasadą zachowania obu stron, `gotowe gdy:`), uruchamiane od razu (inaczej weźmie je Automat).
+   Agent pracuje na tej gałęzi (wznowienie z pola `gałąź:`), ma `Bash(git merge:*)`; zadanie kończy się bez odbioru.
+   Po jego zakończeniu przegląd scala gałąź sam. Zamknięte zadanie przy wciąż istniejącym konflikcie wraca do `[ ]`.
+5. GitHub (origin to repozytorium z pola `github:` albo adres GitHuba): `git fetch`, gdy jest co wysłać (bez tego
+   najwyżej co 6 h); nowsze commity z GitHuba scala do gałęzi bazowej; `kopie.push` bez `--force` gałęzi bazowych,
+   które są na GitHubie (oraz `main`, `master`, `github gałąź:`; gałąź właściciela bez odpowiednika na GitHubie zostaje
+   na serwerze); potem usuwa na GitHubie gałęzie `agent/…` zawarte w wysłanej gałęzi bazowej. Gałąź, której workflow
+   (`.github/workflows/*.yml` z wyzwalaczem `push` i krokiem wdrożenia: deploy, rsync, ssh, vercel, netlify, firebase,
+   gh-pages, wrangler, ftp…) wdraża po pushu, nie jest wysyłana automatycznie (stan `local`).
+6. Gałęzi spoza `agent/` panel nie scala do innych gałęzi i nie usuwa. Repozytorium IntegrateSystems pomija (zapis kart).
+
+Stan w `stan.json` (`scalanie`: {projekt: {state, text, at, pending, task, checkedAt}}), w `/api/data` jako
+`projects[].merge` (projekty z repozytorium) i w `/api/github/stan` jako `merge`, `autoMerge`. `state`: `ok`
+(„Wszystko scalone”, `at` = ostatnie scalenie), `busy` („Scalam 2 prace agentów…”), `wait`, `conflict` („Agent
+rozwiązuje konflikt: <tytuł zadania>”), `local` (scalone na serwerze, nie wysłane: powód), `error`. Karta GitHub
+pokazuje tylko ten jeden wiersz; Szczegóły: GitHub, origin, gałąź bieżąca, scalanie, pliki, czas sprawdzenia,
+„Sprawdź”, „Wyślij na GitHub” (bieżąca gałąź), „Usuń kopię”. Bez list gałęzi i pól wyboru; przy zmianach agenta bez
+nazwy gałęzi i bez „Połącz zmiany” (`agents.autoMerge`).
 Błąd git przy starcie (np. brak commita) nie blokuje zadania: praca idzie w folderze projektu, krok w rekordzie to opisuje.
 
 ### Kopia projektu i GitHub
@@ -301,8 +343,8 @@ albo z polem `github:`). Na stronie projektu kopia usunięta ma znacznik
   gałęzie bez odpowiednika na GitHubie (osobno `agent/…`), pliki niezatwierdzone i nieśledzone (bez `.agent/`,
   `node_modules/`, `.zrzuty/` i wyników budowania: `dist/`, `build/`, `.next/` itp.; bez dowiązań karty), czas
   ostatniego `git fetch`. **„Sprawdź”** robi `git fetch --prune origin` z limitem czasu (`PANEL_GITHUB_TIMEOUT`, 60 s).
-- **„Wyślij na GitHub”**: `git push origin <gałąź>:<gałąź>` bieżącej gałęzi i zaznaczonych innych gałęzi z niewysłanymi
-  commitami, z procesu panelu (jego klucz SSH), bez `--force` i bez haków. Gałąź nowa na GitHubie dostaje upstream.
+- **„Wyślij na GitHub”**: `git push origin <gałąź>:<gałąź>` bieżącej gałęzi (żądanie przyjmuje też `branches`; panel
+  ich już nie pokazuje: gałęzie agentów scala i wysyła scalanie automatyczne), z procesu panelu (jego klucz SSH), bez `--force` i bez haków. Gałąź nowa na GitHubie dostaje upstream.
   Komunikat: wysłano / nic do wysłania / odrzucone (na GitHubie są nowsze commity) / brak dostępu (co ustawić: klucz
   SSH konta panelu z prawem zapisu) / brak repozytorium / brak odpowiedzi. `origin` inny niż pole `github:` blokuje
   wysłanie.
@@ -324,7 +366,7 @@ albo z polem `github:`). Na stronie projektu kopia usunięta ma znacznik
   nadpisywany (409).
 - Adres klonu: `PANEL_GITHUB_URL` z `{repo}` (domyślnie `git@github.com:{repo}.git`). Git bez pytań o hasło
   (`BatchMode=yes`, `StrictHostKeyChecking=accept-new`, `GIT_TERMINAL_PROMPT=0`). Jedna operacja naraz na folder.
-- Agent zadania dalej nie ma `git push` (`TASK_TOOLS`); wysyła tylko panel na przycisk.
+- Agent zadania dalej nie ma `git push` (`TASK_TOOLS`); wysyła tylko panel (scalanie automatyczne albo przycisk).
 
 ### Kiedy zadania nie da się uruchomić (`runBlock`)
 
@@ -878,6 +920,8 @@ jest w menu ⋯. Kolejne polecenie poprawia ostatnią wersję. Ścieżek serwera
 Gałąź uruchomienia, scalenie, diff, materiał z wyniku, `PANEL_AGENT_USER` i klucz lokalny: `testy/test_runda3_agenci.py`
 (tymczasowe repozytorium git). Skutki pytań, licznik, kontrola serwera przy zadaniu, prompt (`skutek:`, `gotowe gdy`)
 i odmowa scalenia z plikami sekretów: `testy/test_runda5_serwer.py` (atrapa w trybie `sekret`).
+Scalanie automatyczne (scalenie i usunięcie gałęzi lokalnie i na atrapie GitHuba, „Zmiany ręczne”, konflikt → zadanie
+agenta, gałęzie spoza `agent/`, wdrożenie po pushu, UI bez list gałęzi): `testy/test_scalanie_automat.py`.
 Rozmowa w projekcie (odnośnik do zadania i kontekst, te same narzędzia i zasady co Asystent, dawna historia zadania
 do odczytu): `testy/test_czat.py`. Uruchamianie z rozmów (wiersze `Uruchom:`, `Polecenie:`, `Odpowiedź na pytanie:`,
 `run_task` raz, kolejka przy zajętym agencie, blokady, „Wyślij i wykonaj”, stan w rozmowie, przycisk „Zapytaj o to
