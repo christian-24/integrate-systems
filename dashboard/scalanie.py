@@ -27,6 +27,8 @@ import kopie
 AGENT_PREFIX = "agent/"
 CONFLICT_TASK = "Rozwiąż konflikt scalania "
 MANUAL_MSG = "Zmiany ręczne %s"
+CONFLICT_TRIES = 3                   # tyle razy zadanie konfliktu wraca do agenta; potem stan error (bez pętli)
+TARGET_RE = re.compile(r"nie scala się automatycznie z (\S+) \(")
 MANUAL_MAX = 20 * 1024 * 1024        # większych plików panel nie zatwierdza sam (filmy, archiwa)
 SWEEP = 600                          # co tyle sekund przegląd wszystkich repozytoriów
 FIRST = 60                           # pierwszy przegląd po starcie panelu (sprzątanie)
@@ -294,6 +296,20 @@ def delete_local(top, branch, target):
     return _git(top, ["branch", "-D", branch], timeout=30)[0] == 0
 
 
+def prepare_conflict(wt, detail_cel):
+    """Przed startem zadania konfliktu (konto panelu, bo agent nie ma zapisu w .git): w katalogu roboczym gałęzi
+    `git merge --no-commit` z bazą z pola cel:; znaczniki konfliktu zostają w plikach, commit scalenia robi panel
+    po zakończeniu (Manager._worktree_close). Zwraca bazę albo ""."""
+    m = TARGET_RE.search(str(detail_cel or ""))
+    if not m:
+        return ""
+    target = m.group(1)
+    if not exists(wt, "refs/heads/" + target) or contained(wt, target, "HEAD"):
+        return ""
+    _git(wt, _ident(wt) + ["merge", "--no-ff", "--no-commit", target], timeout=300)
+    return target
+
+
 # ---------- przegląd repozytorium ----------
 class Scalacz:
     """Kolejka repozytoriów do scalenia i wątek, który przetwarza je po kolei. m: agents.Manager."""
@@ -495,6 +511,8 @@ class Scalacz:
         task = ""
         if conflict:
             task = self._conflict_task(pid, p, top, *conflict)
+            if not task:
+                errors.insert(0, "%s: konflikt w %s, agent go nie rozwiązał" % (conflict[0], ", ".join(conflict[2][:3])))
         push_note = self._publish(pid, top, p, (targets | {cur}) if merged_any or targets else {cur})
         at = _now() if merged_any else ""
         working = sorted(busy & set(agent_branches(top)))
@@ -536,12 +554,12 @@ class Scalacz:
             return ""
         files = [f for f in files if f][:8]
         detail = {
-            "cel": ("Gałąź %s nie scala się automatycznie z %s (konflikt w: %s). W katalogu roboczym zrób `git merge %s`, "
-                    "rozwiąż konflikty tak, żeby zostały obie strony (zmiany z %s i z tej gałęzi; nic nie usuwaj, "
-                    "przy sprzecznych wersjach zostaw obie, jedna pod drugą), usuń znaczniki konfliktu i zatwierdź "
-                    "scalenie (`git commit`). Panel scali gałąź sam po zakończeniu."
-                    % (branch, target, ", ".join(files) or "?", target, target)),
-            "gotowe gdy": "na gałęzi jest commit scalenia z %s, bez znaczników konfliktu" % target,
+            "cel": ("Gałąź %s nie scala się automatycznie z %s (konflikt w: %s). Panel zaczął już scalanie w Twoim "
+                    "katalogu roboczym: w tych plikach są znaczniki konfliktu (<<<<<<<, =======, >>>>>>>). Popraw pliki "
+                    "tak, żeby zostały obie strony (nic nie usuwaj; przy sprzecznych wersjach zostaw obie, jedna pod "
+                    "drugą) i usuń znaczniki. Nie uruchamiaj git: panel zatwierdzi scalenie i scali gałąź sam."
+                    % (branch, target, ", ".join(files) or "?")),
+            "gotowe gdy": "pliki bez znaczników konfliktu, obie wersje treści zachowane",
             "gałąź": branch}
         fresh = False
         with self.m.write_lock:
@@ -549,15 +567,30 @@ class Scalacz:
             old = next((t for t in tasks if t["title"] == title), None)
             busy = next((t for t in tasks if t["title"].startswith(CONFLICT_TASK) and t["title"] != title
                          and t["state"] != "done"), None)
-            if busy is not None and (old is None or old["state"] == "done"):
-                return busy["title"]            # jedno zadanie konfliktu naraz w projekcie (limit subskrypcji)
+            if busy is not None and (old is None or old["state"] in ("done", "blocked")):
+                if busy["state"] != "blocked":
+                    return busy["title"]        # jedno zadanie konfliktu naraz w projekcie (limit subskrypcji)
+                old, title = busy, busy["title"]                     # najpierw wraca zablokowane
+                m = re.search(r"\(konflikt w: ([^)]*)\)", (busy.get("detail") or {}).get("goal") or "")
+                tm = TARGET_RE.search((busy.get("detail") or {}).get("goal") or "")
+                detail["cel"] = re.sub(r"^Gałąź \S+ nie scala się automatycznie z \S+ \(konflikt w: [^)]*\)",
+                                       "Gałąź %s nie scala się automatycznie z %s (konflikt w: %s)" % (
+                                           title[len(CONFLICT_TASK):], tm.group(1) if tm else target,
+                                           m.group(1) if m else "?"), detail["cel"])
             if old is None:
                 self.m._add_task(folder, pid, title, {"executor": "claude", "machine": self.m.machine,
                                                       "date": datetime.date.today().isoformat()}, detail)
                 fresh = True
-            elif old["state"] == "done":
+            elif old["state"] in ("done", "blocked"):
+                with self.m._lock:
+                    tries = self.m._state.setdefault("scalanieProby", {})
+                    tries[title] = tries.get(title, 1) + 1
+                    n = tries[title]
+                    self.m._save_state()
+                if n > CONFLICT_TRIES:
+                    return ""                   # agent nie rozwiązał 3 razy: stan error, bez kolejnych uruchomień
                 self.m.projekt.update_task(folder, old["file"], old["line"], title,
-                                           {"state": "todo", "needsYou": "",
+                                           {"state": "todo", "needsYou": "", "blocked": "",
                                             "date": datetime.date.today().isoformat()})
                 old = next(t for t in self.m.projekt.read_project(folder, pid)["tasks"] if t["title"] == title)
                 self.m.projekt.set_detail(folder, old["file"], old["line"], title, "cel", detail["cel"])
