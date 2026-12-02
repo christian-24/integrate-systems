@@ -3460,6 +3460,9 @@ def _gh_view(p, folder):
             st["blocks"].append("Projekt ze zbieracza: kopię usuwasz na komputerze, z którego pochodzi")
     st.update(agentLive=live, removable=st["repo"] and not st["blocks"], folder=short_path(folder),
               project=p["id"])
+    if m.auto_merge:
+        st["merge"] = m.merger.status(p["id"])
+        st["autoMerge"] = True
     if st["repo"]:
         st["stashes"] = kopie.stash_list(folder)
         st["sources"] = m.dirty_sources(folder, [d["path"] for d in st["dirty"]]) if st["dirtyCount"] else []
@@ -3610,6 +3613,10 @@ def build_data():
         t["marketing"] = projekt.is_marketing(t)     # marketing bez odbioru: bez spraw właściciela i „po terminie”
     out.update(projekt.owner_counts(out["projects"], out["stages"], out["tasks"], today))
     out["agents"] = manager.snapshot(out, index)
+    if manager.auto_merge:      # scalanie automatyczne: jeden wiersz stanu w karcie GitHub (scalanie.py)
+        for p in out["projects"]:
+            if p.get("git") and p["git"].get("repo"):
+                p["merge"] = manager.merger.status(p["id"]) or {"state": "ok", "text": "Wszystko scalone"}
     out["agents"]["canRunTasks"] = out["projectsSource"] == "registry"
     out["history"] = project_history(out)
     out["server"] = server_state()

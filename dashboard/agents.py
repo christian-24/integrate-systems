@@ -39,6 +39,7 @@ import karty  # noqa: E402  (karty asystenta: katalog, sprawdzenie, biblioteka)
 import kopie  # noqa: E402  (kopia projektu a GitHub: klon na start)
 import naprawy  # noqa: E402  (jednorazowe naprawy po starcie panelu)
 import pola  # noqa: E402  (pola formularza zadań właściciela: propozycja modelu)
+import scalanie  # noqa: E402  (scalanie automatyczne gałęzi agentów i wysyłanie na GitHub)
 import scenariusz  # noqa: E402  (scenariusz nagrania filmu właściciela)
 import strona  # noqa: E402  (podgląd strony WWW projektu)
 ROOT = os.path.dirname(HERE)
@@ -898,6 +899,11 @@ class Manager:
                                    os.path.join(self.runs_dir, "czat", "asystent-karty.json"))
         self.voice = glos.Recognizer(self.env, idle=_int(get("PANEL_GLOS_BEZCZYNNOSC"), glos.GLOS_IDLE))
         self.site = strona.Site(self)         # podgląd strony WWW projektów z polem karty strona:
+        # Scalanie automatyczne gałęzi agentów (AGENCI.md, „Scalanie automatyczne”): domyślnie na serwerze.
+        self.auto_merge = self.worktrees and (get("PANEL_SCALANIE") or (
+            "1" if self.machine == "cloud" else "0")).strip() != "0"
+        self.merger = scalanie.Scalacz(self, enabled=self.auto_merge, log=log,
+                                       sweep=_int(get("PANEL_SCALANIE_CO"), scalanie.SWEEP, low=30))
         self._load()
         self._chat_restore()
         self._login_sent = self._state["needsLogin"]     # stan sprzed restartu nie wysyła powiadomienia drugi raz
@@ -1158,6 +1164,7 @@ class Manager:
         if self._thread is None:
             self._thread = threading.Thread(target=self._loop, daemon=True)
             self._thread.start()
+        self.merger.start()                     # pierwszy przegląd (sprzątanie gałęzi) po scalanie.FIRST s
         self.refresh_tools()
 
     def _loop(self):
@@ -1178,6 +1185,7 @@ class Manager:
         if self._login:
             self._login_stop(self._login)
         self._stop_event.set()
+        self.merger.stop()
         self._as.stop()
         self.voice.stop()
         with self._lock:
@@ -1553,6 +1561,7 @@ class Manager:
                     "tools": {k: dict(v) for k, v in self._tools.items()},
                     "needsLogin": self._state["needsLogin"], "limitUntil": limit,
                     "automat": self._state["automat"], "maxParallel": self.max_parallel, "canRunTasks": True,
+                    "autoMerge": self.auto_merge,
                     "parallelMax": PARALLEL_MAX, "deployHold": self.deploy_hold(),
                     "usage": self.usage_state(),
                     "loginWeb": self.login_web,
@@ -1907,7 +1916,8 @@ class Manager:
                                           "-C", cwd] + mcp + (extra if git or parts else []) + ["-"]
         else:
             render = self.render_command()
-            tools = ",".join([TASK_TOOLS] + (["Bash(%s:*)" % render] if render else []) +
+            merge = ["Bash(git merge:*)"] if t["title"].startswith(scalanie.CONFLICT_TASK) else []
+            tools = ",".join([TASK_TOOLS] + merge + (["Bash(%s:*)" % render] if render else []) +
                              (self.site.tools(site) + self.site.mcp_tools(priv) if site else []))
             # wejście stream-json: stdin zostaje otwarty do zdarzenia result, więc właściciel może pisać do agenta
             # w trakcie pracy (live_order); po result panel zamyka stdin i CLI kończy pracę
@@ -3683,9 +3693,16 @@ class Manager:
                 return 409, "Nie udało się odczytać stanu repozytorium.", {}
             dirty = [line[3:].strip() for line in status.splitlines() if len(line) > 3]
             dirty = [p for p in dirty if os.path.basename(p.split(" -> ")[-1].strip('"')) not in STANDARD_LINKS]
+            if dirty and self.auto_merge:       # scalanie automatyczne: zmiany ręczne osobnym commitem, bez blokady
+                ok, why = scalanie.commit_manual(top)
+                if ok or not why:
+                    dirty = []
+            if dirty and self.auto_merge:
+                return 409, _short("Scalenie blokują pliki, których panel nie zatwierdza sam (sekrety albo pliki "
+                                   "ponad 20 MB): %s." % ", ".join(dirty[:4]), 300), {"blocked": "dirty"}
             if dirty:
-                return 409, _short("Scalenie blokują niezatwierdzone zmiany w repozytorium (%d: %s). W Kod i pliki: "
-                                   "„Zatwierdź jako zmiany agenta” albo „Odłóż na bok”."
+                return 409, _short("Scalenie blokują niezatwierdzone zmiany w repozytorium (%d: %s). Zatwierdź je "
+                                   "albo włącz scalanie automatyczne (PANEL_SCALANIE=1)."
                                    % (len(dirty), ", ".join(dirty[:4])), 300), {"blocked": "dirty"}
             code, out, _ = git_run(top, ["rev-list", "--count", "%s..%s" % (base, rec["branch"])], timeout=15)
             if code == 0 and out.strip() == "0":
@@ -6236,6 +6253,9 @@ class Manager:
             self.site.after_run(dict(rec))
         except Exception as e:
             log("Podgląd strony po uruchomieniu: %s" % e)
+        if rec["kind"] == "task" and (rec.get("branch") or rec.get("parts")):
+            for pid in [rec.get("project")] + [x.get("project") for x in rec.get("parts") or []]:
+                self.merger.request(pid)        # scalanie automatyczne (zadanie strony: po _after_site_run)
         if rec["kind"] == "task" and (restart or (after and state != "stopped")):     # po after_run (_finishing)
             threading.Thread(target=self._relaunch, args=(dict(rec), after, restart), daemon=True).start()
         self._login_alert()
@@ -6303,7 +6323,9 @@ class Manager:
         if not folder:
             return
         parse = self.projekt.parse_task
-        market = self.projekt.is_marketing({"title": rec["title"]})
+        # marketing i zadanie konfliktu scalania (scalanie.py): bez odbioru właściciela
+        market = self.projekt.is_marketing({"title": rec["title"]}) or \
+            str(rec["title"]).startswith(scalanie.CONFLICT_TASK)
         with self.write_lock:
             text = self.projekt.read(os.path.join(folder, rec["file"]))
             if text is None:

@@ -200,7 +200,7 @@ class ZmianyNiezatwierdzone(Baza):
         self.assertEqual(st["sources"][0]["runId"], self.rid)
         self.assertEqual(st["stashes"], [])
         block = self.m.site.repo_block(self.pid, self.folder)
-        self.assertIn("Zatwierdź jako zmiany agenta", block["text"])
+        self.assertIn("Panel zatwierdzi je sam", block["text"])
 
     def test_zatwierdz_jako_zmiany_agenta(self):
         code, msg, extra = server.repo_change({"project": self.pid}, "commit")
