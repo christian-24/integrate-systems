@@ -28,7 +28,7 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [-] Opublikuj film Auto klienta (archiwum 1) | kto: ty | kiedy: 2026-11-27 | czas: 15 | kanał: reels, tiktok, youtube | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
   materiał: Plan-filmow-do-28-stycznia.md#6
-- [ ] Opublikuj film Wygłuszanie: „Zdjąłem boczek z drzwi Cupry. Tyle izolacji dała fabryka.” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-11-30 | czas: 15
+- [-] Opublikuj film Wygłuszanie: „Zdjąłem boczek z drzwi Cupry. Tyle izolacji dała fabryka.” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-11-30 | czas: 15 | anulowano: 2026-12-03 | powód: termin minął, nieopublikowane
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [ ] Opublikuj film Auto klienta (archiwum 2) | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-02 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
@@ -87,7 +87,7 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
 
 ### Posty dnia · 30 listopada – 2 grudnia
 
-- [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-11-30 | czas: 10
+- [-] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-11-30 | czas: 10 | anulowano: 2026-12-03 | powód: termin minął, nieopublikowane
   materiał: posty/2026-11-30-post-dnia/post.md
 - [x] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-01 | czas: 10
   materiał: posty/2026-12-01-post-dnia/post.md
@@ -172,7 +172,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 
 ### Story, posty i krótkie filmy · luźna seria grudniowa
 
-- [ ] Opublikuj post „Balet z drapaczką” i story „Sól na drodze” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-11-30 | czas: 10
+- [-] Opublikuj post „Balet z drapaczką” i story „Sól na drodze” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-11-30 | czas: 10 | anulowano: 2026-12-03 | powód: termin minął, nieopublikowane
   materiał: posty/2026-11-30-mem-balet-z-drapaczka/post.md
   materiał: posty/2026-12-01-luzne-memy-i-story/wariant-6.png
   materiał: posty/2026-12-01-luzne-memy-i-story/wariant-1.png
