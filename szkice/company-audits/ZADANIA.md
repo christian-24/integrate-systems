@@ -59,7 +59,7 @@ termin: 2026-12-18
   materiał: marketing/STRATEGIA.md
   wynik: 28 firm (A 10, B 10, C 8; 24 z Dolnego Śląska) z ogłoszeń o pracę na OLX i Jooble (17.11–01.12.2026), stron firm, historii klientów BaseLinkera i referencji partnerów Comarch; 10 szkiców do firm A (Libra SOFA, FRESH, Cucina Gluten Free, Enotech, Shoplet, Medfuture, Puro Cosmetics, Meblobud, Perfekt, Lion's Group), każdy z jednym zdaniem ze źródła, bez ceny, z propozycją bezpłatnej 30-minutowej rozmowy i „najpierw demo”
   zostało: ogłoszenia mogą być już zamknięte (sprawdzić przed wysłaniem); FRESH: powiązanie ogłoszenia z fresh.wroclaw.pl do potwierdzenia; Shoplet, Medfuture i Meblobud mają tylko telefon albo formularz; zdanie z przypadku ze STRATEGIA.md nie jest dopisane
-- [ ] Napisz do 10 wybranych firm z listy LeadyV2 | kto: ty | kiedy: 2026-11-25 | czas: 30 | po: Wybierz 10 firm z nowej listy leadów
+- [ ] Napisz do 10 wybranych firm z nowej listy leadów | kto: ty | kiedy: 2026-11-25 | czas: 30 | po: Wybierz 10 firm z nowej listy leadów
   cel: pierwsza wiadomość do 10 firm wysłana nowym kanałem właściciela
   gotowe gdy: 10 firm dostało pierwszą wiadomość bez ceny; data i kanał zapisane w notatce pod tym zadaniem
   materiał: KARTA.md#Zasady pracy agentów
@@ -67,8 +67,6 @@ termin: 2026-12-18
   pyta: Data wysłania [data]; Kanał wysyłki [tekst, np. nazwa kanału]
   Szkice: wynik zadania „Wybierz 10 firm z listy LeadyV2 i przygotuj szkice wiadomości” (panel dopisze plik jako materiał). Oferta z ceną wymaga osobnej zgody.
   Termin 25.11: 4 dni po wyborze firm (21.11), zapas na wgranie listy i przegląd szkiców.
-  materiał: leady/szkice-wiadomosci-2026-12-03.md
-  materiał: leady/leady-2026-12-03.md
   3.12: lista LeadyV2 zastąpiona nową listą (leady/leady-2026-12-03.md); szkice do 10 firm A w materiale. Wysyłasz sam: e-mail na adres firmy albo formularz, telefon przy Shoplet, Medfuture i Meblobud.
 - [ ] Przeprowadź rozmowy z firmami, które odpisały | kto: ty | kiedy: 2026-12-01 | czas: 60 | po: Napisz do 10 wybranych firm | licznik: rozmowy
   cel: z każdą firmą, która odpisała, rozmowa o potrzebie integracji ERP ↔ sprzedaż albo jasna odmowa
