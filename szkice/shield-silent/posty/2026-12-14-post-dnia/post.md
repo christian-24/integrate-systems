@@ -2,32 +2,42 @@
 
 ## Post
 
-Wygłuszenie przednich drzwi kosztuje 1 590 zł. Napisz model auta, a omówimy, co obejmuje praca w Twoim przypadku.
+Ile kosztuje wygłuszenie przednich drzwi?
+
+Drzwi przód: 1 590 zł
+
+Napisz model auta, a omówimy, co obejmuje praca w Twoim przypadku.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
-### Wariant 1 · Co obejmuje cena drzwi
+### Wariant 1 · Rysunek · Co obejmuje cena drzwi
 
-Wygłuszenie przednich drzwi kosztuje 1 590 zł. Napisz model auta, a omówimy, co obejmuje praca w Twoim przypadku.
+Ile kosztuje wygłuszenie przednich drzwi?
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Drzwi przód: 1 590 zł
 
-### Wariant 2 · Drzwi i nadkola
-
-Czy do drzwi dodać przednie nadkola? Pakiet obejmujący oba elementy z przodu kosztuje 2 790 zł. Napisz model auta i wskaż, kiedy hałas najbardziej Ci przeszkadza.
+Napisz model auta, a omówimy, co obejmuje praca w Twoim przypadku.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Konkretny objaw
+### Wariant 2 · Rysunek · Konkretny objaw
 
-Wskaż, co słyszysz częściej: szum na trasie czy brzęczenie przy basie. Dopisz model auta w komentarzu.
+Szum na trasie czy brzęczenie przy basie?
+
+Od objawu zależy, od czego zacząć: od nadkoli czy od drzwi.
+
+Dopisz w komentarzu model auta i to, co słyszysz częściej.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 4 · Tydzień do końca bonów
+### Wariant 3 · Rysunek · Tydzień do końca bonów
 
-Jeśli chcesz podarować bon na wygłuszenie, zostało siedem dni. Bony są dostępne do 21.12. Napisz BON.
+Zostało siedem dni na świąteczny bon.
+
+Bony na wygłuszenie są dostępne do 21.12.
+
+Napisz BON.
 
 #wygłuszanie #wrocław #pomysłnaprezent

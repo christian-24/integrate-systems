@@ -2,42 +2,42 @@
 
 ## Post
 
-Szukasz prezentu dla kogoś, kto dużo jeździ?
+Tyle piachu przynoszą do auta buty.
 
-Bon na wygłuszenie kupisz do 21 grudnia.
+Zimą dochodzi do tego sól z chodników. Na zdjęciu podłoga kierowcy w aucie klienta, zanim zabraliśmy się za sprzątanie.
 
-Napisz BON, a podamy szczegóły.
+W weekend wytrzep dywaniki i odkurz także pod nimi. Napisz w komentarzu, co w Twoim aucie brudzi się najszybciej.
 
-#bonnaprezent #wygłuszanie #wrocław
+#detailingwrocław #zimowapielęgnacja #wrocław
 
 ## Warianty
 
-### Wariant 1 · Rysunek · Bon na wygłuszenie
+### Wariant 1 · Zimowa porada · Zdjęcie z Drive (Ford Fusion)
 
-Szukasz prezentu dla kogoś, kto dużo jeździ?
+Tyle piachu przynoszą do auta buty.
 
-Bon na wygłuszenie kupisz do 21 grudnia.
+Zimą dochodzi do tego sól z chodników. Na zdjęciu podłoga kierowcy w aucie klienta, zanim zabraliśmy się za sprzątanie.
 
-Napisz BON, a podamy szczegóły.
+W weekend wytrzep dywaniki i odkurz także pod nimi. Napisz w komentarzu, co w Twoim aucie brudzi się najszybciej.
 
-#bonnaprezent #wygłuszanie #wrocław
+#detailingwrocław #zimowapielęgnacja #wrocław
 
-### Wariant 2 · Zdjęcie z media · Drzwi przed założeniem boczka
+### Wariant 2 · Wygłuszanie od środka · Inne prawdziwe zdjęcie (media, drzwi od środka)
 
-Co widać w drzwiach tuż przed założeniem boczka?
+Za otworami w drzwiach jest jeszcze jedna blacha.
 
-Na zdjęciu z warsztatu widać matę na blasze i głośnik na swoim miejscu.
+Na zdjęciu z warsztatu widać zewnętrzne poszycie drzwi z matą, zanim otwory zostały zamknięte. To ta blacha drga od szumu opon i wiatru.
 
-Napisz model auta, jeśli chcesz sprawdzić, co da się zrobić w Twoich drzwiach.
+Napisz model auta, a podpowiemy, co da się zrobić w Twoich drzwiach.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 4 · Zdjęcie z Drive · Podłoga kierowcy po czyszczeniu
+### Wariant 3 · Oznacz kogoś · Rysunek
 
-Ile piachu wnosisz zimą do auta na butach?
+Co kilometr o kreskę głośniej?
 
-Na zdjęciu widać podłogę kierowcy po czyszczeniu. Przy sprzątaniu zajrzyj też pod dywanik, gdzie może zbierać się piasek.
+Szum opon rośnie razem z prędkością, a radio razem z nim. Często wchodzi do kabiny przez drzwi i nadkola.
 
-Zapisz tę poradę na następne sprzątanie.
+Oznacz kierowcę, który tak ma, albo napisz model auta, a podpowiemy, od czego zacząć.
 
-#detailingwrocław #zimowapielęgnacja
+#wygłuszanie #caraudio #wrocław

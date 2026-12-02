@@ -2,32 +2,42 @@
 
 ## Post
 
-W teście przed i po ustaw ten sam utwór, głośność i korekcję. Napisz model auta, jeśli chcesz zacząć od drzwi.
+Ten sam utwór, ta sama głośność.
+
+Tak porównasz dźwięk przed wygłuszeniem i po nim. Zmień tylko jedno: drzwi.
+
+Napisz model auta, jeśli chcesz zacząć od drzwi.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
-### Wariant 1 · Test audio
+### Wariant 1 · Rysunek · Test audio
 
-W teście przed i po ustaw ten sam utwór, głośność i korekcję. Napisz model auta, jeśli chcesz zacząć od drzwi.
+Ten sam utwór, ta sama głośność.
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Tak porównasz dźwięk przed wygłuszeniem i po nim. Zmień tylko jedno: drzwi.
 
-### Wariant 2 · Co brzęczy
-
-Brzęczenie przy basie może pochodzić z elementów boczka. Napisz, z których drzwi je słyszysz i przy jakim utworze.
+Napisz model auta, jeśli chcesz zacząć od drzwi.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Warstwy drzwi
+### Wariant 2 · Rysunek · Co brzęczy
 
-Mały wałek pomaga docisnąć matę do blachy przy montażu. Napisz model auta, jeśli chcesz poznać zakres prac w drzwiach.
+Co brzęczy przy niskich tonach?
+
+Brzęczenie przy basie może pochodzić z elementów boczka drzwi.
+
+Napisz, z których drzwi je słyszysz i przy jakim utworze.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 4 · Bon dla fana audio
+### Wariant 3 · Rysunek · Wałek do maty
 
-Masz w rodzinie kogoś, kto zawsze wybiera muzykę w aucie? Bon na wygłuszenie kupisz do 21.12. Napisz BON.
+Co dociska ten mały wałek?
 
-#wygłuszanie #wrocław #pomysłnaprezent
+Wałek dociska matę do blachy przy montażu, żeby przylegała bez pustych miejsc.
+
+Napisz model auta, jeśli chcesz poznać zakres prac w drzwiach.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław

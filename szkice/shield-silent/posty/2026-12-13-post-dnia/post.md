@@ -2,32 +2,42 @@
 
 ## Post
 
-Opona pracuje centymetry od nadkola, przez które część szumu może docierać do kabiny. Napisz model auta, jeśli ten dźwięk najbardziej Ci przeszkadza.
+Co jest za nadkolem?
+
+Opona pracuje centymetry od nadkola, przez które część szumu może docierać do kabiny.
+
+Napisz model auta, jeśli ten dźwięk najbardziej Ci przeszkadza.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
-### Wariant 1 · Nadkole od środka
+### Wariant 1 · Rysunek · Nadkole od środka
 
-Opona pracuje centymetry od nadkola, przez które część szumu może docierać do kabiny. Napisz model auta, jeśli ten dźwięk najbardziej Ci przeszkadza.
+Co jest za nadkolem?
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Opona pracuje centymetry od nadkola, przez które część szumu może docierać do kabiny.
 
-### Wariant 2 · Fabryczna mata
-
-Po zdjęciu boczka można zobaczyć, gdzie producent położył fabryczne tłumienie. Napisz model auta, jeśli chcesz zapytać o możliwości wygłuszenia.
+Napisz model auta, jeśli ten dźwięk najbardziej Ci przeszkadza.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Test do auta
+### Wariant 2 · Rysunek · Fabryczna mata
 
-Jeśli przy basie coś brzęczy, sprawdź balansem, czy dźwięk nasila się po jednej stronie. Wyślij ten test komuś, kto szuka źródła brzęczenia.
+Ile maty jest w drzwiach fabrycznie?
+
+Po zdjęciu boczka widać, gdzie producent położył fabryczne tłumienie. Rozmieszczenie zależy od konstrukcji drzwi.
+
+Napisz model auta, jeśli chcesz zapytać o możliwości wygłuszenia.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 4 · Prezent dla pasażerów
+### Wariant 3 · Zdjęcie z media · Brzęczenie przy basie
 
-Często podróżujecie razem i na szybszych odcinkach trzeba mówić głośniej? Zapytaj o bon na wygłuszenie dostępny do 21.12. Napisz BON.
+Gdy przybywa basu, co zaczyna drgać?
 
-#wygłuszanie #wrocław #pomysłnaprezent
+Jeśli przy basie coś brzęczy, sprawdź balansem, czy dźwięk nasila się po jednej stronie. Na zdjęciu głośnik w drzwiach z matą, w trakcie naszych prac.
+
+Wyślij ten test komuś, kto szuka źródła brzęczenia.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław

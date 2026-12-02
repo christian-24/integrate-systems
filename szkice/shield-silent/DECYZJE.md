@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-02: Posty 09–15.12: które obrazy zostają, bony nie codziennie
+
+- Kontekst: porządki postów 09–15.12 po uwadze właściciela z 2.12 (obrazy AI, teksty jednym blokiem, za dużo promocji). Zostały rysunki techniczne na papierze z siatką (ten sam rodzaj co w zamkniętym zadaniu 02–08.12); grafiki bonów miały prawie fotograficzne wstążki, głośnik i kluczyk; w każdym dniu były 4 warianty, w tym bon.
+- Decyzja: rysunki techniczne cienką kreską zostają jako „Rysunek”; do stare/2026-12-02-ai/ trafiły obrazy, które udają zdjęcie albo powtarzają rysunek z innego dnia (przekrój SUV-a 11.12 = 09.12, warstwy drzwi 12.12 = 14.12, drzwi z głośnikiem 13.12 ≈ 10.12). Bony mają nowe płaskie rysunki zrobione w SVG (bez generatora). Najwyżej 3 warianty w dniu; bon tylko 12.12 i 14.12, w pozostałe dni same porady i testy. Gdzie pasowało, wchodzi prawdziwe zdjęcie z media/2026-11-22-wygluszenie-od-srodka-1…3.jpg.
+- Skutki: posty/2026-12-09…14-post-dnia/; zasada do zastosowania w zadaniach 16–22.12 i 23–31.12.
+- Kto: agent
+
 ## 2026-11-30: Odrzucony post „Opublikuj film Wygłuszanie: „Zdjąłem boczek z drzwi Cupry. Tyle izolacji dała fabryka.”” (2026-11-30)
 
 - Kontekst: recenzja posta w oknie publikacji (Marketing → Oś czasu).

@@ -2,42 +2,42 @@
 
 ## Post
 
-Na zakup bonu na wygłuszenie zostały dwa tygodnie.
+W świetle lamp widać, co zostawia na lakierze brud z drogi.
 
-Bony kupisz do 21 grudnia.
+Na zdjęciu maska auta klienta przed myciem w studiu. Zacieki i plamki najlepiej widać w odbiciu mocnego światła.
 
-Napisz BON, a podamy szczegóły.
+Napisz model auta, a podpowiemy, jak zadbać o lakier zimą.
 
-#bonnaprezent #wygłuszanie #wrocław
+#detailingwrocław #zimowapielęgnacja #wrocław
 
 ## Warianty
 
-### Wariant 1 · Rysunek · Bon na wygłuszenie
+### Wariant 1 · Pielęgnacja lakieru · Zdjęcie z Drive (Ford Fusion)
 
-Na zakup bonu na wygłuszenie zostały dwa tygodnie.
+W świetle lamp widać, co zostawia na lakierze brud z drogi.
 
-Bony kupisz do 21 grudnia.
+Na zdjęciu maska auta klienta przed myciem w studiu. Zacieki i plamki najlepiej widać w odbiciu mocnego światła.
+
+Napisz model auta, a podpowiemy, jak zadbać o lakier zimą.
+
+#detailingwrocław #zimowapielęgnacja #wrocław
+
+### Wariant 2 · Częste pytanie · Rysunek
+
+Czy wygłuszenie samych przednich drzwi ma sens?
+
+Przednie drzwi są najbliżej kierowcy, więc często od nich się zaczyna. Gdy najbardziej słychać opony, warto pomyśleć też o nadkolach.
+
+Napisz model auta i skąd słyszysz szum, a podpowiemy zakres.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
+
+### Wariant 3 · Bon na prezent · Rysunek
+
+Do końca sprzedaży bonów zostało 14 dni.
+
+Bon na wygłuszenie kupisz do 21 grudnia. To prezent dla kogoś, kto dużo jeździ.
 
 Napisz BON, a podamy szczegóły.
 
 #bonnaprezent #wygłuszanie #wrocław
-
-### Wariant 2 · Rysunek · Szum w kabinie
-
-Podgłaśniasz radio za każdym razem, gdy zmienia się nawierzchnia?
-
-Szum opon może być wtedy bardziej słyszalny w kabinie. Zwróć uwagę, czy dochodzi od strony podłogi i nadkoli.
-
-Napisz, kiedy słyszysz go najmocniej, i podaj model auta.
-
-#wygłuszanie #wygłuszaniesamochodu #wrocław
-
-### Wariant 4 · Zdjęcie z Drive · Próg tylnych drzwi po czyszczeniu
-
-Przy sprzątaniu wnętrza zajrzyj pod tylne drzwi.
-
-Na progu pasażerowie zostawiają błoto z butów. Na zdjęciu widać próg po czyszczeniu.
-
-Zapisz tę poradę na następne mycie.
-
-#detailingwrocław #zimowapielęgnacja

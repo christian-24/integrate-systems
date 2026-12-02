@@ -1,43 +1,45 @@
-# Post dnia · 2026-12-06
+# Post dnia · 2026-12-06 (Mikołajki)
 
 ## Post
 
 Wygłuszenie nie zmieści się do buta, ale bon zmieści się do koperty.
 
-Bony na wygłuszenie są dostępne do 21 grudnia.
+Bon na wygłuszenie kupisz do 21 grudnia, więc zdążysz też przed świętami.
 
 Napisz BON, a podamy szczegóły.
 
-#bonnaprezent #wygłuszanie #wrocław
+#bonnaprezent #mikołajki #wygłuszanie #wrocław
 
 ## Warianty
 
-### Wariant 1 · Rysunek · Mikołajkowy bon
+### Wariant 1 · Mikołajkowy bon · Rysunek
 
 Wygłuszenie nie zmieści się do buta, ale bon zmieści się do koperty.
 
-Bony na wygłuszenie są dostępne do 21 grudnia.
+Bon na wygłuszenie kupisz do 21 grudnia, więc zdążysz też przed świętami.
 
 Napisz BON, a podamy szczegóły.
 
-#bonnaprezent #wygłuszanie #wrocław
+#bonnaprezent #mikołajki #wygłuszanie #wrocław
 
-### Wariant 2 · Rysunek · Mikołajkowy quiz o hałasie
+### Wariant 2 · Mikołajkowa porada · Zdjęcie z Drive (Mercedes A220)
 
-Mikołajkowy quiz: gdzie słyszysz najwięcej hałasu?
+Słodycze z Mikołajek zjedzone, a okruszki zostały.
 
-Wybierz miejsce, z którego najczęściej dochodzi dźwięk: nadkole, drzwi lub podszybie.
+Na zdjęciu uchwyty na kubki w aucie klienta przed czyszczeniem. Jeśli wkładka się wyjmuje, wytrzep ją i przetrzyj wilgotną ściereczką, zanim okruszki się przykleją.
 
-Wpisz swój wybór i model auta w komentarzu.
+Zapisz tę poradę na weekendowe sprzątanie.
 
-#wygłuszanie #wrocław
+#detailingwrocław #mikołajki #wrocław
 
-### Wariant 4 · Zdjęcie z media · Mata pod boczkiem
+### Wariant 3 · Mikołajkowy quiz · Rysunek
 
-Jak wyglądają drzwi po ułożeniu maty?
+Mikołajkowy quiz: skąd w Twoim aucie słychać najwięcej szumu?
 
-Na zdjęciu z warsztatu mata przylega do blachy pod boczkiem. To etap prac przed ponownym złożeniem drzwi.
+A: drzwi
+B: nadkola
+C: podszybie
 
-Napisz model auta, jeśli chcesz omówić ten zakres.
+Napisz literę i model auta, a podpowiemy, od czego zacząć.
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #wygłuszaniesamochodu #mikołajki #wrocław
