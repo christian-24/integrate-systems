@@ -119,6 +119,28 @@ def pick_target(top, branch, hint="", cur=""):
     return min(bases, key=lambda b: rank[b])
 
 
+def _revs(top, spec):
+    code, out, _ = _git(top, ["rev-list", "--max-count=5000", spec], timeout=30)
+    return set(out.split()) if code == 0 else set()
+
+
+def foreign(top, branch, target):
+    """Gałąź właściciela spoza agent/ (poza main/master), której commity gałąź agenta wniosłaby do target; "" gdy
+    żadna. Chroni np. nowa-koncepcja przed wejściem do main razem z pracą agenta."""
+    mine = None
+    for x in local_branches(top):
+        if x.startswith(AGENT_PREFIX) or x == target or x in ("main", "master"):
+            continue
+        theirs = _revs(top, "%s..%s" % (target, x))
+        if not theirs:
+            continue
+        if mine is None:
+            mine = _revs(top, "%s..%s" % (target, branch))
+        if mine & theirs:
+            return x
+    return ""
+
+
 def _workflow_on_block(text):
     """Tekst bloku `on:` workflow (bez komentarzy)."""
     lines = [re.sub(r"\s+#.*$", "", x) for x in text.splitlines() if not x.lstrip().startswith("#")]
@@ -441,6 +463,10 @@ class Scalacz:
                     delete_local(top, b, target)
                     targets.add(target)
                     continue
+                other = foreign(top, b, target)
+                if other:
+                    errors.append("%s: zawiera zmiany z gałęzi %s, nie scalam do %s" % (b, other, target))
+                    continue
                 bad = secret_files(top, target, b)
                 if bad:
                     errors.append("%s: pliki z sekretami (%s)" % (b, ", ".join(bad[:3])))
@@ -521,6 +547,10 @@ class Scalacz:
         with self.m.write_lock:
             tasks = self.m.projekt.read_project(folder, pid)["tasks"]
             old = next((t for t in tasks if t["title"] == title), None)
+            busy = next((t for t in tasks if t["title"].startswith(CONFLICT_TASK) and t["title"] != title
+                         and t["state"] != "done"), None)
+            if busy is not None and (old is None or old["state"] == "done"):
+                return busy["title"]            # jedno zadanie konfliktu naraz w projekcie (limit subskrypcji)
             if old is None:
                 self.m._add_task(folder, pid, title, {"executor": "claude", "machine": self.m.machine,
                                                       "date": datetime.date.today().isoformat()}, detail)

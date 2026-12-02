@@ -162,6 +162,28 @@ class Scalanie(KopiaBaza):
         self.assertEqual(git(self.folder, "rev-parse", "main^1"), main)
         self.assertEqual(git(self.folder, "symbolic-ref", "--short", "HEAD"), "main")
 
+    def test_praca_z_koncepcji_nie_wchodzi_do_main(self):
+        git(self.folder, "checkout", "-q", "-b", "nowa-koncepcja")
+        self.commit(self.folder, "koncepcja.txt", "praca właściciela")
+        git(self.folder, "checkout", "-q", "main")
+        self.agent_branch("agent/2026-12-02-mieszana", {"x.txt": "agent"}, start="nowa-koncepcja")
+        self.assertEqual(scalanie.foreign(self.folder, "agent/2026-12-02-mieszana", "main"), "nowa-koncepcja")
+        self.assertEqual(scalanie.foreign(self.folder, "agent/2026-12-02-mieszana", "nowa-koncepcja"), "")
+
+    def test_jedno_zadanie_konfliktu_naraz(self):
+        for n in (1, 2):
+            self.agent_branch("agent/2026-12-02-k%d" % n, {"wspolny.md": "agent %d\n" % n})
+        self.commit(self.folder, "wspolny.md", "main\n")
+        self.set_mode("wolno")
+        st = self.sweep()
+        self.assertEqual(st["state"], "conflict")
+        self.assertEqual(self.zadania().count(scalanie.CONFLICT_TASK), 1)
+        self.sweep()                                                    # gałąź k1 zajęta przez agenta: k2 czeka
+        self.assertEqual(self.zadania().count(scalanie.CONFLICT_TASK), 1)
+        for r in self.m.snapshot()["runs"]:
+            if r["state"] in ("queued", "running"):
+                self.m.stop(r["id"])
+
     def test_galaz_juz_zawarta_tylko_usuwa(self):
         self.agent_branch("agent/2026-11-21-stara", {"s.txt": "x"})
         git(self.folder, "merge", "-q", "--no-ff", "--no-edit", "agent/2026-11-21-stara")
