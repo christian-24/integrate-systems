@@ -2,32 +2,42 @@
 
 ## Post
 
-Który dźwięk pierwszy zwraca Twoją uwagę zimą: opony, nawiew czy boczek drzwi? Wpisz swój typ w komentarzu.
+Który dźwięk zimą słyszysz pierwszy?
+
+Opony, nawiew czy boczek drzwi? Każdy z nich ma inne źródło.
+
+Wpisz swój typ w komentarzu.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
-### Wariant 1 · Quiz o zimowej trasie
+### Wariant 1 · Rysunek · Quiz o zimowej trasie
 
-Który dźwięk pierwszy zwraca Twoją uwagę zimą: opony, nawiew czy boczek drzwi? Wpisz swój typ w komentarzu.
+Który dźwięk zimą słyszysz pierwszy?
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Opony, nawiew czy boczek drzwi? Każdy z nich ma inne źródło.
 
-### Wariant 2 · Głośniej na asfalcie
-
-Zwróć uwagę, czy szum zmienia się przy przejeździe z gładkiego asfaltu na chropowaty. Napisz model auta i opisz, kiedy słyszysz go najmocniej.
+Wpisz swój typ w komentarzu.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Pod tapicerką
+### Wariant 2 · Rysunek · Głośniej na asfalcie
 
-Przy wygłuszaniu drzwi dobieramy miejsce montażu do budowy konkretnego panelu. Napisz model auta, jeśli chcesz zacząć od przedniej pary.
+Nowy asfalt, inny szum?
+
+Zwróć uwagę, czy szum zmienia się przy przejeździe z gładkiego asfaltu na chropowaty.
+
+Napisz model auta i opisz, kiedy słyszysz go najmocniej.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 4 · Bon zamiast gadżetu
+### Wariant 3 · Rysunek · Bon zamiast gadżetu
 
-Jeśli kolejny gadżet do auta odpada, pomyśl o bonie na wygłuszenie. Bony kupisz do 21.12. Napisz BON.
+Kolejny gadżet do auta odpada?
+
+Pomyśl o bonie na wygłuszenie. Bony kupisz do 21.12.
+
+Napisz BON, a podpowiemy, jaki zakres wybrać.
 
 #wygłuszanie #wrocław #pomysłnaprezent

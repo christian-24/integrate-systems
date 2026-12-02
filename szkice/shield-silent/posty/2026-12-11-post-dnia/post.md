@@ -2,32 +2,42 @@
 
 ## Post
 
-Po wygłuszeniu nadal możesz słyszeć opony albo wiatr. Dobór zakresu zaczyna się od ustalenia, co najbardziej przeszkadza w kabinie. Napisz model auta.
+Cisza absolutna po wygłuszeniu to mit.
+
+Po wygłuszeniu nadal możesz słyszeć opony albo wiatr. Dobór zakresu zaczyna się od ustalenia, co najbardziej przeszkadza w kabinie.
+
+Napisz model auta i opisz, co słyszysz.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
-### Wariant 1 · Mit absolutnej ciszy
+### Wariant 1 · Rysunek · Mit absolutnej ciszy
 
-Po wygłuszeniu nadal możesz słyszeć opony albo wiatr. Dobór zakresu zaczyna się od ustalenia, co najbardziej przeszkadza w kabinie. Napisz model auta.
+Cisza absolutna po wygłuszeniu to mit.
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Po wygłuszeniu nadal możesz słyszeć opony albo wiatr. Dobór zakresu zaczyna się od ustalenia, co najbardziej przeszkadza w kabinie.
 
-### Wariant 2 · Przednie drzwi
-
-Przednie drzwi mogą być dobrym początkiem, kiedy problemem są drgania blachy lub brzęczenie przy muzyce. Napisz model auta i opisz, co słyszysz.
+Napisz model auta i opisz, co słyszysz.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Porównanie blachy
+### Wariant 2 · Zdjęcie z media · Przednie drzwi
 
-Zapukaj w ten sam panel przed montażem maty i po. Na którym nagraniu dźwięk wybrzmiewa krócej? Wyślij ten pomysł komuś, kto lubi takie testy.
+Same przednie drzwi mają sens?
+
+Mogą być dobrym początkiem, kiedy problemem są drgania blachy albo brzęczenie przy muzyce. Na zdjęciu przednie drzwi z matą w trakcie naszych prac.
+
+Napisz model auta i opisz, co słyszysz.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 4 · Co wybrać na prezent
+### Wariant 3 · Rysunek · Porównanie blachy
 
-Jeśli wiesz tylko tyle, że komuś przeszkadza hałas w aucie, napisz BON. Porozmawiamy o zakresie przed zakupem, a bony są dostępne do 21.12.
+Ten sam panel, dwa stuknięcia.
+
+Zapukaj w ten sam panel przed montażem maty i po nim. Na którym nagraniu dźwięk wybrzmiewa krócej?
+
+Wyślij ten pomysł komuś, kto lubi takie testy.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław

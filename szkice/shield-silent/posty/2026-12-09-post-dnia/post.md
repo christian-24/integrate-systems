@@ -2,32 +2,42 @@
 
 ## Post
 
-Szum na chropowatym asfalcie rośnie wraz z prędkością? Przednie nadkola to jedno z miejsc, od których warto zacząć. Napisz model auta.
+Szum na chropowatym asfalcie rośnie wraz z prędkością?
+
+Przednie nadkola to jedno z miejsc, od których warto zacząć. Opona pracuje tuż pod nimi.
+
+Napisz model auta, a podpowiemy, od czego zacząć.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
-### Wariant 1 · Gdzie wchodzi szum
+### Wariant 1 · Rysunek · Którędy wchodzi szum opon
 
-Szum na chropowatym asfalcie rośnie wraz z prędkością? Przednie nadkola to jedno z miejsc, od których warto zacząć. Napisz model auta.
+Szum na chropowatym asfalcie rośnie wraz z prędkością?
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Przednie nadkola to jedno z miejsc, od których warto zacząć. Opona pracuje tuż pod nimi.
 
-### Wariant 2 · Test stuknięcia
-
-Krótki stuk czy długie brzmienie? Na przykładzie stuknięcia łatwo porównać, jak długo wybrzmiewa blacha. Jak brzmią Twoje drzwi?
+Napisz model auta, a podpowiemy, od czego zacząć.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Mata pod boczkiem
+### Wariant 2 · Rysunek · Test stuknięcia
 
-Boczek zasłania blachę, a mata pod nim pomaga tłumić jej drgania. Napisz model auta, jeśli chcesz omówić zakres prac.
+Krótki stuk czy długie brzmienie?
+
+Na postoju stuknij lekko w blachę drzwi i posłuchaj, jak długo wybrzmiewa.
+
+Jak brzmią Twoje drzwi? Napisz w komentarzu.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 4 · Prezent na długą trasę
+### Wariant 3 · Zdjęcie z media · Mata pod tapicerką
 
-Dla kogoś, kto na trasie wciąż sięga po pokrętło głośności. Bony na wygłuszenie są dostępne do 21.12. Napisz BON.
+Co jest pod tapicerką?
 
-#wygłuszanie #wrocław #pomysłnaprezent
+Tapicerka zasłania blachę, a mata pod nią pomaga tłumić jej drgania. Na zdjęciu mata z naszych prac.
+
+Napisz model auta, jeśli chcesz omówić zakres prac.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
