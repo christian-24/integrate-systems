@@ -4,6 +4,12 @@ Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-M
 
 > Uzupełnione danymi z PC (audyt 2026-11-14). Daty z plików, commitów i dokumentów.
 
+## 2026-12-02: Scalenie wizytówek: obowiązuje wersja po poprawce z 23.11
+- Kontekst: zadanie „Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-2”. Gałąź ma wizytówki po poprawce właściciela z 23.11 (hasło „Automatyzujemy i integrujemy”, bez ERP), główna linia wcześniejszą wersję („Zamówienia same trafiają do ERP”). Obie wersje miały zostać.
+- Decyzja: działająca treść wizytówek to wersja po poprawce właściciela; wersja z głównej linii zostaje w plikach jako komentarz (JS, CSS) i osobny akapit „Wcześniejszy opis” (README), więc nic nie zniknęło. PDF-y i podgląd złożone ponownie z połączonych źródeł.
+- Skutki: wizytowki/README.md, wizytowki/zrodla/wizytowka.js, wizytowki/zrodla/wizytowka.css, 4 PDF-y i podglad.png. Odwracalne: powrót do starego hasła to odkomentowanie dwóch wierszy w wizytowka.js.
+- Kto: agent
+
 ## 2026-12-02: Marketing na przypadkach: liczby, cena 5 tys., licencja i posty od 3.12
 - Kontekst: zadanie „Oprogramowani: strategia marketingowa na konkretnych przypadkach”. Właściciel 2.12 kazał mówić trzema przypadkami z liczbami (300 tys. zł, 1000 portali, 30 tys. wobec 5 tys. zł), a wcześniejsze decyzje mówiły „bez cen” w postach (26.11, 30.11) i „bez cen na pierwszym spotkaniu” (17.05). Model licencji z 25.05 daje klientowi licencję bez prawa odsprzedaży. Firma nie ma jeszcze płacącego klienta.
 - Decyzja: (1) w tekstach wolno używać tylko liczb z przypadków; 5 tys. zł pada wyłącznie jako cena z przypadku 3 („w tamtym przypadku”), nie jako cennik, a własną cenę podajemy po demie, stałą kwotą za opisany zakres; inne kwoty (stawka, audyt) dalej nie padają; (2) przypadki to doświadczenie właściciela („widziałem firmę”), nie „nasi klienci”; (3) „wszystko masz pod kontrolą” = opis, dostęp i licencja na używanie i rozwój, bez „kodu na własność”; (4) słowo „ERP” wraca tylko tam, gdzie jest w treści przypadku, hasła marki zostają bez ERP (23.11); (5) posty od 3.12: wpisy serii z 3.12 i 8.12 przepisane na przypadek 1 w tych samych folderach (nowe grafiki), post z filmem z 4.12 przepisany na przypadek 2 ze zmienionymi planszami filmu, pięć postów kampanii z 7–16.12 zastąpione nowymi wierszami na przypadkach, bo dawne tytuły nie miały liczb z przypadków; (6) reklamy Google Ads to tylko gotowe teksty, bez uruchamiania do zgody na budżet.

@@ -36,7 +36,7 @@ termin: 2026-12-18
   cel: lista LeadyV2 trafia na serwer, żeby agent wybrał 10 firm
   gotowe gdy: dysk z folderem Migracja-PC-2026-11 jest podłączony do Maca, a Claude wgrał folder Reaserch na serwer
   Podłącz dysk i napisz w rozmowie z Claude: „dysk podłączony”. Wgranie (bez plików .env i kluczy) i commit robi Claude.
-- [!] Wybierz 10 firm z listy LeadyV2 i przygotuj szkice wiadomości | kto: claude | gdzie: chmura | kiedy: 2026-11-21 | po: Podłącz dysk z kopią PC do Maca | blokada: brak listy LeadyV2 na serwerze
+- [-] Wybierz 10 firm z listy LeadyV2 i przygotuj szkice wiadomości | kto: claude | gdzie: chmura | kiedy: 2026-11-21 | anulowano: 2026-12-03 | powód: lista LeadyV2 niedostępna, zastąpiona leady-2026-12-03
   cel: 10 firm z listy LeadyV2 do pierwszego kontaktu, każda z uzasadnieniem wyboru i szkicem wiadomości
   gotowe gdy: w repozytorium projektu plik z 10 firmami (nazwa, powód wyboru, szkic pierwszej wiadomości); nic nie wysłane
   materiał: Reaserch/LeadyV2
@@ -50,7 +50,16 @@ termin: 2026-12-18
   zostało: 10 firm i szkice wiadomości: nie zrobione, bo brak listy; zadanie „Podłącz dysk z kopią PC do Maca” jest odhaczone, ale folder Reaserch nie dotarł na serwer. Firm nie wybierałem z pamięci ani z sieci, żeby nie zgadywać nazw spoza listy LeadyV2
   następne: Wgraj folder Reaserch (lista LeadyV2) z dysku Migracja-PC-2026-11 na serwer | kto: ty | kiedy: 2026-11-28
   1.12: folderu Reaserch/LeadyV2 nadal nie ma na serwerze, choć „Podłącz dysk…” jest zamknięte. Decyzja w zadaniu „Oprogramowani: dane do strony i decyzje” (Strona WWW, pole „Lista firm LeadyV2”).
-- [ ] Napisz do 10 wybranych firm z listy LeadyV2 | kto: ty | kiedy: 2026-11-25 | czas: 30 | po: Wybierz 10 firm z listy LeadyV2
+- [x] Wybierz 10 firm z nowej listy leadów i przygotuj szkice wiadomości | kto: claude | gdzie: chmura | kiedy: 2026-12-03
+  cel: nowa lista firm z publicznych źródeł w miejsce LeadyV2 i 10 firm priorytetu A ze szkicem pierwszej wiadomości
+  gotowe gdy: leady/leady-2026-12-03.md i .csv (20–30 firm, kontakt firmowy, źródło, powód, ból, priorytet) oraz leady/szkice-wiadomosci-2026-12-03.md z 10 szkicami; nic nie wysłane
+  materiał: leady/leady-2026-12-03.md
+  materiał: leady/leady-2026-12-03.csv
+  materiał: leady/szkice-wiadomosci-2026-12-03.md
+  materiał: marketing/STRATEGIA.md
+  wynik: 28 firm (A 10, B 10, C 8; 24 z Dolnego Śląska) z ogłoszeń o pracę na OLX i Jooble (17.11–01.12.2026), stron firm, historii klientów BaseLinkera i referencji partnerów Comarch; 10 szkiców do firm A (Libra SOFA, FRESH, Cucina Gluten Free, Enotech, Shoplet, Medfuture, Puro Cosmetics, Meblobud, Perfekt, Lion's Group), każdy z jednym zdaniem ze źródła, bez ceny, z propozycją bezpłatnej 30-minutowej rozmowy i „najpierw demo”
+  zostało: ogłoszenia mogą być już zamknięte (sprawdzić przed wysłaniem); FRESH: powiązanie ogłoszenia z fresh.wroclaw.pl do potwierdzenia; Shoplet, Medfuture i Meblobud mają tylko telefon albo formularz; zdanie z przypadku ze STRATEGIA.md nie jest dopisane
+- [ ] Napisz do 10 wybranych firm z listy LeadyV2 | kto: ty | kiedy: 2026-11-25 | czas: 30 | po: Wybierz 10 firm z nowej listy leadów
   cel: pierwsza wiadomość do 10 firm wysłana nowym kanałem właściciela
   gotowe gdy: 10 firm dostało pierwszą wiadomość bez ceny; data i kanał zapisane w notatce pod tym zadaniem
   materiał: KARTA.md#Zasady pracy agentów
@@ -58,6 +67,9 @@ termin: 2026-12-18
   pyta: Data wysłania [data]; Kanał wysyłki [tekst, np. nazwa kanału]
   Szkice: wynik zadania „Wybierz 10 firm z listy LeadyV2 i przygotuj szkice wiadomości” (panel dopisze plik jako materiał). Oferta z ceną wymaga osobnej zgody.
   Termin 25.11: 4 dni po wyborze firm (21.11), zapas na wgranie listy i przegląd szkiców.
+  materiał: leady/szkice-wiadomosci-2026-12-03.md
+  materiał: leady/leady-2026-12-03.md
+  3.12: lista LeadyV2 zastąpiona nową listą (leady/leady-2026-12-03.md); szkice do 10 firm A w materiale. Wysyłasz sam: e-mail na adres firmy albo formularz, telefon przy Shoplet, Medfuture i Meblobud.
 - [ ] Przeprowadź rozmowy z firmami, które odpisały | kto: ty | kiedy: 2026-12-01 | czas: 60 | po: Napisz do 10 wybranych firm | licznik: rozmowy
   cel: z każdą firmą, która odpisała, rozmowa o potrzebie integracji ERP ↔ sprzedaż albo jasna odmowa
   gotowe gdy: każda firma, która odpisała, ma rozmowę za sobą albo odmowę; pod zadaniem po jednej notatce na rozmowę (klient N: potrzeba, ERP, kanały sprzedaży), bez nazwisk
@@ -218,9 +230,15 @@ termin: 2026-12-18
   zostało: decyzje właściciela: budżet 300 zł (dziś 0 zł), publikacja karuzel i reklam, oferty na Useme, telefon i wizyty w 20 firmach (wybór z listy LeadyV2 na Twoim dysku); reklamy nie mogą ruszyć, dopóki na stronie nie ma czterech podstron (dziś jest jedna strona); nie sprawdzono prawnie, czy wolno dzwonić z ofertą do firm bez zgody; liczniki zapytania, kontakty, dema, zlecenia nie mają jeszcze zadań w panelu
   zmiany: poprzednia gałąź nie miała żadnej zapisanej pracy, więc plan powstał od początku; wszystkie pięć sekcji gotowe; długości nagłówków, opisów i szablonów policzone ręcznie, jeden za długi nagłówek skrócony
   następne: Załóż zadania z licznikami zapytania, kontakty, dema i zlecenia według sekcji 5 planu marketingu | kto: agent | kiedy: 2026-11-27
-- [!] Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-2 | kto: claude | gdzie: chmura | kiedy: 2026-12-02 | blokada: agent nie ma prawa zapisu w danych repozytorium projektu, więc scalenie przerwało się przed startem (pliki nietknięte)
-  cel: Gałąź agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-2 nie scala się automatycznie z master (konflikt w: wizytowki/README.md, wizytowki/podglad.png, wizytowki/wizytowka-firmowa-90x50.pdf, wizytowki/wizytowka-firmowa-spad3mm-96x56.pdf, wizytowki/wizytowka-krystian-90x50.pdf, wizytowki/wizytowka-krystian-spad3mm-96x56.pdf, wizytowki/zrodla/wizytowka.css, wizytowki/zrodla/wizytowka.js). W katalogu roboczym zrób `git merge master`, rozwiąż konflikty tak, żeby zostały obie strony (zmiany z master i z tej gałęzi; nic nie usuwaj, przy sprzecznych wersjach zostaw obie, jedna pod drugą), usuń znaczniki konfliktu i zatwierdź scalenie (`git commit`). Panel scali gałąź sam po zakończeniu.
+- [x] Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-2 | kto: claude | gdzie: chmura | kiedy: 2026-12-02
+  cel: Gałąź agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-2 nie scala się automatycznie z master (konflikt w: wizytowki/README.md, wizytowki/podglad.png, wizytowki/wizytowka-firmowa-90x50.pdf, wizytowki/wizytowka-firmowa-spad3mm-96x56.pdf, wizytowki/wizytowka-krystian-90x50.pdf, wizytowki/wizytowka-krystian-spad3mm-96x56.pdf, wizytowki/zrodla/wizytowka.css, wizytowki/zrodla/wizytowka.js). Panel zaczął już scalanie w Twoim katalogu roboczym: w tych plikach są znaczniki konfliktu (<<<<<<<, =======, >>>>>>>). Popraw pliki tak, żeby zostały obie strony (nic nie usuwaj; przy sprzecznych wersjach zostaw obie, jedna pod drugą) i usuń znaczniki. Nie uruchamiaj git: panel zatwierdzi scalenie i scali gałąź sam.
   gotowe gdy: na gałęzi jest commit scalenia z master, bez znaczników konfliktu
   gałąź: agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-2
-  wynik: brak nowych plików; projekt wizytówek (wizytowki/) bez zmian, scalenie nie ruszyło
-  zostało: wersja wizytówek z tej pracy i wersja z głównej linii projektu nadal nie są połączone; potrzebne ponowne uruchomienie zadania z prawem zapisu (sprawa panelu, nie właściciela)
+  wymaga: odbiór
+  wynik: połączone wizytówki bez znaczników konfliktu: wizytowki/README.md, wizytowki/zrodla/wizytowka.js, wizytowki/zrodla/wizytowka.css; ponownie złożone wizytowki/wizytowka-krystian-90x50.pdf, wizytowki/wizytowka-krystian-spad3mm-96x56.pdf, wizytowki/wizytowka-firmowa-90x50.pdf, wizytowki/wizytowka-firmowa-spad3mm-96x56.pdf, wizytowki/podglad.png; obowiązuje hasło po poprawce z 23.11 („Automatyzujemy i integrujemy”), wcześniejsza wersja z „ERP” zachowana w plikach jako opis i komentarz (DECYZJE.md, 2026-12-02)
+  decyzja: czy na wizytówkach zostaje hasło „Automatyzujemy i integrujemy. Ty zajmujesz się firmą.” (wersja po Twojej poprawce), a nie wcześniejsze „Zamówienia same trafiają do ERP”
+  zostało: PDF-y obejrzane tylko przez podgląd PNG, nie wydrukowane próbnie
+- [~] Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-3 | kto: claude | gdzie: chmura | kiedy: 2026-12-02
+  cel: Gałąź agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-3 nie scala się automatycznie z master (konflikt w: wizytowki/README.md, wizytowki/podglad.png, wizytowki/wizytowka-firmowa-90x50.pdf, wizytowki/wizytowka-firmowa-spad3mm-96x56.pdf, wizytowki/wizytowka-krystian-90x50.pdf, wizytowki/wizytowka-krystian-spad3mm-96x56.pdf, wizytowki/zrodla/wizytowka.css, wizytowki/zrodla/wizytowka.js). Panel zaczął już scalanie w Twoim katalogu roboczym: w tych plikach są znaczniki konfliktu (<<<<<<<, =======, >>>>>>>). Popraw pliki tak, żeby zostały obie strony (nic nie usuwaj; przy sprzecznych wersjach zostaw obie, jedna pod drugą) i usuń znaczniki. Nie uruchamiaj git: panel zatwierdzi scalenie i scali gałąź sam.
+  gotowe gdy: pliki bez znaczników konfliktu, obie wersje treści zachowane
+  gałąź: agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-3

@@ -1,1 +1,1 @@
-{"state": "error", "error": "nagrywanie przerwane przy restarcie panelu", "scenario": 1796241057.6996233, "at": "2026-12-02T20:53:05"}
+{"state": "running", "error": "", "host": "ubuntu-4gb-hel1-2", "pid": 4079159, "kind": "pokaz", "version": 1796242623.3233304, "scenario": 1796242623.3233304, "at": "2026-12-02T21:17:47"}
