@@ -119,19 +119,44 @@ class Scalanie(KopiaBaza):
         call = [c for c in self.calls() if title in c.get("prompt", "")][-1]
         self.assertIn("Bash(git merge:*)", call["argv"][call["argv"].index("--allowedTools") + 1])
         self.assertEqual(self.m.get(run["id"])["branch"], "agent/2026-12-02-tekst")
-        # agent rozwiązał konflikt (obie strony) i zatwierdził: scalenie idzie samo
+        # panel zaczął scalanie w katalogu roboczym (agent nie ma zapisu w .git), a po pracy zatwierdził je sam:
+        # agent nic nie poprawił, więc na gałęzi jest commit scalenia ze znacznikami i scalenie do main czeka
+        self.assertEqual(len(git(self.folder, "log", "-1", "--format=%P", "agent/2026-12-02-tekst").split()), 2)
+        self.assertIn("<<<<<<<", git(self.folder, "show", "agent/2026-12-02-tekst:opis.md"))
+        self.assertIn("Nie uruchamiaj git", self.zadania())
+        self.set_mode("wolno")
+        st = self.sweep()
+        self.assertEqual(st["state"], "conflict", st)
+        self.assertEqual(git(self.folder, "rev-parse", "main"), head)
+        for r in self.m.snapshot()["runs"]:
+            if r["state"] in ("queued", "running"):
+                self.m.stop(r["id"])
+                self.wait(r["id"], manager=self.m)
+        # poprawione pliki (obie strony): scalenie idzie samo
         wt = os.path.join(self.tmp, "wt-rozw")
         git(self.folder, "worktree", "add", "-q", wt, "agent/2026-12-02-tekst")
-        subprocess_ok = __import__("subprocess").run(["git", "merge", "main"], cwd=wt, capture_output=True)
-        self.assertNotEqual(subprocess_ok.returncode, 0)
         self.write(wt, "opis.md", "wersja z main\nwersja agenta\n")
         git(wt, "add", "opis.md")
-        git(wt, "commit", "-q", "--no-edit")
+        git(wt, "commit", "-q", "-m", "rozwiązanie")
         git(self.folder, "worktree", "remove", "--force", wt)
         st = self.sweep()
         self.assertEqual(st["state"], "ok", st)
         self.assertEqual(git(self.folder, "show", "main:opis.md"), "wersja z main\nwersja agenta")
         self.assertNotIn("agent/2026-12-02-tekst", self.branches())
+
+    def test_zadanie_konfliktu_najwyzej_trzy_razy(self):
+        self.agent_branch("agent/2026-12-02-uparty", {"u.md": "agent\n"})
+        self.commit(self.folder, "u.md", "main\n")
+        self.set_mode("zostaw")
+        for n in range(5):
+            st = self.sweep()
+            for r in self.m.snapshot()["runs"]:
+                if r["state"] in ("queued", "running"):
+                    self.wait(r["id"], manager=self.m)
+        runs = [r for r in self.m.snapshot()["runs"] if r.get("title", "").startswith(scalanie.CONFLICT_TASK)]
+        self.assertEqual(len(runs), scalanie.CONFLICT_TRIES)
+        self.assertEqual(st["state"], "error", st)
+        self.assertIn("agent go nie rozwiązał", st["text"])
 
     def test_nierozwiazany_konflikt_nie_trafia_do_main(self):
         self.agent_branch("agent/2026-12-02-znaczniki", {"a.md": "<<<<<<< HEAD\nx\n=======\ny\n>>>>>>> main\n"})

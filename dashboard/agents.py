@@ -3372,6 +3372,12 @@ class Manager:
             if resumed:
                 rec["resumed"] = True
             self._save(rec)
+        if resumed and str(rec["title"]).startswith(scalanie.CONFLICT_TASK):
+            with self._git_lock:                # scalenie zaczyna panel: agent nie ma zapisu w .git (PANEL_AGENT_USER)
+                target = scalanie.prepare_conflict(wt, ((priv.get("task") or {}).get("detail") or {}).get("goal") or
+                                                   ((priv.get("task") or {}).get("detail") or {}).get("cel") or "")
+            if target:
+                self._step(rec, "Panel zaczął scalanie z %s; agent poprawia pliki ze znacznikami konfliktu" % target)
         if resumed:
             self._step(rec, "Dalej na gałęzi %s (poprzednia praca nad tym zadaniem)" % branch)
         else:
