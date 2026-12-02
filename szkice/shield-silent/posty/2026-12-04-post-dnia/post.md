@@ -2,28 +2,50 @@
 
 ## Post
 
-Prezent dla kierowcy w trzech wersjach: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł albo wygłuszenie rozszerzone 5 290 zł. Bon kupisz do 21 grudnia. Napisz BON albo model auta.
+Jaki zakres wygłuszenia wybrać na prezent?
+
+Bon kupisz do 21 grudnia.
+
+Drzwi przód: 1 590 zł.
+Drzwi + nadkola przód: 2 790 zł.
+Wygłuszenie rozszerzone: 5 290 zł.
+
+Napisz BON lub podaj model auta, a pomożemy dobrać zakres.
 
 #bonnaprezent #wygłuszanie #wrocław
 
 ## Warianty
 
-### Wariant 1 · Przewodnik prezentowy · Rysunek (trzy zakresy wygłuszenia)
+### Wariant 1 · Rysunek · Trzy zakresy wygłuszenia
 
-Prezent dla kierowcy w trzech wersjach: drzwi przód 1 590 zł, drzwi + nadkola przód 2 790 zł albo wygłuszenie rozszerzone 5 290 zł. Bon kupisz do 21 grudnia. Napisz BON albo model auta.
+Jaki zakres wygłuszenia wybrać na prezent?
+
+Bon kupisz do 21 grudnia.
+
+Drzwi przód: 1 590 zł.
+Drzwi + nadkola przód: 2 790 zł.
+Wygłuszenie rozszerzone: 5 290 zł.
+
+Napisz BON lub podaj model auta, a pomożemy dobrać zakres.
 
 #bonnaprezent #wygłuszanie #wrocław
 
-### Wariant 2 · Szum opon · Rysunek (opona i nadkole w przekroju)
+### Wariant 2 · Rysunek · Szum opon
 
-Zimowe opony i mokra breja to więcej szumu w kabinie. Najwięcej wchodzi przez nadkola. Napisz model auta, podpowiemy, od czego zacząć.
+Czy na mokrej nawierzchni słyszysz wyraźniej szum opon?
+
+Gdy szum zmienia się wraz z nawierzchnią, warto zacząć od sprawdzenia okolic nadkoli.
+
+Napisz model auta, a podpowiemy, od czego zacząć.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Zimowa porada · Zdjęcie z Drive (Cupra, mycie felgi)
+### Wariant 3 · Zdjęcie z Drive · Mycie felgi
 
-Sól i pył z klocków najszybciej osiadają na felgach. W weekend umyj koła osobną szczotką, zanim zrobisz resztę auta. Zapisz post na sobotę.
+Felgi po zimowej trasie warto umyć osobno.
+
+Sól i pył z hamulców zbierają się między ramionami felgi. Użyj osobnej szczotki do kół, zanim umyjesz nadwozie.
+
+Zapisz tę poradę na następne mycie.
 
 #detailingwrocław #zimowapielęgnacja
-
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

@@ -2,9 +2,25 @@
 
 ## Post
 
-Co jest w drzwiach po wygłuszeniu? Warstwa po warstwie: blacha, mata, pianka i boczek. Napisz model auta, jeśli chcesz wiedzieć, co da się zrobić w Twoich drzwiach.
+Co kryje się pod boczkiem wygłuszonych drzwi?
 
-#wygłuszanie #wygłuszaniesamochodu #caraudio #wrocław
+Animacja pokazuje kolejno blachę, matę, piankę i boczek.
+
+Napisz model auta, jeśli chcesz sprawdzić, co da się zrobić w Twoich drzwiach.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
+
+## Warianty
+
+### Wariant 1 · Rysunek · Klatka z animacji
+
+Co kryje się pod boczkiem wygłuszonych drzwi?
+
+Animacja pokazuje kolejno blachę, matę, piankę i boczek.
+
+Napisz model auta, jeśli chcesz sprawdzić, co da się zrobić w Twoich drzwiach.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Pliki
 

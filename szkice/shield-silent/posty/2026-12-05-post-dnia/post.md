@@ -2,28 +2,42 @@
 
 ## Post
 
-Szukasz prezentu dla kogoś, kto dużo jeździ? Bon na wygłuszenie kupisz do 21 grudnia. Napisz BON, a podamy szczegóły. Oznacz kogoś, komu by się przydał.
+Szukasz prezentu dla kogoś, kto dużo jeździ?
+
+Bon na wygłuszenie kupisz do 21 grudnia.
+
+Napisz BON, a podamy szczegóły.
 
 #bonnaprezent #wygłuszanie #wrocław
 
 ## Warianty
 
-### Wariant 1 · Bon na wygłuszenie · Rysunek (drzwi z kokardą)
+### Wariant 1 · Rysunek · Bon na wygłuszenie
 
-Szukasz prezentu dla kogoś, kto dużo jeździ? Bon na wygłuszenie kupisz do 21 grudnia. Napisz BON, a podamy szczegóły. Oznacz kogoś, komu by się przydał.
+Szukasz prezentu dla kogoś, kto dużo jeździ?
+
+Bon na wygłuszenie kupisz do 21 grudnia.
+
+Napisz BON, a podamy szczegóły.
 
 #bonnaprezent #wygłuszanie #wrocław
 
-### Wariant 2 · Proces wygłuszania · Zdjęcie z media (wygłuszenie drzwi od środka, 22.11)
+### Wariant 2 · Zdjęcie z media · Drzwi przed założeniem boczka
 
-Tak wyglądają drzwi od środka, zanim założymy boczek z powrotem: mata na blasze i głośnik na swoim miejscu. Napisz model auta, jeśli chcesz zobaczyć, co da się zrobić w Twoich drzwiach.
+Co widać w drzwiach tuż przed założeniem boczka?
+
+Na zdjęciu z warsztatu widać matę na blasze i głośnik na swoim miejscu.
+
+Napisz model auta, jeśli chcesz sprawdzić, co da się zrobić w Twoich drzwiach.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Wnętrze po zimie · Zdjęcie z Drive (Mercedes A220, podłoga przed i po)
+### Wariant 4 · Zdjęcie z Drive · Podłoga kierowcy po czyszczeniu
 
-Podłoga kierowcy przed i po czyszczeniu. Zimą piach i sól z butów zostają w dywanikach i wykładzinie. Napisz model auta, jeśli Twoje wnętrze też tego potrzebuje.
+Ile piachu wnosisz zimą do auta na butach?
+
+Na zdjęciu widać podłogę kierowcy po czyszczeniu. Przy sprzątaniu zajrzyj też pod dywanik, gdzie może zbierać się piasek.
+
+Zapisz tę poradę na następne sprzątanie.
 
 #detailingwrocław #zimowapielęgnacja
-
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

@@ -184,13 +184,15 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
-- [ ] Posty 02–08.12: prawdziwe zdjęcia zamiast AI, teksty w akapitach | kto: codex | gdzie: chmura | kiedy: 2026-12-02
+- [x] Posty 02–08.12: prawdziwe zdjęcia zamiast AI, teksty w akapitach | kto: codex | gdzie: chmura | kiedy: 2026-12-02
   cel: właściciel 2.12: fotorealistyczne obrazy z generatora AI (np. czarne auto w hali przy „Ceramika w grudniu”) i teksty jednym blokiem psują odbiór; każdy post 02–08.12 ma obraz z prawdziwego zdjęcia albo rysunek i czytelny tekst w akapitach; nie każdy dzień o promocji
   gotowe gdy: w każdym folderze posty/<dzień>-*/ z tych dni: każdy obraz (grafika, wariant-N, story) jest z prawdziwego zdjęcia z media/ albo media/drive/ (obróbka tylko kadr, jasność, kolor) albo rysunkiem lub grafiką animacyjną (może być generowana, ale wyraźnie nierealna) według marketing/wyglad-grafik.md; fotorealistyczne obrazy z generatora przeniesione do stare/, nie skasowane; powtórzone warianty usunięte do stare/; teksty „## Post” i podpisy wariantów w akapitach według zasady tekstu z polecenia (haczyk, akapity, ceny w osobnych liniach, CTA, hasztagi na końcu); w poście dnia najwyżej jeden wariant o promocji ŚWIĘTA, reszta to porady, testy, realizacje; ceny i kod bez zmian; posty już opublikowane pomijasz; w wyniku lista dni z tym, co zmieniono; nic nie publikowane
   materiał: marketing/wyglad-grafik.md
   materiał: kampanie/grudzien-rabat-na-wygluszenia.md
   materiał: media
-- [ ] Posty 09–15.12: prawdziwe zdjęcia zamiast AI, teksty w akapitach | kto: codex | gdzie: chmura | kiedy: 2026-12-02
+  wynik: 02.12: posty/2026-12-02-post-dnia/ — rysunki aplikacji ceramiki, testu audio i wygłuszenia; stare grafiki i powtórki w stare/. posty/2026-12-02-grudzien-kod/ — tekst ogłoszenia i relacji w akapitach, bez zmian cen i kodu. 03.12: posty/2026-12-03-post-dnia/ — mycie drzwi na zdjęciu z Drive i dwa rysunki; posty/2026-12-03-animacja-fale/ — podpis i okładki wariantu. 04.12: posty/2026-12-04-post-dnia/ — cennik bonów w osobnych liniach, porady o szumie i myciu felg. 05.12: posty/2026-12-05-post-dnia/ — pojedynczy kadr podłogi z Drive zamiast kolażu; posty/2026-12-05-animacja-warstwy-drzwi/ — podpis i okładki wariantu. 06.12: posty/2026-12-06-post-dnia/ — quiz i zdjęcie maty z warsztatu; posty/2026-12-06-grand-silent-auto/ — trzy prawdziwe kadry z Drive, zmieniona karuzela w stare/. 07.12: posty/2026-12-07-post-dnia/ — pojedyncze zdjęcie progu z Drive zamiast kolażu i podpisy w akapitach. 08.12: posty/2026-12-08-post-dnia/ — trzy warianty o drzwiach i macie; posty/2026-12-08-mem-podglos-radio/ — krótki podpis do rysunku. Na Drive nie znaleziono odpowiednich zdjęć aplikacji ceramiki, wygłuszania, testu audio ani bonów. Wszystkie 27 par wariantów przeszło kontrolę bez UWAGA. Niczego nie opublikowano.
+  zostało: lokalny zapis na gałęzi agenta zablokowany przez odmowę dostępu do repozytorium tej gałęzi; materiały są w folderach postów projektu.
+- [~] Posty 09–15.12: prawdziwe zdjęcia zamiast AI, teksty w akapitach | kto: codex | gdzie: chmura | kiedy: 2026-12-02
   cel: właściciel 2.12: fotorealistyczne obrazy z generatora AI (np. czarne auto w hali przy „Ceramika w grudniu”) i teksty jednym blokiem psują odbiór; każdy post 09–15.12 ma obraz z prawdziwego zdjęcia albo rysunek i czytelny tekst w akapitach; nie każdy dzień o promocji
   gotowe gdy: w każdym folderze posty/<dzień>-*/ z tych dni: każdy obraz (grafika, wariant-N, story) jest z prawdziwego zdjęcia z media/ albo media/drive/ (obróbka tylko kadr, jasność, kolor) albo rysunkiem lub grafiką animacyjną (może być generowana, ale wyraźnie nierealna) według marketing/wyglad-grafik.md; fotorealistyczne obrazy z generatora przeniesione do stare/, nie skasowane; powtórzone warianty usunięte do stare/; teksty „## Post” i podpisy wariantów w akapitach według zasady tekstu z polecenia (haczyk, akapity, ceny w osobnych liniach, CTA, hasztagi na końcu); w poście dnia najwyżej jeden wariant o promocji ŚWIĘTA, reszta to porady, testy, realizacje; ceny i kod bez zmian; posty już opublikowane pomijasz; w wyniku lista dni z tym, co zmieniono; nic nie publikowane
   materiał: marketing/wyglad-grafik.md
@@ -519,3 +521,11 @@ termin: 2027-01-28
   materiał: marketing/recenzje.md
   wynik: posty/2026-12-02-post-dnia/kontrola.md — ocena do poprawy.
   zostało: ocena według STYL.md, którego nie ma w projekcie.
+- [ ] Przygotuj posty dnia na 5.12, 6.12, 7.12 (po 3 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-02
+  cel: posty dnia na 5.12, 6.12, 7.12: po 3 warianty na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem (Automat pilnuje, żeby posty dnia były gotowe 7 dni do przodu, pole karty „posty dnia”); grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela
+  gotowe gdy: na każdy z tych dni jest folder (posty/2026-12-05-post-dnia/, posty/2026-12-06-post-dnia/, posty/2026-12-07-post-dnia/) z wariant-1…3.png (1080×1350), wariant-N-story.png (1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 3” (jeśli go nie ma); nic nie opublikowano; obraz wariantu według zasady trzech propozycji z polecenia, rodzaj w nagłówku („### Wariant 2 · Zimowa porada · Zdjęcie z Drive (Cupra)”); kontrola z --warianty bez „UWAGA”
+  materiał: KARTA.md
+  materiał: DECYZJE.md
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: marketing/wyglad-grafik.md
+  materiał: marketing/recenzje.md

@@ -2,28 +2,42 @@
 
 ## Post
 
-Wygłuszenie nie zmieści się do buta, ale bon na nie zmieści się do koperty. Bony są dostępne do 21 grudnia. Napisz BON, a podamy szczegóły.
+Wygłuszenie nie zmieści się do buta, ale bon zmieści się do koperty.
+
+Bony na wygłuszenie są dostępne do 21 grudnia.
+
+Napisz BON, a podamy szczegóły.
 
 #bonnaprezent #wygłuszanie #wrocław
 
 ## Warianty
 
-### Wariant 1 · Mikołajki: bon · Rysunek (but i koperta)
+### Wariant 1 · Rysunek · Mikołajkowy bon
 
-Wygłuszenie nie zmieści się do buta, ale bon na nie zmieści się do koperty. Bony są dostępne do 21 grudnia. Napisz BON, a podamy szczegóły.
+Wygłuszenie nie zmieści się do buta, ale bon zmieści się do koperty.
 
-#bonnaprezent #wygłuszanie #wrocław
+Bony na wygłuszenie są dostępne do 21 grudnia.
 
-### Wariant 2 · Mikołajki: quiz · Rysunek (trzy miejsca hałasu)
-
-Mikołajkowy quiz: co w Twoim aucie hałasuje najbardziej: nadkole, drzwi czy podszybie? Odpowiedz w komentarzu. A jeśli szukasz prezentu, napisz BON.
+Napisz BON, a podamy szczegóły.
 
 #bonnaprezent #wygłuszanie #wrocław
 
-### Wariant 3 · Mikołajki: prezent · Zdjęcie z media (wygłuszenie drzwi, 22.11)
+### Wariant 2 · Rysunek · Mikołajkowy quiz o hałasie
 
-Najlepszy prezent dla kierowcy to ten, którego nie słychać w trasie. Bony na wygłuszenie są dostępne do 21 grudnia. Napisz BON.
+Mikołajkowy quiz: gdzie słyszysz najwięcej hałasu?
 
-#bonnaprezent #wygłuszanie #wrocław
+Wybierz miejsce, z którego najczęściej dochodzi dźwięk: nadkole, drzwi lub podszybie.
 
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.
+Wpisz swój wybór i model auta w komentarzu.
+
+#wygłuszanie #wrocław
+
+### Wariant 4 · Zdjęcie z media · Mata pod boczkiem
+
+Jak wyglądają drzwi po ułożeniu maty?
+
+Na zdjęciu z warsztatu mata przylega do blachy pod boczkiem. To etap prac przed ponownym złożeniem drzwi.
+
+Napisz model auta, jeśli chcesz omówić ten zakres.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
