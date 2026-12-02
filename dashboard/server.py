@@ -66,7 +66,8 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/project/remove    usuwa projekt z rejestru; pliki zostają
   POST /api/project/meta      zmienia pola karty projektu: faza, klient, próg (KARTA.md)
   POST /api/session/logout-all  unieważnia wszystkie sesje (nowy klucz sesji w ../uruchomienia/stan.json)
-  GET  /api/plik              tekst pliku .md/.txt z folderu projektu albo jego karty (?project=&path=&anchor=)
+  GET  /api/plik              tekst pliku .md/.txt/.csv z folderu projektu albo jego karty (?project=&path=&anchor=;
+                              pobierz=1: sam plik do pobrania)
   GET  /api/informacje        pliki opisowe repozytorium dla widoku Informacje: lista albo ?plik=<id> z treścią
   GET  /api/wersje            wersje panelu (wdrożenia) z listą zmian, najnowsza pierwsza (wersje.py)
   GET  /terminy.ics           terminy etapów i publikacje jako kalendarz do subskrypcji (?k=klucz spoza komputera)
@@ -658,7 +659,9 @@ def close_checked(body):
 
 # ---------- odczyt materiałów zadania (GET /api/plik) ----------
 FILE_MAX = 200 * 1024
-FILE_TYPES = (".md", ".txt")
+FILE_TYPES = (".md", ".txt", ".csv")
+FILE_CTYPES = {".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8",
+               ".csv": "text/csv; charset=utf-8"}
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 
 
@@ -673,6 +676,8 @@ def _inside(base, path):
 ASSET_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
                ".pdf": "application/pdf"}
 ASSET_MAX = 15 * 1024 * 1024
+# film z materiałów zadania (podgląd w szufladzie): tylko z dysku, wysyłany z obsługą Range
+VIDEO_TYPES = {".mp4": "video/mp4", ".mov": "video/quicktime"}
 
 
 def project_file(pid, rel, types=FILE_TYPES, max_size=FILE_MAX):
@@ -699,7 +704,7 @@ def project_file(pid, rel, types=FILE_TYPES, max_size=FILE_MAX):
             continue
         if os.path.isfile(path):
             if not path.lower().endswith(tuple(types)):
-                return None, ("Panel pokazuje tylko pliki .md i .txt." if types == FILE_TYPES
+                return None, ("Panel pokazuje tylko pliki .md, .txt i .csv." if types == FILE_TYPES
                               else "Panel pokazuje tylko obrazy PNG, JPG, WEBP i pliki PDF.")
             if os.path.getsize(path) > max_size:
                 return None, "Plik jest większy niż %d %s." % ((200, "KB") if max_size == FILE_MAX else (max_size >> 20, "MB"))
@@ -4973,6 +4978,13 @@ class Handler(BaseHTTPRequestHandler):
             if ctype == "image/svg+xml":
                 return self._send_range(body, ctype, disposition, [("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'")])
             return self._send_range(body, ctype, disposition)
+        if path == "/api/plik/surowy" and os.path.splitext(str((parse_qs(url.query).get("path") or [""])[0]).lower())[1] in VIDEO_TYPES:
+            q = parse_qs(url.query)
+            fpath, err = project_file((q.get("project") or [""])[0], (q.get("path") or [""])[0], tuple(VIDEO_TYPES), MEDIA_MAX)
+            if not fpath:
+                return self._send(404, err, "text/plain; charset=utf-8")
+            return self._send_file(fpath, VIDEO_TYPES[os.path.splitext(fpath)[1].lower()], False,
+                                   [("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff")])
         if path == "/api/plik/surowy":            # obraz albo PDF z wyniku zadania (podgląd w szufladzie)
             code, body, ctype = read_project_asset(url.query)
             if code != 200:
@@ -4982,6 +4994,16 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/informacje":
             code, answer = info_files(url.query)
             return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
+        if path == "/api/plik" and (parse_qs(url.query).get("pobierz") or [""])[0]:   # pobranie .md/.txt/.csv
+            q = parse_qs(url.query)
+            fpath, err = project_file((q.get("project") or [""])[0], (q.get("path") or [""])[0])
+            if not fpath:
+                return self._send(404, err, "text/plain; charset=utf-8")
+            with open(fpath, "rb") as f:
+                data = f.read()
+            return self._send_range(data, FILE_CTYPES[os.path.splitext(fpath)[1].lower()],
+                                    "attachment; filename*=UTF-8''" + quote(os.path.basename(fpath), safe=""),
+                                    [("X-Content-Type-Options", "nosniff")])
         if path == "/api/plik":
             code, answer = read_project_file(url.query)
             return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
