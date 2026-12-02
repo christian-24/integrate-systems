@@ -2,28 +2,42 @@
 
 ## Post
 
-Zostały 2 tygodnie: bony na wygłuszenie kupisz do 21 grudnia. Napisz BON, a podamy szczegóły.
+Na zakup bonu na wygłuszenie zostały dwa tygodnie.
+
+Bony kupisz do 21 grudnia.
+
+Napisz BON, a podamy szczegóły.
 
 #bonnaprezent #wygłuszanie #wrocław
 
 ## Warianty
 
-### Wariant 1 · Bon na wygłuszenie · Rysunek (klepsydra i koperta)
+### Wariant 1 · Rysunek · Bon na wygłuszenie
 
-Zostały 2 tygodnie: bony na wygłuszenie kupisz do 21 grudnia. Napisz BON, a podamy szczegóły.
+Na zakup bonu na wygłuszenie zostały dwa tygodnie.
+
+Bony kupisz do 21 grudnia.
+
+Napisz BON, a podamy szczegóły.
 
 #bonnaprezent #wygłuszanie #wrocław
 
-### Wariant 2 · Szum w kabinie · Rysunek (radio i szum od drzwi)
+### Wariant 2 · Rysunek · Szum w kabinie
 
-Jeśli na trasie co chwilę podgłaśniasz radio, często przyczyną jest szum, który wchodzi przez drzwi i nadkola. Napisz model auta, sprawdzimy, skąd dochodzi.
+Podgłaśniasz radio za każdym razem, gdy zmienia się nawierzchnia?
+
+Szum opon może być wtedy bardziej słyszalny w kabinie. Zwróć uwagę, czy dochodzi od strony podłogi i nadkoli.
+
+Napisz, kiedy słyszysz go najmocniej, i podaj model auta.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Detailing · Zdjęcie z Drive (Mercedes A220, próg tylnych drzwi przed i po)
+### Wariant 4 · Zdjęcie z Drive · Próg tylnych drzwi po czyszczeniu
 
-Próg tylnych drzwi przed i po czyszczeniu. Zimą zbiera się tam błoto z butów pasażerów. Napisz model auta, jeśli chcesz umówić czyszczenie wnętrza.
+Przy sprzątaniu wnętrza zajrzyj pod tylne drzwi.
+
+Na progu pasażerowie zostawiają błoto z butów. Na zdjęciu widać próg po czyszczeniu.
+
+Zapisz tę poradę na następne mycie.
 
 #detailingwrocław #zimowapielęgnacja
-
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.

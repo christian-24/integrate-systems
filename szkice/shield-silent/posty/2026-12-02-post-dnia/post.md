@@ -1,57 +1,49 @@
-# Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA
+# Ceramika w grudniu
 
 ## Post
 
-Ceramika w grudniu? Przy aplikacji liczą się suchy lakier i warunki zgodne z wymaganiami powłoki. Napisz model auta, jeśli chcesz zaplanować zimową aplikację.
+Ceramika w grudniu?
+
+Przy aplikacji powłoki lakier musi być suchy. Temperatura i wilgotność powinny mieścić się w zakresie podanym przez producenta.
+
+Napisz model auta, jeśli chcesz zaplanować zimową aplikację.
 
 #ceramika #detailingwrocław
 
 ## Warianty
 
-### Wariant 1 · Promocja ŚWIĘTA
+### Wariant 9 · Rysunek · Aplikacja ceramiki
 
-Grudzień: −10% na wygłuszanie z kodem ŚWIĘTA (działa też SWIETA). Drzwi przód 1 430 zł, drzwi + nadkola 2 510 zł. Najniższe ceny z 30 dni przed obniżką: odpowiednio 1 590 zł i 2 790 zł. Kod podaj w formularzu lub przez telefon przy rezerwacji do 31.12.2026. Rabat obejmuje wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł. Napisz model auta.
+Ceramika w grudniu?
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Przy aplikacji powłoki lakier musi być suchy. Temperatura i wilgotność powinny mieścić się w zakresie podanym przez producenta.
 
-### Wariant 2 · Test car audio
-
-Ten sam utwór, ta sama głośność, inne drzwi: tak porównasz brzmienie przed i po wygłuszeniu. Napisz model auta i tytuł utworu, którego użyjesz do testu.
-
-#caraudio #wygłuszaniesamochodu
-
-### Wariant 3 · Ceramika zimą
-
-Ceramika w grudniu? Przy aplikacji liczą się suchy lakier i warunki zgodne z wymaganiami powłoki. Napisz model auta, jeśli chcesz zaplanować zimową aplikację.
+Napisz model auta, jeśli chcesz zaplanować zimową aplikację.
 
 #ceramika #detailingwrocław
 
-### Wariant 4 · Mit o wyciszeniu
+### Wariant 10 · Rysunek · Test car audio
 
-Czy wygłuszenie samych przednich drzwi ma sens? Zależy od źródła hałasu: rezonans drzwi i szum opon to dwa różne problemy. Napisz model auta i zagłosuj w komentarzu: drzwi czy opony?
+Czy po wygłuszeniu drzwi ten sam utwór brzmi inaczej?
 
-#wygłuszanie #wrocław
+Na postoju odtwórz ten sam fragment przed i po wygłuszeniu. Zostaw tę samą głośność i ustawienia korektora.
 
-### Wariant 5 · Promocja ŚWIĘTA
-
-Grudzień: −10% na wygłuszanie z kodem ŚWIĘTA (działa też SWIETA). Drzwi przód 1 430 zł, drzwi + nadkola 2 510 zł. Najniższe ceny z 30 dni przed obniżką: odpowiednio 1 590 zł i 2 790 zł. Kod podaj w formularzu lub przez telefon przy rezerwacji do 31.12.2026. Rabat obejmuje wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł. Napisz model auta.
-
-#wygłuszanie #wygłuszaniesamochodu #wrocław
-
-### Wariant 6 · Test car audio
-
-Ten sam utwór, ta sama głośność, inne drzwi: tak porównasz brzmienie przed i po wygłuszeniu. Napisz model auta i tytuł utworu, którego użyjesz do testu.
+Napisz, jakiego utworu użyjesz do testu.
 
 #caraudio #wygłuszaniesamochodu
 
-### Wariant 7 · Ceramika zimą
+### Wariant 11 · Rysunek · Kod ŚWIĘTA
 
-Ceramika w grudniu? Przy aplikacji liczą się suchy lakier i warunki zgodne z wymaganiami powłoki. Napisz model auta, jeśli chcesz zaplanować zimową aplikację.
+W grudniu wygłuszysz auto o 10% taniej z kodem ŚWIĘTA.
 
-#ceramika #detailingwrocław
+Kod ŚWIĘTA (także SWIETA) podaj w formularzu lub przez telefon przy rezerwacji do 31.12.2026.
 
-### Wariant 8 · Mit o wyciszeniu
+Drzwi przód: 1 430 zł zamiast 1 590 zł.
+Drzwi + nadkola przód: 2 510 zł zamiast 2 790 zł.
+Odbiór auta: gratis od 1 000 zł, poniżej 99 zł.
 
-Czy wygłuszenie samych przednich drzwi ma sens? Zależy od źródła hałasu: rezonans drzwi i szum opon to dwa różne problemy. Napisz model auta i zagłosuj w komentarzu: drzwi czy opony?
+Napisz model auta, a podamy wolne terminy.
 
-#wygłuszanie #wrocław
+Najniższe ceny z 30 dni przed obniżką: odpowiednio 1 590 zł i 2 790 zł. Rabat obejmuje wygłuszanie z cennika i nie łączy się z pakietami.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław

@@ -2,9 +2,25 @@
 
 ## Post
 
-Skąd w aucie szum? Najwięcej wchodzi przez nadkola i drzwi. Mata tłumi go tam, gdzie wchodzi. Napisz model auta, podpowiemy, od czego zacząć.
+Którędy hałas dociera do kabiny?
 
-#wygłuszanie #wygłuszaniesamochodu #caraudio #wrocław
+Animacja pokazuje, jak dźwięk może przenikać przez nadkola i drzwi oraz gdzie można zastosować materiał tłumiący.
+
+Napisz model auta, a podpowiemy, od czego zacząć.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
+
+## Warianty
+
+### Wariant 1 · Rysunek · Klatka z animacji
+
+Którędy hałas dociera do kabiny?
+
+Animacja pokazuje, jak dźwięk może przenikać przez nadkola i drzwi oraz gdzie można zastosować materiał tłumiący.
+
+Napisz model auta, a podpowiemy, od czego zacząć.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Pliki
 

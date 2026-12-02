@@ -2,18 +2,26 @@
 
 ## Post
 
-Grand Silent Auto V / VI. Po myciu i pielęgnacji lakieru ta Cupra odblokowała tryb foto.
+Grand Silent Auto V / VI: po myciu Cupra odblokowała tryb foto.
+
+Przewiń zdjęcia z realizacji i zobacz lakier, felgę oraz wnętrze.
+
+Napisz, który kadr wybrałbyś na okładkę.
+
+#detailingwrocław #pielegnacjaauta
 
 ## Warianty
 
-### Wariant 1 · Zdjęcie z Drive (lakier Cupry)
+### Wariant 1 · Zdjęcie z Drive · Lakier Cupry
 
-Grand Silent Auto V / VI. Po myciu i pielęgnacji lakieru ta Cupra odblokowała tryb foto.
+Grand Silent Auto V / VI: po myciu Cupra odblokowała tryb foto.
 
-### Wariant 2 · Zdjęcie zmienione (lakier Cupry)
+Przewiń zdjęcia z realizacji i zobacz lakier, felgę oraz wnętrze.
 
-Grand Silent Auto V / VI. Tryb foto odblokowany. W karuzeli: pielęgnacja lakieru, czyszczenie felgi i odkurzone wnętrze. Zdjęcia zmienione.
+Napisz, który kadr wybrałbyś na okładkę.
 
-### Wariant 3 · Rysunek (lakier, felga i wnętrze)
+#detailingwrocław #pielegnacjaauta
 
-Grand Silent Auto V / VI. Tryb foto odblokowany. Trzy ilustracje: pielęgnacja lakieru, czyszczenie felgi i odkurzone wnętrze.
+## Karuzela
+
+Slajdy 2 i 3 to `zdjecie-2.png` oraz `zdjecie-3.png`. Oba mają odpowiedniki story.

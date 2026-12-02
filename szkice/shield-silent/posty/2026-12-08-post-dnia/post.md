@@ -2,34 +2,42 @@
 
 ## Post
 
-Delikatnie stuknij w blachę drzwi i posłuchaj, jak długo wybrzmiewa. Jak brzmią Twoje drzwi? Dopisz model auta w komentarzu.
+Jak długo wybrzmiewa blacha drzwi po lekkim stuknięciu?
+
+Na postoju delikatnie stuknij knykciem w zewnętrzny panel i posłuchaj, jak szybko dźwięk cichnie.
+
+Opisz brzmienie i podaj model auta w komentarzu.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
-### Wariant 1 · Test pukania · Rysunek (test pukania w drzwi)
+### Wariant 1 · Rysunek · Test pukania w drzwi
 
-Delikatnie stuknij w blachę drzwi i posłuchaj, jak długo wybrzmiewa. Jak brzmią Twoje drzwi? Dopisz model auta w komentarzu.
+Jak długo wybrzmiewa blacha drzwi po lekkim stuknięciu?
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Na postoju delikatnie stuknij knykciem w zewnętrzny panel i posłuchaj, jak szybko dźwięk cichnie.
 
-### Wariant 2 · Fabryczne wyciszenie · Rysunek (drzwi z fabrycznymi łatkami maty)
-
-Ile blachy przykrywa fabryczne tłumienie? Rozmieszczenie łat zależy od konstrukcji drzwi. Napisz model auta, jeśli chcesz omówić wyciszenie.
+Opisz brzmienie i podaj model auta w komentarzu.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 3 · Proces wygłuszania · Zdjęcie z media (mata od środka, 22.11)
+### Wariant 2 · Rysunek · Fabryczne tłumienie drzwi
 
-Po co dociskać matę wałkiem? Dokładne przyleganie maty do blachy pomaga ograniczyć drgania panelu. Napisz model auta, jeśli chcesz wycenę.
+Ile blachy przykrywa fabryczne tłumienie?
+
+Wielkość i ułożenie łat zależą od konstrukcji drzwi. Rysunek pokazuje przykładowy układ.
+
+Napisz model auta, jeśli chcesz omówić wyciszenie.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 4 · Bon do koperty
+### Wariant 3 · Zdjęcie z media · Montaż maty
 
-Kierowca, który ma już komplet gadżetów? Podaruj mu bon na wygłuszenie, dostępny do 21.12. Napisz BON.
+Po co dociskać matę wałkiem?
 
-#wygłuszanie #wrocław #pomysłnaprezent
+Dokładne przyleganie maty do blachy pomaga ograniczyć drgania panelu. Na zdjęciu widać fragment prac w naszym warsztacie.
 
-Grafiki: zlecenie właściciela z 1.12 (więcej rysunków; Drive nie ma zdjęć wygłuszania). Rysunki pokazują przykładowe sytuacje. Źródła składu w zrodla/.
+Napisz model auta, jeśli chcesz wycenę.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
