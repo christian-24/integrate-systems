@@ -28,3 +28,8 @@ Strona marki Oprogramowani (oprogramowani.com). Nowa wersja według koncepcji w 
    opcja: 24 miesiące od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
    propozycja: 12 miesięcy od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
    Odpowiedź: 12 miesięcy od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
+1. Jakie warunki obsługi ma podawać strona? Bez nich nie wyjdzie na produkcję, a dziś przy cenniku widać żółte [UZUPEŁNIJ]: termin płatności faktury, czas reakcji na awarię, godziny pracy, godziny telefonu i zasada bezpłatnej rozmowy.
+   termin: 2026-12-05
+   opcja: faktura 14 dni, reakcja na awarię w 1 dzień roboczy, prace pon–pt 8:00–16:00, telefon pon–pt 9:00–17:00, jedna bezpłatna rozmowa na firmę
+   opcja: faktura 7 dni, reakcja na awarię w 2 dni robocze, prace pon–pt 9:00–17:00, telefon pon–pt 9:00–17:00, jedna bezpłatna rozmowa na firmę
+   propozycja: faktura 14 dni, reakcja na awarię w 1 dzień roboczy, prace pon–pt 8:00–16:00, telefon pon–pt 9:00–17:00, jedna bezpłatna rozmowa na firmę

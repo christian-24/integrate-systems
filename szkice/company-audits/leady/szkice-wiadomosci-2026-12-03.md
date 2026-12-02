@@ -1,159 +1,372 @@
-# Szkice pierwszej wiadomości: 10 firm A, 2026-12-03
+# Maile do firm z listy leadów, 2026-12-03
 
-Wybór: 10 firm z priorytetem A z `leady-2026-12-03.md` (wszystkie z Dolnego Śląska, każda z publicznym kontaktem firmowym). 2026-12-02: Medfuture usunięte po uwadze właściciela (ogłoszenie dotyczy osoby do ofert, nie problemu z zamówieniami); w jego miejsce COME-ON TENNIS.
-Wysyła tylko właściciel; nic nie zostało wysłane ani wpisane do formularzy.
+Wszystkie 27 firm z `leady-2026-12-03.md`, A na początku. Krótko: co widać u firmy (tylko ze źródła), co robimy, pytanie o 30 minut.
+Bez ceny. Wysyła właściciel; nic nie zostało wysłane. Wersja z 2026-12-02 wieczorem zastępuje dłuższe szkice (na prośbę właściciela: bez wody).
 
-Zasady szkiców:
-- jedno zdanie o tym, co widać u firmy, wyłącznie ze źródła z listy;
-- bez ceny, bez liczb spoza źródła i bez obietnic poza strategią: bezpłatna 30-minutowa rozmowa o drodze zamówienia (forma A z 21.11) i „najpierw demo, potem płacicie” (strategia z 26.11);
-- forma „Państwo”; podpis do poprawienia, jeśli wysyła Paweł;
-- według marketing/STRATEGIA.md można dopisać na początku zdanie z przypadku 1 albo 2 („Widziałem firmę, która…”); w szkicach go nie ma, decyzja należy do Ciebie;
-- przed wysłaniem sprawdź, czy ogłoszenie, o którym mowa, jest jeszcze na OLX; jeśli nie, zostaw zdanie bez daty.
-
-Wspólny podpis:
+## Podpis (wstaw raz w Gmailu: Ustawienia → Ogólne → Podpis)
 
 ```
+Pozdrawiam
 Krystian Stryjakiewicz
-Oprogramowani, oprogramowani.com
-tel. 663 206 373
+Oprogramowani – łączę programy, żeby nic nie wpisywać dwa razy
+tel. 663 206 373 · kontakt@oprogramowani.com
+oprogramowani.com
 ```
 
-## 1. Libra SOFA sp. z o.o., Wrocław
+## A
 
-- Do: office@librasofa.pl
-- Dlaczego: ogłoszenie z 01.12.2026, w obowiązkach „wprowadzanie zamówień do programu Subiekt”.
-- Temat: Zamówienia do Subiekta bez przepisywania
+### 1. Libra SOFA
+Do: office@librasofa.pl
+Temat: Wprowadzanie zamówień do Subiekta
 
+```
 Dzień dobry,
 
-w Państwa ogłoszeniu z 1 grudnia szukają Państwo osoby, która między innymi wprowadza zamówienia do Subiekta i informuje klientów o etapie realizacji.
-Jesteśmy dwuosobową firmą: piszemy proste programy dla małych firm i łączymy programy, które firma już ma, tak żeby zamówienie wpisać raz, a status klient dostał bez telefonu.
-Proponuję bezpłatne 30 minut rozmowy o drodze jednego zamówienia u Państwa, od wpłynięcia do wysyłki. Jeśli zobaczymy coś do uproszczenia, najpierw pokażemy działające demo, a płacą Państwo dopiero potem.
+w ogłoszeniu z 1 grudnia szukają Państwo osoby do wprowadzania zamówień do Subiekta.
+Piszemy małe programy, dzięki którym zamówienie wpisuje się raz, a nie w kilku miejscach.
 
-Czy pasuje Państwu krótka rozmowa w przyszłym tygodniu?
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
 
-## 2. FRESH Hurtownia Warzyw i Owoców, Wrocław
+### 2. FRESH Hurtownia Warzyw i Owoców
+Do: biuro@fresh.wroclaw.pl
+Temat: Zamówienia z telefonu i maila bez przepisywania
 
-- Do: biuro@fresh.wroclaw.pl (zamówienia@ zostaw dla zamówień klientów)
-- Dlaczego: zamówienia telefonem, mailem i przez formularz, bez platformy B2B; ogłoszenie z 26.11.2026 o przepisywaniu zamówień do Subiekta GT (powiązanie ogłoszenia z tą stroną do potwierdzenia).
-- Temat: Zamówienia z maila i telefonu prosto do Subiekta
-
+```
 Dzień dobry,
 
-na Państwa stronie widzę, że zamówienia przyjmują Państwo telefonicznie, mailowo i przez formularz, a w ogłoszeniu z końca listopada szukają Państwo osoby do przepisywania zamówień do Subiekta GT w godzinach wieczornych.
-Piszemy proste programy dla małych firm i łączymy je z tym, co firma już ma, na przykład tak, żeby zamówienie z maila albo formularza trafiało do Subiekta bez ręcznego przepisywania.
-Proponuję bezpłatne 30 minut rozmowy o tym, jak dziś wygląda droga zamówienia od klienta do WZ. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
+zamówienia przyjmują Państwo telefonem, mailem i przez formularz.
+Piszemy małe programy, które przenoszą zamówienia z maila i formularza prosto do programu magazynowego, bez przepisywania.
 
-Czy mogę zadzwonić w dogodnym dla Państwa dniu?
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
+Jeśli potwierdzisz, że ogłoszenie z Targpiastu o przepisywaniu zamówień do Subiekta GT jest ich, wpisz „do Subiekta GT” zamiast „do programu magazynowego”.
 
-## 3. Italian Supreme Food Polska sp. z o.o. (Cucina Gluten Free), Bielany Wrocławskie
+### 3. Cucina Gluten Free (Italian Supreme Food)
+Do: kontakt@cucinaglutenfree.pl
+Temat: WooCommerce, BaseLinker i Subiekt GT
 
-- Do: kontakt@cucinaglutenfree.pl
-- Dlaczego: ogłoszenie z 29.11.2026: Subiekt GT, BaseLinker, WooCommerce, Apaczka i „rozwiązywanie problemów z integracjami”.
-- Temat: Przepływ zamówień między sklepem, BaseLinkerem i Subiektem
-
+```
 Dzień dobry,
 
-w Państwa ogłoszeniu z 29 listopada szukają Państwo osoby, która pilnuje przepływu zamówień między WooCommerce, BaseLinkerem, Subiektem GT i Apaczką i rozwiązuje problemy z integracjami.
-Zajmujemy się właśnie takimi połączeniami w małych firmach: poprawiamy to, co już działa, zamiast proponować nowy duży system.
-Proponuję bezpłatne 30 minut rozmowy o tym, gdzie zamówienia ze sklepu i od klientów HoReCa dziś się gubią albo wymagają ręcznej poprawki. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
+w ogłoszeniu z 29 listopada szukają Państwo osoby, która pilnuje zamówień między WooCommerce, BaseLinkerem i Subiektem GT i naprawia integracje.
+Takie połączenia robimy i poprawiamy w małych firmach.
 
-Czy znajdą Państwo pół godziny w przyszłym tygodniu?
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
 
-## 4. Enotech, Jawor
+### 4. Enotech
+Do: biuro@enotech.pl
+Temat: Zamówienia z kilku kanałów do Subiekta GT
 
-- Do: biuro@enotech.pl
-- Dlaczego: ogłoszenie z 17.11.2026: zamówienia ze sklepu, telefoniczne i mailowe, praca w WooCommerce, Allegro i Subiekcie GT.
-- Temat: Zamówienia z WooCommerce, Allegro i maila w jednym miejscu
-
+```
 Dzień dobry,
 
-w ogłoszeniu z 17 listopada piszą Państwo, że zamówienia przychodzą ze sklepu, z Allegro, telefonicznie i mailowo, a obsługa pracuje w WooCommerce, Allegro i Subiekcie GT.
-Piszemy proste programy dla małych firm i łączymy programy, które firma już ma, tak żeby zamówienie z każdego kanału trafiało do Subiekta raz, bez przepisywania.
-Proponuję bezpłatne 30 minut rozmowy o drodze jednego zamówienia u Państwa. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
+w ogłoszeniu z 17 listopada piszą Państwo, że zamówienia przychodzą ze sklepu, z Allegro, telefonu i maila, a obsługa pracuje w WooCommerce, Allegro i Subiekcie GT.
+Piszemy małe programy, dzięki którym zamówienie z każdego kanału trafia do Subiekta bez przepisywania.
 
-Czy pasuje Państwu rozmowa telefoniczna w przyszłym tygodniu?
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
 
-## 5. Shoplet.pl (Mariusz Caliński UNIVERSAL), Wrocław
+### 5. Shoplet.pl
+Do: formularz https://shoplet.pl/kontakt (e-maila na stronie nie ma) albo tel. 71 349 33 55
+Temat: Sklep i Allegro
 
-- Do: formularz https://shoplet.pl/kontakt albo telefon 71 349 33 55 (e-mail na stronie ukryty)
-- Dlaczego: na stronie „Znajdź nas na allegro”; ogłoszenie z 24.11.2026 wymienia PrestaShop, BaseLinker i Allegro.
-- Temat: Sklep i Allegro na jednym stanie
-
+```
 Dzień dobry,
 
-sprzedają Państwo używany sprzęt w sklepie na PrestaShopie i na Allegro, a z ogłoszenia z listopada wynika, że zamówienia przechodzą też przez BaseLinkera.
-Piszemy proste programy dla małych firm i łączymy programy, które firma już ma; przy pojedynczych egzemplarzach sprzętu ważne jest, żeby sprzedany laptop od razu znikał z obu miejsc, a faktura nie wymagała przepisywania.
-Proponuję bezpłatne 30 minut rozmowy o tym, jak dziś wygląda u Państwa droga zamówienia. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
+sprzedają Państwo w sklepie na PrestaShopie i na Allegro, a w ogłoszeniu z listopada wymieniają też BaseLinkera.
+Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
 
-Czy możemy porozmawiać w przyszłym tygodniu?
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
 
-## 6. COME-ON TENNIS sp. z o.o., Wrocław
+### 6. Puro Cosmetics
+Do: biuro@purocosmetics.pl
+Temat: Zamówienia hurtowe mailem
 
-- Do: sklep@come-on.pl
-- Dlaczego: sklep stacjonarny i internetowy; w ogłoszeniu z ok. 23.11.2026 (Jooble) przygotowanie i wysyłka zamówień internetowych, mile widziana znajomość Subiekta GT i BaseLinkera. Czy coś przepisują ręcznie, źródło nie mówi: to pytanie do rozmowy.
-- Temat: Zamówienia ze sklepu internetowego: Subiekt GT i BaseLinker
-
+```
 Dzień dobry,
 
-prowadzą Państwo sklep tenisowy stacjonarny i internetowy, a w ogłoszeniu z listopada przy obsłudze zamówień internetowych mile widziana jest znajomość Subiekta GT i BaseLinkera.
-Piszemy proste programy dla małych firm i łączymy programy, które firma już ma. Nie wiem, czy u Państwa coś dziś wymaga ręcznej pracy, dlatego zamiast oferty proponuję bezpłatne 30 minut rozmowy o drodze jednego zamówienia ze sklepu internetowego.
-Jeśli zobaczymy coś do uproszczenia, najpierw pokażemy działające demo, a płacą Państwo dopiero potem.
+na stronie oferty hurtowej proszą Państwo o zamówienia mailem, a cenniki są w PDF.
+Piszemy małe programy, np. formularz zamówienia z aktualnym cennikiem, z którego zamówienie trafia prosto do Państwa programu.
 
-Czy pasuje Państwu krótka rozmowa w przyszłym tygodniu?
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
 
-## 7. Puro Cosmetics, Wrocław
+### 7. Meblobud
+Do: formularz na https://www.meblobud.pl/lakiernia/ (e-mail na stronie ukryty) albo tel. 503 161 390
+Temat: Zamówienia na lakierowanie frontów
 
-- Do: biuro@purocosmetics.pl
-- Dlaczego: strona oferty hurtowej: „Zamówienia prosimy składać poprzez e-mail”; cenniki w plikach PDF.
-- Temat: Zamówienia hurtowe z maila bez przepisywania
-
+```
 Dzień dobry,
 
-na stronie oferty hurtowej proszą Państwo o zamówienia mailem, a cenniki udostępniają w plikach PDF.
-Piszemy proste programy dla małych firm: na przykład prosty formularz zamówienia z aktualnym cennikiem dla stałych klientów albo odczyt zamówień z maila prosto do programu, w którym wystawiają Państwo dokumenty.
-Proponuję bezpłatne 30 minut rozmowy o tym, co dzieje się z mailem z zamówieniem, zanim towar wyjedzie. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
+zamówienia na lakierowanie przyjmują Państwo arkuszem Excel, skanem PDF albo formularzem na stronie.
+Piszemy małe programy, które zbierają takie zamówienia w jednym miejscu, bez przepisywania wymiarów.
 
-Czy pasuje Państwu krótka rozmowa w przyszłym tygodniu?
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
 
-## 8. Meblobud, Wrocław
+### 8. Hurtownia opakowań Perfekt
+Do: biuro@opakowania-wroclaw.pl
+Temat: Zamówienia od stałych klientów
 
-- Do: formularz na https://www.meblobud.pl/lakiernia/ albo telefon 503 161 390 (e-mail na stronie ukryty)
-- Dlaczego: zamówienia lakierowania jako arkusz XLS mailem, formularz PDF do skanu albo formularz na stronie.
-- Temat: Zamówienia na lakierowanie frontów w jednym miejscu
-
+```
 Dzień dobry,
 
-widzę, że zamówienia na lakierowanie frontów przyjmują Państwo na trzy sposoby: arkuszem Excel mailem, skanem formularza PDF albo przez formularz na stronie.
-Piszemy proste programy dla małych firm, na przykład takie, które zbierają takie zamówienia w jedno miejsce i przekazują je na halę bez ponownego przepisywania wymiarów.
-Proponuję bezpłatne 30 minut rozmowy o drodze jednego zlecenia od klienta do lakierni. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
+zamówienia przyjmują Państwo telefonicznie przez przedstawicieli albo mailem.
+Piszemy małe programy, np. prostą stronę zamówień dla stałych klientów, z której zamówienie trafia prosto do Państwa programu.
 
-Czy mogę zadzwonić w przyszłym tygodniu?
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
 
-## 9. Hurtownia opakowań Perfekt, Wrocław
+### 9. Lion's Group International
+Do: wspolpraca@lions-group.pl
+Temat: Integracje i import danych w BaseLinkerze
 
-- Do: biuro@opakowania-wroclaw.pl
-- Dlaczego: strona: zamówienie telefonem do przedstawiciela albo mailem z zapytaniem lub zamówieniem; bez platformy B2B.
-- Temat: Zamówienia od stałych klientów bez telefonu i przepisywania
-
-Dzień dobry,
-
-na Państwa stronie zamówienie składa się telefonicznie u przedstawiciela albo mailem z zapytaniem lub zamówieniem.
-Piszemy proste programy dla małych firm, na przykład prostą stronę zamówień dla stałych klientów, z której zamówienie trafia do Państwa programu bez przepisywania.
-Proponuję bezpłatne 30 minut rozmowy o tym, jak dziś zamówienie od klienta dochodzi do faktury i wysyłki. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
-
-Czy znajdą Państwo pół godziny w przyszłym tygodniu?
-
-## 10. Lion's Group International sp. z o.o., Wrocław
-
-- Do: wspolpraca@lions-group.pl
-- Dlaczego: ogłoszenie z 26.11.2026: Allegro, Erli, Empik, Amazon i Kaufland na BaseLinkerze, „nadzór nad integracjami i importem danych”.
-- Temat: Integracje i import danych na marketplace'ach
-
+```
 Dzień dobry,
 
 w ogłoszeniu z 26 listopada piszą Państwo o sprzedaży na kilku marketplace'ach przez BaseLinkera i o nadzorze nad integracjami i importem danych.
-Piszemy proste programy dla małych firm i dopisujemy brakujące połączenia do tego, co już działa, na przykład import danych, który dziś ktoś poprawia ręcznie.
-Proponuję bezpłatne 30 minut rozmowy o tym, który import albo które połączenie wymaga dziś najwięcej ręcznej pracy. Najpierw pokazujemy działające demo, płacą Państwo dopiero potem.
+Dopisujemy brakujące połączenia do tego, co już działa, np. import, który ktoś dziś poprawia ręcznie.
 
-Czy pasuje Państwu rozmowa w przyszłym tygodniu?
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
+
+### 10. COME-ON TENNIS
+Do: sklep@come-on.pl
+Temat: Zamówienia internetowe, Subiekt GT i BaseLinker
+
+```
+Dzień dobry,
+
+prowadzą Państwo sklep stacjonarny i internetowy, a w ogłoszeniu z listopada przy zamówieniach internetowych mile widziany jest Subiekt GT i BaseLinker.
+Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+## B
+
+### 11. Wójtowicz New Commerce
+Do: brak publicznego adresu; wyślij, gdy znajdziesz kontakt firmy
+Temat: Obsługa zamówień internetowych i faktur
+
+```
+Dzień dobry,
+
+w ogłoszeniu z 17 listopada szukają Państwo osoby do zamówień internetowych, faktur, zwrotów i korekt, z Optimą, Apilo albo BaseLinkerem.
+Piszemy małe programy, dzięki którym zamówienie i faktura nie wymagają przepisywania między tymi programami.
+
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
+
+### 12. Firma Zaopatrzeniowa Smoliński
+Do: brak publicznego adresu; wyślij, gdy znajdziesz kontakt firmy
+Temat: Zamówienia i dokumenty w Subiekcie GT
+
+```
+Dzień dobry,
+
+w ogłoszeniu z 1 grudnia szukają Państwo kierownika hurtowni, który m.in. sprawdza zamówienia klientów i wystawia dokumenty w Subiekcie GT.
+Piszemy małe programy, dzięki którym zamówienie klienta wpisuje się raz, a nie w kilku miejscach.
+
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
+
+### 13. ADS Systems
+Do: biuro@adssystems.pl
+Temat: Zamówienia z Allegro i B2B w Subiekcie nexo
+
+```
+Dzień dobry,
+
+widziałem Państwa ogłoszenie na stanowisko w sprzedaży e-commerce: zamówienia B2B i z Allegro, dokumenty w Subiekcie nexo.
+Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 14. MPPK Group (Wiejska Zagroda)
+Do: sklep@wiejskazagroda.pl
+Temat: Comarch ERP Optima i zamówienia
+
+```
+Dzień dobry,
+
+czytałem, że pracują Państwo na Comarch ERP Optima w chmurze.
+Łączymy Optimę z tym, czego firma używa obok, np. sklepem, Allegro albo zamówieniami od sklepów, tak żeby nic nie wpisywać dwa razy.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 15. Hambex
+Do: zamowienia@hambex.pl
+Temat: Zamówienia od stałych odbiorców
+
+```
+Dzień dobry,
+
+zamówienia przyjmują Państwo telefonem, mailem i przez formularz.
+Piszemy małe programy, np. stronę zamówień dla stałych odbiorców, z której zamówienie trafia prosto do Państwa programu.
+
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
+
+### 16. Meblini.pl
+Do: sklep@meblini.pl
+Temat: Allegro, Erli i nowy sklep
+
+```
+Dzień dobry,
+
+sprzedają Państwo meble na Allegro i Erli i uruchamiają własny sklep.
+Łączymy takie kanały z programem do faktur i magazynu, tak żeby zamówienie i stan wpisywać raz.
+
+Czy znajdą Państwo 30 minut na rozmowę przed startem sklepu? Najpierw demo, płatność dopiero potem.
+```
+
+### 17. Cyfra.eu
+Do: sklepcyfra@skynevo.pl
+Temat: IdoSell, Allegro i Subiekt GT
+
+```
+Dzień dobry,
+
+sprzedają Państwo w sklepie na IdoSell i na Allegro, a w ogłoszeniu wymagają BaseLinkera albo Subiekta GT.
+Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 18. IS CAR PARTS
+Do: kontakt@iscarparts.pl
+Temat: Sklep, Allegro i faktury
+
+```
+Dzień dobry,
+
+sprzedają Państwo części we własnym sklepie i na Allegro.
+Łączymy sklep, Allegro i program do faktur i magazynu, tak żeby nic nie wpisywać dwa razy.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 19. Fastryga.pl
+Do: sklep@fastryga.pl
+Temat: Zamówienia hurtowe mailem
+
+```
+Dzień dobry,
+
+zamówienia hurtowe przyjmują Państwo mailem: kod, kolor i liczba opakowań.
+Piszemy małe programy, np. formularz zamówienia hurtowego, z którego pozycje trafiają prosto do Państwa programu, bez przepisywania.
+
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
+
+## C
+
+### 20. Grupa PPM
+Do: formularz https://grupappmsa.pl/pl/i/Kontakt/33 albo tel. 71 330 43 53
+Temat: Allegro i realizacja zamówień
+
+```
+Dzień dobry,
+
+mają Państwo osobny dział sprzedaży internetowej i Allegro oraz dział realizacji zamówień.
+Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+
+Czy coś między tymi działami trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 21. BATUS.PL
+Do: sklep@batus.pl
+Temat: Obsługa zamówień w sklepie
+
+```
+Dzień dobry,
+
+szukali Państwo osoby do obsługi zamówień w sklepie internetowym.
+Łączymy sklep z programem do faktur i magazynu, tak żeby nic nie wpisywać dwa razy.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 22. MON-TECH
+Do: e-mail na stronie ukryty; tel. 601 744 630
+Temat: Optima i zlecenia
+
+```
+Dzień dobry,
+
+czytałem opis wdrożenia Comarch ERP Optima u Państwa.
+Piszemy małe programy obok Optimy, tam gdzie dziś zostaje Excel albo kartka.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 23. Habarri
+Do: e-maila w źródle nie ma; tel. 690 654 434
+Temat: BaseLinker i Subiekt nexo
+
+```
+Dzień dobry,
+
+czytałem na blogu BaseLinkera, jak połączyli Państwo BaseLinkera z Subiektem nexo.
+Piszemy małe dodatki tam, gdzie gotowa integracja nie wystarcza.
+
+Czy jest u Państwa coś, co mimo to trzeba robić ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 24. ZBROJA International Trade
+Do: hurtownia@zbroja.pl
+Temat: Zamówienia hurtowe telefonem i mailem
+
+```
+Dzień dobry,
+
+zamówienia hurtowe przyjmują Państwo telefonem i mailem.
+Piszemy małe programy, np. prosty formularz zamówień dla stałych klientów, z którego zamówienie trafia prosto do Państwa programu.
+
+Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
+```
+
+### 25. Auto Market
+Do: sklep@a-market.pl
+Temat: Sklep i Allegro
+
+```
+Dzień dobry,
+
+mają Państwo sklep stacjonarny i sprzedaż na Allegro.
+Łączymy Allegro z programem w sklepie, tak żeby stany i faktury nie wymagały przepisywania.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 26. Autoforte.pl
+Do: sklep@autoczescisklep.com
+Temat: Sklep internetowy i magazyn
+
+```
+Dzień dobry,
+
+sprzedają Państwo części w sklepie internetowym.
+Łączymy sklep z programem magazynowym i do faktur, tak żeby nic nie wpisywać dwa razy.
+
+Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
+```
+
+### 27. dogitary.pl
+Do: sklep@dogitary.pl
+Temat: Sklep internetowy i nowy sklep stacjonarny
+
+```
+Dzień dobry,
+
+prowadzą Państwo sklep na IdoSell i otwierają sklep stacjonarny we Wrocławiu.
+Jeśli przy dwóch sklepach coś trzeba będzie przepisywać ręcznie, łączymy takie programy, żeby nic nie wpisywać dwa razy.
+
+Czy znajdą Państwo 30 minut na rozmowę? Najpierw demo, płatność dopiero potem.
+```
