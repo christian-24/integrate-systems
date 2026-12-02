@@ -4594,19 +4594,23 @@ class Manager:
     def post_detail(self, folder, day, channel, title):
         """Szczegóły zadania „Przygotować post na …”: cel, gotowe gdy, materiał (rytm, STYL.md, plan, studio filmów)."""
         templates, studio = self.studio_refs(folder)
-        if templates:
-            film = ("przy filmie także scenariusz.json z szablonu studia: {\"szablon\": \"<nazwa>\", \"parametry\": "
+        def film_text(lines):
+            return ("przy filmie także scenariusz.json z szablonu studia: {\"szablon\": \"<nazwa>\", \"parametry\": "
                     "{…}} (szablony: %s; wartości przykładowe w szablonie, wymagane podaj zawsze; szablon dobierz "
                     "według sekcji Filmy w STYL.md, inny niż w poprzednim filmie projektu) albo objaśnienie "
                     "{\"typ\": \"objasnienie\", \"plansze\": [{\"tekst\", \"podpis\", \"czas\", \"obraz\", "
                     "\"uklad\": tekst|srodek|liczba|cytat|lista|zrzut}]}; cytat tylko prawdziwy, liczby tylko "
                     "z materiałów projektu; sprawdź: python3 %s sprawdz <folder posta> (bez ostrzeżeń o haku i długości); "
-                    "film nagrywa panel sam"
-                    % ("; ".join(self._template_line(t) for t in templates), FILM_PY))
+                    "film nagrywa panel sam" % (lines, FILM_PY))
+        if templates:
+            film = film_text("; ".join(self._template_line(t) for t in templates))
+            # krótka lista (same nazwy), gdy pełna nie mieści się w polu (projekt.set_detail: DETAIL_MAX znaków)
+            short_film = film_text(", ".join(t["name"] for t in templates) + " (parametry i wymagane w pliku szablonu)")
         else:
             film = ("przy filmie także scenariusz.json (wzór: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json "
                     "albo objaśnienie {\"typ\": \"objasnienie\", \"plansze\": [{\"tekst\", \"podpis\", \"czas\"}]}), "
                     "film nagrywa panel sam")
+            short_film = film
         kind = post_kind(title, channel)
         if kind in ("mem", "przeróbka"):
             what = ("mem: grafika z krótkim, lekkim tekstem dla grupy docelowej z kampanii, bez prawdziwych osób "
@@ -4621,19 +4625,24 @@ class Manager:
         # każdy post: grafika.png i grafika-story.png (marketing na 7 dni naprzód, 3.12); wariant-N.png nie zastępuje
         # grafika.png, bo okno publikacji wysyła grafika.png
         story = "; grafika-story.png 1080×1920 (treść poza górnymi 250 i dolnymi 340 px)"
+        # zakres oceny kontroli (POST_CHECK_GOAL) idzie do „cel”: „gotowe gdy” ma limit 2000 znaków, a obok musi się
+        # zmieścić opis studia filmów
         check = ("; grafika przechodzi twardą kontrolę: python3 %s <folder posta> \"%s\" kończy się bez „UWAGA” "
-                 "(ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści); inaczej zrób grafikę ponownie "
-                 "w wyższej rozdzielczości i sprawdź jeszcze raz (warianty: z --warianty); na końcu kontrola.md "
-                 "w folderze posta: %s — %s"
-                 % (KONTROLA_PY, channel or "facebook, instagram", POST_CHECK_GOAL, POST_CHECK_FILE))
+                 "(ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści; inaczej "
+                 "grafika w wyższej rozdzielczości; warianty: z --warianty); "
+                 "na końcu kontrola.md w folderze posta (zakres oceny w celu): %s"
+                 % (KONTROLA_PY, channel or "facebook, instagram", POST_CHECK_FILE))
+        head = ("obok KARTA.md jest folder posty/%s-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, "
+                "## Alt) i %s%s%s; " % (day, image, story, check))
+        done = head + film if len(head + film) <= DETAIL_MAX else clip(head + short_film, DETAIL_MAX)
         return {"cel": "post na %s%s: %s, do zatwierdzenia przez właściciela; przeczytaj %s (recenzje właściciela) "
                        "i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił; obraz to rysunek albo płaska "
                        "grafika, nigdy obraz udający prawdziwe zdjęcie; grafika.png jest zawsze (wariant-1.png jej "
-                       "nie zastępuje)" % (day, " (%s)" % channel if channel else "", title, REVIEW_FILE),
-                # opis studia filmów tylko przy filmie (inaczej pole przekraczało 2000 znaków i zadanie bez szczegółów)
-                "gotowe gdy": clip("obok KARTA.md jest folder posty/%s-<krótka-nazwa>/ z post.md (sekcje ## Facebook, "
-                                   "## LinkedIn, ## Alt) i %s%s; %s%s"
-                                   % (day, image, story, film if kind == "film" else "bez filmu", check), DETAIL_MAX),
+                       "nie zastępuje); kontrola.md: %s" % (day, " (%s)" % channel if channel else "", title, REVIEW_FILE,
+                                                            POST_CHECK_GOAL),
+                # opis studia filmów na końcu: przy limicie 2000 znaków pola (projekt.set_detail) ucina się koniec
+                # listy szablonów, a nie grafika i kontrola (inaczej zadanie powstawało bez szczegółów)
+                "gotowe gdy": done,
                 "materiał": [RYTM_FILE] + self.marketing_refs(folder) + self.review_refs(folder) + self.look_refs(folder)
                 + studio}
 
