@@ -102,12 +102,15 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
   materiał: posty/2026-12-03-post-dnia/post.md
 - [ ] Opublikuj post dnia 4.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-04 | czas: 10
   materiał: posty/2026-12-04-post-dnia/post.md
-- [ ] Opublikuj post dnia 5.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10
   materiał: posty/2026-12-05-post-dnia/post.md
-- [ ] Opublikuj post dnia 6.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10
+  Piach z butów na podłodze (zdjęcie z Drive), druga blacha w drzwiach (zdjęcie z warsztatu), „oznacz kogoś” z radiem (rysunek).
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10
   materiał: posty/2026-12-06-post-dnia/post.md
-- [ ] Opublikuj post dnia 7.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-07 | czas: 10
+  Mikołajki: bon do koperty (rysunek), okruszki w uchwytach na kubki (zdjęcie z Drive), quiz A/B/C o szumie (rysunek).
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-07 | czas: 10
   materiał: posty/2026-12-07-post-dnia/post.md
+  Lakier w świetle lamp (zdjęcie z Drive), same drzwi przód: czy to ma sens (rysunek), 14 dni na bon (rysunek).
 
 ### Posty dnia · 8–24 grudnia
 
