@@ -59,9 +59,11 @@ def write(path, data):
 
 class OpisZadan(Baza):
     def test_regula_ma_trzy_rodzaje_w_kolejnosci(self):
-        self.assertEqual(agents.GRAPHIC_KINDS, ("Zdjęcie z Drive", "Zdjęcie zmienione", "Rysunek"))
+        self.assertEqual(agents.GRAPHIC_KINDS, ("Zdjęcie z Drive", "Inne prawdziwe zdjęcie", "Rysunek"))
         rule = agents.GRAPHIC_RULE
-        pos = [rule.index("1) Zdjęcie z Drive"), rule.index("2) Zdjęcie zmienione"), rule.index("3) Rysunek")]
+        pos = [rule.index("1) Zdjęcie z Drive"), rule.index("2) Inne prawdziwe zdjęcie"), rule.index("3) Rysunek")]
+        self.assertIn("ZAKAZ zdjęć wygenerowanych", rule)                  # właściciel 2.12: bez obrazów AI
+        self.assertIn("akapity", agents.POST_TEXT_RULE)
         self.assertEqual(pos, sorted(pos))
         for word in ("wariant-N.png", "wariant-N-story.png", "### Wariant 1 · Zdjęcie z Drive", "grafika.png",
                      "pierwsza propozycja", "nie pokazuje jasno tematu", "realizacji ani auta klienta"):

@@ -18,13 +18,14 @@ Każdy post dostaje do 3 propozycji, w tej kolejności pierwszeństwa:
 1. **Zdjęcie z Drive**: prawdziwe zdjęcie właściciela z `media/drive` (tylko do odczytu; także klatka z jego filmu
    `.MOV`, np. `ffmpeg -ss 2 -i plik.MOV -frames:v 1 klatka.jpg`), pasujące do tematu posta. Tylko lekka poprawka: kadr
    pod 4:5 i 9:16, ekspozycja, balans bieli, prostowanie. Bez upiększania AI i bez zmiany treści zdjęcia.
-2. **Zdjęcie zmienione**, gdy prawdziwe nie pasuje wprost: zdjęcie z Drive zmienione generowaniem obrazów (`$imagegen`
-   z dołączonym zdjęciem), np. inna pora roku, inne tło, usunięta tablica, znaczek marki albo napisy z opony. Zawsze
-   wiarygodne, według „Zasad zdjęć” poniżej. Wzór: posty/2026-12-01-post-dnia/wariant-2.png.
+2. **Inne prawdziwe zdjęcie**: drugie zdjęcie właściciela (`media/drive` albo `media/`) albo inny kadr tego samego,
+   obrobione tak samo jak 1. **Zakaz zdjęć z generatora AI i zmiany treści zdjęć** (właściciel 2.12.2026: klienci
+   widzą i komentują, że to AI): żadnych aut, wnętrz, warsztatów ani tła z `$imagegen`, żadnej innej pory roku
+   ani dodanych elementów.
 3. **Rysunek**: rysunek techniczny cienką czarną kreską na złamanej bieli z delikatną siatką, akcenty w złocie marki
    (wzór: marketing/wzory/rysunek-techniczny.png, posty/2026-11-30-post-dnia/grafika.png) albo płaska grafika
-   (wzór: marketing/wzory/ilustracja.png). Zawsze, gdy zdjęcie nie pokazuje jasno tematu posta; poza tym jako
-   alternatywa. Dobra alternatywa jest też zdjęcie studyjne produktu (wzór: marketing/wzory/zdjecie-studyjne.png).
+   (wzór: marketing/wzory/ilustracja.png). Zawsze, gdy żadne prawdziwe zdjęcie nie pokazuje jasno tematu posta. Rysunek ma wyglądać jak rysunek, nigdy
+   jak udawane zdjęcie. Dobra alternatywa jest też zdjęcie studyjne produktu (wzór: marketing/wzory/zdjecie-studyjne.png).
 
 Pliki: `wariant-N.png` (1080×1350) i `wariant-N-story.png` (1080×1920) w folderze posta, w `post.md` w sekcji
 „## Warianty” nagłówek z rodzajem, np. `### Wariant 1 · Zdjęcie z Drive (Cupra)`, pod nim podpis. `grafika.png`
@@ -93,9 +94,10 @@ Jak zrobić kolejną:
    `- [ ] Opublikuj animację „…” | kto: ty | kanał: reels, instagram story | kiedy: … | czas: 10` z
    `materiał: posty/<folder>/post.md`.
 
-## Zasady zdjęć (zdjęcie zmienione i każde zdjęcie AI)
+## Zasady zdjęć (obróbka prawdziwych zdjęć)
 
-Cel: zdjęcie nie może wyglądać jak AI. Ma wyglądać jak praca dobrego fotografa reportażowego.
+Od 2.12.2026 nie robimy zdjęć z generatora AI ani nie zmieniamy treści zdjęć (decyzja właściciela). Poniższe
+zasady dotyczą kadrowania i obróbki prawdziwych zdjęć. Cel: zdjęcie nie może wyglądać jak AI. Ma wyglądać jak praca dobrego fotografa reportażowego.
 - Pełna klatka, obiektyw 35 mm, f/5.6–f/8; ostrość spójna i fizycznie poprawna; poprawna ekspozycja, naturalny
   balans bieli, spokojna korekcja kolorów; czysta kompozycja.
 - Zakazane: filmowe światło, HDR, przesadny kontrast; doklejone efekty (rozbryzg, iskry); bokeh z latarni jako

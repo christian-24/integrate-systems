@@ -362,7 +362,8 @@ CODEX_IMAGE_RULES = [
 
 # Grafiki postów (właściciel 1.12.2026): do 3 propozycji w tej kolejności pierwszeństwa. Nazwy rodzajów idą do
 # nagłówków „### Wariant N · <rodzaj> …” w post.md; kolejność decyduje, który wariant jest grafika.png.
-GRAPHIC_KINDS = ("Zdjęcie z Drive", "Zdjęcie zmienione", "Rysunek")
+GRAPHIC_KINDS = ("Zdjęcie z Drive", "Inne prawdziwe zdjęcie", "Rysunek")
+GRAPHIC_KINDS_OLD = ("Zdjęcie zmienione",)   # do 2.12.2026: zdjęcie zmienione przez AI (wycofane)
 GRAPHIC_RULE = (
     "grafika: do 3 propozycji w kolejności pierwszeństwa, każda jako wariant-N.png (1080×1350) i wariant-N-story.png "
     "(1080×1920) w folderze posta, a w post.md w sekcji „## Warianty” nagłówek z rodzajem, np. „### Wariant 1 · "
@@ -370,12 +371,14 @@ GRAPHIC_RULE = (
     "1) Zdjęcie z Drive: prawdziwe zdjęcie właściciela (Google Drive projektu, także klatka z jego filmu) pasujące do "
     "tematu, tylko lekko poprawione (kadr pod 4:5 i 9:16, ekspozycja, balans bieli, prostowanie; bez upiększania AI "
     "i bez zmiany treści zdjęcia), w układzie marki; "
-    "2) Zdjęcie zmienione, gdy prawdziwe nie pasuje wprost: zdjęcie z Drive zmienione narzędziem obrazów (np. inne "
-    "tło, zimowa pora, usunięta tablica albo znaczek), zawsze wiarygodne, według zasad zdjęć z wyglądu grafik "
-    "projektu; "
-    "3) Rysunek: rysunek techniczny cienką kreską w kolorach marki albo płaska ilustracja; zawsze, gdy zdjęcie nie "
-    "pokazuje jasno tematu posta, a poza tym jako alternatywa. "
-    "Obraz musi pokazywać to, o czym mówi tekst posta; zamiast zdjęcia AI, które nie wygląda naturalnie, daj rysunek. "
+    "2) Inne prawdziwe zdjęcie: drugie zdjęcie właściciela (Drive albo media/ projektu) albo inny kadr tego samego, "
+    "obrobione tak samo jak 1); "
+    "3) Rysunek: rysunek techniczny cienką kreską w kolorach marki albo płaska ilustracja, wyraźnie rysunek, nigdy "
+    "udawane zdjęcie; zawsze, gdy żadne zdjęcie nie pokazuje jasno tematu posta. "
+    "ZAKAZ zdjęć wygenerowanych i zmienionych przez AI (właściciel 2.12.2026: klienci widzą i komentują, że to AI): "
+    "żadnych aut, wnętrz, warsztatów ani tła z generatora obrazów i żadnej zmiany treści prawdziwego zdjęcia "
+    "(tło, pora roku, dodane elementy). "
+    "Obraz musi pokazywać to, o czym mówi tekst posta; gdy nie ma pasującego zdjęcia, daj rysunek. "
     "Bez widocznych marek aut, aut na jezdni (tylko parking), kolaży i zagadek bez związku z tekstem, samego auta, "
     "które nic nie mówi o temacie, i napisów na oponach. Gdy żadne zdjęcie z Drive nie pasuje do tematu, pomiń 1) "
     "i 2) i napisz to wprost w wyniku zadania, nie naciągaj. grafika.png i grafika-story.png = pierwsza propozycja "
@@ -384,9 +387,17 @@ GRAPHIC_RULE = (
     "obowiązuje także w nim")
 
 
+# Tekst posta (właściciel 2.12.2026: „widać, że to zbity jeden tekst”): akapity zamiast jednego bloku.
+POST_TEXT_RULE = ("Tekst posta (sekcje „## Post”, „## Facebook”, „## Instagram”, podpisy wariantów, story): krótkie akapity "
+                  "oddzielone pustą linią, nie jeden blok. Pierwsza linia to haczyk (jedno zdanie). Potem 1–2 akapity "
+                  "po 1–2 zdania. Ceny i warunki każdy w osobnej linii (np. „Drzwi przód: 1 430 zł zamiast 1 590 zł”). "
+                  "Wezwanie do działania w osobnym akapicie, hasztagi w ostatniej linii. Najwyżej 600 znaków bez "
+                  "hasztagów; drobne warunki promocji (najniższa cena z 30 dni, wyłączenia) jednym krótkim akapitem na końcu.")
+
+
 # Szczegóły zadania mają limit 1000 znaków na pole: tam idzie skrót, pełna zasada trafia do polecenia (graphic_rules).
 GRAPHIC_SHORT = ("grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): "
-                 "1) Zdjęcie z Drive, 2) Zdjęcie zmienione, 3) Rysunek; każda jako wariant-N.png (1080×1350) "
+                 "1) Zdjęcie z Drive, 2) Inne prawdziwe zdjęcie, 3) Rysunek; bez zdjęć z generatora AI; każda jako wariant-N.png (1080×1350) "
                  "i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; "
                  "obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku")
 
@@ -400,9 +411,10 @@ def graphic_check(channel=""):
 
 def graphic_rules(title):
     """Pełna zasada grafik w poleceniu dla agenta: zadania postów, postów dnia, poprawek, grafik i przeróbki."""
-    if str(title or "").startswith((POST_TASK, FIX_POST_TASK, DAILY_TASK, REDO_TASK, "Przygotuj grafik",
+    if str(title or "").startswith((POST_TASK, FIX_POST_TASK, DAILY_TASK, REDO_TASK, "Przygotuj grafik", "Posty ",
                                     drive_indeks.TASK_PREFIX)):
-        return ["- Grafiki postów (właściciel 1.12.2026): %s. Na koniec %s." % (GRAPHIC_RULE, graphic_check())]
+        return ["- Grafiki postów (właściciel 1.12.2026): %s. Na koniec %s." % (GRAPHIC_RULE, graphic_check()),
+                "- " + POST_TEXT_RULE]
     return []
 # Projekt z polem karty „- grafiki: tylko zdjęcia” (albo zadanie z „bez $imagegen” / „Zachowaj zdjęcie”): Codex
 # nie generuje obrazów, tylko obrabia prawdziwe zdjęcia (decyzja właściciela 2026-11-25, reklamy Shield & Silent).
@@ -6655,7 +6667,8 @@ def post_has_image(folder):
         return False
 
 
-REDONE_RE = re.compile(r"^###\s+Wariant\s+\d+\s*·.*(%s)" % "|".join(re.escape(k) for k in GRAPHIC_KINDS), re.M | re.I)
+REDONE_RE = re.compile(r"^###\s+Wariant\s+\d+\s*·.*(%s)" % "|".join(re.escape(k) for k in GRAPHIC_KINDS + GRAPHIC_KINDS_OLD),
+                       re.M | re.I)
 
 
 def post_redone(folder):

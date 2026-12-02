@@ -184,6 +184,30 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
+- [ ] Posty 02–08.12: prawdziwe zdjęcia zamiast AI, teksty w akapitach | kto: codex | gdzie: chmura | kiedy: 2026-12-02
+  cel: właściciel 2.12: obrazy z generatora AI (np. czarne auto w hali przy „Ceramika w grudniu”) i teksty jednym blokiem psują odbiór; każdy post 02–08.12 ma obraz z prawdziwego zdjęcia albo rysunek i czytelny tekst w akapitach; nie każdy dzień o promocji
+  gotowe gdy: w każdym folderze posty/<dzień>-*/ z tych dni: każdy obraz (grafika, wariant-N, story) jest z prawdziwego zdjęcia z media/ albo media/drive/ (obróbka tylko kadr, jasność, kolor) albo rysunkiem według marketing/wyglad-grafik.md; obrazy z generatora przeniesione do stare/, nie skasowane; powtórzone warianty usunięte do stare/; teksty „## Post” i podpisy wariantów w akapitach według zasady tekstu z polecenia (haczyk, akapity, ceny w osobnych liniach, CTA, hasztagi na końcu); w poście dnia najwyżej jeden wariant o promocji ŚWIĘTA, reszta to porady, testy, realizacje; ceny i kod bez zmian; posty już opublikowane pomijasz; w wyniku lista dni z tym, co zmieniono; nic nie publikowane
+  materiał: marketing/wyglad-grafik.md
+  materiał: kampanie/grudzien-rabat-na-wygluszenia.md
+  materiał: media
+- [ ] Posty 09–15.12: prawdziwe zdjęcia zamiast AI, teksty w akapitach | kto: codex | gdzie: chmura | kiedy: 2026-12-02
+  cel: właściciel 2.12: obrazy z generatora AI (np. czarne auto w hali przy „Ceramika w grudniu”) i teksty jednym blokiem psują odbiór; każdy post 09–15.12 ma obraz z prawdziwego zdjęcia albo rysunek i czytelny tekst w akapitach; nie każdy dzień o promocji
+  gotowe gdy: w każdym folderze posty/<dzień>-*/ z tych dni: każdy obraz (grafika, wariant-N, story) jest z prawdziwego zdjęcia z media/ albo media/drive/ (obróbka tylko kadr, jasność, kolor) albo rysunkiem według marketing/wyglad-grafik.md; obrazy z generatora przeniesione do stare/, nie skasowane; powtórzone warianty usunięte do stare/; teksty „## Post” i podpisy wariantów w akapitach według zasady tekstu z polecenia (haczyk, akapity, ceny w osobnych liniach, CTA, hasztagi na końcu); w poście dnia najwyżej jeden wariant o promocji ŚWIĘTA, reszta to porady, testy, realizacje; ceny i kod bez zmian; posty już opublikowane pomijasz; w wyniku lista dni z tym, co zmieniono; nic nie publikowane
+  materiał: marketing/wyglad-grafik.md
+  materiał: kampanie/grudzien-rabat-na-wygluszenia.md
+  materiał: media
+- [ ] Posty 16–22.12: prawdziwe zdjęcia zamiast AI, teksty w akapitach | kto: codex | gdzie: chmura | kiedy: 2026-12-03
+  cel: właściciel 2.12: obrazy z generatora AI (np. czarne auto w hali przy „Ceramika w grudniu”) i teksty jednym blokiem psują odbiór; każdy post 16–22.12 ma obraz z prawdziwego zdjęcia albo rysunek i czytelny tekst w akapitach; nie każdy dzień o promocji
+  gotowe gdy: w każdym folderze posty/<dzień>-*/ z tych dni: każdy obraz (grafika, wariant-N, story) jest z prawdziwego zdjęcia z media/ albo media/drive/ (obróbka tylko kadr, jasność, kolor) albo rysunkiem według marketing/wyglad-grafik.md; obrazy z generatora przeniesione do stare/, nie skasowane; powtórzone warianty usunięte do stare/; teksty „## Post” i podpisy wariantów w akapitach według zasady tekstu z polecenia (haczyk, akapity, ceny w osobnych liniach, CTA, hasztagi na końcu); w poście dnia najwyżej jeden wariant o promocji ŚWIĘTA, reszta to porady, testy, realizacje; ceny i kod bez zmian; posty już opublikowane pomijasz; w wyniku lista dni z tym, co zmieniono; nic nie publikowane
+  materiał: marketing/wyglad-grafik.md
+  materiał: kampanie/grudzien-rabat-na-wygluszenia.md
+  materiał: media
+- [ ] Posty 23–31.12: prawdziwe zdjęcia zamiast AI, teksty w akapitach | kto: codex | gdzie: chmura | kiedy: 2026-12-03
+  cel: właściciel 2.12: obrazy z generatora AI (np. czarne auto w hali przy „Ceramika w grudniu”) i teksty jednym blokiem psują odbiór; każdy post 23–31.12 ma obraz z prawdziwego zdjęcia albo rysunek i czytelny tekst w akapitach; nie każdy dzień o promocji
+  gotowe gdy: w każdym folderze posty/<dzień>-*/ z tych dni: każdy obraz (grafika, wariant-N, story) jest z prawdziwego zdjęcia z media/ albo media/drive/ (obróbka tylko kadr, jasność, kolor) albo rysunkiem według marketing/wyglad-grafik.md; obrazy z generatora przeniesione do stare/, nie skasowane; powtórzone warianty usunięte do stare/; teksty „## Post” i podpisy wariantów w akapitach według zasady tekstu z polecenia (haczyk, akapity, ceny w osobnych liniach, CTA, hasztagi na końcu); w poście dnia najwyżej jeden wariant o promocji ŚWIĘTA, reszta to porady, testy, realizacje; ceny i kod bez zmian; posty już opublikowane pomijasz; w wyniku lista dni z tym, co zmieniono; nic nie publikowane
+  materiał: marketing/wyglad-grafik.md
+  materiał: kampanie/grudzien-rabat-na-wygluszenia.md
+  materiał: media
 - [x] Nowe propozycje grafik reklam S1, S4, S5 i B1 z prawdziwych zdjęć | kto: codex | gdzie: chmura | kiedy: 2026-12-01
   cel: grafiki reklam Meta z prawdziwych zdjęć studia zamiast obrazów AI (w komentarzach pod reklamą ktoś wytknął, że wygląda na AI); właściciel wybiera propozycję w oknie podglądu reklamy w panelu i sam wgrywa ją w Menedżerze reklam
   gotowe gdy: w posty/2026-11-26-reklama-s1/, -s4/, -s5/ i posty/2026-11-29-reklama-b1/ są po 2–3 propozycje: wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), każda z innego prawdziwego zdjęcia z media/ (wygłuszanie: media/2026-11-22-wygluszenie-od-srodka-1…5.jpg) albo z Google Drive projektu (media/drive/); zdjęcia tylko przycięte i lekko poprawione (kadr, ekspozycja, balans bieli), bez generowania i bez upiększania AI, tablice i twarze rozmyte; skład w układzie marki (marketing/wyglad-grafik.md, skrypt marketing/uklad/sklad.py), napisy z post.md reklamy (nagłówek, cena) bez zmian; obecna grafika.png i grafika-story.png zostają (reklama działa); w post.md każdej reklamy sekcja „## Propozycje grafik” z listą: wariant, plik zdjęcia, co widać; każdy PNG obejrzany obok wzoru; nic nie publikowane i nic nie zmienione w reklamach
