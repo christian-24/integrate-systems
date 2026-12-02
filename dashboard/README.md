@@ -254,6 +254,16 @@ podgląd i edycja opisu (`POST /api/post/tekst`: sekcja post.md) oraz grafiki (`
 (telefon i zakładka „Post”: strona tworzenia posta, opis w schowku i pobrane pliki). „Oznacz jako opublikowane” i odwrotnie w menu „⋯” (z „Cofnij”).
 
 Zakładka Marketing projektu ma części Kampanie, Wyniki i Klienci (`wyTab` w `panel.html`).
+
+Strategia (Marketing ogólny i w projekcie, obok „Oś czasu” i „Statystyki”; `strategia.py`, `GET/POST /api/strategia`):
+cel, miernik i wynik kampanii, grupa docelowa i przekaz (sekcje kampanii, zapas z KARTA.md), rytm i kanały, kierunek
+z `marketing/recenzje.md`, skrót `marketing/wyglad-grafik.md`, wyniki 4 tygodni z istniejących danych („—” = brak
+danych) i `marketing/STRATEGIA.md` w „Szczegółach”. „Zmień” zapisuje w tym samym pliku (z wersją: zmiana pliku w tym
+czasie to konflikt). „Porozmawiaj o strategii” wysyła pierwszą wiadomość Rozmowy w projekcie z kontekstem strategii.
+
+Kontrola grafik (`agents.marketing_gaps`, `/api/data` → `marketingGaps`): publikacja w ciągu 7 dni bez gotowego posta
+(post.md i grafika.png; film: scenariusz albo film) daje na Asystencie jedną linię „Marketing: brakuje grafik na X dni
+(projekt)”. Automat (`_plan_rhythm`) zakłada wtedy „Przygotować post na …” albo „Popraw post na …”.
 - Kampanie (`mktView`): „Nowa kampania” (`POST /api/campaign/new`: szkic `stan: plan` i zadanie agenta „Przygotuj plan
   kampanii …”, STANDARD.md „Nowa kampania z panelu”). Karta kampanii: na górze cel i postęp, okres, budżet, kanały,
   tabela reklam (kod, hasło, cena, stan, miniatura z `GET /api/reklama/grafika?project=&date=&kod=`), plan filmów

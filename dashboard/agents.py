@@ -2675,7 +2675,7 @@ class Manager:
             lines.append("Ostatnie uruchomienie agenta: brak.")
         return "\n".join(lines)
 
-    def project_chat_send(self, pid, message, task_id="", execute=False, attach=None, spoken=False):
+    def project_chat_send(self, pid, message, task_id="", execute=False, attach=None, spoken=False, context=""):
         """Wiadomość właściciela w Rozmowie w projekcie; odpowiedź w tle (project_chat_get). (kod, błąd, dodatki).
         task_id: odnośnik do zadania („Zapytaj o to zadanie”): kontekst zadania przed wiadomością; execute (albo
         „zrób to” na końcu) przy zadaniu agenta: polecenie dla agenta bez modelu (chat_execute). attach: załącznik
@@ -2748,6 +2748,8 @@ class Manager:
                      for x in data["projects"] if x.get("partOf") == pid and x["id"] in index]
             sites = self.site_links(data, fam)
             body = (self.task_context(task, data, index) + "\n\n" + text) if task else text
+            if context:                     # np. strategia marketingu (Marketing → Strategia → „Porozmawiaj o strategii”)
+                body = str(context)[:6000] + "\n\n" + body
             mnt = self.drive_mount(pid, folder)
             prompt = body + "\n" if session else self.project_chat_prompt(project, folder, cards, body, parts, sites, mnt)
             args = self.chat_args([folder] + folders)     # media/drive leży w folderze karty (już dodanym)
@@ -4588,26 +4590,35 @@ class Manager:
                     "i bez cudzych znaków towarowych" if kind == "mem" else
                     "przeróbka: przed i po na jednej grafice (np. słaby opis albo ręczna praca przed, dobre rozwiązanie "
                     "po) albo znany format memu przerobiony na temat projektu, bez prawdziwych osób i cudzych znaków")
-            image = ("grafika.png (%s; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem "
+            image = ("grafika.png (%s; 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem "
                      "rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md "
                      "bez grafiki to za mało; gdy mem ma obraz (zdjęcie albo rysunek): %s" % (what, GRAPHIC_SHORT))
         else:
-            image = "grafika.png (%s)" % GRAPHIC_SHORT
-        story = ""
-        low = str(channel or "").lower()
-        if "story" in low or "instagram" in low:
-            story = "; grafika-story.png 1080×1920 (cała treść w kadrze 9:16, nic nie ucięte)"
+            image = "grafika.png 1080×1350 (%s)" % GRAPHIC_SHORT
+        # każdy post: grafika.png i grafika-story.png (marketing na 7 dni naprzód, 3.12); wariant-N.png nie zastępuje
+        # grafika.png, bo okno publikacji wysyła grafika.png
+        story = "; grafika-story.png 1080×1920 (treść poza górnymi 250 i dolnymi 340 px)"
         check = ("; grafika przechodzi twardą kontrolę: python3 %s <folder posta> \"%s\" kończy się bez „UWAGA” "
                  "(ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści); inaczej zrób grafikę ponownie "
                  "w wyższej rozdzielczości i sprawdź jeszcze raz (warianty: z --warianty); na końcu kontrola.md "
                  "w folderze posta: %s — %s"
                  % (KONTROLA_PY, channel or "facebook, instagram", POST_CHECK_GOAL, POST_CHECK_FILE))
         return {"cel": "post na %s%s: %s, do zatwierdzenia przez właściciela; przeczytaj %s (recenzje właściciela) "
-                       "i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił"
-                       % (day, " (%s)" % channel if channel else "", title, REVIEW_FILE),
-                "gotowe gdy": "obok KARTA.md jest folder posty/%s-<krótka-nazwa>/ z post.md (sekcje ## Facebook, "
-                              "## LinkedIn, ## Alt) i %s%s; %s%s" % (day, image, story, film, check),
-                "materiał": [RYTM_FILE] + self.marketing_refs(folder) + self.review_refs(folder) + studio}
+                       "i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił; obraz to rysunek albo płaska "
+                       "grafika, nigdy obraz udający prawdziwe zdjęcie; grafika.png jest zawsze (wariant-1.png jej "
+                       "nie zastępuje)" % (day, " (%s)" % channel if channel else "", title, REVIEW_FILE),
+                # opis studia filmów tylko przy filmie (inaczej pole przekraczało 2000 znaków i zadanie bez szczegółów)
+                "gotowe gdy": clip("obok KARTA.md jest folder posty/%s-<krótka-nazwa>/ z post.md (sekcje ## Facebook, "
+                                   "## LinkedIn, ## Alt) i %s%s; %s%s"
+                                   % (day, image, story, film if kind == "film" else "bez filmu", check), DETAIL_MAX),
+                "materiał": [RYTM_FILE] + self.marketing_refs(folder) + self.review_refs(folder) + self.look_refs(folder)
+                + studio}
+
+    @staticmethod
+    def look_refs(folder):
+        """marketing/wyglad-grafik.md projektu (zasady wyglądu grafik), gdy jest."""
+        cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+        return [LOOK_FILE] if os.path.isfile(os.path.join(cards, LOOK_FILE)) else []
 
     @staticmethod
     def review_refs(folder):
@@ -4749,8 +4760,12 @@ class Manager:
                    for t in self.projekt.read_project(folder, pid)["tasks"])
 
     def _plan_rhythm(self, data, index, today):
-        """Rytm marketingu z kampanie/staly-rytm.md (każdy projekt z tym plikiem):
-        - publikacja z kiedy w ciągu RYTM_AHEAD dni bez folderu posty/<kiedy>-*: zadanie „Przygotować post na <kiedy>: <tytuł>”;
+        """Rytm marketingu z kampanie/staly-rytm.md (każdy projekt z tym plikiem): publikacja z kiedy w ciągu RYTM_AHEAD
+        dni bez gotowego posta (post_ready: post.md i grafika.png; film: scenariusz albo film) dostaje zadanie
+        „Przygotować post na <kiedy>: <tytuł>”. Wiersz z `materiał:` też (materiał to wejście, a nie gotowy post; do
+        3.12 takie wiersze, w tym filmy grudnia Opisarni, były pomijane). Gdy zadanie przygotowania jest już zamknięte,
+        a post dalej nie jest gotowy (np. tylko wariant-1.png bez grafika.png), zadanie „Popraw post na <kiedy>: …”
+        z brakami, najwyżej raz dziennie na publikację.
         Bez zadań „Wpisz wynik publikacji …” (marketing bez odbioru, 30.11): wyniki panel pobiera z API (wyniki.py).
         True, gdy coś dodano."""
         added = False
@@ -4760,41 +4775,61 @@ class Manager:
             if pid in quiet or not os.path.isfile(os.path.join(folder, RYTM_FILE)):
                 continue
             tasks = [t for t in data["tasks"] if t["project"] == pid]
-            titles = {t["title"] for t in tasks}
-            posts = os.path.join(os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md"))), "posty")
+            by_title = {}
+            for t in tasks:
+                by_title.setdefault(t["title"], []).append(t)
+            titles = set(by_title)
+            cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+            posts = os.path.join(cards, "posty")
             try:
                 folders = os.listdir(posts)
             except OSError:
                 folders = []
             # folder posta każdej publikacji niezależnie od daty; folder dnia bez właściciela liczy się jak dotąd
-            films = scenariusz.assign_posts(os.path.dirname(posts), [t for t in tasks if t.get("kind") == "publikacja"])
+            films = scenariusz.assign_posts(cards, [t for t in tasks if t.get("kind") == "publikacja"])
             for t in tasks:
                 if t.get("kind") != "publikacja" or t.get("file") != RYTM_FILE:
                     continue
                 day = str(t.get("date") or "")[:10]
-                if not material_row(t):
+                if not material_row(t) or not re.match(r"^\d{4}-\d\d-\d\d$", day):
                     continue                    # krok właściciela albo przegląd: bez posta i bez wyniku publikacji
-                if not re.match(r"^\d{4}-\d\d-\d\d$", day):
-                    continue
-                new = None
-                detail = t.get("detail") or {}
                 # nagranie to nie publikacja; opis pod film dopiero po nagraniu
-                film = t["title"].startswith(FILM_TASK) or any(w.startswith(FILM_TASK) for w in self.projekt.waiting_titles(t))
-                if t["state"] not in self.projekt.CLOSED_TASK_STATES and today.isoformat() <= day <= horizon and not detail.get("refs") and not film \
-                        and not any(has_post(f) for f in day_posts(posts, folders, day, films, t["id"])):
-                    title = self.projekt._clean("%s%s: %s" % (POST_TASK, day, t["title"]), 160)
-                    if title not in titles and publication_task_title(t, self.projekt) not in titles:
-                        new = (title, {"executor": "claude", "machine": self.machine, "date": today.isoformat(),
-                                       "minutes": POST_REVIEW_MINUTES},
-                               self.post_detail(folder, day, t.get("channel") or "", t["title"]))
-                if not new:
+                waits_film = t["title"].startswith(FILM_TASK) or any(w.startswith(FILM_TASK) for w in self.projekt.waiting_titles(t))
+                if t["state"] in self.projekt.CLOSED_TASK_STATES or not (today.isoformat() <= day <= horizon) or waits_film:
                     continue
+                is_film = scenariusz.is_film(t)
+                if script_ref(cards, t):
+                    continue                    # scenariusz właściciela w materiale: film nagrywa właściciel
+                mine = day_posts(posts, folders, day, films, t["id"])
+                if any(post_ready(f, is_film) for f in mine):
+                    continue
+                if publication_task_title(t, self.projekt) in titles and any(
+                        x["state"] not in self.projekt.CLOSED_TASK_STATES for x in by_title[publication_task_title(t, self.projekt)]):
+                    continue                    # zadanie z Marketingu („Przygotuj publikację …”) jeszcze otwarte
+                title = self.projekt._clean("%s%s: %s" % (POST_TASK, day, t["title"]), 160)
+                fix = self.projekt._clean("%s%s: %s" % (FIX_POST_TASK, day, t["title"]), 160)
+                prep = by_title.get(title, []) + by_title.get(publication_task_title(t, self.projekt), [])
+                fixes = [x for x in tasks if x["title"].startswith(fix)]
+                if any(x["state"] not in self.projekt.CLOSED_TASK_STATES for x in prep + fixes):
+                    continue                    # agent jeszcze pracuje albo zadanie czeka w kolejce
+                detail = self.post_detail(folder, day, t.get("channel") or "", t["title"])
+                if not prep:
+                    new = (title, {"executor": "claude", "machine": self.machine, "date": today.isoformat(),
+                                   "minutes": POST_REVIEW_MINUTES}, detail)
+                else:
+                    name = fix if fix not in titles else "%s (ponownie %s)" % (fix, short_day(today))
+                    if name in titles:
+                        continue                # dziś już była poprawka tej publikacji
+                    detail["poprawka"] = missing_text(mine[0] if mine else None, is_film)
+                    new = (name, {"executor": "claude", "machine": self.machine, "date": today.isoformat(),
+                                  "minutes": POST_REVIEW_MINUTES}, detail)
                 try:
                     with self.write_lock:
                         if new[0].startswith(POST_TASK) and self._has_publication_task(folder, pid, t):
                             continue
                         self._add_task(folder, pid, *new)
                     titles.add(new[0])
+                    by_title.setdefault(new[0], []).append({"title": new[0], "state": "todo"})
                     added = True
                 except (ValueError, OSError, StopIteration) as e:
                     log("Rytm marketingu (%s): %s" % (pid, e))
@@ -4824,14 +4859,13 @@ class Manager:
             rhythm = camp.get("rhythm") or self.projekt.RHYTHM_DEFAULT
             need = sum(rhythm.values())
             tasks = [t for t in data["tasks"] if t["project"] == pid]
-            days = {str(t.get("date") or "")[:10] for t in tasks
-                    if t.get("kind") == "publikacja" and t.get("file") == RYTM_FILE and material_row(t)
-                    and t["state"] != "cancelled" and od <= str(t.get("date") or "")[:10] <= do}
-            count = sum(1 for t in tasks if t.get("kind") == "publikacja" and t.get("file") == RYTM_FILE
-                        and material_row(t) and t["state"] != "cancelled" and od <= str(t.get("date") or "")[:10] <= do)
-            span = (end - today).days + 1
-            if count >= need or len(days) >= span or need == 0:
-                continue                        # tydzień pełny według rytmu (albo każdy dzień ma wiersz)
+            rows = [t for t in tasks if t.get("kind") == "publikacja" and t.get("file") == RYTM_FILE and material_row(t)
+                    and t["state"] != "cancelled" and od <= str(t.get("date") or "")[:10] <= do]
+            have = rhythm_counts(rows)
+            count = sum(have.values())
+            short = {k: v - have.get(k, 0) for k, v in rhythm.items() if have.get(k, 0) < v}
+            if not short or need == 0:
+                continue                        # tydzień pełny według rytmu (każdy typ osobno; filmy się nie liczą)
             if any(t["title"].startswith(WEEK_TASK) and t["state"] not in self.projekt.CLOSED_TASK_STATES for t in tasks):
                 continue                        # poprzedni plan jeszcze otwarty
             last = plans.get(pid) or {}
@@ -4842,8 +4876,9 @@ class Manager:
                 continue
             try:
                 with self.write_lock:
-                    self._add_task(folder, pid, title, {"executor": "claude", "machine": self.machine, "date": od},
-                                   self.week_detail(folder, od, do, rhythm, count, camp.get("channels") or []))
+                    detail = self.week_detail(folder, od, do, rhythm, count, camp.get("channels") or [])
+                    detail["cel"] = "Brakuje: %s. %s" % (", ".join("%s %d" % (k, v) for k, v in short.items()), detail["cel"])
+                    self._add_task(folder, pid, title, {"executor": "claude", "machine": self.machine, "date": od}, detail)
                 plans[pid] = {"od": od, "do": do}
                 added = True
             except (ValueError, OSError, StopIteration) as e:
@@ -6325,11 +6360,11 @@ class Manager:
                 changes = {"state": "todo"}
             elif market:
                 needs = needs_of(t)
-                if t["state"] == "done" and "odbiór" not in needs:
+                if t["state"] == "done" and not set(needs) & MARKET_NEEDS:
                     return
                 changes = {"state": "done"}
-                if "odbiór" in needs:
-                    changes["needs"] = [n for n in needs if n != "odbiór"]
+                if set(needs) & MARKET_NEEDS:      # agent sam dopisał odbiór albo zgodę: marketing ich nie ma
+                    changes["needs"] = [n for n in needs if n not in MARKET_NEEDS]
             elif not t["needsYou"]:
                 changes = {"needsYou": "odbiór"}
             else:
@@ -6393,9 +6428,34 @@ class Manager:
                                                                    self.projekt.SKIP_REASON))
                 except (OSError, ValueError) as e:
                     log("Pominięta publikacja (%s): %s" % (t["project"], e))
+            self._close_market_reviews(data, index, quiet)     # osobno: wynik to liczba pominiętych publikacji
         with self._lock:
             self._state["skipDay"] = day
             self._save_state()
+        return n
+
+    def _close_market_reviews(self, data, index, quiet=()):
+        """Zadania marketingu (projekt.is_marketing, bez wierszy publikacji) zostawione z `wymaga: odbiór` albo
+        `wymaga: zgoda` (np. zakończone przed wdrożeniem zasady „marketing bez odbioru” 30.11 albo z odbiorem
+        dopisanym przez agenta) i bez żywego uruchomienia: `[x]` bez odbioru i zgody, jak w _settle_task. Wynik to
+        propozycja w oknie publikacji. Zwraca liczbę zamkniętych."""
+        with self._lock:
+            live = {(r.get("project"), r.get("title")) for r in self._runs.values() if r["state"] in LIVE}
+        n = 0
+        for t in data.get("tasks") or []:
+            folder = index.get(t["project"])
+            if not folder or t["project"] in quiet or t.get("kind") == "publikacja" or not self.projekt.is_marketing(t) \
+                    or t["state"] == "cancelled" or not set(needs_of(t)) & MARKET_NEEDS or (t["project"], t["title"]) in live:
+                continue
+            if t["state"] not in ("doing", "done", "review"):
+                continue                        # [ ] z odbiorem: agent jeszcze nie pracował
+            try:
+                with self.write_lock:
+                    self.projekt.update_task(folder, t["file"], t["line"], t["title"],
+                                             {"state": "done", "needs": [x for x in needs_of(t) if x not in MARKET_NEEDS]})
+                n += 1
+            except (OSError, ValueError) as e:
+                log("Odbiór marketingu (%s): %s" % (t["project"], e))
         return n
 
     def _morning_notice(self, now=None):
@@ -6853,6 +6913,8 @@ def film_rules(title):
 SCRIPT_AHEAD = 7            # dni: scenariusz nagrania dla filmów właściciela z publikacją w tym czasie
 RYTM_SUFFIX = " (stały rytm)"
 RYTM_FILE = "kampanie/staly-rytm.md"
+LOOK_FILE = "marketing/wyglad-grafik.md"   # zasady wyglądu grafik projektu (strategia, polecenie posta)
+MARKET_NEEDS = {"odbiór", "zgoda"}   # marketing bez odbioru (30.11): tych wymagań zadania marketingu nie mają
 REVIEW_FILE = "marketing/recenzje.md"   # recenzje właściciela z okna publikacji (kontrola.py): kierunek postów
 POST_CHECK_GOAL = ("oceń tekst i grafikę według STYL.md, KARTA.md i marketing/recenzje.md: literówki, zgodność "
                    "z kierunkiem z recenzji właściciela, czytelność napisu na grafice na telefonie, ostrość, czy kadr "
@@ -6901,6 +6963,102 @@ def has_post(folder):
         return sorted(n for n in os.listdir(folder) if n != scenariusz.BACKUP) != [scenariusz.FILE]
     except OSError:
         return True
+
+
+POST_FILES = ("post.md",)                   # post gotowy: tekst i grafika (marketing na 7 dni naprzód, 3.12)
+POST_GRAPHICS = ("grafika.png",)
+FILM_READY = ("scenariusz.json", "scenariusz.md", "film.mp4", "film.mov")
+GAP_DAYS = 7                                # kontrola braków: dziś i 6 kolejnych dni
+
+
+def post_ready(folder, film=False):
+    """Czy folder posta ma gotowy materiał: film: scenariusz.json, scenariusz.md albo film; post: post.md
+    i grafika.png (sam post.md, wariant-N.png albo grafika.svg to za mało: okno publikacji wysyła grafika.png)."""
+    if not folder or not os.path.isdir(folder):
+        return False
+    if film:
+        return any(os.path.isfile(os.path.join(folder, n)) for n in FILM_READY)
+    return all(os.path.isfile(os.path.join(folder, n)) for n in POST_FILES + POST_GRAPHICS)
+
+
+def marketing_gaps(data, index, today, quiet=(), days=GAP_DAYS):
+    """Braki marketingu na najbliższe `days` dni (od dziś): każda otwarta publikacja z kampanii (wiersz publikacji,
+    bez reklam, kroków właściciela i przeglądów) aktywnego projektu, której folder posta nie jest gotowy
+    (post_ready). [{"project", "days": [dzień, …], "items": [{"id", "date", "title", "film"}]}], projekty
+    w kolejności index, dni rosnąco. Projekty wstrzymane, w backlogu i zakończone pomija (quiet: ich stany)."""
+    od = today.isoformat()
+    do = (today + datetime.timedelta(days=days - 1)).isoformat()
+    states = {p["id"]: p.get("state") for p in data.get("projects") or []}
+    out = []
+    for pid in index:
+        if states.get(pid) in quiet or states.get(pid) == "done":
+            continue
+        pubs = [t for t in data.get("tasks") or [] if t.get("project") == pid and t.get("kind") == "publikacja"]
+        todo = [t for t in pubs if scenariusz.post_row(t) and t.get("state") not in ("done", "cancelled")
+                and od <= str(t.get("date") or "")[:10] <= do]
+        if not todo:
+            continue
+        cards = os.path.dirname(os.path.realpath(os.path.join(index[pid], "KARTA.md")))
+        try:
+            folders = scenariusz.assign_posts(cards, pubs)
+        except OSError:
+            folders = {}
+        items = []
+        for t in todo:
+            film = scenariusz.is_film(t)
+            if script_ref(cards, t):
+                continue                        # film właściciela ze scenariuszem w materiale (np. story z scenariusze.md)
+            if not post_ready(folders.get(t["id"]), film):
+                items.append({"id": t["id"], "date": str(t["date"])[:10], "title": t.get("title") or "", "film": film})
+        if items:
+            items.sort(key=lambda x: (x["date"], x["title"]))
+            out.append({"project": pid, "days": sorted({x["date"] for x in items}), "items": items})
+    return out
+
+
+RHYTHM_OF_KIND = {"mem": "memy", "przeróbka": "przeróbki", "post": "produkt"}     # post_kind -> klucz pola „rytm:”
+
+
+def rhythm_counts(rows):
+    """Publikacje według typów pola „rytm:” (memy, przeróbki, produkt). Filmy nie liczą się do rytmu postów:
+    mają osobny plan (np. „Filmy na grudzień”), a rytm mówi o postach z grafiką (właściciel 3.12: „w tygodniu są
+    tylko 2–3 posty”, choć z filmami wierszy było 5)."""
+    out = {}
+    for t in rows:
+        key = RHYTHM_OF_KIND.get(post_kind(t.get("title"), t.get("channel") or ""))
+        if key:
+            out[key] = out.get(key, 0) + 1
+    return out
+
+
+def missing_text(folder, film=False):
+    """Co brakuje w folderze posta (opis poprawki dla agenta)."""
+    if film:
+        return ("brakuje scenariusza filmu: posty/<dzień>-<nazwa>/scenariusz.json ze studia (film nagrywa panel) "
+                "albo scenariusz.md")
+    if not folder or not os.path.isdir(folder):
+        return "brakuje folderu posta z post.md, grafika.png (1080×1350) i grafika-story.png (1080×1920)"
+    need = [n for n in POST_FILES + POST_GRAPHICS if not os.path.isfile(os.path.join(folder, n))]
+    have = sorted(n for n in os.listdir(folder) if n.endswith((".png", ".svg")))
+    return ("w posty/%s brakuje: %s (są: %s); zrób grafika.png 1080×1350 i grafika-story.png 1080×1920, stare pliki "
+            "przenieś do stare/" % (os.path.basename(folder), ", ".join(need) or "nic", ", ".join(have) or "brak grafik"))
+
+
+DETAIL_MAX = 2000           # projekt.set_detail: najwyżej tyle znaków w polu szczegółów
+
+
+def clip(text, n):
+    """Tekst najwyżej n znaków (ucięty na granicy słowa z „…”)."""
+    return text if len(text) <= n else text[:n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def script_ref(cards, task):
+    """Czy publikacja ma w `materiał:` istniejący plik scenariusza (scenariusz*.md) w folderze karty."""
+    for r in (task.get("detail") or {}).get("refs") or []:
+        path = str(r.get("path") if isinstance(r, dict) else r or "")
+        if SCRIPT_REF.search(path) and os.path.isfile(os.path.join(cards, path.split("#")[0])):
+            return True
+    return False
 
 
 def has_result(detail):
