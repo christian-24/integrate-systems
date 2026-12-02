@@ -198,7 +198,7 @@ termin: 2026-11-30
   gotowe gdy: 10–15 osób z branży dostało wiadomość z linkiem opisarnia.pl/rejestracja
   materiał: marketing/plan-10-kont.md#5
   Szkic wiadomości jest na końcu punktu 5. Listę osób znasz tylko Ty.
-- [ ] Wyślij wiadomość 1 do osób, które przyjęły zaproszenie | kto: ty | kiedy: 2026-11-24 | czas: 30 | po: Wyślij zaproszenia LinkedIn do 24 firm, Przygotuj szkice wiadomości 1 | licznik: przyjęte
+- [x] Wyślij wiadomość 1 do osób, które przyjęły zaproszenie | kto: ty | kiedy: 2026-11-24 | czas: 30 | po: Wyślij zaproszenia LinkedIn do 24 firm, Przygotuj szkice wiadomości 1 | licznik: przyjęte
   cel: każda osoba, która przyjęła zaproszenie, dostaje pytanie bez linku
   gotowe gdy: każda osoba z partii 1–3, która przyjęła zaproszenie, dostała wiadomość 1
   materiał: wiadomosci/wiadomosc-1-partie-1-3.md
@@ -287,7 +287,7 @@ termin: 2026-11-30
   Gdy brak uprawnienia do wyszukiwania w sieci: [!] z blokadą „brak wyszukiwania w sieci”.
   wynik: marketing/grupy-facebook.md — cztery grupy, odnośniki i zweryfikowane informacje publiczne.
   zostało: potwierdzenie liczby członków trzech grup oraz zasad autopromocji i linkowania w czterech grupach.
-- [~] Przygotuj teksty 3 maili aktywacyjnych z oceną RODO | kto: claude | gdzie: chmura | kiedy: 2026-12-02 | wymaga: odbiór
+- [x] Przygotuj teksty 3 maili aktywacyjnych z oceną RODO | kto: claude | gdzie: chmura | kiedy: 2026-12-02
   z pytania 14, 2026-11-21
   Porządki 2026-11-21: ocena RODO obejmuje sprawdzenie w sieci aktualnych przepisów o mailach marketingowych (zgoda na komunikację handlową), przeniesione z zadania „Dokończ: nazw i regulaminów grup…”.
   wynik: docs/maile-aktywacyjne.md — trzy szablony, warunki wysyłki i ocena RODO oraz PKE na podstawie aktualnych przepisów.

@@ -27,3 +27,4 @@ Strona marki Oprogramowani (oprogramowani.com). Nowa wersja według koncepcji w 
    opcja: 12 miesięcy od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
    opcja: 24 miesiące od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
    propozycja: 12 miesięcy od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
+   Odpowiedź: 12 miesięcy od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
