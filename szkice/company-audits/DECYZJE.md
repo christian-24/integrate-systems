@@ -4,6 +4,18 @@ Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-M
 
 > Uzupełnione danymi z PC (audyt 2026-11-14). Daty z plików, commitów i dokumentów.
 
+## 2026-12-02: Scalenie wizytówek (gałąź -5): obowiązuje wersja po 4. poprawce
+- Kontekst: zadanie „Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-5”. Gałąź ma wizytówkę po 4. poprawce (hasło „Samo się nie zrobi.” ze skreślonym „nie”, rola „Łączę programy, żeby nic nie wpisywać dwa razy.”), główna linia wersję po 3. poprawce („Automatyzujemy i integrujemy.”, „8 lat doświadczenia” jako atut). Obie wersje miały zostać.
+- Decyzja: działa wersja po 4. poprawce; wersja z głównej linii zostaje jako komentarze w wizytowka.js, wizytowka.css i w plikach HTML (tytuły, opis podglądu). wizytowka-krystian-89x59.pdf i wizytowka-krystian-90x50.pdf złożone ponownie ze scalonych źródeł.
+- Skutki: wizytowki/zrodla/wizytowka.js, wizytowka.css, podglad.html, krystian-89x59.html, krystian-89x59-przod.html, krystian-89x59-tyl.html, krystian-90x50.html; dwa PDF-y. Odwracalne: powrót do wersji z głównej linii to odkomentowanie bloku w wizytowka.js i wizytowka.css.
+- Kto: agent
+
+## 2026-12-02: Scalenie wizytówek (gałąź -4): obowiązuje wersja po 3. poprawce
+- Kontekst: zadanie „Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-4”. Gałąź ma wizytówkę po 3. poprawce (jeden wariant imienny, 85×55 mm ze spadem 2 mm, „8 lat doświadczenia”), główna linia dwa warianty 90×50 mm ze spadem 3 mm i „Pierwsza godzina rozmowy jest na nas”. Obie wersje miały zostać.
+- Decyzja: działa wersja po 3. poprawce; wersja z głównej linii zostaje w plikach jako komentarz (JS, CSS, HTML) i jako sekcje „Wcześniejsze opisy” w README. wizytowka-krystian-90x50.pdf i podglad.png złożone ponownie ze scalonych źródeł; PDF-y wersji firmowej i ze spadem 3 mm zostały w folderze w wersji sprzed 3. poprawki.
+- Skutki: wizytowki/README.md, wizytowki/zrodla/wizytowka.js, wizytowka.css, podglad.html, wizytowka-krystian-90x50.pdf, podglad.png. Odwracalne: powrót do dwóch wariantów to odkomentowanie bloku w wizytowka.js.
+- Kto: agent
+
 ## 2026-12-02: Scalenie wizytówek: obowiązuje wersja po poprawce z 23.11
 - Kontekst: zadanie „Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-2”. Gałąź ma wizytówki po poprawce właściciela z 23.11 (hasło „Automatyzujemy i integrujemy”, bez ERP), główna linia wcześniejszą wersję („Zamówienia same trafiają do ERP”). Obie wersje miały zostać.
 - Decyzja: działająca treść wizytówek to wersja po poprawce właściciela; wersja z głównej linii zostaje w plikach jako komentarz (JS, CSS) i osobny akapit „Wcześniejszy opis” (README), więc nic nie zniknęło. PDF-y i podgląd złożone ponownie z połączonych źródeł.

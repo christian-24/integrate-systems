@@ -1,0 +1,29 @@
+1
+00:00:00,000 --> 00:00:01,720
+Mebel wraca z Niemiec?
+
+2
+00:00:01,870 --> 00:00:04,810
+Kupujący nie zrozumiał opisu po polsku
+
+3
+00:00:04,960 --> 00:00:07,840
+Opis DE z tych samych danych, od razu
+
+4
+00:00:18,698 --> 00:00:29,465
+Mebel i wymiary
+
+5
+00:00:29,465 --> 00:00:35,885
+Allegro i „Generuj opis”
+
+6
+00:00:35,885 --> 00:00:41,157
+Opis po niemiecku
+
+7
+00:00:41,373 --> 00:00:45,323
+10 opisów miesięcznie za darmo
+Konto Free, bez karty
+opisarnia.pl
