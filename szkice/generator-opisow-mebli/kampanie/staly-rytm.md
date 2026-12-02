@@ -73,18 +73,21 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: marketing/plan-10-kont.md#6
   materiał: marketing/linkedin/drafts/2026-06-26-eksport-de-rachunek-ryzyka.md
   Film 1 z 6 na grudzień. Proponowany sposób według podziału z karty: panel (nagranie ekranu strony, szablon „pokaz-problem-de”). Temat ze slotu B planu (24.11), dotąd niewykorzystany.
+  materiał: posty/2026-12-03-zwrot-z-niemiec/scenariusz.md
 - [ ] Opublikuj film „Szafa, która nie weszła po schodach: 5 wymiarów w opisie” | kto: ty | kanał: reels, facebook | kiedy: 2026-12-07 | czas: 15
   cel: pokazać, które wymiary w opisie chronią przed zwrotem mebla, który nie mieści się w drzwiach albo na klatce schodowej
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/linkedin/drafts/2026-06-29-wymiary-mebel-nie-wjedzie.md
   materiał: marketing/formy-grudzien.md
   Film 2 z 6. Proponowany sposób: ai (film z gotowych poleceń; sceny ilustrują problem, bez udawania prawdziwego produktu). Ten sam temat co poradnik do grup na Facebooku (forma C), więc film można wgrać także w grupach, które na to pozwalają.
+  materiał: posty/2026-12-07-szafa-schody/scenariusz.md
 - [ ] Opublikuj film „Pierwszy opis w 2 minuty: typ mebla, wymiary, materiał” | kto: ty | kanał: linkedin, facebook, reels | kiedy: 2026-12-10 | czas: 15
   cel: przeprowadzić nowe konto przez pierwszy opis krok po kroku, żeby rosła liczba kont aktywnych
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/formy-grudzien.md
   materiał: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json
   Film 3 z 6. Proponowany sposób: panel (nagranie ekranu strony, szablon „pokaz-generatora”, inny mebel niż komoda z filmu A). Ten sam film nadaje się do podlinkowania w mailu aktywacyjnym 1 (forma D).
+  materiał: posty/2026-12-10-pierwszy-opis/scenariusz.md
 - [ ] Opublikuj film „Pierwsze zdanie opisu decyduje, czy kupujący czyta dalej” | kto: ty | kanał: reels, linkedin | kiedy: 2026-12-12 | czas: 15
   cel: pokazać na jednym przykładzie różnicę między pierwszym zdaniem z listy cech a zdaniem, które mówi kupującemu, co dostaje
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
@@ -121,8 +124,25 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   cel: lekki mem o sprzedawcy, który wystawia mebel w Niemczech z opisem tylko po polsku; podpis kieruje do opisu DE w Opisarni
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   Mem bez prawdziwych osób i cudzych znaków towarowych. Bez kwot zwrotów, których nie ma w materiałach.
+- [ ] Opublikuj post „Opis mebla po polsku i po niemiecku z jednego formularza” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-05 | czas: 10
+  cel: produkt: pokazać, że z jednego formularza (typ, wymiary, materiał, kolor) powstaje opis po polsku i po niemiecku; konto Free: 10 opisów miesięcznie, bez karty
+  gotowe gdy: post opublikowany w kanałach z wiersza, na LinkedInie link opisarnia.pl w pierwszym komentarzu
+  materiał: posty/2026-12-05-konto-free/post.md
+  Plan tygodnia 3–10.12 według pola „rytm:” (produkt 1 z 2).
+- [ ] Opublikuj post „Zostały wolne miejsca na darmowy przegląd opisu” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-08 | czas: 10
+  cel: produkt: przypomnienie o 10 darmowych przeglądach opisu (forma A), zgłoszenia do 11.12
+  gotowe gdy: post opublikowany w kanałach z wiersza, w miejscu [X] liczba wolnych miejsc z rejestru w marketing/przeglad-opisu.md
+  materiał: posty/2026-12-08-przeglad-opisu-przypomnienie/post.md
+  materiał: marketing/przeglad-opisu.md
+  Plan tygodnia 3–10.12 (produkt 2 z 2). Post przygotowany 30.11 razem z ogłoszeniem z 1.12; gdy wszystkie miejsca są zajęte, wersja „Miejsca zajęte” z post.md.
+- [ ] Opublikuj mem „Trzy komody, jeden opis od dostawcy” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-09 | czas: 10
+  cel: lekki mem o opisie skopiowanym od dostawcy pod różnymi meblami; podpis kieruje do opisu z wymiarów i materiału w Opisarni
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
+  materiał: posty/2026-12-09-opis-od-dostawcy/post.md
+  Plan tygodnia 3–10.12 (mem 2 z 2). Mem bez prawdziwych osób i cudzych znaków towarowych; opis „od dostawcy” to przykład własny.
 
 ## Wyniki i wnioski
 Liczniki z zadań w ZADANIA.md (zaproszenia, przyjęte, rozmowy, linki, konta) dopisuje panel przy zamknięciu zadania.
 - 2026-11-26 · linki 2 · Wyślij wiadomość do 10–15 znajomych z branży (wariant B)
 - 2026-11-30 · zaproszenia 3 · Wyślij zaproszenia LinkedIn do 24 firm z partii 1–3
+- 2026-12-02 · przyjęte 1 · Wyślij wiadomość 1 do osób, które przyjęły zaproszenie

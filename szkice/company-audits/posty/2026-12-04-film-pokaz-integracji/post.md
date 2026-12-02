@@ -1,36 +1,35 @@
-# Jedno zamówienie, cztery przepisania
+# Chcesz Allegro, dostajesz ofertę na 1000 portali
 
 - stan: propozycja
+- przypadek: 2 z marketing/STRATEGIA.md (Allegro zamiast pakietu 1000 portali); przepisane 2026-12-02 na polecenie właściciela, wcześniej „Jedno zamówienie, cztery przepisania”
 - publikacja: 2026-12-04 (LinkedIn, profil właściciela; kopia na Facebooku)
-- film: scenariusz.json obok (szablon studia `porownanie-przed-po`, 4 plansze + plansza marki, do 30 s); film składa panel, nikt nie nagrywa
-- załącznik: pokaz-integracji/opis-pokazu.pdf w repozytorium (jedna strona A4); ten sam PDF idzie w drugiej wiadomości do firm, które odpisały
-- przykład: schemat na zmyślonym zamówieniu; działającego demo jeszcze nie ma (pytanie 7 w KARTA.md)
+- film: scenariusz.json obok (szablon studia `porownanie-przed-po`, 4 plansze + plansza marki, do 30 s); plansze zmienione 2026-12-02, film składa panel ponownie, nikt nie nagrywa
+- załącznik: pokaz-integracji/opis-pokazu.pdf w repozytorium (jedna strona A4, schemat zamówienia z Allegro przed i po); ten sam PDF idzie w drugiej wiadomości do firm, które odpisały
+- liczby: tylko z przypadku (1000 portali); bez nazw firm i programów
 
 ## Plansze filmu (do odczytania przy odbiorze)
 
 | # | Plansza | Podpis |
 |---|---|---|
-| 1 | Ile razy przepisujesz jedno **zamówienie**? | – |
-| 2 | **Dziś**: Allegro, Excel, magazyn, kartka na halę | Cztery ręczne kroki, cztery okazje do pomyłki |
-| 3 | **Po integracji**: zamówienie samo idzie do magazynu i na halę | Jeden krok: ktoś w biurze sprawdza i zatwierdza |
-| 4 | Biuro odpisuje **klientom**, zamiast przepisywać | – |
-| 5 | plansza marki ze studia: „Porozmawiajmy o Twoim procesie”, oprogramowani.com | – |
+| 1 | Chcesz Allegro. Dostajesz **1000 portali**. | – |
+| 2 | **Oferta**: pakiet 1000 portali, płacisz za wszystkie | Sprzedajesz na jednym, reszta to koszt |
+| 3 | **U nas**: integracja tylko z Allegro | Zamówienie samo idzie do magazynu i na halę |
+| 4 | Płacisz za **jedną** rzecz, której używasz | – |
+| 5 | plansza marki ze studia, oprogramowani.com | – |
 
 ## LinkedIn
-Jedno zamówienie z Allegro, cztery przepisania.
+Widziałem firmę, która chciała połączyć ze swoim programem tylko Allegro, a integrator przysłał jej ofertę na pakiet 1000 portali sprzedażowych.
 
-Tak wygląda droga zamówienia w wielu małych firmach: ktoś przepisuje je z Allegro do Excela, potem do programu magazynowego, a na koniec drukuje kartkę na halę. Każde przepisanie to kilka minut i okazja do pomyłki w wymiarze, kolorze albo ilości.
+Firma sprzedaje w jednym miejscu. W pakiecie płaciłaby za 999 kanałów, z których nie korzysta. Integratorowi łatwiej sprzedać gotowy pakiet niż zrobić jedną rzecz dobrze.
 
-Po integracji zamówienie samo trafia do programu magazynowego i na listę produkcji. W biurze zostaje jeden krok: sprawdzić i zatwierdzić.
+My robimy integrację dokładnie z tym, czego używasz. Zamówienie z Allegro samo trafia do programu magazynowego i na listę produkcji, a w biurze zostaje sprawdzenie i zatwierdzenie. Gdy za rok dojdzie drugi kanał, dopisujemy go osobno i płacisz tylko za niego.
 
-Pokazuję to na zmyślonym zamówieniu, w filmie poniżej. Na jednej stronie (PDF) jest schemat przed i po, z jakimi programami to robimy i jak wygląda współpraca.
-
-Zasada jest prosta: najpierw demo na przykładowych danych, potem płacisz. Jeśli demo nie przekona, nic nie płacisz.
-
-Ile razy przepisujecie jedno zamówienie u siebie? Napisz w komentarzu albo na kontakt@oprogramowani.com, podeślę ten PDF.
+W filmie poniżej to samo w 30 sekund. Najpierw demo na przykładowych danych. Potem płacisz. Opis na jednej stronie wyślę na prośbę: kontakt@oprogramowani.com.
 
 ## Facebook
-Jedno zamówienie z Allegro, cztery przepisania: do Excela, do magazynu, na kartkę dla hali. Po integracji zamówienie samo trafia do magazynu i na listę produkcji, a w biurze zostaje sprawdzenie i zatwierdzenie. Najpierw demo na przykładowych danych, potem płacisz. Opis na jednej stronie wyślę na prośbę: kontakt@oprogramowani.com, oprogramowani.com
+Widziałem firmę, która chciała połączyć tylko Allegro, a dostała ofertę na pakiet 1000 portali. Płaciłaby za 999 kanałów, w których nie sprzedaje.
+
+My robimy integrację tylko z tym, czego używasz: zamówienie z Allegro samo idzie do magazynu i na halę. Najpierw demo. Potem płacisz. kontakt@oprogramowani.com, oprogramowani.com
 
 ## Alt
-Film z planszami Oprogramowani: pytanie „Ile razy przepisujesz jedno zamówienie?”, dziś cztery ręczne kroki (Allegro, Excel, magazyn, kartka na halę), po integracji jeden krok zatwierdzenia w biurze; na końcu adres oprogramowani.com.
+Film z planszami Oprogramowani: „Chcesz Allegro. Dostajesz 1000 portali.”; oferta to pakiet 1000 portali, za które płacisz, choć sprzedajesz na jednym; u nas integracja tylko z Allegro, zamówienie samo idzie do magazynu i na halę; „Płacisz za jedną rzecz, której używasz”; na końcu adres oprogramowani.com.

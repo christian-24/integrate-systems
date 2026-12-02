@@ -1,0 +1,14 @@
+{
+ "szablon": "pokaz-generatora",
+ "parametry": {
+  "hak": "Pierwszy opis mebla krok po kroku",
+  "typ_mebla": "Biurko z szufladą, dąb",
+  "kategoria": "biurko",
+  "szerokosc": "120",
+  "wysokosc": "76",
+  "glebokosc": "60",
+  "material": "płyta laminowana, nogi stalowe",
+  "kolor": "dąb i czarny",
+  "napis_start": "Nowe konto, pierwszy opis"
+ }
+}

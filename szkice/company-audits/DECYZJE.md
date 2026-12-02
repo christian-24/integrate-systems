@@ -4,6 +4,30 @@ Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-M
 
 > Uzupełnione danymi z PC (audyt 2026-11-14). Daty z plików, commitów i dokumentów.
 
+## 2026-12-02: Scalenie wizytówek (gałąź -5): obowiązuje wersja po 4. poprawce
+- Kontekst: zadanie „Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-5”. Gałąź ma wizytówkę po 4. poprawce (hasło „Samo się nie zrobi.” ze skreślonym „nie”, rola „Łączę programy, żeby nic nie wpisywać dwa razy.”), główna linia wersję po 3. poprawce („Automatyzujemy i integrujemy.”, „8 lat doświadczenia” jako atut). Obie wersje miały zostać.
+- Decyzja: działa wersja po 4. poprawce; wersja z głównej linii zostaje jako komentarze w wizytowka.js, wizytowka.css i w plikach HTML (tytuły, opis podglądu). wizytowka-krystian-89x59.pdf i wizytowka-krystian-90x50.pdf złożone ponownie ze scalonych źródeł.
+- Skutki: wizytowki/zrodla/wizytowka.js, wizytowka.css, podglad.html, krystian-89x59.html, krystian-89x59-przod.html, krystian-89x59-tyl.html, krystian-90x50.html; dwa PDF-y. Odwracalne: powrót do wersji z głównej linii to odkomentowanie bloku w wizytowka.js i wizytowka.css.
+- Kto: agent
+
+## 2026-12-02: Scalenie wizytówek (gałąź -4): obowiązuje wersja po 3. poprawce
+- Kontekst: zadanie „Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-4”. Gałąź ma wizytówkę po 3. poprawce (jeden wariant imienny, 85×55 mm ze spadem 2 mm, „8 lat doświadczenia”), główna linia dwa warianty 90×50 mm ze spadem 3 mm i „Pierwsza godzina rozmowy jest na nas”. Obie wersje miały zostać.
+- Decyzja: działa wersja po 3. poprawce; wersja z głównej linii zostaje w plikach jako komentarz (JS, CSS, HTML) i jako sekcje „Wcześniejsze opisy” w README. wizytowka-krystian-90x50.pdf i podglad.png złożone ponownie ze scalonych źródeł; PDF-y wersji firmowej i ze spadem 3 mm zostały w folderze w wersji sprzed 3. poprawki.
+- Skutki: wizytowki/README.md, wizytowki/zrodla/wizytowka.js, wizytowka.css, podglad.html, wizytowka-krystian-90x50.pdf, podglad.png. Odwracalne: powrót do dwóch wariantów to odkomentowanie bloku w wizytowka.js.
+- Kto: agent
+
+## 2026-12-02: Scalenie wizytówek: obowiązuje wersja po poprawce z 23.11
+- Kontekst: zadanie „Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-2”. Gałąź ma wizytówki po poprawce właściciela z 23.11 (hasło „Automatyzujemy i integrujemy”, bez ERP), główna linia wcześniejszą wersję („Zamówienia same trafiają do ERP”). Obie wersje miały zostać.
+- Decyzja: działająca treść wizytówek to wersja po poprawce właściciela; wersja z głównej linii zostaje w plikach jako komentarz (JS, CSS) i osobny akapit „Wcześniejszy opis” (README), więc nic nie zniknęło. PDF-y i podgląd złożone ponownie z połączonych źródeł.
+- Skutki: wizytowki/README.md, wizytowki/zrodla/wizytowka.js, wizytowki/zrodla/wizytowka.css, 4 PDF-y i podglad.png. Odwracalne: powrót do starego hasła to odkomentowanie dwóch wierszy w wizytowka.js.
+- Kto: agent
+
+## 2026-12-02: Marketing na przypadkach: liczby, cena 5 tys., licencja i posty od 3.12
+- Kontekst: zadanie „Oprogramowani: strategia marketingowa na konkretnych przypadkach”. Właściciel 2.12 kazał mówić trzema przypadkami z liczbami (300 tys. zł, 1000 portali, 30 tys. wobec 5 tys. zł), a wcześniejsze decyzje mówiły „bez cen” w postach (26.11, 30.11) i „bez cen na pierwszym spotkaniu” (17.05). Model licencji z 25.05 daje klientowi licencję bez prawa odsprzedaży. Firma nie ma jeszcze płacącego klienta.
+- Decyzja: (1) w tekstach wolno używać tylko liczb z przypadków; 5 tys. zł pada wyłącznie jako cena z przypadku 3 („w tamtym przypadku”), nie jako cennik, a własną cenę podajemy po demie, stałą kwotą za opisany zakres; inne kwoty (stawka, audyt) dalej nie padają; (2) przypadki to doświadczenie właściciela („widziałem firmę”), nie „nasi klienci”; (3) „wszystko masz pod kontrolą” = opis, dostęp i licencja na używanie i rozwój, bez „kodu na własność”; (4) słowo „ERP” wraca tylko tam, gdzie jest w treści przypadku, hasła marki zostają bez ERP (23.11); (5) posty od 3.12: wpisy serii z 3.12 i 8.12 przepisane na przypadek 1 w tych samych folderach (nowe grafiki), post z filmem z 4.12 przepisany na przypadek 2 ze zmienionymi planszami filmu, pięć postów kampanii z 7–16.12 zastąpione nowymi wierszami na przypadkach, bo dawne tytuły nie miały liczb z przypadków; (6) reklamy Google Ads to tylko gotowe teksty, bez uruchamiania do zgody na budżet.
+- Skutki: marketing/STRATEGIA.md (dopisane sekcje), kampanie/pozyskanie-klientow.md, posty/2026-12-03…, 04…, 07…, 08…, 09…, 11…, 14…, 16…; źródła grafik w repozytorium w posty/przypadki/. Film z 4.12 trzeba złożyć ponownie z nowego scenariusza. Wszystko odwracalne, nic nie opublikowane.
+- Kto: agent
+
 ## 2026-11-30: Seria „Gdzie ginie zamówienie”: tematy wpisów 1–3 i film
 - Kontekst: zadanie „Przygotuj 3 wpisy serii „Gdzie ginie zamówienie” (1–8.12) i scenariusz filmu objaśniającego” (forma C). Tematy z formy C („plan nieaktualny przed południem”, „najlepiej sprzedający się mebel”, „program mówi 12 sztuk”) są już postami kampanii na 2.12, 16.12 i 11.12; przegląd ma posty 7.12 i 14.12. Właściciel nie nagrywa (decyzja 26.11), film składa panel. Plansza marki w studiu mówi jeszcze „Na początek audyt procesów”, a strategia z 26.11 „Najpierw demo. Potem płacisz.”.
 - Decyzja: (1) wpisy idą po przystankach drogi zamówienia z arkusza przeglądu, bez powtarzania tematów kampanii: 1.12 zmiana zamówienia, która nie doszła na halę (z filmem), 3.12 trzy drogi zamówień i jedna hala, 8.12 faktura przepisywana po wysyłce; (2) film to szablon `objasnienie-integracji` (4.12 jest `porownanie-przed-po`, więc szablony się przeplatają), inny proces niż na 4.12; plansza 4 mówi o demie, nie o audycie; (3) wpisy 2 i 3 to posty statyczne z grafiką 1080×1350 w kolorach marki; (4) profil osobisty właściciela na LinkedIn, kopia na Facebooku, jak przy wpisie z 4.12; (5) bez liczb, cen, nazw firm, słowa „ERP” i bez twierdzeń o przepisach KSeF.

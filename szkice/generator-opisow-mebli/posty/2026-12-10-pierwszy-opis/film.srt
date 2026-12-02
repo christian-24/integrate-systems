@@ -1,0 +1,37 @@
+1
+00:00:00,000 --> 00:00:02,630
+Pierwszy opis mebla krok po kroku
+
+2
+00:00:13,598 --> 00:00:16,516
+Nowe konto, pierwszy opis
+
+3
+00:00:16,516 --> 00:00:20,565
+Wpisujesz typ mebla
+
+4
+00:00:20,565 --> 00:00:31,906
+Wymiary, materiał i kolor
+
+5
+00:00:31,906 --> 00:00:35,435
+Profil Allegro i „Generuj opis”
+
+6
+00:00:35,435 --> 00:00:37,936
+Kilka sekund…
+
+7
+00:00:37,936 --> 00:00:42,039
+Opis po polsku gotowy
+
+8
+00:00:42,039 --> 00:00:46,568
+Ten sam mebel po niemiecku
+
+9
+00:00:46,797 --> 00:00:50,747
+10 opisów miesięcznie za darmo
+Konto Free, bez karty
+opisarnia.pl

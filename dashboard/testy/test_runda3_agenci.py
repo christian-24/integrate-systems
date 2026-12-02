@@ -265,7 +265,9 @@ class AutomatSzczegoly(Baza):
         self.assertTrue(self.m._plan_rhythm(data, index, datetime.date.today()))
         tasks = {t["title"]: t for t in self.m.load_projects()[0]["tasks"]
                  if t["title"].startswith((agents.POST_TASK, agents.RESULT_TASK))}
-        self.assertEqual(sorted(tasks), ["Przygotować post na %s: Post jutro" % day(1)])   # bez „Wpisz wynik…” (30.11)
+        # bez „Wpisz wynik…” (30.11); wiersz z materiałem bez gotowego posta też dostaje zadanie (3.12)
+        self.assertEqual(sorted(tasks), ["Przygotować post na %s: Post jutro" % day(1),
+                                         "Przygotować post na %s: Post z materiałem" % day(2)])
         post = tasks["Przygotować post na %s: Post jutro" % day(1)]
         d = post["detail"]
         self.assertIn("post na %s (facebook): Post jutro" % day(1), d["goal"])

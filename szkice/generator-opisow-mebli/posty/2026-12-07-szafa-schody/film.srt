@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:02,180
+Szafa nie weszła po schodach?
+
+2
+00:00:02,330 --> 00:00:08,680
+Szerokość; Wysokość; Głębokość; Przekątna boku; Wymiary paczki
+Kupujący sprawdza to przed zakupem
+
+3
+00:00:08,830 --> 00:00:13,180
+5 wymiarów w opisie zamiast jednego
+Mniej pytań i mniej zwrotów
+
+4
+00:00:13,230 --> 00:00:17,180
+10 opisów miesięcznie za darmo
+Konto Free, bez karty
+opisarnia.pl

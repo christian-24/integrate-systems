@@ -51,3 +51,4 @@ Na 28.01.2027: 60+ zapytań z reklam łącznie, 11+ nowych klientów z marketing
 2. Czy zezwalasz na aktualizację zapisu o grafikach AI w KARTA.md?
    termin: 2026-12-02
    propozycja: Zachować wymóg grafik bez logo, tablic i twarzy oraz dodać zdanie „Grafika AI nie jest realizacją ani naszym autem”. Realizacje pokazujemy na prawdziwych zdjęciach.
+   Odpowiedź: Zachować wymóg grafik bez logo, tablic i twarzy oraz dodać zdanie „Grafika AI nie jest realizacją ani naszym autem”. Realizacje pokazujemy na prawdziwych zdjęciach.

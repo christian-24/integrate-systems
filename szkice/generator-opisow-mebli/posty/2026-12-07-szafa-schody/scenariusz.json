@@ -1,0 +1,10 @@
+{
+ "szablon": "lista-kontrolna",
+ "parametry": {
+  "hak": "Szafa nie weszła po *schodach*?",
+  "lista": "Szerokość; Wysokość; Głębokość; Przekątna boku; Wymiary paczki",
+  "podpis_lista": "Kupujący sprawdza to przed zakupem",
+  "liczba": "*5* wymiarów w opisie zamiast jednego",
+  "podpis_liczba": "Mniej pytań i mniej zwrotów"
+ }
+}
