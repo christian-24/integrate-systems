@@ -19,9 +19,10 @@ Każdy post dostaje do 3 propozycji, w tej kolejności pierwszeństwa:
    `.MOV`, np. `ffmpeg -ss 2 -i plik.MOV -frames:v 1 klatka.jpg`), pasujące do tematu posta. Tylko lekka poprawka: kadr
    pod 4:5 i 9:16, ekspozycja, balans bieli, prostowanie. Bez upiększania AI i bez zmiany treści zdjęcia.
 2. **Inne prawdziwe zdjęcie**: drugie zdjęcie właściciela (`media/drive` albo `media/`) albo inny kadr tego samego,
-   obrobione tak samo jak 1. **Zakaz zdjęć z generatora AI i zmiany treści zdjęć** (właściciel 2.12.2026: klienci
-   widzą i komentują, że to AI): żadnych aut, wnętrz, warsztatów ani tła z `$imagegen`, żadnej innej pory roku
-   ani dodanych elementów.
+   obrobione tak samo jak 1. **Zakaz obrazów z generatora, które udają prawdziwe zdjęcie, i zmiany treści
+   zdjęć** (właściciel 2.12.2026: klienci widzą i komentują, że to AI): żadnych fotorealistycznych aut, wnętrz,
+   warsztatów ani tła z `$imagegen`, żadnej innej pory roku ani dodanych elementów. Generowane rysunki, ilustracje,
+   grafiki animacyjne i rzemieślnicze (wyraźnie nierealne) są dozwolone, patrz 3.
 3. **Rysunek**: rysunek techniczny cienką czarną kreską na złamanej bieli z delikatną siatką, akcenty w złocie marki
    (wzór: marketing/wzory/rysunek-techniczny.png, posty/2026-11-30-post-dnia/grafika.png) albo płaska grafika
    (wzór: marketing/wzory/ilustracja.png). Zawsze, gdy żadne prawdziwe zdjęcie nie pokazuje jasno tematu posta. Rysunek ma wyglądać jak rysunek, nigdy
@@ -96,7 +97,8 @@ Jak zrobić kolejną:
 
 ## Zasady zdjęć (obróbka prawdziwych zdjęć)
 
-Od 2.12.2026 nie robimy zdjęć z generatora AI ani nie zmieniamy treści zdjęć (decyzja właściciela). Poniższe
+Od 2.12.2026 nie robimy z generatora obrazów udających zdjęcia ani nie zmieniamy treści zdjęć (decyzja
+właściciela); generowane rysunki i grafiki animacyjne są dozwolone. Poniższe
 zasady dotyczą kadrowania i obróbki prawdziwych zdjęć. Cel: zdjęcie nie może wyglądać jak AI. Ma wyglądać jak praca dobrego fotografa reportażowego.
 - Pełna klatka, obiektyw 35 mm, f/5.6–f/8; ostrość spójna i fizycznie poprawna; poprawna ekspozycja, naturalny
   balans bieli, spokojna korekcja kolorów; czysta kompozycja.

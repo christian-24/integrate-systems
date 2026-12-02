@@ -62,7 +62,7 @@ class OpisZadan(Baza):
         self.assertEqual(agents.GRAPHIC_KINDS, ("Zdjęcie z Drive", "Inne prawdziwe zdjęcie", "Rysunek"))
         rule = agents.GRAPHIC_RULE
         pos = [rule.index("1) Zdjęcie z Drive"), rule.index("2) Inne prawdziwe zdjęcie"), rule.index("3) Rysunek")]
-        self.assertIn("ZAKAZ zdjęć wygenerowanych", rule)                  # właściciel 2.12: bez obrazów AI
+        self.assertIn("ZAKAZ obrazów z generatora, które udają prawdziwe zdjęcie", rule)                  # właściciel 2.12: bez obrazów AI
         self.assertIn("akapity", agents.POST_TEXT_RULE)
         self.assertEqual(pos, sorted(pos))
         for word in ("wariant-N.png", "wariant-N-story.png", "### Wariant 1 · Zdjęcie z Drive", "grafika.png",

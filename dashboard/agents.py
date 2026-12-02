@@ -373,11 +373,12 @@ GRAPHIC_RULE = (
     "i bez zmiany treści zdjęcia), w układzie marki; "
     "2) Inne prawdziwe zdjęcie: drugie zdjęcie właściciela (Drive albo media/ projektu) albo inny kadr tego samego, "
     "obrobione tak samo jak 1); "
-    "3) Rysunek: rysunek techniczny cienką kreską w kolorach marki albo płaska ilustracja, wyraźnie rysunek, nigdy "
-    "udawane zdjęcie; zawsze, gdy żadne zdjęcie nie pokazuje jasno tematu posta. "
-    "ZAKAZ zdjęć wygenerowanych i zmienionych przez AI (właściciel 2.12.2026: klienci widzą i komentują, że to AI): "
-    "żadnych aut, wnętrz, warsztatów ani tła z generatora obrazów i żadnej zmiany treści prawdziwego zdjęcia "
-    "(tło, pora roku, dodane elementy). "
+    "3) Rysunek: rysunek techniczny cienką kreską w kolorach marki, płaska ilustracja, grafika animacyjna albo "
+    "rzemieślnicza (może być z generatora obrazów), wyraźnie nierealna, nigdy udawane zdjęcie; zawsze, gdy żadne "
+    "zdjęcie nie pokazuje jasno tematu posta. "
+    "ZAKAZ obrazów z generatora, które udają prawdziwe zdjęcie (właściciel 2.12.2026: klienci widzą i komentują, że "
+    "to AI): żadnych fotorealistycznych aut, wnętrz, warsztatów ani tła z generatora i żadnej zmiany treści prawdziwego "
+    "zdjęcia (tło, pora roku, dodane elementy). Generowane rysunki, ilustracje i grafiki animacyjne są dozwolone. "
     "Obraz musi pokazywać to, o czym mówi tekst posta; gdy nie ma pasującego zdjęcia, daj rysunek. "
     "Bez widocznych marek aut, aut na jezdni (tylko parking), kolaży i zagadek bez związku z tekstem, samego auta, "
     "które nic nie mówi o temacie, i napisów na oponach. Gdy żadne zdjęcie z Drive nie pasuje do tematu, pomiń 1) "
@@ -397,7 +398,7 @@ POST_TEXT_RULE = ("Tekst posta (sekcje „## Post”, „## Facebook”, „## I
 
 # Szczegóły zadania mają limit 1000 znaków na pole: tam idzie skrót, pełna zasada trafia do polecenia (graphic_rules).
 GRAPHIC_SHORT = ("grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): "
-                 "1) Zdjęcie z Drive, 2) Inne prawdziwe zdjęcie, 3) Rysunek; bez zdjęć z generatora AI; każda jako wariant-N.png (1080×1350) "
+                 "1) Zdjęcie z Drive, 2) Inne prawdziwe zdjęcie, 3) Rysunek; bez fotorealistycznych obrazów z generatora AI; każda jako wariant-N.png (1080×1350) "
                  "i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; "
                  "obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku")
 
