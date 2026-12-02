@@ -955,6 +955,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 .mat .mh{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:6px 8px 6px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .mat .mh b{font-size:13px;overflow-wrap:anywhere;min-width:0}
 .mat .mh span{display:flex;gap:6px}
+.sg-md{max-width:72ch;overflow-wrap:anywhere;line-height:1.55}.sg-md h1{font-size:1.25rem;margin:0 0 8px}.sg-md h2{font-size:1.05rem;margin:16px 0 6px}
 .mdx{padding:8px 12px 10px;font-size:13.5px;color:var(--ink-2);max-height:360px;overflow:auto;overflow-wrap:anywhere}
 .mdx h3{font-size:12px;margin:10px 0 4px}
 .mdx h3:first-child{margin-top:0}
@@ -6855,12 +6856,30 @@ const wyZl=n=>{n=+n||0;return (Number.isInteger(n)?String(n):n.toFixed(2).replac
 /* zakładka Marketing projektu: tylko oś publikacji (decyzja właściciela 26.11: bez Kampanii, Wyników i Klientów) */
 function wyTab(p){
   const pids=p.mem?[...p.mem]:[p.id];
-  return mkSub('p:'+p.id)+(OS.sub['p:'+p.id]==='st'?stView(pids):osView(pids));
+  const sb=OS.sub['p:'+p.id];
+  return mkSub('p:'+p.id)+(sb==='st'?stView(pids):sb==='sg'?sgView(pids):osView(pids));
 }
-/* Marketing: dwie zakładki, Oś czasu i Statystyki (decyzja właściciela 26.11) */
+/* Marketing: zakładki Oś czasu, Statystyki (decyzja właściciela 26.11) i Strategia (2.12) */
 function mkSub(key){
   const cur=OS.sub[key]||'os',b=(k,n)=>'<button type="button" class="seg" data-mksub="'+k+'" data-mkkey="'+esc(key)+'" aria-pressed="'+(cur===k)+'" data-k="mksub:'+k+'">'+n+'</button>';
-  return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+'</div>';
+  return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+b('sg','Strategia')+'</div>';
+}
+/* Strategia marketingowa projektu: plik marketing/STRATEGIA.md w folderze karty (GET /api/plik), tylko do czytania;
+   zmiany przez Rozmowę w projekcie. Projekt z częściami: strategia każdej części, która ją ma. */
+const SG={d:{}},SG_FILE='marketing/STRATEGIA.md';
+function sgLoad(pid){
+  if(SG.d[pid]!==undefined)return;SG.d[pid]=null;
+  fetch('/api/plik?project='+encodeURIComponent(pid)+'&path='+encodeURIComponent(SG_FILE),{cache:'no-store'}).then(r=>r.json())
+    .then(j=>{SG.d[pid]=j&&j.ok?{text:j.text||''}:{none:true};render(true)}).catch(()=>{SG.d[pid]={none:true};render(true)});
+}
+function sgView(pids){
+  if(!LIVE)return '<p class="note">Strategia działa w panelu na serwerze.</p>';
+  pids.forEach(sgLoad);
+  if(pids.some(pid=>SG.d[pid]===null))return '<p class="muted">Wczytuję strategię…</p>';
+  const L=pids.filter(pid=>SG.d[pid]&&SG.d[pid].text);
+  if(!L.length)return '<section class="panel"><div class="pad"><p>'+(pids.length>1?'Żaden projekt nie ma jeszcze strategii marketingowej.':'Ten projekt nie ma jeszcze strategii marketingowej.')+'</p><p class="note">Napisz w Rozmowie w projekcie, co ma w niej być (np. przypadki z Twojego doświadczenia). Agent zapisze ją w pliku '+esc(SG_FILE)+' i pojawi się tutaj.</p></div></section>';
+  return L.map(pid=>'<section class="panel sg-p">'+(pids.length>1?'<h2>'+esc(pShort(P(pid)))+'</h2>':'')+'<div class="pad sg-md">'+md(SG.d[pid].text)+'</div></section>').join('')+
+    '<p class="note">Zmiany strategii: Rozmowa w projekcie. Strategia odświeża się po ponownym otwarciu zakładki.</p>';
 }
 /* Statystyki: najpierw reklamy (Google Ads, Meta Ads) z /api/wyniki, potem posty Facebook i Instagram z odczytów API (/api/wyniki/os) */
 const stN=v=>v==null||v===''?'—':fmtN(Math.round(+v));
@@ -6911,7 +6930,7 @@ function stOne(pid){
   });
   return h+'</div>';
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;render(true)});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;if(b.dataset.mksub==='sg')SG.d={};render(true)});
 /* ---------- Oś publikacji (prefiks os): jedyny widok Marketingu (projekt i menu). Wiersz = film, post, reklama Meta
    albo reklama Google z dniem, stanem i wyświetleniami z API (GET /api/wyniki/os). Publikacja bez połączenia:
    „Połącz z postem” wybiera post z API (GET /api/wyniki/posty-api) i zapisuje link w polu link: zadania.
@@ -10101,7 +10120,7 @@ function vMarketing(){
   const pids=[...new Set(D.tasks.filter(t=>t.state!=='cancelled'&&(t.kind==='publikacja'||mkRow(t)==='reklama')).map(t=>t.project))];
   let h='<div class="pagehead"><div class="ph-main"><h1 title="'+esc(VDESC.marketing)+'">Marketing</h1></div></div>'+
     (pids.length>1||fp?'<div class="row mk-bar"><select class="fi md-sel" data-mkp aria-label="Projekt">'+opt([['','Wszystkie projekty']].concat(D.allP.filter(p=>pids.includes(p.id)||p.id===fp).map(p=>[p.id,pShort(p)])),fp)+'</select></div>':'');
-  const key='all';h+=mkSub(key)+(OS.sub[key]==='st'?stView(fp?[fp]:pids):osView(fp?[fp]:pids));
+  const key='all',sk=OS.sub[key];h+=mkSub(key)+(sk==='st'?stView(fp?[fp]:pids):sk==='sg'?sgView(fp?[fp]:D.allP.filter(p=>!p.partOf||pids.includes(p.id)).map(p=>p.id)):osView(fp?[fp]:pids));
   const days=[...Array(7)].map((_,i)=>addK(D.todayKey,i));
   return h+'<details class="pj-fold mk-more" data-pvdet="mk-more"'+(PF.more['mk-more']?' open':'')+'><summary>Kanały i studio</summary>'+pubPanel()+studioHead(days)+'</details>';
 }
