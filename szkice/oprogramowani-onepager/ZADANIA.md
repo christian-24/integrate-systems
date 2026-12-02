@@ -694,3 +694,9 @@
   wynik: Przygotowano posty/2026-12-06-prosty-modul/post.md, posty/2026-12-06-prosty-modul/grafika.png i posty/2026-12-06-prosty-modul/wariant-1.png.
   decyzja: Zatwierdź podpisy i grafikę oraz wyraź zgodę na publikację 6 grudnia na Facebooku i LinkedInie.
   zostało: Odbiór i publikacja po zgodzie. Pominięto lokalny commit z powodu braku uprawnień zapisu do metadanych repozytorium.
+- [!] Rozwiąż konflikt scalania agent/2026-11-25-strona-skroc-teksty-na-stronie-glownej | kto: claude | gdzie: chmura | kiedy: 2026-12-02 | blokada: agent nie ma prawa zapisu do metadanych gita w katalogu roboczym, scalenie przerywa się przed startem
+  cel: Gałąź agent/2026-11-25-strona-skroc-teksty-na-stronie-glownej nie scala się automatycznie z nowa-koncepcja (konflikt w: site/src/jezyki/tresc-pl.js). W katalogu roboczym zrób `git merge nowa-koncepcja`, rozwiąż konflikty tak, żeby zostały obie strony (zmiany z nowa-koncepcja i z tej gałęzi; nic nie usuwaj, przy sprzecznych wersjach zostaw obie, jedna pod drugą), usuń znaczniki konfliktu i zatwierdź scalenie (`git commit`). Panel scali gałąź sam po zakończeniu.
+  gotowe gdy: na gałęzi jest commit scalenia z nowa-koncepcja, bez znaczników konfliktu
+  gałąź: agent/2026-11-25-strona-skroc-teksty-na-stronie-glownej
+  wynik: brak zmian w plikach projektu; scalenie nie ruszyło, gałąź bez zmian
+  zostało: scalenie z nowa-koncepcja i rozwiązanie konfliktu w site/src/jezyki/tresc-pl.js; ponowić, gdy agent dostanie prawo zapisu do repozytorium

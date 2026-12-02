@@ -16,4 +16,4 @@ Masz mebel w ofercie na Niemcy? Wypróbuj na nim Opisarnię na opisarnia.pl.
 
 ## Alt
 
-Zastanawiający się kupujący patrzy na szafę i znak zapytania na ekranie telefonu, a napis głosi „Szafa jedzie do Niemiec. Opis został w Polsce.”
+Rysunek: zastanawiający się kupujący patrzy na szafę i znak zapytania na ekranie telefonu, napis „Szafa jedzie do Niemiec. Opis został w Polsce.”

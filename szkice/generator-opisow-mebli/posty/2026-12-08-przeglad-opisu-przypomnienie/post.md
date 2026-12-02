@@ -26,9 +26,5 @@ Zgłoszenia do piątku 11 grudnia. Link zostaw w komentarzu albo napisz w wiadom
 Narzędzie, w którym przygotowuję opisy: https://opisarnia.pl (10 opisów miesięcznie za darmo, bez karty).
 
 ## Alt
-Plansza Opisarni z napisem „Zostały wolne miejsca na darmowy przegląd opisu” i informacją: 3 uwagi oraz opis po polsku i po niemiecku, zgłoszenia do 11 grudnia.
 
-## Miejsca zajęte (zamiast posta, gdy zgłoszeń jest 10)
-Komentarz pod postem z 1.12 (Facebook i LinkedIn):
-
-> Wszystkie 10 miejsc zajętych, dziękuję. Odpowiedzi wysyłam do 13 grudnia. Jeśli chcesz sprawdzić swój opis sam, Opisarnia daje 10 opisów miesięcznie za darmo: opisarnia.pl
+Plansza Opisarni z napisem „Zostały wolne miejsca na przegląd opisu” i rysunkiem: oferta z komodą, strzałka do 3 uwag i opisu po polsku i po niemiecku; zgłoszenia do 11.12.

@@ -248,3 +248,9 @@ termin: 2026-12-13
   zostało: „Zmerguj PR #124…” czeka na zablokowane „Uruchom pełną suitę testów na PR #124” (na serwerze nie ma Flutter SDK, agent nie ma odczytu GitHub Actions), więc termin 22.11 jest zagrożony. Po zmianie numeru buildu testów nie uruchomiono (ten sam powód). Budżet i backend w karcie („Do uzupełnienia”) nadal puste: nie blokują wydania, więc pytania nie dopisano.
 - [ ] Uzupełnić pliki projektu według standardu | kto: claude
   cel: Uzupełnić według standard/STANDARD.md: Zadania (6 braków), README (4 braki), Architektura (brak pliku), Uruchomienie (brak pliku), Instrukcje agentów (brak pliku). Niczego nie nadpisywać; na końcu python3 standard/projekt.py sprawdz bez braków w tym projekcie.
+- [!] Rozwiąż konflikt scalania agent/2026-11-19-przygotuj-szkic-zaproszenia-dla-testerow | kto: claude | gdzie: chmura | kiedy: 2026-12-02 | blokada: metadane repozytorium tylko do odczytu
+  cel: Gałąź agent/2026-11-19-przygotuj-szkic-zaproszenia-dla-testerow nie scala się automatycznie z master (konflikt w: docs/marketing/zaproszenie-testerzy-zamkniety-test.md). W katalogu roboczym zrób `git merge master`, rozwiąż konflikty tak, żeby zostały obie strony (zmiany z master i z tej gałęzi; nic nie usuwaj, przy sprzecznych wersjach zostaw obie, jedna pod drugą), usuń znaczniki konfliktu i zatwierdź scalenie (`git commit`). Panel scali gałąź sam po zakończeniu.
+  gotowe gdy: na gałęzi jest commit scalenia z master, bez znaczników konfliktu
+  gałąź: agent/2026-11-19-przygotuj-szkic-zaproszenia-dla-testerow
+  wynik: Ustalono przyczynę blokady scalenia. Pliki projektu pozostały bez zmian.
+  zostało: Połączyć obie wersje szkicu zaproszenia. Zapis scalenia blokują uprawnienia środowiska.

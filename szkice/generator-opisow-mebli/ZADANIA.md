@@ -353,7 +353,7 @@ termin: 2026-11-30
   wynik: posty/2026-12-04-komoda/post.md i posty/2026-12-04-komoda/wariant-1.png. Podpisy na Facebook i LinkedIn, alt oraz grafika przed i po (PL i DE).
   decyzja: zatwierdź przykładowe opisy, podpisy i grafikę do publikacji 4 grudnia na Facebooku i LinkedInie.
   zostało: publikacja po zgodzie właściciela. Wersje po to redakcja na podstawie danych demonstracyjnych, bez potwierdzenia wyniku w produkcyjnym generatorze.
-- [~] Przygotować post na 2026-12-06: Opublikuj mem „Kupujący z Niemiec czyta opis tylko po polsku” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5 | wymaga: odbiór | wymaga: zgoda
+- [x] Przygotować post na 2026-12-06: Opublikuj mem „Kupujący z Niemiec czyta opis tylko po polsku” | kto: claude | gdzie: chmura | kiedy: 2026-11-30 | czas: 5
   cel: post na 2026-12-06 (facebook, linkedin): Opublikuj mem „Kupujący z Niemiec czyta opis tylko po polsku”, do zatwierdzenia przez właściciela
   gotowe gdy: obok KARTA.md jest folder posty/2026-12-06-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png (mem: grafika z krótkim, lekkim tekstem dla grupy docelowej z kampanii, bez prawdziwych osób i bez cudzych znaków towarowych; 1080×1080 albo 1080×1350; możesz zrobić grafika.svg i zamienić ją poleceniem rsvg-convert -w 1080 grafika.svg -o grafika.png); post.md z krótkim podpisem; sam post.md bez grafiki to za mało; przy filmie także scenariusz.json z szablonu studia: {"szablon": "<nazwa>", "parametry": {…}} (szablony: lista-kontrolna (objasnienie; parametry: hak, lista, podpis_lista, liczba, podpis_liczba) wymagane: hak, lista; objasnienie-bledy (objasnienie; parametry: hak, blad_1, podpis_1, blad_2, podpis_2, blad_3, podpis_3, rozwiazanie, podpis_rozwiazanie) wymagane: hak, blad_1, blad_2, blad_3; opinia-klienta (objasnienie; parametry: hak, cytat, autor, rozwiazanie, liczba) wymagane: cytat, autor; pokaz-generatora (pokaz; parametry: hak, napis_start, napis_typ
   materiał: kampanie/staly-rytm.md
@@ -367,5 +367,7 @@ termin: 2026-11-30
   materiał: studio/szablony/zdjecie-i-opis.json
   materiał: studio/marka.json
   wynik: posty/2026-12-06-opis-de/post.md, posty/2026-12-06-opis-de/grafika.png i posty/2026-12-06-opis-de/wariant-1.png. Podpisy na oba kanały, tekst alternatywny i mem 1080 × 1080.
-  decyzja: zatwierdź grafikę i podpisy do publikacji 6 grudnia na Facebooku i LinkedInie.
-  zostało: publikacja po zgodzie właściciela.
+  zostało: zamknięte 2.12 bez odbioru (marketing bez odbioru); grafika 1080×1350 i grafika-story.png dorobione 2.12, propozycja w oknie publikacji.
+- [x] Zaplanuj publikacje na 2026-12-03–2026-12-10 | kto: claude | kiedy: 2026-12-02
+  cel: plan publikacji na 3–10.12 według pola „rytm:” kampanii (memy 2, przeróbki 1, produkt 2), posty z grafikami i scenariusze filmów
+  wynik: dopisane w kampanie/staly-rytm.md: post 5.12 (posty/2026-12-05-konto-free), post 8.12 (posty/2026-12-08-przeglad-opisu-przypomnienie), mem 9.12 (posty/2026-12-09-opis-od-dostawcy); grafika.png 1080×1350 i grafika-story.png 1080×1920 dla 4, 5, 6, 8 i 9.12 (rysunek, bez udawanych zdjęć), kontrola.md z oceną; scenariusz.md i scenariusz.json dla filmów 3, 7 i 10.12 (nagrywa panel); stare grafiki w stare/

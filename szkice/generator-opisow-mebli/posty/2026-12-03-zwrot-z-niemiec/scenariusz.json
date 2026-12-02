@@ -1,0 +1,17 @@
+{
+ "szablon": "pokaz-problem-de",
+ "parametry": {
+  "problem": "Mebel wraca z *Niemiec*?",
+  "podpis_problem": "Kupujący nie zrozumiał *opisu po polsku*",
+  "obietnica": "Opis *DE* z tych samych danych, od razu",
+  "typ_mebla": "Szafa dwudrzwiowa, dąb",
+  "kategoria": "szafa",
+  "szerokosc": "100",
+  "wysokosc": "200",
+  "glebokosc": "60",
+  "material": "lite drewno dębowe",
+  "napis_typ": "Mebel i wymiary",
+  "napis_generuj": "Allegro i „Generuj opis”",
+  "napis_de": "Opis po niemiecku"
+ }
+}
