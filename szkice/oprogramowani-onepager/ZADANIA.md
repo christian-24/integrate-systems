@@ -58,11 +58,19 @@
   wynik: przełącznika języków nie ma w nagłówku ani na dole strony (site/src/Strona.jsx, site/src/strona.css); adres główny przenosi na język przeglądarki: pl, de, it, en, każdy inny → PL (site/src/main.jsx, site/src/i18n.js); /pl/, /de/, /it/, /en/ działają osobno i każda ma znaczniki hreflang do czterech wersji, x-default → /pl/ (site/scripts/prerender.mjs). Wersja robocza buduje się (poprawiony błąd w kalkulatorze, przez który wcześniej się nie budowała). Na zrzutach 390 i 1440 px nagłówek ma tylko logo, menu sekcji (na komputerze), telefon i „Wycena”; przeglądarka testowa po angielsku trafiła z adresu głównego na /en/.
   zostało: w przeglądarce sprawdzony tylko język angielski; pl/de/it/inny język i domyślne PL sprawdzone w kodzie, nie na żywo.
 
-- [ ] Oprogramowani: dane do strony i decyzje | kto: ty | kiedy: 2026-12-03 | czas: 30
+- [x] Oprogramowani: dane do strony i decyzje | kto: ty | kiedy: 2026-12-03 | czas: 30
   cel: jedno miejsce na dane firmy i decyzje, na które czekają zadania Oprogramowani (strona i lista firm do kontaktu)
   gotowe gdy: pola wypełnione; pole, na które nie znasz odpowiedzi, zostaw puste, a agent wypisze je w zostało:
   materiał: site/src/dane.js
   pyta: Ceny i odbiorcy [wybór: netto + 23% VAT, tylko firmy | netto + 23% VAT, firmy i konsumenci | zwolnienie z VAT, tylko firmy | zwolnienie z VAT, firmy i konsumenci]; Adres jak w CEIDG i link do wpisu [tekst, np. ulica, kod, miasto, link do biznes.gov.pl]; Regulamin od i przechowywanie danych [tekst, np. 1 grudnia 2026, rozmowy 12 mies., logi 30 dni, kopie 30 dni]; Serwer, rozmowy online, poczta Brevo [tekst, np. Hetzner (Niemcy, UE), Google Meet (Irlandia), Brevo w EOG]; Płatności, gwarancja i opóźnienia [tekst, np. zaliczka 30%, faktura 14 dni, gwarancja 30 dni, obniżka 5% za tydzień, odstąpienie po 3 tyg.]; Opieka i godziny [tekst, np. 150 zł/h, reakcja 1 dzień roboczy, prace pon–pt 8–16, telefon pon–pt 9–17]; Górne ceny i bezpłatna rozmowa [tekst, np. integracja do … zł, przepisywanie do … zł, automat do … zł, jedna rozmowa na firmę]; Lista firm LeadyV2 [wybór: podłączę dysk z kopią PC do Maca | szukaj firm bez LeadyV2 | wstrzymaj kontakt z firmami]
+  odpowiedź: Ceny i odbiorcy = zwolnienie z VAT, tylko firmy
+  odpowiedź: Adres jak w CEIDG i link do wpisu = Laski 63-620 Osiedle Nowe 19
+  odpowiedź: Regulamin od i przechowywanie danych = 1 grudnia
+  odpowiedź: Serwer, rozmowy online, poczta Brevo = Hetzner, brevo
+  odpowiedź: Płatności, gwarancja i opóźnienia = Zaliczka 20%, gwarancja na dokumencie z określonymi modułami, opóźnienie jedno -10% na cały projekt
+  odpowiedź: Opieka i godziny = 150 per hour
+  odpowiedź: Górne ceny i bezpłatna rozmowa = Integracja do 10k, reszta nie wiedziałem
+  odpowiedź: Lista firm LeadyV2 = podłączę dysk z kopią PC do Maca
   Zbiera pytania z „Podaj dane firmy do strony: prawo i RODO” i „Podaj warunki współpracy do strony: płatności, ceny, godziny” (oba anulowane 1.12 jako zastąpione). Bez tych danych produkcyjne `npm run build` strony kończy się błędem (23 wymagane pola w site/src/dane.js), więc czekają: „Strona: wpisz dane firmy…”, „Strona: sprawdź stronę pięcioma audytami…”, „Oceń stronę przed publikacją” i „Strona: skróć teksty…”.
   Pole „Lista firm LeadyV2” odblokowuje w projekcie Oprogramowani zadanie „Wybierz 10 firm z listy LeadyV2…”: folderu Reaserch nadal nie ma na serwerze (sprawdzone 1.12), choć „Podłącz dysk…” jest zamknięte.
 - [-] Podaj dane firmy do strony: prawo i RODO | kto: ty | kiedy: 2026-11-27 | czas: 15 | anulowano: 2026-12-01 | powód: zastąpione zadaniem „Oprogramowani: dane do strony i decyzje” (te same pytania w 8 polach; standard pozwala na najwyżej 8)
@@ -73,12 +81,18 @@
   cel: warunki, które strona obiecuje klientom
   materiał: site/src/dane.js
   pyta: Zaliczka w procentach (0 = bez zaliczki); Termin płatności faktury w dniach; Gwarancja w dniach po odbiorze; Stawka opieki po wdrożeniu w zł za godzinę; Czas reakcji na awarię w dniach roboczych; Godziny prac przy projektach; Godziny odbierania telefonu; Zasada bezpłatnej rozmowy jednym zdaniem; Górna cena integracji ERP w zł; Górna cena końca przepisywania w zł; Górna cena małego automatu w zł; Obniżka ceny etapu za tydzień opóźnienia w procentach; Po ilu tygodniach opóźnienia klient może odstąpić; Subiekt GT czy Subiekt nexo; Platformy sklepów, z którymi łączycie
-- [ ] Strona: wpisz dane firmy i przygotuj wersję do publikacji | kto: agent | gdzie: chmura | kiedy: 2026-11-25 | po: Oceń nową stronę, dane do strony i decyzje
+- [!] Strona: wpisz dane firmy i przygotuj wersję do publikacji | kto: agent | gdzie: chmura | kiedy: 2026-11-25 | po: Oceń nową stronę, dane do strony i decyzje
   cel: dane z odpowiedzi właściciela są w site/src/dane.js i w tekstach strony
   gotowe gdy: produkcyjne `npm run build` przechodzi bez błędu; zrzuty 390 i 1440 px nie mają [UZUPEŁNIJ] w polach wymaganych; każda wpisana wartość pochodzi z odpowiedzi właściciela, nic nie jest wymyślone
   materiał: site/src/dane.js
-  - [ ] Wpisz odpowiedzi do site/src/dane.js; pola bez odpowiedzi zostaw puste i wypisz w zostało:
-  - [ ] Zbuduj wersję produkcyjną i roboczą, zrób zrzuty, obejrzyj je
+  - [x] Wpisz odpowiedzi do site/src/dane.js; pola bez odpowiedzi zostaw puste i wypisz w zostało:
+  - [x] Zbuduj wersję produkcyjną i roboczą, zrób zrzuty, obejrzyj je
+  poprawka: Poprzednie uruchomienie przerwał restart panelu (2026-12-02 15:48). Twoja dotychczasowa praca jest na gałęzi agent/2026-12-02-strona-wpisz-dane-firmy-i-przygotuj-wers: sprawdź ją (git log, git diff) i dokończ zadanie.
+  wynik: w site/src/dane.js są: zwolnienie z VAT, tylko firmy (B2B), adres „Osiedle Nowe 19, 63-620 Laski”, zaliczka 20%, stawka 150 zł/h, kara −10% ceny całego projektu za opóźnienie z naszej winy, gwarancja na piśmie na moduły wymienione w dokumencie, regulamin od 1.12.2026, serwer Hetzner Online GmbH, integracja do 10 000 zł. Zdania o karze i gwarancji przepisane w 4 językach (site/src/jezyki/tresc-pl.js, tresc-de.js, tresc-it.js, tresc-en.js). Na zrzutach 390 i 1440 px w cenniku widać zaliczkę 20%, cenę całego projektu niższą o 10% przy opóźnieniu, „Oferta dla firm (B2B)”, zwolnienie z VAT i gwarancję na piśmie
+  zmiany: poprzednia gałąź nie miała zapisanej pracy, więc całość zrobiona od nowa; odpowiedzi wpisane do dane.js; kara i gwarancja zapisane według odpowiedzi właściciela (DECYZJE.md 2026-12-02)
+  blokada: wersja produkcyjna się nie zbuduje, bo brakuje 12 wymaganych pól, na które nie ma odpowiedzi; na zrzutach nadal widać [UZUPEŁNIJ] przy czasie reakcji na awarię i zasadzie bezpłatnej rozmowy
+  zostało: brak odpowiedzi na wymagane pola: termin płatności faktury (dni), czas reakcji na awarię, godziny pracy, godziny telefonu, zasada bezpłatnej rozmowy, górne ceny przepisywania i automatów, okresy przechowywania danych (rozmowy, logi, kopie; pytanie w KARTA.md), narzędzie do rozmów online, czy Brevo trzyma dane w EOG (odpowiedź „brevo” tego nie rozstrzyga); bez odpowiedzi są też pola opcjonalne: link do wpisu w CEIDG (podany był tylko adres), nazwisko, forma i LinkedIn Pawła, LinkedIn Krystiana, lata doświadczenia, zdjęcia, film, demo, referencje, wzory dokumentów. Górna cena integracji (10 000 zł) jest w dane.js, ale obecne teksty strony jej nie pokazują. Kraj serwerowni Hetznera niepotwierdzony. Pełnego produkcyjnego `npm run build` nie uruchomiłem (brak uprawnień), sprawdzona wersja robocza, a jej lista braków pokazuje, że produkcyjna by się zatrzymała. „Lista firm LeadyV2” nie dotyczy strony
+  następne: Strona: dopisz brakujące dane firmy | kto: agent | kiedy: 2026-12-05
 - [ ] Strona: sprawdź stronę pięcioma audytami i popraw | kto: agent | gdzie: chmura | kiedy: 2026-11-26 | po: wpisz dane firmy, Strona: nowa strategia
   cel: strona gotowa do publikacji w ocenie pięciu audytorów: klient, krytyczny klient, prawnik, projektant interfejsu, specjalista od konwersji
   gotowe gdy: w wynik: ocena każdego audytora (1–10) z jednym powodem; poprawione wszystko, co nie wymaga danych właściciela; reszta w zostało:

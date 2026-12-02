@@ -1,37 +1,32 @@
-# Gdzie ginie zamówienie (2/6): trzy skrzynki, jedna hala
+# 300 tys. zł za ERP, a pracy przybyło
 
 - stan: propozycja
-- seria: „Gdzie ginie zamówienie”, wpis 2 z 6
+- przypadek: 1 z marketing/STRATEGIA.md (ERP za 300 tys., a pracy przybyło); przepisane 2026-12-02 na polecenie właściciela, wcześniej wpis 2 serii „Gdzie ginie zamówienie” („Trzy skrzynki zamówień. Jedna hala.”)
 - publikacja: 2026-12-03, czwartek (LinkedIn, profil właściciela; kopia na Facebooku, strona Oprogramowani)
-- grafika: grafika.png obok (1080×1350, post statyczny; źródło w repozytorium: posty/gdzie-ginie-zamowienie/grafika-2.html); bez filmu
-- przystanek drogi zamówienia: zamówienie przychodzi
-- przykład: zmyślony (problem 4 i 6 w branza-meblarska/05-co-bola.md: sprzedaż w kilku kanałach, dane w kilku miejscach); bez liczb, nazw firm i cen
+- grafika: grafika.png obok (1080×1350, post statyczny; źródło w repozytorium: posty/przypadki/grafika-2026-12-03.html); bez filmu
+- liczby: tylko z przypadku (300 tys. zł); bez nazw firm i programów
 
 ## Grafika (do odczytania przy odbiorze)
-- nad tytułem: „Gdzie ginie zamówienie · 2/6”
-- tytuł: „Trzy skrzynki zamówień. Jedna hala.”
-- schemat: Allegro, e-mail od hurtowni, telefon do biura → trzy osobne listy → jedna hala
-- dół: „Wszystkie zamówienia w jednym widoku” · oprogramowani.com
+- nad tytułem: „Przypadek z doświadczenia · 1”
+- tytuł: „300 tys. zł za ERP.” i na czerwono „Pracy przybyło.”
+- dwa pola: „Obietnica: mniej pracy w biurze” i „Po wdrożeniu: kartki zamieniły się w tabele”
+- dół: „Automatyzujemy tylko to, co robicie ręcznie” · oprogramowani.com
 
 ## LinkedIn
-Ile skrzynek zamówień ma Wasza firma?
+Widziałem firmę, która zapłaciła około 300 tys. zł za wdrożenie systemu ERP. Po wdrożeniu w biurze było więcej pracy niż przed nim.
 
-W wielu małych fabrykach mebli zamówienia przychodzą co najmniej trzema drogami: z Allegro albo sklepu, e-mailem od hurtowni i telefonem do biura. Każda droga ma swoją listę. Allegro w panelu, hurt w poczcie, telefon w zeszycie albo w Excelu.
+Kartki, które wcześniej leżały na biurku, zamieniły się w tabele. Tylko że tabele ktoś musi codziennie wypełniać, a dane, które dawniej zapisywał raz, teraz wpisuje w kilka miejsc. System miał zdjąć pracę z ludzi, a dołożył jej.
 
-Hala dostaje z tego jeden plan. Ktoś musi go co rano złożyć z trzech list. I tu zamówienie najłatwiej zgubić: mail przeczytany, ale nieprzepisany, telefon zapisany na karteczce, która została przy innym biurku.
+My zaczynamy od drugiej strony. Najpierw spisujemy, co ludzie w firmie dziś robią ręcznie: co przepisują, co liczą, co sprawdzają po kimś. Automatyzujemy tylko to, a resztę zostawiamy tak, jak działa.
 
-Nikt tego nie widzi, dopóki klient nie zadzwoni z pytaniem, kiedy wysyłka.
+Najpierw demo. Potem płacisz. Jeśli macie przed sobą ofertę dużego wdrożenia albo już je macie i pracy nie ubyło, napisz na kontakt@oprogramowani.com.
 
-Co pomaga? Jeden widok, do którego zamówienia z każdej drogi trafiają same albo jednym kliknięciem. Biuro nie składa planu z trzech list, tylko sprawdza jedną.
-
-Drugi wpis z serii „Gdzie ginie zamówienie”. Pierwszy był o zmianie, która nie doszła na halę.
-
-Którą drogą przychodzi u Was najwięcej zamówień, a którą najłatwiej któreś przeoczyć?
-
-#meble #produkcja #zamówienia
+#produkcja #automatyzacja #firma
 
 ## Facebook
-Allegro, mail od hurtowni, telefon do biura: trzy drogi zamówień, trzy listy, jedna hala. Ktoś musi codziennie złożyć z tego jeden plan i właśnie tam zamówienie najłatwiej przeoczyć. Pomaga jeden widok, do którego trafiają zamówienia z każdej drogi. Seria „Gdzie ginie zamówienie”, wpis 2. oprogramowani.com, kontakt@oprogramowani.com
+Widziałem firmę, która zapłaciła około 300 tys. zł za wdrożenie ERP, a pracy w biurze przybyło: kartki zamieniły się w tabele, które ktoś musi codziennie wypełniać.
+
+My zaczynamy od listy tego, co ludzie dziś robią ręcznie, i automatyzujemy tylko to. Najpierw demo. Potem płacisz. oprogramowani.com, kontakt@oprogramowani.com
 
 ## Alt
-Grafika Oprogramowani: tytuł „Trzy skrzynki zamówień. Jedna hala.”; trzy źródła zamówień (Allegro, e-mail od hurtowni, telefon do biura) prowadzą do trzech osobnych list, a te do jednej hali; na dole „Wszystkie zamówienia w jednym widoku” i adres oprogramowani.com.
+Grafika Oprogramowani: nad tytułem „Przypadek z doświadczenia 1”; tytuł „300 tys. zł za ERP. Pracy przybyło.”; dwa pola: obietnica mniej pracy w biurze i stan po wdrożeniu, w którym kartki zamieniły się w tabele; na dole „Automatyzujemy tylko to, co robicie ręcznie” i adres oprogramowani.com.

@@ -1,5 +1,12 @@
 # Decyzje: Oprogramowani – strona WWW
 
+## 2026-12-02: Jak odpowiedzi właściciela trafiły do dane.js
+
+- Kontekst: Odpowiedzi z formularza 2.12 nie pasowały wprost do części pól: kara była liczona „za tydzień od etapu”, a właściciel napisał „opóźnienie jedno −10% na cały projekt”; gwarancja była w dniach, a właściciel napisał „gwarancja na dokumencie z określonymi modułami”.
+- Decyzja: Kara: jednorazowo −10% ceny całego projektu za opóźnienie z naszej winy; liczba tygodni do odstąpienia jest teraz opcjonalna. Gwarancja: nowe pole gwarancjaDokument = „tak”, strona pisze „gwarancję dajemy na piśmie: dokument wymienia moduły, które obejmuje”; liczba dni jest opcjonalna. Adres zapisany w polskim szyku „Osiedle Nowe 19, 63-620 Laski”. Data regulaminu „1.12.2026” (zapis liczbowy, bo trafia też do DE/IT/EN). Serwer „Hetzner Online GmbH”, bez kraju, bo kraj centrum danych nie jest potwierdzony. „Brevo” nie rozstrzyga, czy dane zostają w EOG, więc to pole jest puste.
+- Skutki: Teksty we wszystkich czterech językach (tresc-pl/de/it/en.js). Wersja produkcyjna nadal się nie zbuduje, bo brakuje 12 wymaganych pól.
+- Kto: agent
+
 ## 2026-12-01: Grafiki w wyglądzie strony, rytm bez wymuszonych memów
 
 - Kontekst: Właściciel 1.12: marketing ma wyglądać jak strona, mem z plikami „zamowienia_FINAL_v7_poprawione.xlsx” nie ma sensu, na tydzień brakuje grafik.

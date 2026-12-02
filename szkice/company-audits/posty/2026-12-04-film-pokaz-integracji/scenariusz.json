@@ -1,11 +1,11 @@
 {
  "szablon": "porownanie-przed-po",
  "parametry": {
-  "pytanie": "Ile razy przepisujesz jedno *zamówienie*?",
-  "przed": "*Dziś*: Allegro, Excel, magazyn, kartka na halę",
-  "podpis_przed": "Cztery ręczne kroki, cztery okazje do pomyłki",
-  "po": "*Po integracji*: zamówienie samo idzie do magazynu i na halę",
-  "podpis_po": "Jeden krok: ktoś w biurze sprawdza i zatwierdza",
-  "zysk": "Biuro odpisuje *klientom*, zamiast przepisywać"
+  "pytanie": "Chcesz Allegro. Dostajesz *1000 portali*.",
+  "przed": "*Oferta*: pakiet 1000 portali, płacisz za wszystkie",
+  "podpis_przed": "Sprzedajesz na jednym, reszta to koszt",
+  "po": "*U nas*: integracja tylko z Allegro",
+  "podpis_po": "Zamówienie samo idzie do magazynu i na halę",
+  "zysk": "Płacisz za *jedną* rzecz, której używasz"
  }
 }

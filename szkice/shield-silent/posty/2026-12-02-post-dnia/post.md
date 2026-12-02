@@ -2,13 +2,19 @@
 
 ## Post
 
-Ceramika w grudniu?
+W grudniu wygłuszysz auto o 10% taniej z kodem ŚWIĘTA.
 
-Przy aplikacji powłoki lakier musi być suchy. Temperatura i wilgotność powinny mieścić się w zakresie podanym przez producenta.
+Kod ŚWIĘTA (także SWIETA) podaj w formularzu lub przez telefon przy rezerwacji do 31.12.2026.
 
-Napisz model auta, jeśli chcesz zaplanować zimową aplikację.
+Drzwi przód: 1 430 zł zamiast 1 590 zł.
+Drzwi + nadkola przód: 2 510 zł zamiast 2 790 zł.
+Odbiór auta: gratis od 1 000 zł, poniżej 99 zł.
 
-#ceramika #detailingwrocław
+Napisz model auta, a podamy wolne terminy.
+
+Najniższe ceny z 30 dni przed obniżką: odpowiednio 1 590 zł i 2 790 zł. Rabat obejmuje wygłuszanie z cennika i nie łączy się z pakietami.
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 

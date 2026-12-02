@@ -108,6 +108,13 @@ termin: 2026-12-18
 - [x] Narada nad MVP śledzenia zleceń i lista pytań do firmy
 
 ## Do rozplanowania
+- [~] Oprogramowani: strategia marketingowa na konkretnych przypadkach | kto: claude | gdzie: chmura | kiedy: 2026-12-02
+  cel: właściciel 2.12: marketing ma mówić konkretnymi przypadkami z jego doświadczenia (ERP za 300 tys. i więcej pracy, Allegro zamiast pakietu 1000 portali, integracja 30 tys. u dostawcy ERP vs 5 tys. u nas), a nie ogólnikami „masz problem? / też tak masz?”; strategia w marketing/STRATEGIA.md widoczna w panelu (Marketing → Strategia)
+  gotowe gdy: marketing/STRATEGIA.md uzupełniona (bez zmiany sekcji „Zasada” i „Przypadki”, tylko dopisane): grupy odbiorców przypisane do przypadków, kanały i rytm do 18.12, dla każdego przypadku 3 formy (post, krótki film albo pokaz, reklama/wiadomość) z haczykiem w pierwszym zdaniu z liczbami z przypadku; zaplanowane posty Oprogramowani od 3.12 w kampanie/pozyskanie-klientow.md i ich post.md przepisane na przypadki (tytuły zostają, gdy pasują, inaczej nowe wiersze publikacji zamiast starych); zgodność z DECYZJE.md (licencja, ceny, „Najpierw demo. Potem płacisz.”); bez nazw firm i programów klientów; teksty w akapitach; w wyniku lista zmienionych postów; nic nie publikowane
+  materiał: marketing/STRATEGIA.md
+  materiał: kampanie/pozyskanie-klientow.md
+  materiał: DECYZJE.md
+  materiał: marketing/formy-grudzien.md
 
 - [x] Zebrać nowsze materiały z PC (audyt 2026-11-14)
 - [x] Zacommitować nieśledzone pliki w CompanyAudits (commit „wip: migracja z PC”, 2026-11-16)
@@ -137,7 +144,7 @@ termin: 2026-12-18
   decyzja: czy 3 wpisy i film w tej postaci idą na Twój profil na LinkedIn 1.12, 3.12 i 8.12 (z kopią na Facebooku); zwłaszcza przykłady sytuacji z wpisów (zmiana koloru przez telefon, faktura przepisywana po wysyłce), które są zmyślone, nie z naszych rozmów
   zostało: filmu nie złożyłem ani nie obejrzałem (składa go panel ze scenariusza); plansza marki na końcu filmu mówi jeszcze „Na początek audyt procesów”, a plansza 4 o demie, dopóki nie zmieni jej zadanie z 1.12; grafiki złożone krojem zastępczym (krojów strony nie ma na serwerze)
   następne: Dopisz do posty/SUROWIEC.md obserwacje z pierwszych rozmów przed wpisami 4–6 | kto: ty | kiedy: 2026-12-06
-- [ ] Przyjmij film i opis pokazu integracji | kto: ty | kiedy: 2026-12-02 | czas: 45
+- [x] Przyjmij film i opis pokazu integracji | kto: ty | kiedy: 2026-12-02 | czas: 45
   z pytania 6, 2026-11-21
 - [ ] Przygotuj 3 wpisy serii „Gdzie ginie zamówienie” (10–17.12) z surowca po rozmowach | kto: claude | gdzie: chmura | kiedy: 2026-12-07
   z pytania 6, 2026-11-21

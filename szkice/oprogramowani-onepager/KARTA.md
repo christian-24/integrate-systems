@@ -22,3 +22,8 @@ Strona marki Oprogramowani (oprogramowani.com). Nowa wersja według koncepcji w 
    opcja: na razie bez kwoty, „cena w wycenie”
    propozycja: na razie bez kwoty, „cena w wycenie”
    Odpowiedź: na razie bez kwoty, „cena w wycenie”
+1. Jak długo przechowujecie dane z formularza i rozmów, które nie skończyły się umową? Polityka prywatności musi to podawać (RODO); bez tego strona nie wyjdzie na produkcję.
+   termin: 2026-12-05
+   opcja: 12 miesięcy od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
+   opcja: 24 miesiące od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni
+   propozycja: 12 miesięcy od ostatniego kontaktu, logi serwera 30 dni, kopie zapasowe 30 dni

@@ -39,21 +39,21 @@ Filmy na grudzień (dopisane 2026-11-24): 6 publikacji, podział z karty „nagr
 - [ ] Opublikuj post „Plan produkcji ułożony rano, nieaktualny przed południem” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-02 | czas: 10
   cel: właściciel firmy meblarskiej rozpoznaje u siebie poranny plan, który sypie się po kilku telefonach, i widzi, że zamówienia mogą trafiać do kolejki produkcji bez przepisywania
   Temat: problem 1 z branza-meblarska/05-co-bola.md. Post statyczny: grafika z hasłem i krótki tekst, przygotowuje agent; bez nagrywania. Grafika umowna (hala i biuro bez prawdziwych ludzi, bez udawania konkretnej firmy). Bez cen, „system” zamiast „AI”.
-- [ ] Opublikuj post „Jak wygląda 30-minutowy przegląd drogi zamówienia” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-07 | czas: 10
-  cel: odbiorca wiadomości widzi, że przegląd to kartka i 8 pytań, a nie rozmowa sprzedażowa, i ma powód, żeby odpisać
-  Temat: forma A z marketing/formy-grudzien.md. Post statyczny: grafika z arkusza rozmowy i rysunku sześciu przystanków zamówienia (przeglad-zamowienia/arkusz-rozmowy.pdf), przygotowuje agent; bez nagrywania. Bez danych żadnej firmy.
-- [ ] Opublikuj post „Od ręcznego przepisywania do przeglądu na oprogramowani.com” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-09 | czas: 10
-  cel: osoba, która sprawdza nadawcę po wiadomości, w pół minuty widzi na stronie, czym się zajmujemy i jak umówić pierwszy krok
-  Temat: przekaz kampanii i strona oprogramowani.com. Post statyczny: grafika ze zrzutem strony oprogramowani.com i krótki tekst, przygotowuje agent; Ty tylko zatwierdzasz i publikujesz.
-- [ ] Opublikuj post „Program mówi 12 sztuk, na regale jest 9” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-11 | czas: 10
-  cel: widz rozpoznaje rozjazd stanów między programem magazynowym, sklepem i halą i widzi, że stany mogą wracać do sklepu same
-  Temat: problem 6 z branza-meblarska/05-co-bola.md i temat serii „Gdzie ginie zamówienie”. Post statyczny: grafika umowna (regał i ekran, bez prawdziwego programu) z hasłem, przygotowuje agent; bez nagrywania. Liczby 12 i 9 to przykład, nie pomiar.
-- [ ] Opublikuj post „Jedna kartka po przeglądzie: co zostaje w firmie” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-14 | czas: 10
-  cel: firma widzi konkretny wynik przeglądu: jedną stronę z drogą zamówienia, miejscami ręcznego przepisywania i godzinami w tygodniu
-  Temat: forma A, notatka z przeglądu. Post statyczny: grafika z przykładu notatki na zmyślonych danych (przeglad-zamowienia/notatka-przyklad.pdf), przygotowuje agent; bez nagrywania. Nie pokazuj notatek z prawdziwych rozmów.
-- [ ] Opublikuj post „Najlepiej sprzedający się mebel bywa najmniej opłacalny” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-16 | czas: 10
-  cel: właściciel zadaje sobie pytanie, który produkt naprawdę zarabia, i wie, że da się to sprawdzić z danych, które już ma w sklepie i w programie
-  Temat: problem 2 z branza-meblarska/05-co-bola.md (temat z marketing/formy-grudzien.md, forma C). Post statyczny: grafika z hasłem i krótki tekst, przygotowuje agent; bez nagrywania. Bez kwot i procentów spoza materiałów projektu.
+- [ ] Opublikuj post „Integracja sklepu: 30 tys. u dostawcy, 5 tys. u nas” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-07 | czas: 10
+  cel: firma z własnym sklepem, która dostała wysoką wycenę integracji od dostawcy programu, widzi przypadek 30 tys. zł wobec 5 tys. zł i wie, że u nas najpierw jest demo, potem płaci
+  Temat: przypadek 3 z marketing/STRATEGIA.md (zastępuje post „Jak wygląda 30-minutowy przegląd drogi zamówienia”, 2.12). Post statyczny: posty/2026-12-07-przypadek-3-integracja-sklepu/ (post.md i grafika.png). Bez nazw firm i programów; 5 tys. zł tylko jako cena z tamtego przypadku.
+- [ ] Opublikuj post „Płacisz za 1000 portali, sprzedajesz na jednym” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-09 | czas: 10
+  cel: firma sprzedająca na Allegro widzi, że nie musi kupować pakietu 1000 portali, i trafia na oprogramowani.com, gdzie umawia demo
+  Temat: przypadek 2 z marketing/STRATEGIA.md, drugi wpis (zastępuje post „Od ręcznego przepisywania do przeglądu na oprogramowani.com”, 2.12). Post statyczny: posty/2026-12-09-przypadek-2-jeden-kanal/ (post.md i grafika.png).
+- [ ] Opublikuj post „Za co dostawca liczy 30 tys. zł za integrację” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-11 | czas: 10
+  cel: firma z wyceną integracji w ręku wie, o co zapytać, zanim podpisze, i widzi, że my wyceniamy jeden opisany zakres stałą kwotą
+  Temat: przypadek 3 z marketing/STRATEGIA.md, drugi wpis (zastępuje post „Program mówi 12 sztuk, na regale jest 9”, 2.12). Post statyczny: posty/2026-12-11-przypadek-3-zakres/ (post.md i grafika.png).
+- [ ] Opublikuj post „300 tys. zł zapłacone przed zobaczeniem efektu” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-14 | czas: 10
+  cel: właściciel, który ma przed sobą ofertę dużego wdrożenia, widzi różnicę między płaceniem przed efektem a „Najpierw demo. Potem płacisz.”
+  Temat: przypadek 1 z marketing/STRATEGIA.md, trzeci wpis (zastępuje post „Jedna kartka po przeglądzie: co zostaje w firmie”, 2.12). Post statyczny: posty/2026-12-14-przypadek-1-demo/ (post.md i grafika.png).
+- [ ] Opublikuj post „300 tys., 1000 portali, 30 tys.: trzy oferty, trzy pytania” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-16 | czas: 10
+  cel: przed końcem roku odbiorca dostaje trzy przypadki w jednym miejscu i jedno zaproszenie: demo jeszcze przed świętami
+  Temat: wszystkie trzy przypadki z marketing/STRATEGIA.md (zastępuje post „Najlepiej sprzedający się mebel bywa najmniej opłacalny”, 2.12). Post statyczny: posty/2026-12-16-trzy-przypadki/ (post.md i grafika.png).
 
 ## Wyniki i wnioski
 Liczniki z zadań w ZADANIA.md (oferty, odpowiedzi, rozmowy) dopisuje panel przy zamknięciu zadania.
