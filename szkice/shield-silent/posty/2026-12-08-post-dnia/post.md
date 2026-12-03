@@ -2,11 +2,11 @@
 
 ## Post
 
-Jak długo wybrzmiewa blacha drzwi po lekkim stuknięciu?
+Po co dociskać matę wałkiem?
 
-Na postoju delikatnie stuknij knykciem w zewnętrzny panel i posłuchaj, jak szybko dźwięk cichnie.
+Dokładne przyleganie maty do blachy pomaga ograniczyć drgania panelu. Na zdjęciu widać fragment prac w naszym warsztacie.
 
-Opisz brzmienie i podaj model auta w komentarzu.
+Napisz model auta, jeśli chcesz wycenę.
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 

@@ -1,5 +1,12 @@
 # Decyzje: Oprogramowani – strona WWW
 
+## 2026-12-02: Scalenie „skróć teksty” z nową koncepcją: aktywna nowa koncepcja
+
+- Kontekst: W tresc-pl.js w 5 miejscach były sprzeczne wersje. Skrócone teksty z gałęzi „skróć teksty” używają funkcji cen „od” (OD, widelki, W, DOPLATY, lataOsoby), których po scaleniu nie ma już w pliku. Strona (Strona.jsx) i wersje DE/IT/EN czytają już sekcje z nowej koncepcji (problemy, linie, cennik.wycena/oferta).
+- Decyzja: Obie wersje zostają w pliku jedna pod drugą. Aktywna jest nowa koncepcja, a wersja z gałęzi „skróć teksty” jest w komentarzu z dopiskiem „Scalenie 2.12.2026”. Wpisanie jej jako zwykłego kodu wywaliłoby stronę.
+- Skutki: Strona wygląda jak w nowej koncepcji. Skrócone teksty można później przenieść z komentarzy do nowych sekcji.
+- Kto: agent
+
 ## 2026-12-02: Jak odpowiedzi właściciela trafiły do dane.js
 
 - Kontekst: Odpowiedzi z formularza 2.12 nie pasowały wprost do części pól: kara była liczona „za tydzień od etapu”, a właściciel napisał „opóźnienie jedno −10% na cały projekt”; gwarancja była w dniach, a właściciel napisał „gwarancja na dokumencie z określonymi modułami”.

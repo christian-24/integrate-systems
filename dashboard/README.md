@@ -450,11 +450,21 @@ Projekt ma `nextStep`: `{"title", "taskId", "executor", "date"}` dla otwartego z
 a bez dat pierwszego otwartego z polem `kto`; `null`, gdy takiego nie ma.
 
 `GET /api/plik?project=<id>&path=<ścieżka>&anchor=<opcjonalnie>` zwraca `{"ok": true, "path", "title", "text"}`:
-tekst pliku `.md` albo `.txt` (najwyżej 200 KB) z folderu projektu albo folderu jego karty (gdy `KARTA.md` jest
+tekst pliku `.md`, `.txt` albo `.csv` (najwyżej 200 KB) z folderu projektu albo folderu jego karty (gdy `KARTA.md` jest
 dowiązaniem do `szkice/`). Z `anchor` tylko sekcja: nagłówek `##` z numerem („5” → `## 5. …`) albo z tekstem
 (także w zapisie `partia-1`), a gdy takiego nie ma, nagłówek innego poziomu. Ścieżki sprawdzane po `realpath`:
 plik poza tymi folderami, dowiązanie wychodzące na zewnątrz, inny typ pliku, brak pliku albo sekcji → 404
 `{"ok": false, "error"}`. Wymaga zalogowania jak inne `/api/`.
+
+Z `pobierz=1` ten sam plik do pobrania (`Content-Disposition: attachment`). `GET /api/plik/surowy` podaje obraz
+(PNG, JPG, WEBP), PDF albo film (MP4, MOV, z obsługą Range) z tych samych folderów.
+
+Materiały zadania właściciela: karta „Twój ruch” pokazuje na górze, przed polami, listę plików: najpierw pliki
+zadań poprzednich (`po:`) z ich `materiał:` i z `wynik:`, potem `materiał:` tego zadania; bez folderów, `ZADANIA.md`
+i anulowanych poprzedników. „Otwórz” pokazuje plik w szufladzie: `.md` sekcjami z „Kopiuj” (sekcja ze `- Temat:`
+to szkic wiadomości: „Kopiuj wiadomość” z treścią i wspólnym podpisem, „Kopiuj temat”, „Napisz e-mail” przy
+adresie w `- Do:`), bloki ``` z „Kopiuj blok”, `.csv` tabelą (w wąskiej szufladzie kartami) z „Pobierz CSV”,
+obraz i film jak w Media. Materiał z kotwicą (`KARTA.md#Zasady pracy agentów`) otwiera się na tej sekcji.
 
 ### Pytania do właściciela
 

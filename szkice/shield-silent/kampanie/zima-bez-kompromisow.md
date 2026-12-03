@@ -32,6 +32,9 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [ ] Opublikuj film Auto klienta (archiwum 2) | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-02 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
+- [ ] Opublikuj film Auto klienta: Audi SQ7, czyszczenie wnętrza | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-03 | czas: 10
+  materiał: posty/2026-12-03-film-audi-sq7-czyszczenie-wnetrza/post.md
+  Pierwszy film 3.12 o 8:00. Film z muzyką z Meta Sound Collection (IG, FB); TikTok: wersja bez muzyki, dźwięk w aplikacji.
 - [ ] Opublikuj film Luźno o wygłuszaniu i audio: „Mata i pianka mają różne zadania” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-04 | czas: 15
   materiał: posty/2026-12-04-film-mata-i-pianka/scenariusz.md
   Odcinek 1/6 · uczący.
@@ -87,7 +90,7 @@ To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi pr
   materiał: posty/2026-11-30-post-dnia/post.md
 - [x] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-01 | czas: 10
   materiał: posty/2026-12-01-post-dnia/post.md
-  wyświetlenia: 657
+  wyświetlenia: 662
   kliknięcia: 0
   link: https://www.instagram.com/p/DgZYLp1iiGZ/
   wynik: opublikowane 01.12 07:51: instagram https://www.instagram.com/p/DgZYLp1iiGZ/, facebook https://www.facebook.com/1370101546190686_122128409769502924

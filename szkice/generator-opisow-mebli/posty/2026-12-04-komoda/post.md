@@ -16,4 +16,4 @@ Co w Twoich ofertach najczęściej trzeba doprecyzować: wymiary, materiał czy 
 
 ## Alt
 
-Obok białej komody z trzema szufladami grafika porównuje ogólne polecenie z opisem lakierowanego MDF i szuflad otwieranych na nacisk, po polsku i niemiecku, ze wspólnymi wymiarami 120 × 80 × 40 cm.
+Rysunek komody z trzema szufladami obok porównania: ogólne zdanie „Ładna komoda, polecam.” i opis z lakierowanym MDF, szufladami otwieranymi na nacisk i wymiarami 120 × 80 × 40 cm, po polsku i po niemiecku.

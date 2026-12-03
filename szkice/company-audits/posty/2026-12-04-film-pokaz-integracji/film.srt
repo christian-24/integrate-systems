@@ -1,23 +1,23 @@
 1
 00:00:00,000 --> 00:00:02,850
-Ile razy przepisujesz jedno zamówienie?
+Chcesz Allegro. Dostajesz 1000 portali.
 
 2
-00:00:03,000 --> 00:00:08,990
-Dziś: Allegro, Excel, magazyn, kartka na halę
-Cztery ręczne kroki, cztery okazje do pomyłki
+00:00:03,000 --> 00:00:08,820
+Oferta: pakiet 1000 portali, płacisz za wszystkie
+Sprzedajesz na jednym, reszta to koszt
 
 3
-00:00:09,140 --> 00:00:16,020
-Po integracji: zamówienie samo idzie do magazynu i na halę
-Jeden krok: ktoś w biurze sprawdza i zatwierdza
+00:00:08,970 --> 00:00:14,140
+U nas: integracja tylko z Allegro
+Zamówienie samo idzie do magazynu i na halę
 
 4
-00:00:16,170 --> 00:00:19,460
-Biuro odpisuje klientom, zamiast przepisywać
+00:00:14,290 --> 00:00:17,230
+Płacisz za jedną rzecz, której używasz
 
 5
-00:00:19,510 --> 00:00:23,460
+00:00:17,280 --> 00:00:21,230
 Porozmawiajmy o Twoim procesie
 Na początek audyt procesów
 oprogramowani.com

@@ -923,6 +923,40 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 .hbar .tr{height:14px;background:var(--sunk);border-radius:3px;overflow:hidden}
 .hbar .tr i{display:block;height:100%;background:var(--c1);border-radius:0 3px 3px 0}
 
+/* materiały zadania właściciela (lista w „Twój ruch”) i podgląd pliku w szufladzie */
+.mo{display:grid;gap:6px;min-width:0;margin:2px 0 6px}
+.mo-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.mo-l{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.mo-from{font-size:12.5px;color:var(--ink-3);overflow-wrap:anywhere;margin-top:2px}
+.mo-i{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--sunk);min-width:0}
+.mo-n{display:grid;gap:1px;min-width:0}
+.mo-n b{font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.mo-n small{font-size:12px;color:var(--ink-3);overflow-wrap:anywhere}
+.mo-i .btn{flex:none}
+.mo-path{font-size:12px;overflow-wrap:anywhere;margin:-4px 0 0}
+.mo-top{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.mo-doc{display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.mo-sec{border:1px solid var(--line);border-radius:6px;background:var(--sunk);min-width:0;scroll-margin-top:8px}
+.mo-sec.mo-hit{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mo-intro{background:none}
+.mo-sh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)}
+.mo-sh h3{font-size:14px;margin:0;min-width:0;overflow-wrap:anywhere;flex:1 1 180px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.mo-acts{display:flex;flex-wrap:wrap;gap:6px}
+.mo-sec .mdx{max-height:none;font-size:14px;line-height:1.5}
+.mo-code{display:grid;gap:4px;padding:0 10px 8px;justify-items:start;min-width:0}
+.mo-code .mdpre{width:100%}
+.mo-txt{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono);background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:10px}
+.mo-media img,.mo-media video{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:var(--sunk);border:1px solid var(--line);border-radius:6px}
+.mo-cnt{font-size:12.5px;margin:0 0 6px}
+.mo-csv{container-type:inline-size;min-width:0}
+.mo-cards{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mo-card{border:1px solid var(--line);border-radius:6px;background:var(--sunk);padding:8px 10px;display:grid;gap:4px;min-width:0}
+.mo-card h3{font-size:14px;margin:0;overflow-wrap:anywhere;text-transform:none;letter-spacing:0;color:var(--ink)}
+.mo-card dl{margin:0;display:grid;gap:2px;font-size:13px;min-width:0}
+.mo-card dt{color:var(--ink-3);font-size:12px;margin-top:3px}
+.mo-card dd{margin:0;overflow-wrap:anywhere;color:var(--ink-2)}
+.mo-tab{display:none}
+@container (min-width:700px){.mo-tab{display:block}.mo-cards{display:none}}
 /* szczegóły zadania, materiały */
 .dbox{border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;display:grid;gap:8px;min-width:0}
 .dbox h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -8793,6 +8827,7 @@ async function taskLifecycle(t,action,extra={}){
   }catch(e){say('Nie udało się połączyć z panelem.')}
 }
 function taskHtml(t){
+  if(DR&&DR.kind==='task'&&DR.view&&DR.id===t.id)return moView(t,DR.view);
   const pub=t.kind==='publikacja',p=P(t.project),s=stageOf(t.stage),c=t.campaign?D.campaigns.find(x=>x.id===t.campaign):null;
   let h='<div class="dhead"><span class="muted dh-proj">'+(isFilmTask(t)?'Film do obejrzenia · ':pub?'Publikacja · ':'')+av(p,'sm')+'<span class="dh-nm">'+esc(projName(t.project))+'</span></span>'+
     /* Rozmowa w nagłówku szuflady (WYGLAD.md): otwiera Rozmowę projektu z odnośnikiem do zadania; pływający przycisk ukryty */
@@ -8826,11 +8861,11 @@ function taskHtml(t){
   else if(d.asks.length&&!d.answers.length){mv=askBox(t);shown.ask=1}
   else if(br){mv='<div class="abox you"><b>Przejrzyj zmiany agenta i połącz je z projektem</b><p class="move">Połączenie zamyka to zadanie.</p>'+chgBlock(br,true,t)+'</div>'}
   else if(pub&&t.channel&&isDay(t.date)){mv='<div class="move-box"><b>Opublikuj ten post.</b></div>'+postBox(t,t.date.slice(0,10),true);shown.post=1}
-  else if(needsResult(t)||needsCount(t)||dForm(t,'done'))mv='<div class="move-box"><b>Twój ruch</b><p>'+esc(doWhat(t))+'</p></div>'+finBox(t);
+  else if(needsResult(t)||needsCount(t)||dForm(t,'done'))mv='<div class="move-box"><b>Twój ruch</b><p>'+esc(doWhat(t))+'</p>'+(mine?moBox(t):'')+'</div>'+finBox(t);
   else if(!mine){const dw=doWhat(t),sm=D.agents&&!D.agents.canRunTasks;
     mv='<div class="move-box">'+(sm?'<b>Zadanie dla agenta ('+esc(WHO[t.executor].n)+').</b> W projektach przykładowych agenci nie pracują.':'<b>Robi to agent ('+esc(WHO[t.executor].n)+').</b> Nic nie musisz robić.')+(dw!==t.title?'<p>'+esc(dw)+'</p>':'')+'</div>'}
   else if(ftask)mv='';                     /* ruch właściciela pokazuje skrót filmu niżej (obejrzyj i zamknij) */
-  else mv='<div class="move-box"><b>Twój ruch</b><p>'+esc(doWhat(t))+'</p><div class="row">'+wwBtn(t,'')+'<button class="btn sm" data-act="done" data-id="'+esc(t.id)+'">Zrobione</button></div></div>';
+  else mv='<div class="move-box"><b>Twój ruch</b><p>'+esc(doWhat(t))+'</p>'+moBox(t)+'<div class="row">'+wwBtn(t,'')+'<button class="btn sm" data-act="done" data-id="'+esc(t.id)+'">Zrobione</button></div></div>';
   if(!hasResult&&d.fix&&!taskClosed(t))mv='<div class="warn">Do poprawy: '+esc(d.fix)+'</div>'+mv;
   if(d.fix&&!od&&!taskClosed(t)&&(['agent','claude','codex'].includes(t.executor))&&(()=>{const r=runOf(t);return !!r&&isAct(r)})())
     mv+='<p class="note"><a href="'+esc(odHref(t.id))+'" data-k="od:drl">Postęp poprawki na stronie odbioru</a></p>';
@@ -8926,6 +8961,199 @@ async function loadChat(id){
   c.loading=false;
   if(c.messages.length&&DR&&DR.kind==='task'&&DR.id===id)renderDrawer();
 }
+/* ---------- materiały zadania właściciela: lista na górze „Twój ruch”, podgląd pliku w szufladzie ----------
+   Lista: pliki poprzedników (po:) z wynik: i materiał: (to, co przygotował agent), potem materiał: tego zadania.
+   „Otwórz” pokazuje plik w szufladzie (DR.view): .md sekcjami z „Kopiuj” (szkic wiadomości: treść, temat, e-mail),
+   .csv tabelą (na wąskim ekranie kartami) z „Pobierz”, obraz i film jak w Media. Kotwica (#Sekcja) przewija do sekcji.
+   Odczyt: GET /api/plik (.md, .txt, .csv; pobierz=1) i /api/plik/surowy (obraz, PDF, film), tylko w folderze projektu. */
+const MO_EXT=/\.(md|txt|csv|png|jpe?g|webp|pdf|mp4|mov)$/i;
+const MO_TAG={csv:'tabela',txt:'tekst',img:'obraz',vid:'film',pdf:'PDF'};
+const MO_NAMES={'karta.md':'Karta projektu','strategia.md':'Strategia','readme.md':'Opis projektu','decyzje.md':'Decyzje'};
+const moKind=p=>/\.csv$/i.test(p)?'csv':/\.(md|txt)$/i.test(p)?'txt':/\.(png|jpe?g|webp)$/i.test(p)?'img':/\.(mp4|mov)$/i.test(p)?'vid':'pdf';
+const moKey=(t,r)=>t.project+'|'+r.path+'#';
+function ownMatList(t){
+  const out=[],seen={};
+  const add=(r,from,br)=>{const p=String(r&&r.path||'').trim().replace(/^\.\//,''),a=String(r&&r.anchor||'').trim(),k=p+'#'+a;
+    if(!p||seen[k]||!MO_EXT.test(p)||/(^|\/)\.\.(\/|$)/.test(p)||/^\//.test(p)||/^ZADANIA\.md$/i.test(p))return;
+    seen[k]=1;out.push({path:p,anchor:a,from:from,br:br||''})};
+  const pre=((D&&D.tasks)||[]).filter(x=>x!==t&&x.project===t.project&&x.state!=='cancelled'&&(x.deps||[]).indexOf(t)>=0);
+  pre.forEach(x=>{if(!x.detail)return;const br=typeof readBranch==='function'?readBranch(x):'';
+    resFiles(x,true).forEach(r=>add(r,x.title,br));(x.detail.refs||[]).forEach(r=>add(r,x.title,br))});
+  ((t.detail&&t.detail.refs)||[]).forEach(r=>add(r,''));
+  /* sama nazwa z wyniku („ze STRATEGIA.md”), gdy ten plik jest na liście ze ścieżką: bez drugiej, błędnej pozycji */
+  return out.filter(r=>r.path.indexOf('/')>=0||!out.some(o=>o!==r&&o.path.toLowerCase().endsWith('/'+r.path.toLowerCase()))).slice(0,16);
+}
+/* nazwa po ludzku: znana nazwa pliku, nagłówek # pliku .md (po wczytaniu), inaczej nazwa pliku bez daty i myślników */
+function moHuman(path){
+  const f=String(path).split('/').pop(),low=f.toLowerCase();
+  if(MO_NAMES[low])return MO_NAMES[low];
+  let dt='',s=f.replace(/\.[^.]+$/,'').replace(/[-_ ]?(\d{4})-(\d\d)-(\d\d)$/,(m,y,mo,d)=>{dt=(+d)+'.'+mo;return ''});
+  s=s.replace(/[-_]+/g,' ').trim();
+  return (s?s.charAt(0).toUpperCase()+s.slice(1):f)+(dt?' · '+dt:'');
+}
+function moName(t,r){
+  const f=r.path.split('/').pop(),m=MV[moKey(t,r)];
+  const base=!MO_NAMES[f.toLowerCase()]&&moKind(r.path)==='txt'&&m&&m.ok&&m.title&&m.title!==f?m.title:moHuman(r.path);
+  return base+(r.anchor?' · '+r.anchor:'');
+}
+function moBox(t){
+  const L=ownMatList(t);if(!L.length)return '';
+  let h='<div class="mo" role="group" aria-labelledby="mo-h"><div class="mo-h" id="mo-h">Materiały</div><ul class="mo-l">',last=null;
+  L.forEach((r,i)=>{
+    if(r.from!==last){if(r.from)h+='<li class="mo-from">Przygotowane w zadaniu: '+esc(shortT(r.from,80))+'</li>';else if(last!==null)h+='<li class="mo-from">Do tego zadania</li>';last=r.from}
+    const k=moKey(t,r),kind=moKind(r.path);
+    if(kind==='txt'&&LIVE&&MV[k]===undefined){MV[k]=null;loadMat(t.project,{path:r.path,anchor:''},r.br)}
+    const nm=moName(t,r);
+    h+='<li class="mo-i"><span class="mo-n"><b'+(r.anchor?'':' data-mok="'+esc(k)+'" data-moi="'+i+'"')+'>'+esc(nm)+'</b><small>'+MO_TAG[kind]+' · '+esc(r.path.split('/').pop())+'</small></span>'+
+      '<button type="button" class="btn sm" data-mopen="'+i+'" data-k="mo:'+i+'" aria-label="'+esc('Otwórz: '+nm)+'">Otwórz</button></li>';
+  });
+  return h+'</ul></div>';
+}
+/* po wczytaniu pliku: nazwa w liście i otwarty podgląd */
+function moLoaded(k){
+  if(!DR||DR.kind!=='task')return;
+  if(DR.view&&DR.view.k===k){renderDrawer(true);moScroll();return}
+  const t=findTask(DR.ref,true);if(!t)return;const L=ownMatList(t);
+  document.querySelectorAll('#dbody [data-mok]').forEach(el=>{if(el.dataset.mok===k){const r=L[+el.dataset.moi];if(r)el.textContent=moName(t,r)}});
+}
+function moOpen(i){
+  if(!DR||DR.kind!=='task')return;const t=findTask(DR.ref,true),r=t?ownMatList(t)[+i]:null;if(!r)return;
+  DR.view=Object.assign({},r,{i:+i,k:moKey(t,r),kind:moKind(r.path),scrolled:false});
+  if(MV[DR.view.k]&&!MV[DR.view.k].ok)delete MV[DR.view.k];
+  renderDrawer(true);const dw=$('#drawer');if(dw)dw.scrollTop=0;
+  if(!moScroll())focusK('mo:back');
+}
+function moBack(){if(!DR||!DR.view)return;const i=DR.view.i;DR.view=null;renderDrawer(true);focusK('mo:'+i)}
+/* przewinięcie do sekcji z kotwicy (raz na otwarcie) */
+function moScroll(){
+  const v=DR&&DR.view;if(!v||!v.anchor||v.scrolled)return false;
+  const el=document.querySelector('#dbody .mo-hit');if(!el)return false;
+  v.scrolled=true;el.scrollIntoView({block:'start'});const b=el.querySelector('button');if(b)b.focus({preventScroll:true});return true;
+}
+/* zgodność nagłówka z kotwicą jak server.file_section: numer („5.”) albo tekst / slug */
+function moMatch(title,anchor){
+  const w=String(anchor).trim().replace(/^#/,'').trim(),n=/^(\d+(?:\.\d+)*)\.?$/.exec(w);
+  if(n)return new RegExp('^'+n[1].replace(/\./g,'\\.')+'(?:\\.(?!\\d)|\\)|\\s|$)').test(title);
+  const sl=x=>String(x).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return title.toLowerCase()===w.toLowerCase()||sl(title)===sl(w);
+}
+/* sekcje pliku .md: wstęp i każdy nagłówek ##–######; bloki ``` nie dzielą; pierwszy # to tytuł (pomijany) */
+function mdSecs(text){
+  const out=[];let cur={level:0,title:'',head:'',lines:[]},fence=false,h1=false;
+  String(text==null?'':text).split(/\r?\n/).forEach(l=>{
+    if(/^\s*```/.test(l))fence=!fence;
+    const m=!fence&&/^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l);
+    if(m&&m[1].length===1&&!h1&&!out.length&&!cur.lines.some(x=>x.trim())){h1=true;return}
+    if(m&&m[1].length>=2){out.push(cur);cur={level:m[1].length,title:m[2],head:l,lines:[]};return}
+    cur.lines.push(l)});
+  out.push(cur);
+  return out.filter(s=>s.level||s.lines.some(x=>x.trim()));
+}
+/* tekst sekcji do skopiowania: bez nagłówka, z podsekcjami */
+function mdSecText(S,n){
+  const s=S[n],L=s.lines.slice();
+  for(let j=n+1;j<S.length&&S[j].level>s.level;j++)L.push(S[j].head,...S[j].lines);
+  return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+/* szkic wiadomości: wiersze „- Temat: …” (i „- Do: …”) oraz akapity treści; null, gdy sekcja nie jest wiadomością */
+function mdMsg(lines){
+  const meta={},body=[];let fence=false;
+  lines.forEach(l=>{if(/^\s*```/.test(l)){fence=!fence;return}if(fence)return;
+    const b=/^\s*[-*]\s+(?:\*\*)?([^:*]{1,30}?)(?:\*\*)?:(?:\*\*)?\s*(.+)$/.exec(l);
+    if(b){meta[b[1].trim().toLowerCase()]=b[2].trim();return}
+    if(/^\s*([-*+]|\d+[.)])\s/.test(l)||/^\s*[|>]/.test(l))return;
+    body.push(l)});
+  const subj=(meta['temat']||meta['tytuł']||meta['tytul']||'').replace(/^[„"]|[”"]$/g,''),txt=body.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  if(!subj||!txt)return null;
+  const to=(String(meta['do']||meta['e-mail']||meta['email']||'').match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)||[''])[0];
+  return {subject:subj,text:txt,to:to};
+}
+/* wspólny podpis: blok ``` tuż pod wierszem ze słowem „podpis” */
+function mdSig(text){
+  const L=String(text||'').split(/\r?\n/);let prev='';
+  for(let i=0;i<L.length;i++){
+    if(/^\s*```/.test(L[i])){const e=L.findIndex((x,j)=>j>i&&/^\s*```/.test(x));if(e<0)return '';
+      if(/podpis/i.test(prev))return L.slice(i+1,e).join('\n').trim();prev='';i=e;continue}
+    if(L[i].trim())prev=L[i]}
+  return '';
+}
+/* CSV: przecinek albo średnik (według pierwszego wiersza), pola w cudzysłowach z "" i nowymi wierszami */
+function csvParse(s){
+  s=String(s==null?'':s).replace(/^﻿/,'');const first=s.split(/\r?\n/,1)[0],sep=first.split(';').length>first.split(',').length?';':',';
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<s.length;i++){const c=s[i];
+    if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c;continue}
+    if(c==='"'){q=true;continue}
+    if(c===sep){row.push(f);f='';continue}
+    if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(f);f='';rows.push(row);row=[];continue}
+    f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>String(x).trim()!==''));
+}
+/* wartość komórki: adresy https i e-mail jako odnośniki */
+const moVal=v=>esc(v).replace(/https?:\/\/[^\s;<>"]+[^\s;<>".,)]/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>')
+  .replace(/(^|[\s;(])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g,(m,a,e)=>a+'<a href="mailto:'+e+'">'+e+'</a>');
+let MOC=[];
+const moCp=(text,label,aria)=>{MOC.push(String(text));return '<button type="button" class="btn sec sm" data-mocopy="'+(MOC.length-1)+'" data-k="mocp:'+(MOC.length-1)+'"'+(aria?' aria-label="'+esc(aria)+'"':'')+'>'+esc(label||'Kopiuj')+'</button>'};
+/* treść sekcji: tekst przez md(), bloki ``` z własnym „Kopiuj” */
+function moBody(lines){
+  let h='',buf=[],code=null;
+  const flush=()=>{if(buf.length){const x=md(buf.join('\n'));if(x)h+='<div class="mdx">'+x+'</div>'}buf=[]};
+  lines.forEach(l=>{
+    if(code){if(/^\s*```/.test(l)){h+='<div class="mo-code"><pre class="mdpre">'+esc(code.join('\n'))+'</pre>'+moCp(code.join('\n'),'Kopiuj blok')+'</div>';code=null}else code.push(l);return}
+    if(/^\s*```/.test(l)){flush();code=[];return}
+    buf.push(l)});
+  if(code)buf.push('```',...code);
+  flush();return h;
+}
+function moMdHtml(text,anchor){
+  const S=mdSecs(text),sig=mdSig(text);
+  let hit=-1;if(anchor){[2,0].some(lv=>{hit=S.findIndex(s=>s.level&&(!lv||s.level===lv)&&moMatch(s.title,anchor));return hit>=0})}
+  return '<div class="mo-doc">'+S.map((s,n)=>{
+    if(!s.level)return '<div class="mo-sec mo-intro">'+moBody(s.lines)+'</div>';
+    const msg=mdMsg(s.lines),t=s.title.replace(/\*\*/g,'');
+    let acts;
+    if(msg){const full=msg.text+(sig?'\n\n'+sig:'');
+      acts=moCp(full,'Kopiuj wiadomość','Kopiuj wiadomość: '+t)+moCp(msg.subject,'Kopiuj temat','Kopiuj temat: '+t)+
+        (msg.to?'<a class="btn sec sm" href="mailto:'+esc(msg.to)+'?subject='+esc(encodeURIComponent(msg.subject))+'&amp;body='+esc(encodeURIComponent(full))+'">Napisz e-mail</a>':'')}
+    else acts=moCp(mdSecText(S,n),'Kopiuj','Kopiuj sekcję: '+t);
+    return '<section class="mo-sec'+(n===hit?' mo-hit':'')+'" id="mo-s-'+n+'" aria-labelledby="mo-st-'+n+'"><div class="mo-sh"><h3 id="mo-st-'+n+'">'+esc(t)+'</h3><span class="mo-acts">'+acts+'</span></div>'+
+      moBody(s.lines)+'</section>'}).join('')+'</div>';
+}
+function moCsvHtml(text){
+  const R=csvParse(text);if(!R.length)return '<p class="note">Plik jest pusty.</p>';
+  const head=R[0],body=R.slice(1,501),n=Math.max(...R.map(r=>r.length));
+  const ti=Math.max(0,head.findIndex(x=>/^(nazwa|firma|name|tytuł)$/i.test(String(x).trim())));
+  const cell=(r,i)=>r[i]==null?'':r[i];
+  const tab='<div class="mdt mo-tab"><table><thead><tr>'+Array.from({length:n},(x,i)=>'<th>'+esc(cell(head,i))+'</th>').join('')+'</tr></thead><tbody>'+
+    body.map(r=>'<tr>'+Array.from({length:n},(x,i)=>'<td>'+moVal(cell(r,i))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const cards='<ol class="mo-cards">'+body.map(r=>'<li class="mo-card"><h3>'+esc(cell(r,ti)||'—')+'</h3><dl>'+
+    head.map((hd,i)=>i===ti||!String(cell(r,i)).trim()?'':'<dt>'+esc(hd)+'</dt><dd>'+moVal(cell(r,i))+'</dd>').join('')+'</dl></li>').join('')+'</ol>';
+  return '<p class="mo-cnt muted">'+body.length+' '+pl(body.length,'wiersz','wiersze','wierszy')+(R.length-1>body.length?' (pokazane pierwsze 500)':'')+'</p><div class="mo-csv">'+tab+cards+'</div>';
+}
+function moUrl(t,v,raw,dl){
+  return (raw?'/api/plik/surowy':'/api/plik')+'?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent(v.path)+(v.br&&!dl?'&branch='+encodeURIComponent(v.br):'')+(dl?'&pobierz=1':'');
+}
+function moView(t,v){
+  MOC=[];
+  const nm=moName(t,v),fn=v.path.split('/').pop();
+  let h='<div class="dhead"><button type="button" class="btn sec sm" data-moback="1" data-k="mo:back">← Wróć do zadania</button><button class="x" data-close="1" data-k="close">Zamknij</button></div>'+
+    '<h2 class="dttl" id="dtitle">'+esc(nm)+'</h2><p class="mo-path muted">'+esc(shortT(t.title,90))+' · '+esc(v.path)+'</p>';
+  if(!LIVE)return h+'<p class="note">Podgląd pliku działa w panelu na serwerze.</p>';
+  if(v.kind==='img')return h+'<div class="mo-media"><img src="'+esc(moUrl(t,v,true))+'" alt="'+esc(fn)+'"></div><div class="mo-top"><a class="btn sec sm" href="'+esc(moUrl(t,v,true))+'" target="_blank" rel="noopener">Pełny rozmiar</a></div>';
+  if(v.kind==='vid')return h+'<div class="mo-media"><video controls playsinline preload="metadata" src="'+esc(moUrl(t,v,true))+'"></video></div>';
+  if(v.kind==='pdf')return h+'<div class="mo-top"><a class="btn sm" href="'+esc(moUrl(t,v,true))+'" target="_blank" rel="noopener">Otwórz PDF</a></div>';
+  const m=MV[v.k];
+  if(m===undefined){MV[v.k]=null;loadMat(t.project,{path:v.path,anchor:''},v.br)}
+  if(!m)return h+'<p class="note" role="status">Wczytuję…</p>';
+  if(!m.ok)return h+'<p class="warn" role="alert">'+esc(m.error)+'</p>';
+  if(v.kind==='csv')return h+'<div class="mo-top"><a class="btn sm" href="'+esc(moUrl(t,v,false,true))+'" download="'+esc(fn)+'">Pobierz CSV</a>'+moCp(m.text,'Kopiuj całość')+'</div>'+moCsvHtml(m.text);
+  if(/\.txt$/i.test(v.path))return h+'<div class="mo-top">'+moCp(m.text,'Kopiuj całość')+'</div><pre class="mo-txt">'+esc(m.text)+'</pre>';
+  const doc=moMdHtml(m.text,v.anchor);
+  return h+'<div class="mo-top">'+moCp(m.text,'Kopiuj całość')+'<a class="btn sec sm" href="'+esc(moUrl(t,v,false,true))+'" download="'+esc(fn)+'">Pobierz</a></div>'+
+    (v.anchor&&doc.indexOf('mo-hit')<0?'<p class="note">Nie ma sekcji „'+esc(v.anchor)+'”, pokazuję cały plik.</p>':'')+doc;
+}
+async function moCopy(i){const x=MOC[+i];if(x==null)return;say(await copyText(x)?'Skopiowano.':'Nie udało się skopiować. Zaznacz tekst ręcznie.')}
 /* blok „Co zrobić”: cel, kroki (odhaczane z panelu), warunek ukończenia, materiały, notatki */
 const MV={};
 const matKey=(t,r)=>t.project+'|'+r.path+'#'+r.anchor;
@@ -9124,7 +9352,7 @@ function fieldHtml(t,f,i){
 function ownBox(t){
   const d=t.detail,L=(t.unlocksL||[]).filter(u=>!u.done),goal=d.goal?cap(d.goal.replace(/\.$/,''))+'.':'';
   askFields(t);
-  let h='<div class="abox you own"><b>Twój ruch</b>'+(goal?'<p class="move">'+esc(goal)+'</p>':'')+'<form class="dform" data-dform="own" novalidate>';
+  let h='<div class="abox you own"><b>Twój ruch</b>'+(goal?'<p class="move">'+esc(goal)+'</p>':'')+moBox(t)+'<form class="dform" data-dform="own" novalidate>';
   h+=d.fields.map((f,i)=>fieldHtml(t,f,i)).join('');
   if(d.steps.length)h+='<div class="own-steps" role="group" aria-label="Kroki">'+d.steps.map(x=>'<label class="own-chk"><input type="checkbox" data-step="'+x.i+'" data-k="step:'+x.i+'"'+(x.done?' checked':'')+'><span'+(x.done?' class="ok"':'')+'>'+esc(x.text)+'</span></label>').join('')+'</div>';
   if(needsCount(t))h+=countField(t);
@@ -9166,7 +9394,7 @@ function saveOwn(t,f){
 /* formularz „pyta:”: właściciel wpisuje kilka wartości, resztę robi agent w zadaniu z po: na tym zadaniu */
 function askBox(t){
   const d=t.detail,n=d.asks.length,L=(t.unlocksL||[]).filter(u=>!u.done);
-  return '<div class="abox you"><b>Twój ruch: wpisz '+(n===1?'jedną rzecz':n+' rzeczy')+'</b><p class="move">'+(L.length?'Resztę zrobi: '+esc(L.map(u=>u.title).join('; '))+'.':'Resztę zrobi agent.')+' Nie wpisuj haseł ani kluczy.</p>'+
+  return '<div class="abox you"><b>Twój ruch: wpisz '+(n===1?'jedną rzecz':n+' rzeczy')+'</b><p class="move">'+(L.length?'Resztę zrobi: '+esc(L.map(u=>u.title).join('; '))+'.':'Resztę zrobi agent.')+' Nie wpisuj haseł ani kluczy.</p>'+moBox(t)+
     '<form class="dform" data-dform="ask">'+d.asks.map((a,i)=>'<label class="fl"><span>'+esc(a)+'</span><input class="fi" data-fv="a'+i+'" data-k="fv:a'+i+'" maxlength="200" autocomplete="off" value="'+esc(fvv('a'+i))+'"></label>').join('')+
     '<div class="row"><button class="btn sm" data-k="fv:asksave">Zapisz i zakończ</button></div></form></div>';
 }
@@ -9240,6 +9468,7 @@ async function loadMat(pid,r,br){
     d=res.ok&&j.ok!==false&&typeof j.text==='string'?{ok:true,title:String(j.title||''),text:j.text}:{ok:false,error:String(j.error||(res.status===404?'Nie znaleziono pliku albo sekcji.':'Nie udało się wczytać pliku.'))};
   }catch(e){}
   MV[k]=d;
+  moLoaded(k);
   if(DR&&DR.kind==='task'){const t=findTask(DR.ref,true);
     if(t&&t.detail)document.querySelectorAll('#dbody [data-rdk]').forEach(el=>{if(el.dataset.rdk===k){const i=+el.dataset.rdi,x=resFiles(t)[i];if(x)setHtml(el,readItem(t,x,i))}})}
   if(DR&&DR.kind==='task'&&DR.mat&&DR.mat.slice(2)===k){const t=findTask(DR.ref,true),el=$('#dmat');
@@ -11192,7 +11421,7 @@ function renderDrawer(force){
   if(!host.firstChild)host.innerHTML='<div class="scrim" data-close="1"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"><div id="dbody"></div></aside>';
   const a=document.activeElement,typing=a&&host.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   if(!force&&typing){if(t)setHtml($('#dag'),agentBlock(t));lvMount();return}
-  const dw=$('#drawer');if(dw)dw.classList.toggle('dr-wide',DR.kind==='card');
+  const dw=$('#drawer');if(dw)dw.classList.toggle('dr-wide',DR.kind==='card'||!!(DR.kind==='task'&&DR.view));
   setHtml($('#dbody'),html);
   lvMount();scrollLockSync();
 }
@@ -13605,6 +13834,9 @@ document.addEventListener('click',async ev=>{
   if(el=qq('[data-share]')){sharePost(el.dataset.share);return}
   if(el=qq('[data-copyopen]')){copyOpen(el.dataset.copyopen,el.dataset.url||'');return}
   if(el=qq('[data-copy]')){copyPost(el.dataset.copy);return}
+  if(el=qq('[data-mopen]')){moOpen(el.dataset.mopen);return}
+  if(el=qq('[data-moback]')){moBack();return}
+  if(el=qq('[data-mocopy]')){moCopy(el.dataset.mocopy);return}
   if(el=qq('[data-mat]')){openMat(el.dataset.mat);return}
   if(el=qq('[data-matcopy]')){copyMat();return}
   if(el=qq('[data-rdcopy]')){copyRead(el.dataset.rdcopy);return}
@@ -13826,7 +14058,8 @@ document.addEventListener('keydown',ev=>{
   }
   if(k==='Escape'&&SC.cur){ev.preventDefault();const m=document.querySelector('#sc .ed-mn[open]');if(m){m.open=false;m.querySelector('summary').focus();return}closeScript();return}
   if(k==='Escape'&&ED.cur){ev.preventDefault();const m=document.querySelector('#ed .ed-mn[open]');if(m){m.open=false;m.querySelector('summary').focus();return}closeEditor();return}
-  if(k==='Escape'){if(DR){ev.preventDefault();closeDrawer();return}
+  if(k==='Escape'){if(DR&&DR.view){ev.preventDefault();moBack();return}
+    if(DR){ev.preventDefault();closeDrawer();return}
     if(A.bnMore){ev.preventDefault();A.bnMore=false;renderSide(route());focusK('bnmore');return}
     /* potwierdzenie w treści strony (wylogowanie, usunięcie projektu): Esc = Anuluj, fokus wraca na przycisk, który je otworzył */
     if(A.lo||A.confirm){ev.preventDefault();const f=A.lo?'lo':'pr:'+A.confirm;A.lo=false;A.confirm='';render(true);focusK(f)}

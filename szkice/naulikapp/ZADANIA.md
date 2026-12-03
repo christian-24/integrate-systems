@@ -91,7 +91,7 @@ termin: 2026-12-13
   cel: treść polityki, wersja HTML i odpowiedzi do Play Console gotowe do publikacji
   gotowe gdy: właściciel odebrał treść i odpowiedzi; commit w zadaniu „Zacommituj poprawki polityki prywatności”
   wynik: treść przyjęta 19.11 (Claude za właściciela); dane wydawcy i zapis na gałęzi w kolejnych zadaniach
-- [ ] Spisz listę 15 kandydatów na testerów zamkniętego testu | kto: ty | kiedy: 2026-11-27 | czas: 20
+- [ ] Spisz listę 15 kandydatów na testerów zamkniętego testu | kto: ty | kiedy: 2026-12-03 | czas: 20
   cel: lista co najmniej 15 osób z kontem Google (zapas na rezygnacje do progu 12)
   gotowe gdy: lista 15 kandydatów zapisana poza repozytorium (adresy to dane osobowe)
   - [ ] znajomi z telefonem z Androidem i kontem Google
@@ -131,7 +131,7 @@ termin: 2026-12-13
   wynik: odtworzony docs/testing/plan-testow-mvp.md: 20 przypadków TC-01..TC-20, każdy z krokami i oczekiwanym wynikiem, na końcu tabela wyników (kolumny Android, iOS, Notes). Commit źródłowy: 35cc410 (2026-05-12, „Add”, plik docs/testing/v1.0.0-mvp-test-plan.md); plik usunięty commitem 3daa56f (2026-05-29, „Clean backlog”), treść pobrana z 3daa56f^. Treść przypadków bez zmian, po angielsku jak w oryginale; dopisana tylko 6-wierszowa nota o pochodzeniu. Plik niezatwierdzony w gałęzi agenta (agent nie ma prawa zapisu do indeksu git), zatwierdzi go panel.
   zostało: planu nie porównano z RC1: opisuje aplikację z maja 2026, więc nazwy przycisków, ekranów i limit jednostek w TC-13 mogą się różnić. Plan odsyła do plików, których nie ma w repozytorium: docs/testing/bugs-v1.0.0.md, docs/testing/web-platform-notes.md, naulikapp/integration_test/mvp_smoke_test.dart.
   następne: Zaktualizuj plan testów MVP do stanu RC1 (nazwy ekranów i przycisków, TC-13) | kto: claude | kiedy: 2026-11-24
-- [ ] Wygeneruj keystore do podpisu wydania | kto: ty | gdzie: mac | kiedy: 2026-11-27 | czas: 20
+- [ ] Wygeneruj keystore do podpisu wydania | kto: ty | gdzie: mac | kiedy: 2026-12-03 | czas: 20
   cel: klucz podpisu wydania gotowy do budowania AAB
   gotowe gdy: keystore i hasła zapisane w menedżerze haseł z kopią zapasową; plik keystore poza repozytorium
   pyta: Hasło do keystore [hasło: gdzie właściciel wpisuje je sam]
@@ -248,3 +248,9 @@ termin: 2026-12-13
   zostało: „Zmerguj PR #124…” czeka na zablokowane „Uruchom pełną suitę testów na PR #124” (na serwerze nie ma Flutter SDK, agent nie ma odczytu GitHub Actions), więc termin 22.11 jest zagrożony. Po zmianie numeru buildu testów nie uruchomiono (ten sam powód). Budżet i backend w karcie („Do uzupełnienia”) nadal puste: nie blokują wydania, więc pytania nie dopisano.
 - [ ] Uzupełnić pliki projektu według standardu | kto: claude
   cel: Uzupełnić według standard/STANDARD.md: Zadania (6 braków), README (4 braki), Architektura (brak pliku), Uruchomienie (brak pliku), Instrukcje agentów (brak pliku). Niczego nie nadpisywać; na końcu python3 standard/projekt.py sprawdz bez braków w tym projekcie.
+- [x] Rozwiąż konflikt scalania agent/2026-11-19-przygotuj-szkic-zaproszenia-dla-testerow | kto: claude | gdzie: chmura | kiedy: 2026-12-02
+  cel: Gałąź agent/2026-11-19-przygotuj-szkic-zaproszenia-dla-testerow nie scala się automatycznie z master (konflikt w: docs/marketing/zaproszenie-testerzy-zamkniety-test.md). Panel zaczął już scalanie w Twoim katalogu roboczym: w tych plikach są znaczniki konfliktu (<<<<<<<, =======, >>>>>>>). Popraw pliki tak, żeby zostały obie strony (nic nie usuwaj; przy sprzecznych wersjach zostaw obie, jedna pod drugą) i usuń znaczniki. Nie uruchamiaj git: panel zatwierdzi scalenie i scali gałąź sam.
+  gotowe gdy: na gałęzi jest commit scalenia z master, bez znaczników konfliktu
+  gałąź: agent/2026-11-19-przygotuj-szkic-zaproszenia-dla-testerow
+  wynik: Ustalono przyczynę blokady scalenia. Pliki projektu pozostały bez zmian.
+  zostało: Połączyć obie wersje szkicu zaproszenia. Zapis scalenia blokują uprawnienia środowiska.
