@@ -1,16 +1,34 @@
 # Maile do firm z listy leadów, 2026-12-03
 
-Wszystkie 27 firm z `leady-2026-12-03.md`, A na początku. Krótko: co widać u firmy (tylko ze źródła), co robimy, pytanie o 30 minut.
+Wszystkie 27 firm z `leady-2026-12-03.md`, A na początku. Krótko: co widać u firmy (tylko ze źródła), co robię, pytanie o 30 minut.
 Bez ceny. Wysyła właściciel; nic nie zostało wysłane. Wersja z 2026-12-02 wieczorem zastępuje dłuższe szkice (na prośbę właściciela: bez wody).
 
 ## Podpis (wstaw raz w Gmailu: Ustawienia → Ogólne → Podpis)
 
+Od 3.12 piszesz jako Krystian Stryjakiewicz (JDG), bez marki Oprogramowani. Wysyłaj z prywatnego Gmaila.
+
 ```
 Pozdrawiam
 Krystian Stryjakiewicz
-Oprogramowani – łączę programy, żeby nic nie wpisywać dwa razy
-tel. 663 206 373 · kontakt@oprogramowani.com
-oprogramowani.com
+Łączę programy w firmie, żeby nic nie wpisywać dwa razy
+tel. 663 206 373
+```
+
+## Po telefonie: Libra SOFA, do prezesa (3.12)
+
+Do: adres podany przez biuro
+Temat: Wprowadzanie zamówień do Subiekta – po dzisiejszym telefonie
+
+```
+Dzień dobry,
+
+dzwoniłem dziś do biura Libra SOFA i dostałem ten adres.
+W ogłoszeniu z 1 grudnia szukają Państwo osoby, która będzie m.in. wprowadzać zamówienia do Subiekta i informować klientów o etapie realizacji.
+
+Piszę małe programy, dzięki którym zamówienie wpisuje się raz, a nie przepisuje do Subiekta ręcznie.
+Chętnie zobaczę, jak dziś wygląda u Państwa droga zamówienia, i pokażę na przykładzie, co da się zrobić.
+
+Czy znajdą Państwo 30 minut w przyszłym tygodniu, przez telefon albo u Państwa we Wrocławiu? Najpierw demo, płatność dopiero potem.
 ```
 
 ## A
@@ -23,7 +41,7 @@ Temat: Wprowadzanie zamówień do Subiekta
 Dzień dobry,
 
 w ogłoszeniu z 1 grudnia szukają Państwo osoby do wprowadzania zamówień do Subiekta.
-Piszemy małe programy, dzięki którym zamówienie wpisuje się raz, a nie w kilku miejscach.
+Piszę małe programy, dzięki którym zamówienie wpisuje się raz, a nie w kilku miejscach.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -36,7 +54,7 @@ Temat: Zamówienia z telefonu i maila bez przepisywania
 Dzień dobry,
 
 zamówienia przyjmują Państwo telefonem, mailem i przez formularz.
-Piszemy małe programy, które przenoszą zamówienia z maila i formularza prosto do programu magazynowego, bez przepisywania.
+Piszę małe programy, które przenoszą zamówienia z maila i formularza prosto do programu magazynowego, bez przepisywania.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -50,7 +68,7 @@ Temat: WooCommerce, BaseLinker i Subiekt GT
 Dzień dobry,
 
 w ogłoszeniu z 29 listopada szukają Państwo osoby, która pilnuje zamówień między WooCommerce, BaseLinkerem i Subiektem GT i naprawia integracje.
-Takie połączenia robimy i poprawiamy w małych firmach.
+Takie połączenia robię i poprawiam w małych firmach.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -63,7 +81,7 @@ Temat: Zamówienia z kilku kanałów do Subiekta GT
 Dzień dobry,
 
 w ogłoszeniu z 17 listopada piszą Państwo, że zamówienia przychodzą ze sklepu, z Allegro, telefonu i maila, a obsługa pracuje w WooCommerce, Allegro i Subiekcie GT.
-Piszemy małe programy, dzięki którym zamówienie z każdego kanału trafia do Subiekta bez przepisywania.
+Piszę małe programy, dzięki którym zamówienie z każdego kanału trafia do Subiekta bez przepisywania.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -76,7 +94,7 @@ Temat: Sklep i Allegro
 Dzień dobry,
 
 sprzedają Państwo w sklepie na PrestaShopie i na Allegro, a w ogłoszeniu z listopada wymieniają też BaseLinkera.
-Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+Łączę programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -89,7 +107,7 @@ Temat: Zamówienia hurtowe mailem
 Dzień dobry,
 
 na stronie oferty hurtowej proszą Państwo o zamówienia mailem, a cenniki są w PDF.
-Piszemy małe programy, np. formularz zamówienia z aktualnym cennikiem, z którego zamówienie trafia prosto do Państwa programu.
+Piszę małe programy, np. formularz zamówienia z aktualnym cennikiem, z którego zamówienie trafia prosto do Państwa programu.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -102,7 +120,7 @@ Temat: Zamówienia na lakierowanie frontów
 Dzień dobry,
 
 zamówienia na lakierowanie przyjmują Państwo arkuszem Excel, skanem PDF albo formularzem na stronie.
-Piszemy małe programy, które zbierają takie zamówienia w jednym miejscu, bez przepisywania wymiarów.
+Piszę małe programy, które zbierają takie zamówienia w jednym miejscu, bez przepisywania wymiarów.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -115,7 +133,7 @@ Temat: Zamówienia od stałych klientów
 Dzień dobry,
 
 zamówienia przyjmują Państwo telefonicznie przez przedstawicieli albo mailem.
-Piszemy małe programy, np. prostą stronę zamówień dla stałych klientów, z której zamówienie trafia prosto do Państwa programu.
+Piszę małe programy, np. prostą stronę zamówień dla stałych klientów, z której zamówienie trafia prosto do Państwa programu.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -141,7 +159,7 @@ Temat: Zamówienia internetowe, Subiekt GT i BaseLinker
 Dzień dobry,
 
 prowadzą Państwo sklep stacjonarny i internetowy, a w ogłoszeniu z listopada przy zamówieniach internetowych mile widziany jest Subiekt GT i BaseLinker.
-Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+Łączę programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -156,7 +174,7 @@ Temat: Obsługa zamówień internetowych i faktur
 Dzień dobry,
 
 w ogłoszeniu z 17 listopada szukają Państwo osoby do zamówień internetowych, faktur, zwrotów i korekt, z Optimą, Apilo albo BaseLinkerem.
-Piszemy małe programy, dzięki którym zamówienie i faktura nie wymagają przepisywania między tymi programami.
+Piszę małe programy, dzięki którym zamówienie i faktura nie wymagają przepisywania między tymi programami.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -169,7 +187,7 @@ Temat: Zamówienia i dokumenty w Subiekcie GT
 Dzień dobry,
 
 w ogłoszeniu z 1 grudnia szukają Państwo kierownika hurtowni, który m.in. sprawdza zamówienia klientów i wystawia dokumenty w Subiekcie GT.
-Piszemy małe programy, dzięki którym zamówienie klienta wpisuje się raz, a nie w kilku miejscach.
+Piszę małe programy, dzięki którym zamówienie klienta wpisuje się raz, a nie w kilku miejscach.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -182,7 +200,7 @@ Temat: Zamówienia z Allegro i B2B w Subiekcie nexo
 Dzień dobry,
 
 widziałem Państwa ogłoszenie na stanowisko w sprzedaży e-commerce: zamówienia B2B i z Allegro, dokumenty w Subiekcie nexo.
-Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+Łączę programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -195,7 +213,7 @@ Temat: Comarch ERP Optima i zamówienia
 Dzień dobry,
 
 czytałem, że pracują Państwo na Comarch ERP Optima w chmurze.
-Łączymy Optimę z tym, czego firma używa obok, np. sklepem, Allegro albo zamówieniami od sklepów, tak żeby nic nie wpisywać dwa razy.
+Łączę Optimę z tym, czego firma używa obok, np. sklepem, Allegro albo zamówieniami od sklepów, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -208,7 +226,7 @@ Temat: Zamówienia od stałych odbiorców
 Dzień dobry,
 
 zamówienia przyjmują Państwo telefonem, mailem i przez formularz.
-Piszemy małe programy, np. stronę zamówień dla stałych odbiorców, z której zamówienie trafia prosto do Państwa programu.
+Piszę małe programy, np. stronę zamówień dla stałych odbiorców, z której zamówienie trafia prosto do Państwa programu.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -221,7 +239,7 @@ Temat: Allegro, Erli i nowy sklep
 Dzień dobry,
 
 sprzedają Państwo meble na Allegro i Erli i uruchamiają własny sklep.
-Łączymy takie kanały z programem do faktur i magazynu, tak żeby zamówienie i stan wpisywać raz.
+Łączę takie kanały z programem do faktur i magazynu, tak żeby zamówienie i stan wpisywać raz.
 
 Czy znajdą Państwo 30 minut na rozmowę przed startem sklepu? Najpierw demo, płatność dopiero potem.
 ```
@@ -234,7 +252,7 @@ Temat: IdoSell, Allegro i Subiekt GT
 Dzień dobry,
 
 sprzedają Państwo w sklepie na IdoSell i na Allegro, a w ogłoszeniu wymagają BaseLinkera albo Subiekta GT.
-Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+Łączę programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -247,7 +265,7 @@ Temat: Sklep, Allegro i faktury
 Dzień dobry,
 
 sprzedają Państwo części we własnym sklepie i na Allegro.
-Łączymy sklep, Allegro i program do faktur i magazynu, tak żeby nic nie wpisywać dwa razy.
+Łączę sklep, Allegro i program do faktur i magazynu, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -260,7 +278,7 @@ Temat: Zamówienia hurtowe mailem
 Dzień dobry,
 
 zamówienia hurtowe przyjmują Państwo mailem: kod, kolor i liczba opakowań.
-Piszemy małe programy, np. formularz zamówienia hurtowego, z którego pozycje trafiają prosto do Państwa programu, bez przepisywania.
+Piszę małe programy, np. formularz zamówienia hurtowego, z którego pozycje trafiają prosto do Państwa programu, bez przepisywania.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -275,7 +293,7 @@ Temat: Allegro i realizacja zamówień
 Dzień dobry,
 
 mają Państwo osobny dział sprzedaży internetowej i Allegro oraz dział realizacji zamówień.
-Łączymy programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
+Łączę programy, które firma już ma, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś między tymi działami trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -288,7 +306,7 @@ Temat: Obsługa zamówień w sklepie
 Dzień dobry,
 
 szukali Państwo osoby do obsługi zamówień w sklepie internetowym.
-Łączymy sklep z programem do faktur i magazynu, tak żeby nic nie wpisywać dwa razy.
+Łączę sklep z programem do faktur i magazynu, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -301,7 +319,7 @@ Temat: Optima i zlecenia
 Dzień dobry,
 
 czytałem opis wdrożenia Comarch ERP Optima u Państwa.
-Piszemy małe programy obok Optimy, tam gdzie dziś zostaje Excel albo kartka.
+Piszę małe programy obok Optimy, tam gdzie dziś zostaje Excel albo kartka.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -314,7 +332,7 @@ Temat: BaseLinker i Subiekt nexo
 Dzień dobry,
 
 czytałem na blogu BaseLinkera, jak połączyli Państwo BaseLinkera z Subiektem nexo.
-Piszemy małe dodatki tam, gdzie gotowa integracja nie wystarcza.
+Piszę małe dodatki tam, gdzie gotowa integracja nie wystarcza.
 
 Czy jest u Państwa coś, co mimo to trzeba robić ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -327,7 +345,7 @@ Temat: Zamówienia hurtowe telefonem i mailem
 Dzień dobry,
 
 zamówienia hurtowe przyjmują Państwo telefonem i mailem.
-Piszemy małe programy, np. prosty formularz zamówień dla stałych klientów, z którego zamówienie trafia prosto do Państwa programu.
+Piszę małe programy, np. prosty formularz zamówień dla stałych klientów, z którego zamówienie trafia prosto do Państwa programu.
 
 Czy znajdą Państwo 30 minut na rozmowę w przyszłym tygodniu? Najpierw demo, płatność dopiero potem.
 ```
@@ -340,7 +358,7 @@ Temat: Sklep i Allegro
 Dzień dobry,
 
 mają Państwo sklep stacjonarny i sprzedaż na Allegro.
-Łączymy Allegro z programem w sklepie, tak żeby stany i faktury nie wymagały przepisywania.
+Łączę Allegro z programem w sklepie, tak żeby stany i faktury nie wymagały przepisywania.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -353,7 +371,7 @@ Temat: Sklep internetowy i magazyn
 Dzień dobry,
 
 sprzedają Państwo części w sklepie internetowym.
-Łączymy sklep z programem magazynowym i do faktur, tak żeby nic nie wpisywać dwa razy.
+Łączę sklep z programem magazynowym i do faktur, tak żeby nic nie wpisywać dwa razy.
 
 Czy coś u Państwa trzeba dziś przepisywać ręcznie? Jeśli tak, chętnie porozmawiam 30 minut. Najpierw demo, płatność dopiero potem.
 ```
@@ -366,7 +384,7 @@ Temat: Sklep internetowy i nowy sklep stacjonarny
 Dzień dobry,
 
 prowadzą Państwo sklep na IdoSell i otwierają sklep stacjonarny we Wrocławiu.
-Jeśli przy dwóch sklepach coś trzeba będzie przepisywać ręcznie, łączymy takie programy, żeby nic nie wpisywać dwa razy.
+Jeśli przy dwóch sklepach coś trzeba będzie przepisywać ręcznie, łączę takie programy, żeby nic nie wpisywać dwa razy.
 
 Czy znajdą Państwo 30 minut na rozmowę? Najpierw demo, płatność dopiero potem.
 ```
