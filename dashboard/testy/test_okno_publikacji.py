@@ -179,9 +179,9 @@ class Okno(unittest.TestCase):
         self.assertIn("osLoad(t.project,true,v?t.id:'')", fn)
         self.assertIn("'&odswiez='", js_fn("osLoad"))
 
-    def chans(self, channel, kind="publikacja", connected=("instagram",)):
+    def chans(self, channel, kind="publikacja", connected=("instagram",), pre=""):
         t = {"id": "a", "project": "p", "title": "Opublikuj post S1", "kind": kind, "channel": channel, "date": "2026-12-01"}
-        return self.js("CONNECTED=%s;console.log(JSON.stringify(okpChans(%s)))" % (json.dumps(list(connected)), json.dumps(t)),
+        return self.js(pre + "CONNECTED=%s;console.log(JSON.stringify(okpChans(%s)))" % (json.dumps(list(connected)), json.dumps(t)),
                        "osTyp", "okpChans")
 
     def test_lista_kanalow_w_wyslij(self):
@@ -191,7 +191,13 @@ class Okno(unittest.TestCase):
         L = self.chans("reels, tiktok, youtube", connected=())
         self.assertEqual([(c["k"], c["how"]) for c in L], [("reels", "manual"), ("tiktok", "manual"), ("youtube", "manual")])
         self.assertIn("niepołączony", L[0]["note"])
-        self.assertEqual(L[1]["note"], "ręcznie: kopiuj tekst i film")
+        self.assertIn("Udostępnij na TikToku", L[1]["note"])
+        # TikTok połączony: plan dopiero z osobnym filmem na TikToka (film-tiktok.mp4)
+        L = self.chans("reels, tiktok", connected=("tiktok",), pre="OS.txt={a:{filmTiktok:null}};")
+        self.assertEqual([(c["k"], c["how"]) for c in L], [("reels", "manual"), ("tiktok", "manual")])
+        self.assertIn("film na TikToka", L[1]["note"])
+        L = self.chans("reels, tiktok", connected=("tiktok",), pre="OS.txt={a:{filmTiktok:{name:'film-tiktok.mp4'}}};")
+        self.assertEqual([(c["k"], c["how"]) for c in L], [("reels", "manual"), ("tiktok", "plan")])
         L = self.chans("linkedin, facebook")
         self.assertEqual([(c["k"], c["how"]) for c in L], [("linkedin", "manual"), ("facebook", "draft")])
         # reklama Meta: panel nie tworzy reklam; jest szkic posta i wgranie ręczne

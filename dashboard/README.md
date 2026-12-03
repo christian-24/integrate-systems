@@ -183,7 +183,18 @@ i tekstem, `GET /api/post/film`) i „Kopiuj i otwórz LinkedIn” (edytor z wpi
   także po zmianie `kiedy:`. Bez `id` sama data działa tylko wtedy, gdy tego dnia jest jeden post. Zmiana daty albo
   tytułu w panelu dopisuje pod publikacją `materiał: posty/<folder>/…`.
 - Instagram pobiera pliki z publicznego adresu `/media/<token>/…` (token na godzinę); wymaga `PANEL_PUBLIC_URL`
-  i biblioteki Pillow (`python3-pil`) do JPEG. TikTok: jeszcze nie (wymaga audytu aplikacji przez TikTok).
+  i biblioteki Pillow (`python3-pil`) do JPEG.
+- TikTok (`tiktok.py`, Content Posting API): logowanie w połączeniach projektu (karta TikTok, `konta.py`; dane
+  aplikacji raz: Client key, Client secret, adres powrotu `/api/konta/powrot`). Logowanie z karty projektu od razu
+  przypisuje konto do projektu (`polaczenia.json` → `tiktok: {login, konto}`); token dostępu (doba) panel odświeża
+  refresh tokenem (rok) i zapisuje nowy w `logowania.json`. TikTok publikuje osobny plik `film-tiktok.mp4|mov`
+  (wgranie: „Dodaj film na TikToka” w oknie posta, w edytorze i w planie, `POST /api/post/film?…&kanal=tiktok`;
+  podgląd `GET /api/post/film?…&kanal=tiktok`), nigdy `film.mp4`: muzyka z Meta Sound Collection nie ma licencji na
+  TikToka. Tryb domyślny: film trafia do skrzynki TikToka (zakres `video.upload`, bez audytu aplikacji); w aplikacji
+  TikTok właściciel dodaje opis i dźwięk i publikuje, wynik zadania: „w skrzynce TikToka…”. Po audycie aplikacji
+  (zaznaczone „Aplikacja przeszła audyt”, zakres `video.publish`) panel publikuje od razu, publicznie, z opisem
+  z sekcji TikTok post.md; bez audytu TikTok daje tylko posty prywatne i panel zgłasza błąd. Film wysyła się
+  częściami po 10 MB. „Udostępnij na TikToku” przez rozszerzenie też bierze `film-tiktok.mp4`, gdy jest.
 - „Udostępnij na …” przez rozszerzenie Chrome (edytor posta, zakładka platformy bez publikacji przez API): Instagram
   (też gdy karta ma `- instagram: @profil`), Facebook (strona niepołączona w Kanałach publikacji), LinkedIn, TikTok.
   Panel tworzy pakiet (`udostepnij.py`, `POST /api/udostepnij {id, title, platforma}`; dawna trasa
@@ -450,11 +461,21 @@ Projekt ma `nextStep`: `{"title", "taskId", "executor", "date"}` dla otwartego z
 a bez dat pierwszego otwartego z polem `kto`; `null`, gdy takiego nie ma.
 
 `GET /api/plik?project=<id>&path=<ścieżka>&anchor=<opcjonalnie>` zwraca `{"ok": true, "path", "title", "text"}`:
-tekst pliku `.md` albo `.txt` (najwyżej 200 KB) z folderu projektu albo folderu jego karty (gdy `KARTA.md` jest
+tekst pliku `.md`, `.txt` albo `.csv` (najwyżej 200 KB) z folderu projektu albo folderu jego karty (gdy `KARTA.md` jest
 dowiązaniem do `szkice/`). Z `anchor` tylko sekcja: nagłówek `##` z numerem („5” → `## 5. …`) albo z tekstem
 (także w zapisie `partia-1`), a gdy takiego nie ma, nagłówek innego poziomu. Ścieżki sprawdzane po `realpath`:
 plik poza tymi folderami, dowiązanie wychodzące na zewnątrz, inny typ pliku, brak pliku albo sekcji → 404
 `{"ok": false, "error"}`. Wymaga zalogowania jak inne `/api/`.
+
+Z `pobierz=1` ten sam plik do pobrania (`Content-Disposition: attachment`). `GET /api/plik/surowy` podaje obraz
+(PNG, JPG, WEBP), PDF albo film (MP4, MOV, z obsługą Range) z tych samych folderów.
+
+Materiały zadania właściciela: karta „Twój ruch” pokazuje na górze, przed polami, listę plików: najpierw pliki
+zadań poprzednich (`po:`) z ich `materiał:` i z `wynik:`, potem `materiał:` tego zadania; bez folderów, `ZADANIA.md`
+i anulowanych poprzedników. „Otwórz” pokazuje plik w szufladzie: `.md` sekcjami z „Kopiuj” (sekcja ze `- Temat:`
+to szkic wiadomości: „Kopiuj wiadomość” z treścią i wspólnym podpisem, „Kopiuj temat”, „Napisz e-mail” przy
+adresie w `- Do:`), bloki ``` z „Kopiuj blok”, `.csv` tabelą (w wąskiej szufladzie kartami) z „Pobierz CSV”,
+obraz i film jak w Media. Materiał z kotwicą (`KARTA.md#Zasady pracy agentów`) otwiera się na tej sekcji.
 
 ### Pytania do właściciela
 

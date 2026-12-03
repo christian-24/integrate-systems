@@ -22,6 +22,12 @@ karta=$(realpath -e -- "${2:-/nie-ma}") || { echo "brak folderu karty"; exit 2; 
 [ -f "$karta/KARTA.md" ] || { echo "folder bez KARTA.md"; exit 2; }
 runuser -u panel -- rclone --config "$CONF" listremotes | grep -qx "drive-$pid:" || { echo "brak połączenia drive-$pid"; exit 2; }
 mnt="$karta/media/drive"
+# Działający punkt montowania jest tylko do odczytu (chgrp/chmod w nim kończy skrypt przed restartem), a po
+# odrzuconym tokenie zwraca błąd wejścia/wyjścia. Najpierw zatrzymanie usługi i odpięcie, potem montowanie od nowa.
+if mountpoint -q "$mnt" 2>/dev/null || ! stat "$mnt" >/dev/null 2>&1; then
+  systemctl stop "drive@$pid.service" >/dev/null 2>&1 || true
+  if mountpoint -q "$mnt" 2>/dev/null || ! stat "$mnt" >/dev/null 2>&1; then umount -l "$mnt" 2>/dev/null || true; fi
+fi
 runuser -u panel -- mkdir -p "$mnt" "/home/panel/.cache/rclone/$pid"
 chgrp projekty "$mnt" && chmod 2750 "$mnt"
 install -d -m 750 "$ENVD"

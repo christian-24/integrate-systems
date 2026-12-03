@@ -66,7 +66,8 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/project/remove    usuwa projekt z rejestru; pliki zostają
   POST /api/project/meta      zmienia pola karty projektu: faza, klient, próg (KARTA.md)
   POST /api/session/logout-all  unieważnia wszystkie sesje (nowy klucz sesji w ../uruchomienia/stan.json)
-  GET  /api/plik              tekst pliku .md/.txt z folderu projektu albo jego karty (?project=&path=&anchor=)
+  GET  /api/plik              tekst pliku .md/.txt/.csv z folderu projektu albo jego karty (?project=&path=&anchor=;
+                              pobierz=1: sam plik do pobrania)
   GET  /api/informacje        pliki opisowe repozytorium dla widoku Informacje: lista albo ?plik=<id> z treścią
   GET  /api/wersje            wersje panelu (wdrożenia) z listą zmian, najnowsza pierwsza (wersje.py)
   GET  /terminy.ics           terminy etapów i publikacje jako kalendarz do subskrypcji (?k=klucz spoza komputera)
@@ -659,7 +660,9 @@ def close_checked(body):
 
 # ---------- odczyt materiałów zadania (GET /api/plik) ----------
 FILE_MAX = 200 * 1024
-FILE_TYPES = (".md", ".txt")
+FILE_TYPES = (".md", ".txt", ".csv")
+FILE_CTYPES = {".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8",
+               ".csv": "text/csv; charset=utf-8"}
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 
 
@@ -674,6 +677,8 @@ def _inside(base, path):
 ASSET_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
                ".pdf": "application/pdf"}
 ASSET_MAX = 15 * 1024 * 1024
+# film z materiałów zadania (podgląd w szufladzie): tylko z dysku, wysyłany z obsługą Range
+VIDEO_TYPES = {".mp4": "video/mp4", ".mov": "video/quicktime"}
 
 
 def project_file(pid, rel, types=FILE_TYPES, max_size=FILE_MAX):
@@ -700,7 +705,7 @@ def project_file(pid, rel, types=FILE_TYPES, max_size=FILE_MAX):
             continue
         if os.path.isfile(path):
             if not path.lower().endswith(tuple(types)):
-                return None, ("Panel pokazuje tylko pliki .md i .txt." if types == FILE_TYPES
+                return None, ("Panel pokazuje tylko pliki .md, .txt i .csv." if types == FILE_TYPES
                               else "Panel pokazuje tylko obrazy PNG, JPG, WEBP i pliki PDF.")
             if os.path.getsize(path) > max_size:
                 return None, "Plik jest większy niż %d %s." % ((200, "KB") if max_size == FILE_MAX else (max_size >> 20, "MB"))
@@ -2346,6 +2351,8 @@ def post_share(body):
         return 404, "Nie ma przygotowanego posta na dzień publikacji."
     info = post_info(pf)
     film = publikacja.Publisher.film(pf)
+    if platform == "tiktok":                # osobny film na TikToka, gdy jest (licencja muzyki z Meta nie obejmuje TikToka)
+        film = publikacja.Publisher.tiktok_film(pf) or film
     files = udostepnij.media(pf, film, post_image(pf) if info.get("image") else None, platform)
     if not files and udostepnij.PLATFORMS[platform]["media"]:
         return 409, ("Post nie ma filmu. TikTok wymaga filmu." if platform == "tiktok" else
@@ -4641,6 +4648,9 @@ def post_info(folder):
     # at: zmiana pliku (ctime) do odświeżenia odtwarzacza; czas modyfikacji filmu to wersja scenariusza (Recorder)
     out["film"] = {"name": os.path.basename(fpath), "size": os.path.getsize(fpath),
                    "at": int(os.stat(fpath).st_ctime)} if fpath else None
+    tpath = publikacja.Publisher.tiktok_film(folder)          # osobny film na TikToka
+    out["filmTiktok"] = {"name": os.path.basename(tpath), "size": os.path.getsize(tpath),
+                         "at": int(os.stat(tpath).st_ctime)} if tpath else None
     out["scenario"] = os.path.isfile(os.path.join(folder, film.SCENARIO))
     out["filmInfo"] = film.describe(folder) if out["scenario"] else None     # rodzaj filmu, szablon, błąd scenariusza
     st = film.read_state(folder)
@@ -4807,7 +4817,7 @@ class Handler(BaseHTTPRequestHandler):
             return False
         if self.command == "GET" and path == "/api/drive/powrot":    # powrót z Google: jednorazowy state logowania
             return True
-        if self.command == "GET" and path == "/api/konta/powrot":    # powrót z Facebooka, Google, LinkedIn (konta.py)
+        if self.command == "GET" and path == "/api/konta/powrot":    # powrót z Facebooka, Google, LinkedIn, TikToka (konta.py)
             return True
         if self.command in ("GET", "OPTIONS") and path.startswith("/udostepnij/"):   # pakiet: token w ścieżce
             return True
@@ -5029,6 +5039,13 @@ class Handler(BaseHTTPRequestHandler):
             if ctype == "image/svg+xml":
                 return self._send_range(body, ctype, disposition, [("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'")])
             return self._send_range(body, ctype, disposition)
+        if path == "/api/plik/surowy" and os.path.splitext(str((parse_qs(url.query).get("path") or [""])[0]).lower())[1] in VIDEO_TYPES:
+            q = parse_qs(url.query)
+            fpath, err = project_file((q.get("project") or [""])[0], (q.get("path") or [""])[0], tuple(VIDEO_TYPES), MEDIA_MAX)
+            if not fpath:
+                return self._send(404, err, "text/plain; charset=utf-8")
+            return self._send_file(fpath, VIDEO_TYPES[os.path.splitext(fpath)[1].lower()], False,
+                                   [("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff")])
         if path == "/api/plik/surowy":            # obraz albo PDF z wyniku zadania (podgląd w szufladzie)
             code, body, ctype = read_project_asset(url.query)
             if code != 200:
@@ -5038,6 +5055,16 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/informacje":
             code, answer = info_files(url.query)
             return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
+        if path == "/api/plik" and (parse_qs(url.query).get("pobierz") or [""])[0]:   # pobranie .md/.txt/.csv
+            q = parse_qs(url.query)
+            fpath, err = project_file((q.get("project") or [""])[0], (q.get("path") or [""])[0])
+            if not fpath:
+                return self._send(404, err, "text/plain; charset=utf-8")
+            with open(fpath, "rb") as f:
+                data = f.read()
+            return self._send_range(data, FILE_CTYPES[os.path.splitext(fpath)[1].lower()],
+                                    "attachment; filename*=UTF-8''" + quote(os.path.basename(fpath), safe=""),
+                                    [("X-Content-Type-Options", "nosniff")])
         if path == "/api/strategia":
             code, answer = strategy_get(url.query)
             return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
@@ -5121,6 +5148,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200 if folder else 404, json.dumps({"ok": bool(folder), "text": text, "scenario": scen,
                               "ver": ver, "sent": sent,
                               "film": bool(folder and any(os.path.isfile(os.path.join(folder, n)) for n in ("film.mp4", "film.mov"))),
+                              "filmTiktok": post_info(folder)["filmTiktok"] if folder else None,
                               "story": bool(folder and os.path.isfile(os.path.join(folder, "grafika-story.png")))},
                               ensure_ascii=False), "application/json; charset=utf-8", [("Cache-Control", "no-store")])
         if path == "/api/reklama/grafika":         # miniatura reklamy w przeglądzie kampanii; wersja=story: 9:16
@@ -5162,7 +5190,9 @@ class Handler(BaseHTTPRequestHandler):
                                        ("Cache-Control", "no-store")])
             if path == "/api/post/film":                 # plik filmu do udostępnienia z telefonu
                 fpath = publikacja.Publisher.film(folder)
-                if (q.get("wariant") or [""])[0] == "4x5":   # wersja 4:5 do feedu (film.py: FEED)
+                if (q.get("kanal") or [""])[0] == "tiktok":   # osobny film na TikToka (film-tiktok.mp4)
+                    fpath = publikacja.Publisher.tiktok_film(folder)
+                elif (q.get("wariant") or [""])[0] == "4x5":   # wersja 4:5 do feedu (film.py: FEED)
                     fpath = os.path.join(folder, film.FEED) if os.path.isfile(os.path.join(folder, film.FEED)) else None
                 elif (q.get("wariant") or [""])[0] == "poprzedni":   # poprzednia wersja (film.py: PREVIOUS)
                     prev = os.path.join(folder, film.PREVIOUS)
@@ -5445,8 +5475,10 @@ class Handler(BaseHTTPRequestHandler):
                           "application/json; charset=utf-8")
 
     def _film_upload(self, query):
-        """POST /api/post/film?project=&date=: surowy plik MP4 albo MOV (najwyżej 300 MB) jako film.mp4|mov posta."""
+        """POST /api/post/film?project=&date=: surowy plik MP4 albo MOV (najwyżej 300 MB) jako film.mp4|mov posta.
+        &kanal=tiktok: osobny film na TikToka (film-tiktok.mp4|mov; film.mp4 może mieć muzykę tylko z licencją Meta)."""
         q = parse_qs(query)
+        tt = (q.get("kanal") or [""])[0] == "tiktok"
         ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         ext = {"video/mp4": ".mp4", "video/quicktime": ".mov"}.get(ctype)
         folder = find_post((q.get("project") or [""])[0], (q.get("date") or [""])[0], (q.get("id") or [""])[0])
@@ -5472,6 +5504,12 @@ class Handler(BaseHTTPRequestHandler):
             os.remove(tmp)
             return self._send(400, json.dumps({"ok": False, "error": "Wysyłka przerwana."}, ensure_ascii=False),
                               "application/json; charset=utf-8")
+        if tt:
+            for name in publikacja.TIKTOK_FILMS:
+                with contextlib.suppress(OSError):
+                    os.remove(os.path.join(folder, name))
+            os.replace(tmp, os.path.join(folder, "film-tiktok" + ext))
+            return self._send(200, json.dumps({"ok": True, "error": "", "size": size}), "application/json; charset=utf-8")
         for name in publikacja.FILM_NAMES + (film.FEED, film.SRT):   # wersja 4:5 i napisy były z poprzedniego filmu
             with contextlib.suppress(OSError):
                 os.remove(os.path.join(folder, name))
@@ -5521,6 +5559,7 @@ if __name__ == "__main__":
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), _stop)
     get_drive().migrate_accounts(background=True)
+    threading.Thread(target=get_drive().watch, daemon=True).start()   # nieczytelny Drive: montowanie od nowa
     get_agents().start()                        # dopiero po zajęciu portu: drugi egzemplarz nie rusza rekordów
     get_publisher().start()
     threading.Thread(target=migrate_sent, daemon=True).start()   # wysłane posty: warianty do stare/ (wyslane.py)

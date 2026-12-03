@@ -1,4 +1,4 @@
-"""Publikacja postów z panelu: Facebook (strony, zdjęcie, film, Reels) i LinkedIn (profil właściciela).
+"""Publikacja postów z panelu: Facebook (strony, zdjęcie, film, Reels), Instagram, TikTok i LinkedIn (profil właściciela).
 
 Połączenia wkleja właściciel w panelu (Marketing → Kanały publikacji); tokeny leżą w PANEL_PUBLIKACJA_DIR
 (domyślnie ~/dane/publikacja, pliki 0600) i nie trafiają do /api/data ani do dziennika.
@@ -6,6 +6,9 @@ Połączenia wkleja właściciel w panelu (Marketing → Kanały publikacji); to
   pages_manage_posts, publish_video). Panel wymienia go na token długoterminowy i zapisuje tokeny stron
   (nie wygasają); sekretu aplikacji nie zapisuje. Strona ma przypisany projekt panelu.
 - LinkedIn: token z generatora tokenów LinkedIn (openid, profile, w_member_social), ważny 60 dni.
+- TikTok: logowanie przez TikToka w połączeniach projektu (konta.py, logowania.json, konto projektu w polaczenia.json).
+  Wysyła film-tiktok.mp4|mov (osobny plik: muzyka z Meta Sound Collection nie ma licencji na TikToka) do skrzynki
+  TikToka albo, po audycie aplikacji, publikuje od razu (tiktok.py).
 
 Planowanie: wiersz `zaplanowane: RRRR-MM-DD GG:MM; kanał, kanał` pod publikacją z kampanii. Pętla w tle co 30 s
 publikuje zaplanowane na teraz albo wcześniej: tekst z post.md (sekcje Facebook, LinkedIn, Reels), grafika.png
@@ -32,10 +35,11 @@ FB_RUPLOAD = "https://rupload.facebook.com/video-upload/v26.0"
 LI = "https://api.linkedin.com"
 LI_VERSION = os.environ.get("PANEL_LINKEDIN_VERSION", "").strip() or "202609"
 LI_DAYS = 60
-CHANNELS = ("facebook", "linkedin", "reels", "instagram")
+CHANNELS = ("facebook", "linkedin", "reels", "instagram", "tiktok")
 PUBLIC_URL = os.environ.get("PANEL_PUBLIC_URL", "").strip().rstrip("/")
 MEDIA_TTL = 3600            # sekundy: tyle żyje publiczny adres pliku dla Instagrama
 FILM_NAMES = ("film.mp4", "film.mov")
+TIKTOK_FILMS = ("film-tiktok.mp4", "film-tiktok.mov")   # film na TikToka (bez muzyki z licencją tylko Meta)
 FILM_MAX = 300 * 1024 * 1024
 SCHED = re.compile(r"^(\d{4}-\d\d-\d\d) (\d\d:\d\d)(?:;\s*(.*))?$")
 LI_RESERVED = re.compile(r"([\\|{}@\[\]()<>#*_~])")
@@ -182,6 +186,8 @@ class Publisher:
                                    for p in fb.get("pages") or []]},
             "linkedin": {"connected": bool(li.get("token")) and (not exp or exp > self.now().isoformat()),
                          "name": li.get("name", ""), "expiresAt": exp},
+            "tiktok": {"projects": sorted(pid for pid in self._read("polaczenia.json", {})
+                                          if self._tiktok_login(pid))},
             "state": self._read("stan.json", {}),
         }
 
@@ -352,6 +358,11 @@ class Publisher:
             return "Nie ma przygotowanego posta na dzień publikacji."
         if "reels" in chans and not self.film(folder):
             return "Reels wymaga filmu: dodaj film w poście."
+        if "tiktok" in chans:
+            if not self._tiktok_login(t["project"]):
+                return "TikTok nie jest połączony z tym projektem (projekt → Marketing → Połączenia → TikTok)."
+            if not self.tiktok_film(folder):
+                return "TikTok wymaga osobnego filmu na TikToka (bez muzyki z Meta): dodaj go w poście."
         if "instagram" in chans:
             page = self._page(t["project"])
             if not (page or {}).get("ig"):
@@ -366,6 +377,10 @@ class Publisher:
     @staticmethod
     def film(folder):
         return next((os.path.join(folder, n) for n in FILM_NAMES if os.path.isfile(os.path.join(folder, n))), None)
+
+    @staticmethod
+    def tiktok_film(folder):
+        return next((os.path.join(folder, n) for n in TIKTOK_FILMS if os.path.isfile(os.path.join(folder, n))), None)
 
     # ---------- pętla ----------
     def start(self):
@@ -419,14 +434,19 @@ class Publisher:
                 if (done.get(ch) or {}).get("ok"):
                     continue
                 try:
-                    link = getattr(self, "_" + ch)(t, pf, info)
+                    link, note = getattr(self, "_" + ch)(t, pf, info), ""
+                    if isinstance(link, tuple):     # (link, uwaga): TikTok w skrzynce czeka na właściciela
+                        link, note = link
                     done[ch] = {"ok": True, "link": link, "at": self.now().isoformat(timespec="seconds")}
+                    if note:
+                        done[ch]["note"] = note
                 except (ApiError, KeyError, OSError, ValueError) as e:
                     done[ch] = {"ok": False, "error": str(e)[:300], "at": self.now().isoformat(timespec="seconds")}
                     errors.append("%s: %s" % (ch, str(e)[:200]))
                 state[key] = done
                 self._write("stan.json", state)
-        links = ["%s %s" % (ch, done[ch]["link"]) for ch in chans if (done.get(ch) or {}).get("ok")]
+        links = ["%s %s%s" % (ch, done[ch]["link"], (" (%s)" % done[ch]["note"]) if done[ch].get("note") else "")
+                 for ch in chans if (done.get(ch) or {}).get("ok")]
         ok_links = {ch: done[ch]["link"] for ch in chans if (done.get(ch) or {}).get("ok")}
         if ok_links:
             self._record(t, "opublikowane", self.now().strftime("%Y-%m-%d %H:%M"), list(ok_links), ok_links)
@@ -445,8 +465,11 @@ class Publisher:
                 self.projekt.set_detail(*f, "wynik", "opublikowane %s: %s" % (self.now().strftime("%d.%m %H:%M"), ", ".join(links)))
                 self.projekt.set_detail(*f, "zostało", "")
                 self.projekt.set_state(*f, "done")
+        inbox = [ch for ch in chans if (done.get(ch) or {}).get("note")]
         self.notify(("Nie opublikowano: %s. %s" % (t["title"], "; ".join(errors))) if errors
-                    else "Opublikowano: %s (%s)" % (t["title"], ", ".join(ch for ch in chans)), "#marketing?z=" + t["id"])
+                    else "Opublikowano: %s (%s)%s" % (t["title"], ", ".join(ch for ch in chans),
+                                                      "".join(". %s: %s" % (ch, done[ch]["note"]) for ch in inbox)),
+                    "#marketing?z=" + t["id"])
 
     # ---------- Facebook ----------
     def _facebook(self, t, pf, info):
@@ -570,6 +593,53 @@ class Publisher:
                 or "https://www.instagram.com/"
         except ApiError:
             return "https://www.instagram.com/"
+
+    # ---------- TikTok (logowanie w konta.py; tiktok.py) ----------
+    def _tiktok_login(self, project):
+        """Logowanie TikTok przypisane do projektu (polaczenia.json → logowania.json) albo None."""
+        c = (self._read("polaczenia.json", {}).get(project) or {}).get("tiktok") or {}
+        lid = c.get("login") if isinstance(c, dict) else None
+        if not lid:
+            return None
+        L = self._read("logowania.json", {})
+        return next((x for x in (L.get("tiktok") if isinstance(L, dict) else None) or []
+                     if isinstance(x, dict) and x.get("id") == lid and x.get("refresh")), None)
+
+    def tiktok_token(self, lid):
+        """Ważny token dostępu logowania TikTok; odświeża go (i zapisuje nowy refresh token) przed wygaśnięciem."""
+        import tiktok
+        with self.lock:
+            L = self._read("logowania.json", {})
+            rec = next((x for x in L.get("tiktok") or [] if x.get("id") == lid), None)
+            if not rec:
+                raise ApiError("TikTok: brak logowania, zaloguj się ponownie w połączeniach projektu")
+            now = self.now()
+            if rec.get("token") and rec.get("tokenUntil", "") > (now + datetime.timedelta(minutes=10)).isoformat():
+                return rec["token"]
+            app = self._read("aplikacje-logowania.json", {}).get("tiktok") or {}
+            if not (app.get("clientKey") and app.get("secret")):
+                raise ApiError("TikTok: brak danych aplikacji (Client key, Client secret) w połączeniach projektu")
+            tok = tiktok.refresh(self.http, app["clientKey"], app["secret"], rec["refresh"])
+            rec["token"] = tok["access_token"]
+            rec["tokenUntil"] = (now + datetime.timedelta(seconds=int(tok.get("expires_in") or 86400))).isoformat(timespec="seconds")
+            if tok.get("refresh_token"):
+                rec["refresh"] = tok["refresh_token"]
+            if tok.get("refresh_expires_in"):
+                rec["expiresAt"] = (now + datetime.timedelta(seconds=int(tok["refresh_expires_in"]))).isoformat(timespec="seconds")
+            self._write("logowania.json", L)
+            return rec["token"]
+
+    def _tiktok(self, t, pf, info):
+        import tiktok
+        rec = self._tiktok_login(t["project"])
+        if not rec:
+            raise ApiError("TikTok nie jest połączony z tym projektem")
+        film = self.tiktok_film(pf)
+        if not film:
+            raise ApiError("brak filmu na TikToka (film-tiktok.mp4)")
+        direct = bool((self._read("aplikacje-logowania.json", {}).get("tiktok") or {}).get("direct"))
+        return tiktok.upload(self.http, self.tiktok_token(rec["id"]), film, caption(info, "TikTok", "Reels", "Instagram"),
+                             direct=direct, sleep=(lambda s: None) if self.http is not http else time.sleep)
 
     # ---------- LinkedIn ----------
     def _li_headers(self, token, json_body=True):

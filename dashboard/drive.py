@@ -11,6 +11,10 @@ Projekt: choose(pid, konto, id folderu) zapisuje wpis `drive-<pid>` typu alias n
 (token zostaje tylko we wpisie konta). Usługa drive@<pid> (pomocnik roota drive-wlacz, sudo) montuje `drive-<pid>:`
 tylko do odczytu w szkice/<karta>/media/drive, tak samo jak dla połączeń sprzed kont (wpis drive-<pid> typu drive
 z własnym tokenem), które działają dalej. Część projektu ma własną kartę, więc może mieć własny folder.
+Montowanie od nowa (_remount): proces rclone usługi trzyma token w pamięci, więc po ponownym logowaniu konta panel
+odpina punkty montowania wszystkich projektów konta (fusermount3 -uz, ten sam użytkownik) i restartuje usługi przez
+drive-wlacz. Gdy zamontowany folder zwraca błąd odczytu, status raz na HEAL_EVERY sam montuje go od nowa; gdy to nie
+pomaga, podaje przyczynę jednym zdaniem (odrzucony token, tryb testowy aplikacji OAuth, usługa się nie uruchomiła).
 Moduł nigdy nie wypisuje wyjścia rclone ani tokenów: błędy zamienia na jedno zdanie (reason()).
 """
 import configparser
@@ -46,6 +50,13 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 MAX_FOLDERS = 5000                  # lista folderów konta (drzewo w panelu)
 FOLDERS_TTL = 300                   # s pamięci listy folderów
 LIST_TIMEOUT = 120
+HEAL_EVERY = 600                    # s: najwyżej jedno samoczynne ponowne montowanie projektu na 10 minut
+HEALING = "Łączę ponownie folder Google Drive…"
+TOKEN_REJECTED = "Google odrzucił token. Połącz konto ponownie."
+# aplikacja OAuth w trybie „Testing”: Google unieważnia token odświeżania 7 dni po logowaniu
+TESTING_DAYS = (6.5, 14)
+TESTING_MODE = ("Google unieważnia dostęp 7 dni po logowaniu, bo aplikacja OAuth jest w trybie testowym: w Google Cloud "
+                "przełącz ekran zgody OAuth na „In production” i połącz konto ponownie.")
 
 # (fragment komunikatu rclone, zdanie dla właściciela); wyjście rclone nigdy nie trafia dalej
 REASONS = (
@@ -53,7 +64,7 @@ REASONS = (
      "Brak połączenia z kontem na serwerze. Połącz konto ponownie."),
     (("invalid_grant", "expired or revoked", "token expired", "unauthorized_client", "invalid_client",
       "empty token", "oauth2: cannot fetch token", "401"),
-     "Google cofnął albo unieważnił dostęp. Połącz konto ponownie."),
+     TOKEN_REJECTED),
     (("notfound", "file not found", "directory not found", "not found", "404", "insufficientpermissions", "403"),
      "Folder nie istnieje albo konto nie ma do niego dostępu."),
     (("fuse", "fusermount", "transport endpoint"), "Montowanie (FUSE) na serwerze nie działa."),
@@ -133,11 +144,15 @@ class Drive:
     """Konta Google Drive i foldery projektów. card_dir: funkcja pid -> folder karty albo None."""
 
     def __init__(self, card_dir, rclone=None, helper=None, conf=None, data_dir=None, port=PORT, oauth_file=None,
-                 token_url=TOKEN_URL, parts=None):
+                 token_url=TOKEN_URL, parts=None, unmount=None):
         self.card_dir = card_dir
         self.parts = parts or (lambda pid: ())
         self.rclone = rclone if rclone is not None else (shutil.which("rclone") or "")
         self.helper = helper or ["sudo", "-n", "/usr/local/bin/drive-wlacz"]
+        # odpięcie punktu montowania: proces rclone usługi działa jako użytkownik panelu, więc panel może go odpiąć
+        self.unmount = unmount or [shutil.which("fusermount3") or "fusermount3", "-uz"]
+        self._heal = {}                 # pid -> {"state": "running" | "done", "at", "reason", "repair"}
+        self.verify_wait = 3            # s do drugiej próby odczytu świeżo zamontowanego folderu
         self.conf = conf or os.path.expanduser("~/.config/rclone/rclone.conf")
         self.data_dir = data_dir or os.path.expanduser("~/dane/drive")
         self.oauth_file = oauth_file or os.environ.get("PANEL_GOOGLE_OAUTH") or \
@@ -247,7 +262,7 @@ class Drive:
                 self._accounts_write(meta)
             mounts = self._migrate_whole(meta)
             if mounts:
-                job = lambda: [self._helper(pid, self.card_dir(pid)) for pid in mounts]  # noqa: E731
+                job = lambda: [self._remount(pid) for pid in mounts]  # noqa: E731
                 threading.Thread(target=job, daemon=True).start() if background else job()
             for acc, m in meta.items():
                 report = m.get("migration")
@@ -364,7 +379,114 @@ class Drive:
             return False, "brak zgody sudo dla pomocnika drive-wlacz"
         if last in {"brak folderu karty", "folder karty poza szkice/", "folder bez KARTA.md", "tylko root"}:
             return False, last
-        return False, "usługa nie zamontowała folderu"
+        if "read-only file system" in last.lower() or "input/output error" in last.lower():
+            return False, "stary punkt montowania nie został odpięty"
+        return False, "usługa się nie uruchomiła"
+
+    def _remount(self, pid):
+        """Montowanie od nowa: (udało się, krótki powód). Najpierw odpina działający punkt montowania (stary proces
+        rclone trzyma w pamięci token sprzed logowania). Bez tego drive-wlacz kończy się na chgrp w punkcie tylko do
+        odczytu, zanim zrestartuje usługę."""
+        mnt = self._mnt(pid)
+        if mnt and self._is_mount(mnt):
+            try:
+                subprocess.run(self.unmount + [mnt], stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        return self._helper(pid, self.card_dir(pid))
+
+    @staticmethod
+    def _is_mount(path):
+        try:
+            return os.path.ismount(path)
+        except OSError:
+            return False
+
+    @staticmethod
+    def _count(mnt):
+        """Liczba pozycji w zamontowanym folderze; OSError, gdy rclone nie odczytuje Drive (np. odrzucony token)."""
+        return sum(1 for e in os.scandir(mnt) if not e.name.startswith("."))
+
+    def _rejected(self, acc):
+        """Zdanie dla odrzuconego tokenu konta. Własny klient OAuth i 7 dni od logowania: tryb testowy w Google Cloud."""
+        m = self._accounts_read().get(str(acc or "")) or {}
+        own = m.get("client") == "own" or (not m.get("client") and self.own_client() is not None)
+        try:
+            age = (time.time() - time.mktime(time.strptime(str(m.get("at") or ""), "%Y-%m-%dT%H:%M:%S"))) / 86400
+        except (ValueError, OverflowError):
+            age = -1
+        return TESTING_MODE if own and TESTING_DAYS[0] <= age < TESTING_DAYS[1] else TOKEN_REJECTED
+
+    def _verify(self, pid, side, ok, msg):
+        """(powód, naprawa) po montowaniu; ('', '') gdy folder się odczytuje. Jedno zdanie, bez wyjścia rclone."""
+        if not ok:
+            return ("Usługa Drive się nie uruchomiła." if msg == "usługa się nie uruchomiła"
+                    else "Montowanie nieudane: %s." % msg), "mount"
+        mnt = self._mnt(pid)
+        for wait in (0, self.verify_wait):
+            time.sleep(wait)
+            if not self._is_mount(mnt):              # pomocnik potwierdził montowanie („zamontowano”)
+                return "", ""
+            try:
+                self._count(mnt)
+                return "", ""
+            except OSError:
+                pass
+        target = self._alias_target(str(side.get("account") or ""), str(side.get("folder") or ""))
+        message, action = self._probe(target or "drive-" + pid + ":")
+        if message == REASONS[1][1]:
+            return (self._rejected(side.get("account")) if side.get("account") else TOKEN_REJECTED), "reconnect"
+        if message:
+            return message, action
+        return "Folder Google Drive jest zamontowany, ale panel go nie odczytuje.", "mount"
+
+    def _heal_done(self, pid, reason_, repair):
+        self._heal[pid] = {"state": "done", "at": time.time(), "reason": reason_, "repair": repair}
+
+    def _heal_run(self, pid):
+        side = self._side_read(pid)
+        try:
+            ok, msg = self._remount(pid)
+            self._heal_done(pid, *self._verify(pid, side, ok, msg))
+        except Exception:                                   # wątek w tle: stan zawsze kończy się „done”
+            self._heal_done(pid, "Usługa Drive się nie uruchomiła.", "mount")
+
+    def _broken(self, pid):
+        """Zamontowany folder nie odczytuje się (zwykle stary token w procesie rclone): jedno samoczynne ponowne
+        montowanie na HEAL_EVERY, potem prawdziwa przyczyna. (powód, naprawa)."""
+        with self.lock:
+            h = self._heal.get(pid)
+            if h and h["state"] == "running":
+                return HEALING, "wait"
+            if h and time.time() - h["at"] < HEAL_EVERY:
+                return (h["reason"] or "Zamontowany folder jest niedostępny dla panelu."), (h["repair"] or "mount")
+            self._heal[pid] = {"state": "running", "at": time.time(), "reason": "", "repair": ""}
+        threading.Thread(target=self._heal_run, args=(pid,), daemon=True).start()
+        return HEALING, "wait"
+
+    def check_mounts(self):
+        """Zamontowane foldery wszystkich projektów: nieczytelny folder montuje od nowa (_broken), bez czekania,
+        aż ktoś otworzy Połączenia. Agenci biorą zdjęcia z tych folderów."""
+        if not self.rclone:
+            return
+        for pid, side in self._project_sides().items():
+            if not side.get("folder") or not self.card_dir(pid) or not self._allowed_side(pid, side):
+                continue
+            mnt = self._mnt(pid)
+            if mnt and self._is_mount(mnt):
+                try:
+                    self._count(mnt)
+                except OSError:
+                    self._broken(pid)
+
+    def watch(self, sleep=time.sleep):
+        """Wątek panelu: check_mounts przy starcie i co HEAL_EVERY."""
+        while True:
+            try:
+                self.check_mounts()
+            except Exception:                                   # noqa: BLE001  (wątek w tle działa dalej)
+                pass
+            sleep(HEAL_EVERY)
 
     def _connected(self, pid):
         """Połączony = udane połączenie (plik dane/drive/<pid>.json) i wpis drive-<pid> w konfiguracji rclone.
@@ -620,19 +742,22 @@ class Drive:
                               "state": state, "url": url, "at": time.time(), "acc": acc, "label": label, "project": project}
             return 200, "", {"loginUrl": url, "mode": self.login["mode"], "account": acc}
 
-    def _account_done(self, acc, label, project=""):
+    def _account_done(self, acc, label, project="", client="rclone"):
         try:
             os.chmod(self.conf, 0o600)
         except OSError:
             pass
         meta = self._accounts_read()
         m = meta.setdefault(acc, {"projects": sorted(set(self._project_group(project)))})
-        m.update(label=label, at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+        m.update(label=label, at=time.strftime("%Y-%m-%dT%H:%M:%S"), client=client)
         self._accounts_write(meta)
         self._folders.pop(acc, None)
-        for pid, side in self._project_sides().items():          # ponowne połączenie: montowania od nowa
-            if side.get("account") == acc and self._project_access(m, pid) and self.card_dir(pid):
-                self._helper(pid, self.card_dir(pid))
+        # ponowne połączenie: nowy token jest tylko w konfiguracji, więc montowania wszystkich projektów konta od nowa
+        for pid, side in self._project_sides().items():
+            if side.get("account") == acc and side.get("folder") and self._project_access(m, pid) \
+                    and self.card_dir(pid):
+                ok, msg = self._remount(pid)
+                self._heal_done(pid, *self._verify(pid, side, ok, msg))
 
     def finish_account(self, url, project=""):
         if not self.rclone:
@@ -706,7 +831,7 @@ class Drive:
                 "scope": "drive.readonly", "token": token})
             if not ok:
                 return 500, "Nie zapisano połączenia na serwerze."
-            self._account_done(lg["acc"], lg["label"], lg["project"])
+            self._account_done(lg["acc"], lg["label"], lg["project"], client="own")
         if redirect:
             return 303, lg["return"]
         return 200, "Google Drive połączony (%s). Wróć do panelu." % lg["label"]
@@ -841,6 +966,8 @@ class Drive:
             direct_message, direct_action = self._probe(target)
             if not direct_message:
                 return "Folder Google jest dostępny, ale wpis Drive projektu jest uszkodzony lub go brakuje.", "alias"
+            if direct_message == TOKEN_REJECTED:
+                return self._rejected(side.get("account")), direct_action
             return direct_message, direct_action
         if side.get("account"):
             return "Zapisany wybór folderu jest nieprawidłowy.", "choose"
@@ -874,7 +1001,8 @@ class Drive:
                 return 500, "Nie zapisano folderu projektu.", {}
             self._side_write(pid, {"account": acc, "folder": fid, "path": path,
                                    "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
-            ok, msg = self._helper(pid, self.card_dir(pid))
+            ok, msg = self._remount(pid)
+            self._heal.pop(pid, None)
             if not ok:
                 return 500, "Folder zapisany, ale montowanie nieudane: %s" % msg, {}
             return 200, "", {}
@@ -904,10 +1032,10 @@ class Drive:
         if out["mounted"]:
             out["mountPath"] = mnt
             try:
-                out["files"] = sum(1 for e in os.scandir(mnt) if not e.name.startswith("."))
+                out["files"] = self._count(mnt)
             except OSError:
                 out["files"] = None
-                out["reason"], out["repair"] = "Zamontowany folder jest niedostępny dla panelu.", "mount"
+                out["reason"], out["repair"] = self._broken(pid)
         elif out["connected"] or out["folder"]:
             out["reason"], out["repair"] = self._diagnose(pid, side, out["connected"])
         with self.lock:
@@ -963,7 +1091,8 @@ class Drive:
             except OSError:
                 pass
             self._side_write(pid, {"folder": folder, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
-            ok, msg = self._helper(pid, self.card_dir(pid))
+            ok, msg = self._remount(pid)
+            self._heal.pop(pid, None)
             if not ok:
                 return 500, "Połączono, ale montowanie nieudane: %s" % msg, {}
             return 200, "", {}
@@ -985,8 +1114,12 @@ class Drive:
                     target = self._alias_target(str(side["account"]), str(side["folder"]))
                     if not self._write_alias(pid, target):
                         return 500, "Nie udało się zapisać wpisu Drive projektu.", {}
-            ok, msg = self._helper(pid, self.card_dir(pid))
-            return (200, "", {}) if ok else (500, "Montowanie nieudane: %s" % msg, {})
+            ok, msg = self._remount(pid)
+            message, action = self._verify(pid, side, ok, msg)
+            self._heal_done(pid, message, action)
+            if message:
+                return (409 if action in ("reconnect", "choose") else 500), message, {"repair": action}
+            return 200, "", {}
 
     def cancel(self, pid):
         with self.lock:
