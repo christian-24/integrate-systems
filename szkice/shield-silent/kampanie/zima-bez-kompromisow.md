@@ -179,7 +179,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   materiał: posty/2026-12-01-luzne-memy-i-story/wariant-6.png
   materiał: posty/2026-12-01-luzne-memy-i-story/wariant-1.png
   materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
-- [ ] Opublikuj story i post z zapowiedzią grudniowego kodu | kto: ty | kanał: instagram story, instagram | kiedy: 2026-12-01 | czas: 10
+- [-] Opublikuj story i post z zapowiedzią grudniowego kodu | kto: ty | kanał: instagram story, instagram | kiedy: 2026-12-01 | czas: 10 | anulowano: 2026-12-04 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-01-mem-kod-wkrotce/post.md
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   materiał: posty/2026-12-01-luzne-memy-i-story/opis.md

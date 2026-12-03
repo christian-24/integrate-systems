@@ -25,7 +25,7 @@ Hasła pomocnicze: „Twój Subiekt, tylko mądrzejszy.” (nazwa programu tylko
 Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integracja wyceniona jak cały system, gdy chodzi o jedną rzecz; integracja, która „znowu nie działa”. Ogólnie, bez marek, cen i nazw konkurencji. Odpowiedź zawsze brzmi: ulepszymy to, co już masz, nie „napiszemy nowy program” ani „prosty moduł zamiast ERP-a”.
 
 ## Harmonogram
-- [ ] Opublikuj przeróbkę „Integrator: jakieś 3 miesiące” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-01 | czas: 10
+- [-] Opublikuj przeróbkę „Integrator: jakieś 3 miesiące” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-01 | czas: 10 | anulowano: 2026-12-04 | powód: termin minął, nieopublikowane
   cel: przed i po: integrator podaje termin „3 miesiące”, a przez ten czas zamówienia dalej przepisuje się ręcznie; zamiast tego jedna rzecz naraz, od tej, która zabiera najwięcej czasu
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Zastępuje mem „Plik zamowienia_FINAL_v7_poprawione.xlsx” (właściciel 1.12: mem bez sensu); stary post w posty/2026-12-01-plik-zamowienia-final/stare/. Wariant 2 to mem tekstowy (ocena drugiego modelu 8/10).
@@ -50,5 +50,9 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   cel: przed i po: za jedną funkcję (np. zamówienia z Allegro w Subiekcie) firma dostaje ofertę jak za wdrożenie całego systemu; zamiast tego moduł dopisany do programów, które już ma, pod tę firmę
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Bez cen i kwot, także przykładowych. Post przygotowany 1.12 razem z przeróbką tygodnia (folder posty/2026-12-08-jeden-modul).
+- [ ] Opublikuj przeróbkę „Zestawienie na poniedziałek, sklejane w piątek po południu” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-10 | czas: 10
+  cel: przed i po: zestawienie sprzedaży albo zamówień ręcznie składane w Excelu z kilku plików i wydruków z programu; zamiast tego zestawienie dopisane do programu, który firma już ma (Subiekt, Optima, Excel), gotowe od ręki w jej układzie
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
+  Przeróbka na jednej grafice: „przed” (kilka okien Excela, kopiuj-wklej, piątek 15:40), „po” (jedno okno zestawienia w programie firmy). Bez liczb oszczędzonego czasu, cen i nazw cudzych programów na grafice. Temat nowy w kampanii: dotąd były zamówienia, integracja i cena modułu, nie zestawienia (Grupa docelowa: „połączenia, modułu, zestawienia”).
 
 ## Wyniki i wnioski

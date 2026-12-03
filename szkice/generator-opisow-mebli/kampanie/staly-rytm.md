@@ -106,7 +106,7 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: marketing/linkedin/drafts/2026-07-08-opis-od-dostawcy-kopiuj-wklej.md
   materiał: marketing/linkedin/drafts/2026-07-20-cechy-vs-korzysci-ten-sam-mebel.md
   Film 6 z 6. Proponowany sposób: panel (nagranie ekranu strony: te same atrybuty i przełączenie PL/DE). Opis „od dostawcy” to przykład własny, nie cudza oferta. Ostatni film przed decyzją go/no-go 23.12.
-- [ ] Opublikuj post „Przejrzę opis jednego Twojego mebla. Za darmo, 10 miejsc” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-01 | czas: 15
+- [-] Opublikuj post „Przejrzę opis jednego Twojego mebla. Za darmo, 10 miejsc” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-01 | czas: 15 | anulowano: 2026-12-04 | powód: termin minął, nieopublikowane
   cel: produkt: ogłosić 10 darmowych przeglądów opisu mebla (3 uwagi i opis PL i DE) i zebrać zgłoszenia do 11.12
   gotowe gdy: post opublikowany w kanałach z wiersza, na LinkedInie link opisarnia.pl w pierwszym komentarzu
   materiał: posty/2026-12-01-darmowy-przeglad-opisu/post.md
