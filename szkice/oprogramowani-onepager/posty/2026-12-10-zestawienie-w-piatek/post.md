@@ -1,3 +1,11 @@
+## Post
+
+Piątek, 15:40, a zestawienie na poniedziałek wciąż składa się z kilku plików.
+
+Eksport z programu sprzedaży, drugi arkusz z zamówieniami, kopiuj-wklej i sprawdzanie, czy wszystko się zgadza. Można inaczej: dopisujemy zestawienie do programu, który już masz, w Twoim układzie i gotowe od ręki.
+
+oprogramowani.com
+
 ## Facebook
 
 Piątek, 15:40, a zestawienie na poniedziałek wciąż składa się z kilku plików.
@@ -24,7 +32,7 @@ Pod nagłówkiem „Zestawienie na poniedziałek, sklejane w piątek po południ
 
 ## Warianty
 
-### Wariant 1 · Przed i po (dwie karty jak na stronie)
+### Wariant 1 · Rysunek (przed i po, dwie karty jak na stronie)
 
 Piątek, 15:40, a zestawienie na poniedziałek wciąż składa się z kilku plików.
 
@@ -32,7 +40,7 @@ Eksport z programu sprzedaży, drugi arkusz z zamówieniami, kopiuj-wklej i spra
 
 oprogramowani.com
 
-### Wariant 2 · Okno programu (zestawienie w programie firmy)
+### Wariant 2 · Rysunek (okno zestawienia w programie firmy)
 
 Zestawienie na poniedziałek nie musi powstawać w piątek po południu.
 
