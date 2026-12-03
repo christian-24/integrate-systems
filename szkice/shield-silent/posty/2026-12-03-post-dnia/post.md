@@ -2,13 +2,13 @@
 
 ## Post
 
-Zobacz, gdzie po zimowej trasie osiada sól.
+Co podarować komuś, kto spędza dużo czasu za kierownicą?
 
-Przy myciu zwróć uwagę na dolne krawędzie drzwi i progi. Na zdjęciu widać mycie dolnej części drzwi.
+Bon na wygłuszenie kupisz do 21 grudnia.
 
-Napisz model auta, jeśli chcesz umówić mycie.
+Napisz BON, a podamy szczegóły.
 
-#detailingwrocław #zimowapielęgnacja
+#bonnaprezent #wygłuszanie #wrocław
 
 ## Warianty
 

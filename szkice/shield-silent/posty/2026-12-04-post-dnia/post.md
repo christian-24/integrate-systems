@@ -2,17 +2,13 @@
 
 ## Post
 
-Jaki zakres wygłuszenia wybrać na prezent?
+Czy na mokrej nawierzchni słyszysz wyraźniej szum opon?
 
-Bon kupisz do 21 grudnia.
+Gdy szum zmienia się wraz z nawierzchnią, warto zacząć od sprawdzenia okolic nadkoli.
 
-Drzwi przód: 1 590 zł.
-Drzwi + nadkola przód: 2 790 zł.
-Wygłuszenie rozszerzone: 5 290 zł.
+Napisz model auta, a podpowiemy, od czego zacząć.
 
-Napisz BON lub podaj model auta, a pomożemy dobrać zakres.
-
-#bonnaprezent #wygłuszanie #wrocław
+#wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 
