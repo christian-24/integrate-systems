@@ -146,6 +146,21 @@ out.box=moBox(own);out.loads=loads;out.names=ownMatList(own).map(r=>moName(own,r
         self.assertIn(">Kopiuj blok<", h)
         self.assertNotIn("Szkice pierwszej wiadomości", h)             # tytuł pliku jest nagłówkiem szuflady
 
+    def test_szkice_do_temat_i_blok(self):
+        # układ szkiców z pliku leadów: „Do:” i „Temat:” bez myślnika, treść w bloku ```, pod blokiem uwaga dla właściciela
+        md = ("# Maile\n\n## A\n\n## 1. Gamma\nDo: biuro@gamma.pl\nTemat: Zamówienia z maila\n\n```\nDzień dobry,\n\n"
+              "piszę w sprawie zamówień.\n```\nUwaga: sprawdź ogłoszenie.\n\n### 2. Delta\nDo: adres z biura\nTemat: Po telefonie\n\n"
+              "```\nDzień dobry,\n\npo rozmowie.\n```\n")
+        o = self.run_js("""MOC=[];out.h=moMdHtml(%s,'');out.moc=MOC;""" % json.dumps(md))
+        h = o["h"]
+        self.assertEqual(h.count(">Kopiuj wiadomość<"), 2)
+        self.assertEqual(h.count(">Kopiuj temat<"), 2)
+        self.assertEqual(h.count(">Napisz e-mail<"), 1)
+        self.assertIn("Dzień dobry,\n\npiszę w sprawie zamówień.", o["moc"])
+        self.assertNotIn("Dzień dobry,\n\npiszę w sprawie zamówień.\nUwaga", "\n".join(o["moc"]))
+        self.assertIn("Zamówienia z maila", o["moc"])
+        self.assertIn('href="mailto:biuro@gamma.pl?subject=Zam%C3%B3wienia%20z%20maila&amp;body=Dzie%C5%84', h)
+
     def test_kotwica_sekcji(self):
         o = self.run_js("""out.h=moMdHtml(%s,'Zasady pracy agentów');out.n=moMdHtml(%s,'2');out.none=moMdHtml(%s,'Nie ma');
 out.m=[moMatch('5. Zaproszenia','5'),moMatch('5.1 Szczegóły','5'),moMatch('Zasady pracy agentów','zasady-pracy-agentow')];""" %
