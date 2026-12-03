@@ -5,7 +5,7 @@
    "kind": "post",
    "id": "18653309491039202",
    "reels": false,
-   "at": "2026-12-03T02:08:58",
+   "at": "2026-12-03T08:19:07",
    "liczby": {
     "zasieg": 350,
     "wyswietlenia": 662,
@@ -97,6 +97,16 @@
      "zapisania": 0,
      "interakcje": 17,
      "at": "2026-12-03T02:08:58"
+    },
+    {
+     "zasieg": 350,
+     "wyswietlenia": 662,
+     "reakcje": 9,
+     "komentarze": 0,
+     "udostepnienia": 5,
+     "zapisania": 0,
+     "interakcje": 17,
+     "at": "2026-12-03T08:19:07"
     }
    ]
   },
