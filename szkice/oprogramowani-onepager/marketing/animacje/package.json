@@ -1,0 +1,21 @@
+{
+  "name": "oprogramowani-animacje",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "podglad": "node podglad.mjs",
+    "render": "node renderuj.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

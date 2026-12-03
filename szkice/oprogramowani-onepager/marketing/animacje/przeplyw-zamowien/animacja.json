@@ -1,0 +1,23 @@
+{
+  "etykieta": "Integracja zamówień",
+  "zrodlo": "Platforma sprzedażowa",
+  "cel": "Program sprzedaży · Zamówienia",
+  "napisy": [
+    "Klient kupuje na platformie sprzedażowej.",
+    "Zamówienie samo idzie do programu sprzedaży.",
+    "Towar zarezerwowany, dokument gotowy.",
+    "Kolejne zamówienia wpadają same.",
+    "Nikt niczego nie przepisał."
+  ],
+  "zamowienia": [
+    {"godz": "14:02", "towar": "Fronty szafy", "ilosc": "2", "skad": "Wrocław"},
+    {"godz": "14:05", "towar": "Blat dębowy", "ilosc": "1", "skad": "Opole"},
+    {"godz": "14:11", "towar": "Zestaw okuć", "ilosc": "4", "skad": "Legnica"},
+    {"godz": "14:19", "towar": "Komoda", "ilosc": "1", "skad": "Wałbrzych"}
+  ],
+  "licznik": "Przepisane ręcznie",
+  "haslo": "Ulepsz system pod siebie",
+  "podhaslo": "Moduły i połączenia do programów, które już masz.",
+  "adres": "oprogramowani.com",
+  "okladkaKlatka": 300
+}
