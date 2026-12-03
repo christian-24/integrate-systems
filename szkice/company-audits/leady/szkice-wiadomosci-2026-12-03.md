@@ -10,25 +10,30 @@ Od 3.12 piszesz jako Krystian Stryjakiewicz (JDG), bez marki Oprogramowani. Wysy
 ```
 Pozdrawiam
 Krystian Stryjakiewicz
-Łączę programy w firmie, żeby nic nie wpisywać dwa razy
-tel. 663 206 373
+Architekt systemów e-commerce
+tel. 663 206 373 · LinkedIn
 ```
 
-## Po telefonie: Libra SOFA, do prezesa (3.12)
+## Po telefonie: Libra SOFA, do właściciela (3.12, wersja właściciela)
 
 Do: adres podany przez biuro
-Temat: Wprowadzanie zamówień do Subiekta – po dzisiejszym telefonie
+Temat: Zamówienia do Subiekta bez przepisywania – po dzisiejszym telefonie
 
 ```
 Dzień dobry,
 
-dzwoniłem dziś do biura Libra SOFA i dostałem ten adres.
+dzwoniłem dziś do biura Libra SOFA i dostałem adres do Pana.
 W ogłoszeniu z 1 grudnia szukają Państwo osoby, która będzie m.in. wprowadzać zamówienia do Subiekta i informować klientów o etapie realizacji.
 
-Piszę małe programy, dzięki którym zamówienie wpisuje się raz, a nie przepisuje do Subiekta ręcznie.
-Chętnie zobaczę, jak dziś wygląda u Państwa droga zamówienia, i pokażę na przykładzie, co da się zrobić.
+Mogę to ustawić tak, żeby zamówienia trafiały do Subiekta same, bez ręcznego przepisywania.
 
-Czy znajdą Państwo 30 minut w przyszłym tygodniu, przez telefon albo u Państwa we Wrocławiu? Najpierw demo, płatność dopiero potem.
+Krótko o mnie: mam 3 lata doświadczenia jako architekt i programista w dużej firmie e-commerce. Profil na LinkedIn jest w stopce.
+
+Nie reprezentuję firmy, która sprzedaje gotowe oprogramowanie. Rozwiązuję konkretny problem tu i teraz, bez długiej analizy i rocznego wdrożenia.
+
+Proponuję spotkanie: omówimy, jak dziś wygląda u Państwa droga zamówienia, pokażę, jak widzę jej przepływ, i co konkretnie mogę napisać i wdrożyć.
+
+Czy znajdą Państwo 30 minut w przyszłym tygodniu, u Państwa we Wrocławiu albo przez telefon? Najpierw demo, płatność dopiero potem.
 ```
 
 ## A
