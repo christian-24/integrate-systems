@@ -5907,6 +5907,9 @@ function driveLine(p){
   if(!d.connected&&!d.folder)return 'bez folderu';
   const disabled=A.busy['drv:'+p.id]||A.busy.dra?' aria-disabled="true"':'',pid=esc(p.id);
   let repair='';
+  /* repair 'wait': serwer sam montuje folder od nowa (stary token w procesie rclone); stan ponownie za 10 s */
+  if(d.repair==='wait'){if(!d.poll)d.poll=setTimeout(()=>{d.poll=0;loadDrive(p.id)},10000);
+    return drWhere(d)+'<p class="note" role="status">'+esc(d.reason)+'</p>'}
   if(d.reason&&!(A.drc&&A.drc[p.id])){
     const attrs=d.repair==='reconnect'?'data-dra="ponow" data-pid="'+pid+'" data-acc="'+esc(d.account)+'"':
       d.repair==='choose'?'data-drc="1" data-pid="'+pid+'"':'data-drv="montuj" data-pid="'+pid+'"';
