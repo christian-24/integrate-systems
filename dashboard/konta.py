@@ -1,4 +1,4 @@
-"""Logowanie do Meta, Google Ads i LinkedIn przez oficjalne strony (OAuth) i konta widoczne z każdego logowania.
+"""Logowanie do Meta, Google Ads, LinkedIn i TikToka przez oficjalne strony (OAuth) i konta widoczne z każdego logowania.
 
 Właściciel klika „Zaloguj” w zakładce Połączenia projektu, loguje się na stronie Facebooka, Google albo LinkedIn,
 a serwis wraca na GET /api/konta/powrot (bez sesji panelu; chroni go jednorazowy state ważny 15 minut). Panel wymienia
@@ -11,6 +11,8 @@ Pliki (0600, w katalogu publikacji): aplikacje-logowania.json (identyfikatory i 
 logowania.json (tokeny i listy kont). Do /api/data idą tylko nazwy, identyfikatory kont i daty, bez tokenów.
 Klient Google OAuth jest ten sam co dla Google Drive (google-oauth.json); do listy kont i odczytu wyników Google Ads
 potrzebny jest jeszcze token dewelopera Google Ads (Centrum API w koncie menedżera).
+TikTok: logowanie to jedno konto TikTok (open_id); token dostępu ważny dobę, refresh token rok (publikacja.py odświeża).
+Po zalogowaniu z karty projektu konto od razu staje się kontem TikTok tego projektu (polaczenia.json).
 """
 import base64
 import datetime
@@ -21,9 +23,10 @@ import threading
 import time
 import urllib.parse
 
+import tiktok
 from publikacja import FB, LI, LI_VERSION, ApiError, http as default_http
 
-PROVIDERS = ("meta", "google", "linkedin")
+PROVIDERS = ("meta", "google", "linkedin", "tiktok")
 RETURN_PATH = "/api/konta/powrot"
 STATE_TTL = 15 * 60
 FB_DIALOG = FB.replace("graph.facebook.com", "www.facebook.com") + "/dialog/oauth"
@@ -38,7 +41,7 @@ LI_TOKEN = "https://www.linkedin.com/oauth/v2/accessToken"
 LI_SCOPES = "openid profile w_member_social"
 LI_ORG_SCOPES = " r_organization_social rw_organization_admin"
 MAX_ACCOUNTS = 200
-NAMES = {"meta": "Facebook", "google": "Google", "linkedin": "LinkedIn"}
+NAMES = {"meta": "Facebook", "google": "Google", "linkedin": "LinkedIn", "tiktok": "TikTok"}
 
 
 def _jwt_email(id_token):
@@ -111,6 +114,8 @@ class Konta:
             return bool((a.get("appId") or fb.get("appId")) and a.get("secret"))
         if provider == "google":
             return bool(self.google_client())
+        if provider == "tiktok":
+            return bool(a.get("clientKey") and a.get("secret"))
         return bool(a.get("clientId") and a.get("secret"))
 
     def save_app(self, body):
@@ -141,6 +146,16 @@ class Konta:
                     a[k] = g(k)
             if "org" in body:
                 a["org"] = bool(body.get("org"))
+        elif prov == "tiktok":
+            if g("clientKey") and not re.fullmatch(r"[A-Za-z0-9]{8,64}", g("clientKey")):
+                return 400, "Client key z TikTok for Developers (aplikacja → Credentials)."
+            if g("secret") and not re.fullmatch(r"[A-Za-z0-9._=-]{8,128}", g("secret")):
+                return 400, "Client secret z TikTok for Developers (aplikacja → Credentials)."
+            for k in ("clientKey", "secret"):
+                if g(k):
+                    a[k] = g(k)
+            if "direct" in body:
+                a["direct"] = bool(body.get("direct"))
         else:
             if g("developerToken") and not re.fullmatch(r"[A-Za-z0-9_-]{10,60}", g("developerToken")):
                 return 400, "Token dewelopera z Google Ads: Narzędzia → Centrum API (w koncie menedżera)."
@@ -162,7 +177,8 @@ class Konta:
             "meta": {"ready": self.app_ready("meta"), "appId": (apps.get("meta") or {}).get("appId") or fb.get("appId", "")},
             "google": {"ready": self.app_ready("google"), "devToken": bool((apps.get("google") or {}).get("developerToken")),
                        "loginCustomer": (apps.get("google") or {}).get("loginCustomer", "")},
-            "linkedin": {"ready": self.app_ready("linkedin"), "org": bool((apps.get("linkedin") or {}).get("org"))}},
+            "linkedin": {"ready": self.app_ready("linkedin"), "org": bool((apps.get("linkedin") or {}).get("org"))},
+            "tiktok": {"ready": self.app_ready("tiktok"), "direct": bool((apps.get("tiktok") or {}).get("direct"))}},
             "logins": {}}
         for prov in PROVIDERS:
             out["logins"][prov] = [{"id": x["id"], "name": x.get("name", ""), "at": x.get("at", ""),
@@ -204,6 +220,8 @@ class Konta:
             url = GOOGLE_AUTH + "?" + urllib.parse.urlencode({
                 "client_id": c["client_id"], "redirect_uri": self.redirect, "response_type": "code",
                 "scope": GOOGLE_SCOPE, "access_type": "offline", "prompt": "consent select_account", "state": state})
+        elif prov == "tiktok":
+            url = tiktok.authorize_url(a["clientKey"], self.redirect, state, bool(a.get("direct")))
         else:
             url = LI_AUTH + "?" + urllib.parse.urlencode({
                 "response_type": "code", "client_id": a["clientId"], "redirect_uri": self.redirect, "state": state,
@@ -234,6 +252,10 @@ class Konta:
             L = self.logins()
             L[prov] = [x for x in L[prov] if x.get("id") != rec["id"]] + [rec]
             self._save_logins(L)
+            if prov == "tiktok" and pend.get("project"):     # konto TikTok projektu, z którego było logowanie
+                conns = self._pub()._read("polaczenia.json", {})
+                conns.setdefault(pend["project"], {})["tiktok"] = {"login": rec["id"], "konto": rec["accounts"][0]["id"]}
+                self._pub()._write("polaczenia.json", conns)
         return 303, pend["return"]
 
     # Meta: token długoterminowy (60 dni), konta reklamowe z profilu i z firm, strony do publikacji
@@ -429,6 +451,26 @@ class Konta:
                 rec["error"] = str(e)[:200]
         # publikowanie na LinkedIn (publikacja.py czyta linkedin.json): ostatnie logowanie
         self._pub()._write("linkedin.json", {"token": token, "sub": rec["sub"], "name": rec["name"], "expiresAt": exp})
+        return rec
+
+    # TikTok: token dostępu (doba) i refresh token (rok), jedno konto na logowanie
+    def _back_tiktok(self, code):
+        a = self.apps().get("tiktok") or {}
+        tok = tiktok.exchange(self.http, a["clientKey"], a["secret"], code, self.redirect)
+        oid, now = str(tok["open_id"]), self.now()
+        name = ""
+        try:
+            name = str(tiktok.user(self.http, tok["access_token"]).get("display_name") or "")
+        except ApiError:
+            pass
+        rid = "tt-" + re.sub(r"[^A-Za-z0-9_-]", "", oid)[:60]
+        rec = {"id": rid, "name": name or "TikTok", "token": tok["access_token"], "refresh": tok["refresh_token"],
+               "scope": str(tok.get("scope") or ""),
+               "tokenUntil": (now + datetime.timedelta(seconds=int(tok.get("expires_in") or 86400))).isoformat(timespec="seconds"),
+               "expiresAt": (now + datetime.timedelta(seconds=int(tok.get("refresh_expires_in") or 365 * 86400))).isoformat(timespec="seconds"),
+               "accounts": [{"id": oid, "name": name or "TikTok"}]}
+        if a.get("direct") and "video.publish" not in rec["scope"]:
+            rec["error"] = "TikTok nie dał zgody video.publish: publikacja od razu wymaga Direct Post w aplikacji"
         return rec
 
     def logout(self, body):

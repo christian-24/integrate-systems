@@ -5945,7 +5945,7 @@ function pjxConView(p){
      (panel przykładowy, stary serwer) dawna karta Meta i ręczne połączenia (wyConnCard) */
   const K=typeof kaCard==='function'&&(D.wyniki||{}).konta;
   const KN=typeof pjxKan==='function'?pjxKan(p):'';
-  if(K)return KN+'<div class="pjx-con">'+pjxGh(p)+pjxDrive(p)+kaCard(p,'meta')+kaCard(p,'google')+kaCard(p,'linkedin')+'</div>';
+  if(K)return KN+'<div class="pjx-con">'+pjxGh(p)+pjxDrive(p)+kaCard(p,'meta')+kaCard(p,'google')+kaCard(p,'linkedin')+kaCard(p,'tiktok')+'</div>';
   return (typeof pjxKan==='function'?pjxKan(p):'')+'<div class="pjx-con">'+pjxGh(p)+pjxDrive(p)+(pjxMetaHas(p)?pjxMeta(p):'')+'</div>'+
     (typeof wyConnCard==='function'?'<h2 class="kp-sh pjx-wyh">Wyniki reklam i statystyki</h2>'+wyConnCard(p,true):'');
 }
@@ -6714,11 +6714,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
    Jedno logowanie może widzieć wiele kont (np. 3 konta reklamowe Meta); konto wybiera się osobno w każdym projekcie.
    Dane aplikacji (App ID, Client ID, sekret) wpisuje się raz; sekretów panel nie pokazuje. */
 const KA={setup:{}};
-const KANM={meta:['Meta Business','Facebook, Instagram, reklamy','Facebooka'],google:['Google Ads','','Google'],linkedin:['LinkedIn','','LinkedIn']};
+const KANM={meta:['Meta Business','Facebook, Instagram, reklamy','Facebooka'],google:['Google Ads','','Google'],linkedin:['LinkedIn','','LinkedIn'],tiktok:['TikTok','publikacja filmów','TikToka']};
 function kaCur(p,prov){
   const C=((D.wyniki||{}).projects||{})[p.id]||{};
   if(prov==='meta')return {login:C.metaLogin||'',acc:C.metaAct||''};
   if(prov==='google')return {login:(C.google||{}).login||'',acc:(C.google||{}).klient||'',err:(C.google||{}).blad||''};
+  if(prov==='tiktok')return {login:(C.tiktok||{}).login||'',acc:(C.tiktok||{}).konto||''};
   const L=C.linkedin||{};return {login:L.login||'',acc:L.organizacja||'',profil:L.rodzaj==='profil'};
 }
 function kaCard(p,prov){
@@ -6733,7 +6734,7 @@ function kaCard(p,prov){
     lead='<div class="row pjx-off">'+(cur.acc?'<span class="lz yellow">'+esc(cur.acc)+'</span> <span class="muted">bez logowania</span>':'<span class="lz yellow">Niepołączone</span>')+login+'</div>';
   }else{
     const o=[['','– wybierz konto dla projektu']];
-    all.forEach(x=>o.push([x.l.id+'|'+x.a.id,(x.a.name||x.a.id)+' ('+x.a.id+')'+(L.length>1||x.a.via?' · '+(x.a.via||x.l.name):'')]));
+    all.forEach(x=>o.push([x.l.id+'|'+x.a.id,(x.a.name||x.a.id)+(prov==='tiktok'?'':' ('+x.a.id+')')+(L.length>1||x.a.via?' · '+(x.a.via||x.l.name):'')]));
     if(prov==='linkedin')L.forEach(l=>o.push([l.id+'|','Profil prywatny: '+l.name]));
     const v=hit?hit.l.id+'|'+hit.a.id:(prov==='linkedin'&&cur.profil&&cur.login?cur.login+'|':'');
     lead=(all.length||prov==='linkedin'?'<label class="fl"><span>Konto tego projektu</span><select class="fi" data-kaacc="'+prov+'" data-pid="'+esc(p.id)+'" data-k="ka:acc:'+prov+'">'+opt(o,v)+'</select></label>':
@@ -6759,7 +6760,7 @@ function kaDet(p,prov,K,A,L,login){
       free.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name+(g.project?' · teraz: '+projName(g.project):''))+'</option>').join('')+'</select></label>';
   }
   h+=kaSetup(prov,K,A);
-  if(typeof wyConnCard==='function')h+='<details class="ds-det"><summary>Ręcznie (token, identyfikator, skrypt)</summary>'+wyConnCard(p,true,prov)+'</details>';
+  if(typeof wyConnCard==='function'&&prov!=='tiktok')h+='<details class="ds-det"><summary>Ręcznie (token, identyfikator, skrypt)</summary>'+wyConnCard(p,true,prov)+'</details>';
   return h;
 }
 function kaSetup(prov,K,A){
@@ -6772,6 +6773,10 @@ function kaSetup(prov,K,A){
   else if(prov==='google')h+=(A.ready?'':'<p class="warn">Brak klienta Google. Ustaw go raz w karcie Google Drive (własny klient OAuth); logowanie Google Ads korzysta z tego samego.</p>')+
     '<ol class="steps"><li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud</a> → klient OAuth panelu → „Autoryzowane identyfikatory URI przekierowania”: dodaj adres.</li><li>W tym samym projekcie włącz „Google Ads API”.</li><li>Google Cloud → Google Ads API → Poziomy dostępu → „Zarządzaj”: poproś o poziom „Eksplorator” (prawdziwe konta reklamowe). Token dewelopera nie jest już potrzebny.</li></ol>'+
     '<form class="dform" data-kaapp="google">'+f('loginCustomer','Konto menedżera (opcjonalnie)','np. 123-456-7890',A.loginCustomer)+'<div class="row"><button type="submit" class="btn sm">Zapisz</button></div></form>';
+  else if(prov==='tiktok')h+='<ol class="steps"><li><a href="https://developers.tiktok.com/apps" target="_blank" rel="noopener">TikTok for Developers</a> → Manage apps → aplikacja panelu. Products: „Login Kit” i „Content Posting API”.</li><li>Login Kit → Redirect URI (Web): wklej adres. Zakresy: user.info.basic, video.upload (po audycie też video.publish).</li><li>Skopiuj Client key i Client secret (Credentials).</li></ol>'+
+    '<p class="note">Bez audytu aplikacji TikTok film trafia do skrzynki TikToka: w aplikacji TikTok dodajesz opis i dźwięk i publikujesz. Publikacja od razu (publiczna) działa dopiero po audycie aplikacji przez TikTok.</p>'+
+    '<form class="dform" data-kaapp="tiktok">'+f('clientKey','Client key',A.ready?'zapisany (wpisz, aby zmienić)':'','')+f('secret','Client secret',A.ready?'zapisany (wpisz, aby zmienić)':'','')+
+    '<label class="chk"><input type="checkbox" name="direct"'+(A.direct?' checked':'')+'> Aplikacja przeszła audyt: publikuj od razu (Direct Post)</label><div class="row"><button type="submit" class="btn sm">Zapisz</button></div></form>';
   else h+='<ol class="steps"><li><a href="https://www.linkedin.com/developers/apps" target="_blank" rel="noopener">LinkedIn Developers</a> → aplikacja panelu → Auth → „Authorized redirect URLs”: dodaj adres.</li><li>Products: „Sign In with LinkedIn using OpenID Connect” i „Share on LinkedIn”.</li><li>Skopiuj Client ID i Primary Client Secret z zakładki Auth.</li></ol>'+
     '<form class="dform" data-kaapp="linkedin">'+f('clientId','Client ID','',A.ready?'':'')+f('secret','Client Secret',A.ready?'zapisany (wpisz, aby zmienić)':'','')+
     '<label class="chk"><input type="checkbox" name="org"'+(A.org?' checked':'')+'> Aplikacja ma Community Management API (strony firmowe, statystyki)</label><div class="row"><button type="submit" class="btn sm">Zapisz</button></div></form>';
@@ -7196,6 +7201,9 @@ function okpChans(t){
       if(pubOk&&typeof chanOk==='function'&&chanOk(t,c)){how='plan';note=''}
       else if(pubOk)note='ręcznie: kanał niepołączony (Marketing → Kanały publikacji)'}
     else if(c==='linkedin'){k=c;name='LinkedIn';note='ręcznie: LinkedIn publikujesz sam (kopiuj tekst i '+media+')'}
+    else if(c==='tiktok'||c==='tt'){k='tiktok';name='TikTok';const X=(OS.txt||{})[t.id];
+      if(pubOk&&typeof chanOk==='function'&&chanOk(t,'tiktok')){if(X&&!X.filmTiktok)note='najpierw dodaj film na TikToka (Treść → „Dodaj film na TikToka”)';else{how='plan';note=''}}
+      else note='ręcznie: „Udostępnij na TikToku” (rozszerzenie Chrome) albo połącz TikTok w połączeniach projektu'}
     else if(/meta/.test(c)){k='meta';name='Meta Ads';note='ręcznie: wgrywasz w Menedżerze reklam (panel nie tworzy reklam)'}
     else if(/google/.test(c)){k='google';name='Google Ads';note='ręcznie: panel nie tworzy reklam'}
     if(seen[k])return;seen[k]=1;const o={k:k,name:name,how:how,note:note};if(k==='facebook'&&how==='plan')o.draft=true;out.push(o);
@@ -7301,7 +7309,8 @@ function osModal(){
   const btns='<div class="okp-btns"><button type="button" class="btn sec sm" data-ostxt="'+esc(t.id)+'" data-k="ostxt">Kopiuj tekst</button>'+
     '<button type="button" class="btn sec sm" data-oscopy="'+esc(t.id)+'" data-k="oscopy">Kopiuj obraz</button>'+
     (X&&X.scenario?'<button type="button" class="btn sec sm" data-osscen="'+esc(t.id)+'" data-k="osscen">Kopiuj scenariusz</button>':'')+
-    (LIVE&&t.kind==='publikacja'&&taskChatOf(t)?'<button type="button" class="btn sec sm" data-okpchat="'+esc(t.id)+'" data-k="okpchat">Porozmawiaj o poście</button>':'')+'</div>';
+    (LIVE&&t.kind==='publikacja'&&taskChatOf(t)?'<button type="button" class="btn sec sm" data-okpchat="'+esc(t.id)+'" data-k="okpchat">Porozmawiaj o poście</button>':'')+'</div>'+
+    (LIVE&&!ad&&X&&chList(t).includes('tiktok')?ttFilmRow(t,pdK(t,day),X.filmTiktok):'');
   let ed='';
   if(!ad&&LIVE&&X&&X.ok!==false&&!SN){
     const secs=['Facebook','Instagram'];
@@ -10324,25 +10333,27 @@ function normPublish(p){
   if(!p||typeof p!=='object')return null;
   const fb=p.facebook||{},li=p.linkedin||{};
   return {fb:{connected:!!fb.connected,pages:(Array.isArray(fb.pages)?fb.pages:[]).map(x=>({id:String(x.id||''),name:String(x.name||''),project:String(x.project||''),instagram:String(x.instagram||'')}))},
-    li:{connected:!!li.connected,name:String(li.name||''),expiresAt:String(li.expiresAt||'')},state:p.state&&typeof p.state==='object'?p.state:{}};
+    li:{connected:!!li.connected,name:String(li.name||''),expiresAt:String(li.expiresAt||'')},
+    tt:{projects:(Array.isArray((p.tiktok||{}).projects)?p.tiktok.projects:[]).map(String)},state:p.state&&typeof p.state==='object'?p.state:{}};
 }
-const PUBCH=[['facebook','Facebook'],['reels','Reels'],['instagram','Instagram']],PUBN={facebook:'Facebook',linkedin:'LinkedIn',reels:'Reels',instagram:'Instagram'};
+const PUBCH=[['facebook','Facebook'],['reels','Reels'],['instagram','Instagram'],['tiktok','TikTok']],PUBN={facebook:'Facebook',linkedin:'LinkedIn',reels:'Reels',instagram:'Instagram',tiktok:'TikTok'};
 const PL={};          // wybór w formularzu planu: {id: {ch:{}, day, time}}
 const parseSched=v=>{const m=/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)(?:;\s*(.*))?$/.exec(v||'');return m?{day:m[1],time:m[2],ch:(m[3]||'').split(/,\s*/).filter(c=>PUBN[c])}:null};
-const chanOk=(t,c)=>{const P=D.publish;return !!P&&(c==='linkedin'?P.li.connected:P.fb.pages.some(p=>p.project===t.project&&(c!=='instagram'||p.instagram)))};
+const chanOk=(t,c)=>{const P=D.publish;return !!P&&(c==='linkedin'?P.li.connected:c==='tiktok'?!!P.tt&&P.tt.projects.includes(t.project):P.fb.pages.some(p=>p.project===t.project&&(c!=='instagram'||p.instagram)))};
 function pubPlanBox(t,day,d){
   const P=D.publish;if(!P||!LIVE)return '';
   const want=String(t.channel||'').toLowerCase().split(/[,\s]+/).filter(c=>PUBN[c]),list=PUBCH.filter(([c])=>!want.length||want.indexOf(c)>=0);
   const avail=list.filter(([c])=>chanOk(t,c)),sc=parseSched(t.detail.scheduled),st=pubSt(P.state,t)||{};
   let h='<div class="pubplan"><h3>Panel opublikuje sam</h3>';
   if(!avail.length)return h+'<p class="note">Połącz '+esc(list.map(x=>x[1]).join(' i ')||'kanały')+' w <a href="#marketing" data-nwchan>Marketing → Kanały publikacji</a>. Potem panel opublikuje post sam o wybranej godzinie.</p></div>';
-  const vid=list.some(([c])=>c==='reels'),film=d.film;
+  const vid=list.some(([c])=>c==='reels'),film=d.film,tt=list.some(([c])=>c==='tiktok'),ttf=d.filmTiktok;
   if(vid||film)h+='<p class="note">'+(film?'Film: '+esc(film.name)+' · '+(film.size/1048576).toFixed(1).replace('.',',')+' MB ':'Brak filmu. ')+
     '<label class="btn sec sm fup">'+(A.film===t.id?'Wysyłam…':film?'Zmień film':'Dodaj film')+'<input type="file" accept="video/mp4,video/quicktime" data-film="'+esc(pdK(t,day))+'" data-id="'+esc(t.id)+'" hidden></label></p>';
+  if(tt)h+=ttFilmRow(t,pdK(t,day),ttf);
   if(sc)h+='<p class="move">Zaplanowane: <b>'+esc(ddl(sc.day))+', '+esc(sc.time)+'</b> · '+esc(sc.ch.map(c=>PUBN[c]).join(', '))+'. Panel opublikuje sam i wyśle powiadomienie.</p><div class="row"><button class="btn sec sm" data-pub="cancel" data-id="'+esc(t.id)+'">Anuluj plan</button></div>';
   else{
     const f=PL[t.id]||(PL[t.id]=Object.assign({ch:{}},pubDef(day)));
-    h+='<div class="row">'+avail.map(([c,n])=>{const on=f.ch[c]!=null?f.ch[c]:!(c==='reels'&&!film);return '<label class="chk"><input type="checkbox" data-pch="'+c+'"'+(on?' checked':'')+'> '+n+'</label>'}).join('')+'</div>'+
+    h+='<div class="row">'+avail.map(([c,n])=>{const on=f.ch[c]!=null?f.ch[c]:!((c==='reels'&&!film)||(c==='tiktok'&&!ttf));return '<label class="chk"><input type="checkbox" data-pch="'+c+'"'+(on?' checked':'')+'> '+n+'</label>'}).join('')+'</div>'+
       '<div class="row">'+dpk('<input class="fi dpk-i" type="date" tabindex="-1" aria-hidden="true" data-pday value="'+esc(f.day)+'" aria-label="Dzień publikacji">',f.day,'Dzień publikacji')+'<input class="fi" type="time" data-ptime value="'+esc(f.time)+'" step="300" aria-label="Godzina publikacji">'+
       '<button class="btn sec sm" data-pub="plan" data-id="'+esc(t.id)+'">Zaplanuj</button><button class="btn sec sm" data-pub="now" data-id="'+esc(t.id)+'">Opublikuj teraz</button></div>';
     const miss=list.filter(([c])=>!chanOk(t,c));
@@ -10387,17 +10398,22 @@ function pubAct(el){
     enqueue(async()=>{const x=await post('/api/film/konto',body);say(x.ok?'Konto do nagrywania filmów zapisane.':failMsg(x,'Nie zapisano.'))});return}
   if(a==='off'){enqueue(async()=>{const x=await post('/api/publikacja/odlacz',{service:el.dataset.svc});say(x.ok?'Odłączono.':failMsg(x,'Nie odłączono.'))});return}
 }
+/* osobny film na TikToka (film-tiktok.mp4): film.mp4 może mieć muzykę z Meta Sound Collection bez licencji na TikToka */
+function ttFilmRow(t,key,ttf){
+  return '<p class="note">Film na TikToka: '+(ttf?esc(ttf.name)+' · '+(ttf.size/1048576).toFixed(1).replace('.',',')+' MB ':'brak (osobny plik, bez muzyki z Meta) ')+
+    '<label class="btn sec sm fup">'+(A.film===t.id+':tt'?'Wysyłam…':ttf?'Zmień film na TikToka':'Dodaj film na TikToka')+'<input type="file" accept="video/mp4,video/quicktime" data-film="'+esc(key)+'" data-id="'+esc(t.id)+'" data-kanal="tiktok" hidden></label></p>';
+}
 async function uploadFilm(el){
   const file=el.files&&el.files[0];if(!file)return;
-  const [pid,day,id]=pdSplit(el.dataset.film);
+  const [pid,day,id]=pdSplit(el.dataset.film),tt=el.dataset.kanal==='tiktok';
   if(file.size>300*1048576){say('Film: najwyżej 300 MB.');return}
-  A.film=el.dataset.id;renderDrawer(true);say('Wysyłam film ('+(file.size/1048576).toFixed(0)+' MB)…');
+  A.film=el.dataset.id+(tt?':tt':'');renderDrawer(true);say('Wysyłam film'+(tt?' na TikToka':'')+' ('+(file.size/1048576).toFixed(0)+' MB)…');
   let ok=false,msg='';
-  try{const r=await fetch('/api/post/film?'+postQ(pid,day,id),{method:'POST',headers:{'Content-Type':file.type==='video/quicktime'?'video/quicktime':'video/mp4'},body:file});
+  try{const r=await fetch('/api/post/film?'+postQ(pid,day,id)+(tt?'&kanal=tiktok':''),{method:'POST',headers:{'Content-Type':file.type==='video/quicktime'?'video/quicktime':'video/mp4'},body:file});
     if(r.status===401){location.assign('/wejscie');return}
     const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok!==false;msg=j.error||''}catch(e){msg='brak połączenia'}
-  A.film='';pdDrop(pid,day);renderDrawer(true);if(ED.cur)loadPost(ED.cur.pid,ED.cur.day,ED.cur.tid);
-  say(ok?'Film zapisany w poście.':'Nie zapisano filmu'+(msg?': '+msg:'')+'.');
+  A.film='';pdDrop(pid,day);delete OS.txt[el.dataset.id];renderDrawer(true);render(true);if(ED.cur)loadPost(ED.cur.pid,ED.cur.day,ED.cur.tid);
+  say(ok?(tt?'Film na TikToka zapisany w poście.':'Film zapisany w poście.'):'Nie zapisano filmu'+(msg?': '+msg:'')+'.');
 }
 function pubPanel(){
   const P=D.publish;if(!P)return '';
@@ -10549,7 +10565,7 @@ function pvPlats(t,d){
   if(ch.includes('instagram')&&media)L.push('sp-ig');
   if(ch.includes('facebook')||(ch.includes('reels')&&film))L.push('sp-fb');
   if(ch.includes('linkedin'))L.push('sp-li');
-  if(ch.includes('tiktok')&&film)L.push('sp-tt');
+  if(ch.includes('tiktok')&&(film||!!d.filmTiktok))L.push('sp-tt');
   if(!L.length)L.push('sp-gen');
   return L.map(k=>[k,SPN[k][0]]);
 }
@@ -10606,8 +10622,8 @@ function pvLi(c,d){
     '<p class="sp-tx">'+pvCut(spCap(d,'sp-li'),LI_MORE,'więcej')+'</p>'+spOne(c,d,'sp-rfb')+'<div class="sp-bar"><span>Poleć</span><span>Skomentuj</span><span>Wyślij dalej</span><span>Wyślij</span></div></article>';
 }
 function pvTt(c,d){
-  const w=spWho(c.pid),src='/api/post/film?'+postQ(c.pid,c.day,c.tid)+'&v='+(d.film?d.film.at||0:0);
-  return '<article class="sp sp-tt" aria-label="Podgląd: TikTok">'+(d.film?'<video class="sp-mm" src="'+esc(src)+'" muted loop playsinline autoplay preload="metadata"></video>':'<span class="sp-empty sp-tt-empty">Filmu jeszcze nie ma</span>')+
+  const tf=d.filmTiktok,f=tf||d.film,w=spWho(c.pid),src='/api/post/film?'+postQ(c.pid,c.day,c.tid)+(tf?'&kanal=tiktok':'')+'&v='+(f?f.at||0:0);
+  return '<article class="sp sp-tt" aria-label="Podgląd: TikTok">'+(f?'<video class="sp-mm" src="'+esc(src)+'" muted loop playsinline autoplay preload="metadata"></video>':'<span class="sp-empty sp-tt-empty">Filmu jeszcze nie ma</span>')+
     '<div class="sp-side">'+av(w.p,'sm')+spIco('heart')+spIco('talk')+spIco('mark')+spIco('send')+'</div>'+
     '<div class="sp-cap"><b>@'+esc(w.user)+'</b><p>'+pvCut(spCap(d,'sp-tt'),TT_MORE,'więcej')+'</p></div></article>';
 }
@@ -10722,11 +10738,11 @@ function edEdit(d){
     '<div class="row"><button type="button" class="btn sec sm" data-edsave disabled>Zapisz opis</button><span class="muted ed-cnt" id="ed-cnt">'+text.length+(lim?' / '+lim:'')+' znaków</span></div>';
 }
 function edMedia(d){
-  const c=ED.cur,k=edK(c);
-  if(d.film||d.scenario)return '<h3>Film</h3><p class="note">'+(d.film?esc(d.film.name)+' · '+(d.film.size/1048576).toFixed(1).replace('.',',')+' MB':'Filmu jeszcze nie ma.')+'</p>'+
+  const c=ED.cur,k=edK(c),t=D.tasks.find(x=>x.id===c.tid),tt=d.filmTiktok||(t&&chList(t).includes('tiktok'))?'<h3>Film na TikToka</h3>'+ttFilmRow({id:c.tid},k,d.filmTiktok):'';
+  if(d.film||d.scenario)return tt+'<h3>Film</h3><p class="note">'+(d.film?esc(d.film.name)+' · '+(d.film.size/1048576).toFixed(1).replace('.',',')+' MB':'Filmu jeszcze nie ma.')+'</p>'+
     '<ol class="ed-sc" id="ed-sc" aria-label="Sceny filmu"></ol><p class="note" id="ed-hint" hidden>Kliknij scenę, a potem napisz w „Co poprawić?”, co w niej zmienić.</p>'+
     '<div class="row"><label class="btn sec sm fup">'+(A.film===c.tid?'Wysyłam…':d.film?'Zmień film':'Dodaj film')+'<input type="file" accept="video/mp4,video/quicktime" data-film="'+esc(k)+'" data-id="'+esc(c.tid)+'" hidden></label></div>';
-  return '';      /* grafika: sekcja „Grafika” (cxFill) z rozmową z Codexem i wgraniem pliku */
+  if(tt)return tt;      /* grafika: sekcja „Grafika” (cxFill) z rozmową z Codexem i wgraniem pliku */
 }
 function edSide(d){
   const tx=document.getElementById('ed-txt'),md=document.getElementById('ed-med');if(!tx||!md)return;

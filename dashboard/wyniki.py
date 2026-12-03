@@ -318,7 +318,7 @@ class Wyniki:
         if not p:
             return 404, "Nie ma takiego projektu."
         prov, lid, acc = (str(body.get(k) or "").strip() for k in ("provider", "login", "account"))
-        if prov not in ("meta", "google", "linkedin") or not self.konta:
+        if prov not in ("meta", "google", "linkedin", "tiktok") or not self.konta:
             return 400, "Nieznany serwis."
         rec = self.konta.login(prov, lid) if lid else None
         if lid and not rec:
@@ -333,6 +333,8 @@ class Wyniki:
         c = conns.setdefault(p["id"], {})
         if prov == "meta":
             c["metaAct"], c["metaLogin"] = acc, lid if acc else ""
+        elif prov == "tiktok":
+            c["tiktok"] = {"login": lid, "konto": acc} if acc else {}
         elif prov == "google":
             g = c.setdefault("google", {})
             if acc and google.digits(acc) != google.digits(g.get("klient")):
@@ -766,7 +768,7 @@ class Wyniki:
             m, g = ads.get("meta") or {}, ads.get("google") or {}
             gc = c.get("google") or {}
             out[pid] = {"metaAct": c.get("metaAct", ""), "metaLogin": c.get("metaLogin", ""), "metaSync": m.get("syncedAt", ""), "metaError": m.get("error", ""),
-                        "linkedin": c.get("linkedin") or {}, "kanaly": c.get("kanaly") if isinstance(c.get("kanaly"), list) else None,
+                        "linkedin": c.get("linkedin") or {}, "tiktok": c.get("tiktok") or {}, "kanaly": c.get("kanaly") if isinstance(c.get("kanaly"), list) else None,
                         "google": {"klient": gc.get("klient", ""), "login": gc.get("login", ""),
                                    "blad": gc.get("blad", ""), "klucz": bool(gc.get("keyHash")),
                                    "kluczOd": gc.get("keyAt", ""), "ostatnio": g.get("receivedAt", "")}}
