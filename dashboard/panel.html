@@ -9066,13 +9066,16 @@ function mdSecText(S,n){
 }
 /* szkic wiadomości: wiersze „- Temat: …” (i „- Do: …”) oraz akapity treści; null, gdy sekcja nie jest wiadomością */
 function mdMsg(lines){
-  const meta={},body=[];let fence=false;
-  lines.forEach(l=>{if(/^\s*```/.test(l)){fence=!fence;return}if(fence)return;
-    const b=/^\s*[-*]\s+(?:\*\*)?([^:*]{1,30}?)(?:\*\*)?:(?:\*\*)?\s*(.+)$/.exec(l);
+  /* „- Do:” / „- Temat:” albo same „Do:” / „Temat:”; treść: pierwszy blok ``` w sekcji, a bez bloku zwykły tekst */
+  const meta={},body=[];let fence=false,cur=null,code=null;
+  lines.forEach(l=>{if(/^\s*```/.test(l)){if(fence){if(!code&&cur.join('').trim())code=cur}else cur=[];fence=!fence;return}
+    if(fence){cur.push(l);return}
+    const b=/^\s*[-*]\s+(?:\*\*)?([^:*]{1,30}?)(?:\*\*)?:(?:\*\*)?\s*(.+)$/.exec(l)||
+      /^\s*(?:\*\*)?(do|temat|tytuł|tytul|e-mail|email)(?:\*\*)?:(?:\*\*)?\s*(.+)$/i.exec(l);
     if(b){meta[b[1].trim().toLowerCase()]=b[2].trim();return}
     if(/^\s*([-*+]|\d+[.)])\s/.test(l)||/^\s*[|>]/.test(l))return;
     body.push(l)});
-  const subj=(meta['temat']||meta['tytuł']||meta['tytul']||'').replace(/^[„"]|[”"]$/g,''),txt=body.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  const subj=(meta['temat']||meta['tytuł']||meta['tytul']||'').replace(/^[„"]|[”"]$/g,''),txt=(code||body).join('\n').replace(/\n{3,}/g,'\n\n').trim();
   if(!subj||!txt)return null;
   const to=(String(meta['do']||meta['e-mail']||meta['email']||'').match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)||[''])[0];
   return {subject:subj,text:txt,to:to};
