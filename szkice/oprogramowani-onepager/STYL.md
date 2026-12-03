@@ -12,6 +12,18 @@ Zadanie „Przygotować post na RRRR-MM-DD: …” wykonujesz według tego pliku
    fotorealistycznych obrazów AI i grafik w innym stylu. Post bez grafiki nie jest gotowy.
 4. Na koniec `python3 <panel>/dashboard/kontrola.py posty/<folder> "<kanał>" --warianty`; każdy wariant musi przejść.
 
+## Przekaz (właściciel 3.12.2026)
+- Hasło: „Ulepsz system pod siebie.” Na grafikach w stopce (marketing/wyglad-grafik.md).
+- Mówimy: ulepszymy i dopasujemy system, który klient już ma (Subiekt, Optima, Allegro, BaseLinker, Excel).
+  Dopisujemy brakujący moduł albo połączenie, pod konkretną firmę i osobę. Nie wstawiamy nowego systemu.
+- Hasła pomocnicze: „Twój Subiekt, tylko mądrzejszy.”, „Moduł pod Ciebie, nie pod średnią rynku.”, „Dopisujemy
+  brakujący kawałek do tego, co już masz.”, „Twoje programy. Nasz moduł. Bez przesiadki.” Nazwa programu tylko
+  w tekście posta; na grafice „Twój program sprzedaży, tylko mądrzejszy”.
+- Nie piszemy: „napiszemy prosty program”, „nowy system”, „prosty moduł zamiast ERP-a”, „Po co Ci wielki ERP?”.
+  Duże wdrożenie albo drogą integrację wolno pokazać jako kontrast, ogólnie, bez marek, cen i nazw konkurencji
+  (np. „integracja wyceniona jak cały system”); odpowiedź to zawsze ulepszenie tego, co klient ma.
+- Pełny przekaz i grupa docelowa: kampanie/staly-rytm.md (Marketing → Strategia w panelu).
+
 ## Rytm i memy (właściciel 1.12.2026)
 - Rytm kampanii: przeróbki 2, produkt 2, mem 1 na tydzień. Mem nie jest obowiązkowy.
 - Każdy mem przed zapisaniem ocenia drugi model (`~/.local/bin/codex exec --skip-git-repo-check -s read-only -C <folder> "…"`,
@@ -24,10 +36,11 @@ Zadanie „Przygotować post na RRRR-MM-DD: …” wykonujesz według tego pliku
 ## Typy postów
 - **Mem**: grafika z krótkim, lekkim tekstem (do ok. 12 słów), sytuacja, którą właściciel małej firmy zna z biura:
   Excel w wielu wersjach, ręczne przepisywanie zamówień, integracja, która znowu nie działa.
-- **Przeróbka**: przed i po na jednej grafice: chaos w Excelu albo ręczne przepisywanie → prosty program albo integracja;
+- **Przeróbka**: przed i po na jednej grafice: chaos w Excelu albo ręczne przepisywanie → moduł albo połączenie dopisane
+  do programów, które klient już ma;
   albo znany format memu przerobiony na temat projektu (sam układ, bez cudzej grafiki).
-- **Produkt**: jedna konkretna rzecz, którą robimy (integracja zamówień, tablica zleceń produkcji, Excel bez ręcznej
-  pracy), i korzyść dla firmy.
+- **Produkt**: jedna konkretna rzecz, którą dopisujemy do systemu klienta (połączenie zamówień, tablica zleceń produkcji,
+  Excel bez ręcznej pracy), i korzyść dla firmy.
 
 ## Ton
 - Jak na stronie: rzeczowo, prostymi słowami klienta („zamówienia”, „Excel”, „integracja”, „Allegro”), bez żargonu IT.

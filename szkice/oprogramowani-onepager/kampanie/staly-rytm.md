@@ -16,11 +16,13 @@ Strona oprogramowani.com jest stara: post kieruje na adres oprogramowani.com, al
 Posty z kampanii „Pozyskanie klientów” (company-audits, do 8.12) idą osobno; tematów stamtąd tu nie powtarzamy.
 
 ## Grupa docelowa
-Małe firmy (sklepy internetowe, hurtownie, zakłady produkcyjne, biura), które pracują na Excelu, Subiekcie, Optimie albo BaseLinkerze i ręcznie przepisują zamówienia; decyzja u właściciela firmy.
+Małe i średnie firmy (sklepy internetowe, hurtownie, zakłady produkcyjne, biura), które mają już swój system: Subiekt, Optimę, Allegro, BaseLinkera albo Excel. Nie chcą go zmieniać, ale brakuje im jednej rzeczy (połączenia, modułu, zestawienia), więc zamówienia i dane przepisują ręcznie. Decyzja u właściciela firmy.
 
 ## Przekaz
-Wielki ERP jest za drogi i za duży, integrator mówi „3 miesiące”, a prosty moduł na zamówienie wychodzi drogo.
-Integracja, która „znowu nie działa”, kosztuje więcej niż sama praca. Oprogramowani robi proste programy i dodatki: zamówienia, stany i faktury bez ręcznego przepisywania między systemami.
+Hasło: „Ulepsz system pod siebie.” (wybór właściciela 3.12.2026)
+Nie wstawiamy nowego systemu. Ulepszamy i dopasowujemy ten, który firma już ma (Subiekt, Optima, Allegro, BaseLinker, Excel): dopisujemy brakujący moduł albo połączenie, robione pod konkretną firmę i osobę.
+Hasła pomocnicze: „Twój Subiekt, tylko mądrzejszy.” (nazwa programu tylko w tekście posta), „Moduł pod Ciebie, nie pod średnią rynku.”, „Dopisujemy brakujący kawałek do tego, co już masz.”, „Twoje programy. Nasz moduł. Bez przesiadki.”
+Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integracja wyceniona jak cały system, gdy chodzi o jedną rzecz; integracja, która „znowu nie działa”. Ogólnie, bez marek, cen i nazw konkurencji. Odpowiedź zawsze brzmi: ulepszymy to, co już masz, nie „napiszemy nowy program” ani „prosty moduł zamiast ERP-a”.
 
 ## Harmonogram
 - [ ] Opublikuj przeróbkę „Integrator: jakieś 3 miesiące” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-01 | czas: 10
@@ -32,19 +34,20 @@ Integracja, która „znowu nie działa”, kosztuje więcej niż sama praca. Op
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Przeróbka na jednej grafice: po lewej „przed” (trzy okna, kopiuj-wklej), po prawej „po” (jedna strzałka). Bez nazw i logotypów cudzych programów na grafice; w tekście nazwy systemów wolno.
 - [ ] Opublikuj post „Zamówienie z Allegro bez przepisywania do Subiekta” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-04 | czas: 10
-  cel: produkt: integracja, dzięki której zamówienie ze sklepu albo Allegro trafia do programu sprzedaży bez ręcznego przepisywania; korzyść: mniej pomyłek i czasu w biurze
+  cel: produkt: połączenie dopisane do programu sprzedaży, który firma już ma, dzięki któremu zamówienie ze sklepu albo Allegro trafia tam bez ręcznego przepisywania; korzyść: mniej pomyłek i czasu w biurze
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Bez cen, terminów i nazw klientów. Opis integracji Allegro–Subiekt jest w nowej wersji strony (DECYZJE.md 30.11); stara strona może go nie mieć, więc post nie odsyła do konkretnej podstrony.
 - [ ] Opublikuj mem „Integracja znowu nie działa” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-05 | czas: 10
   cel: lekki mem o piątkowym telefonie „znowu się nie zsynchronizowało” dla firm, które mają już integrację i mają jej dość
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Mem bez prawdziwych osób i cudzych znaków towarowych. Grafika: okno „Synchronizacja zamówień” w stylu strony i podpis „Zintegrowane. Teoretycznie.” (ocena drugiego modelu 8/10, 1.12).
-- [ ] Opublikuj post „Prosty moduł zamiast wielkiego ERP-a” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-06 | czas: 10
-  cel: produkt: mała firma nie musi kupować całego ERP-a; jeden prosty program albo dodatek do tego, co już ma (np. tablica zleceń produkcji, zamówienia i stany)
+- [ ] Opublikuj post „Moduł do systemu, który już masz” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-06 | czas: 10
+  cel: produkt: firma nie musi zmieniać systemu; jeden moduł dopisany do tego, co już ma, pod jej sposób pracy (np. tablica zleceń produkcji obok programu do faktur)
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
-  Przekaz z analiza-proste-zamiast-erp-2026-11-26.md, bez liczb z badania, których klient nie zrozumie bez kontekstu, i bez cen.
+  materiał: posty/2026-12-06-prosty-modul/post.md
+  Bez liczb z badania, których klient nie zrozumie bez kontekstu, i bez cen. Do 3.12 tytuł brzmiał „Prosty moduł zamiast wielkiego ERP-a”; zmieniony pod przekaz „Ulepsz system pod siebie”, folder posta bez zmian.
 - [ ] Opublikuj przeróbkę „Cena jak za cały system, a chodzi o jeden moduł” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-08 | czas: 10
-  cel: przed i po: za jedną funkcję (np. zamówienia z Allegro w Subiekcie) firma dostaje ofertę jak za wdrożenie całego systemu; zamiast tego prosty dodatek do programów, które już ma
+  cel: przed i po: za jedną funkcję (np. zamówienia z Allegro w Subiekcie) firma dostaje ofertę jak za wdrożenie całego systemu; zamiast tego moduł dopisany do programów, które już ma, pod tę firmę
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Bez cen i kwot, także przykładowych. Post przygotowany 1.12 razem z przeróbką tygodnia (folder posty/2026-12-08-jeden-modul).
 

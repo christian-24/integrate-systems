@@ -9,7 +9,7 @@ Wzory: `posty/2026-12-01-plik-zamowienia-final/` … `posty/2026-12-08-jeden-mod
 
 Trzy propozycje grafiki ze standardu (zdjęcie z Drive, zdjęcie zmienione, rysunek): Oprogramowani nie ma zdjęć
 na Drive, więc każda propozycja to „rysunek”, czyli skład HTML z tego pliku (karta, porównanie, kroki, cytat, okno
-programu). Posty 1–8.12.2026 są przerobione 1.12 w tym wyglądzie; zadanie „Przerób grafiki posta” dla nich zamknij
+programu). Posty 1–8.12.2026 są przerobione 1.12 w tym wyglądzie (3–8.12 dostały 3.12 nowy przekaz i stopkę); zadanie „Przerób grafiki posta” dla nich zamknij
 bez zmian, chyba że właściciel napisze inaczej.
 
 ## Kolory (`:root` w strona.css)
@@ -65,12 +65,14 @@ rodzaju („Przed i po”, „Prosty moduł”).
 | rozmowa | `.rozmowa`, `.dymek`, `.dymek.ja` | telefon z rozmową | dialog |
 | podpis mema | `.podpis` | | krótka puenta pod oknem albo kartą |
 
-Stopka każdej grafiki: „Proste programy i integracje” i czerwona pigułka „oprogramowani.com”.
+Stopka każdej grafiki: hasło „Ulepsz system pod siebie” i czerwona pigułka „oprogramowani.com” (od 3.12.2026;
+wcześniej „Proste programy i integracje”).
 
 ## Ton (strona i STYL.md)
 
 - Słowa klienta: zamówienia, Excel, integracja, program sprzedaży, kartka na hali. Bez żargonu IT i ozdobników.
-- Zaczynamy od problemu klienta (strona 27.11: „Po co Ci wielki ERP?”, „Brzmi znajomo?”), potem jedna linia odpowiedzi.
+- Zaczynamy od problemu klienta („Brzmi znajomo?”), potem jedna linia odpowiedzi: ulepszamy system, który klient już ma
+  (STYL.md, sekcja Przekaz). Nagłówek strony „Po co Ci wielki ERP?” to stary przekaz; na grafikach go nie używamy.
 - Krótkie zdania, bez wykrzykników, bez słownictwa z gier, najwyżej jedna emotka w memie.
 - Bez cen, terminów, liczby klientów, opinii i wyników spoza KARTA.md, DECYZJE.md i analiz. Bez obietnic z nowej
   strony, której jeszcze nie opublikowano (np. „demo w 1–2 dni”, „najpierw demo, potem płacisz”).

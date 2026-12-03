@@ -1,5 +1,12 @@
 # Decyzje: Oprogramowani – strona WWW
 
+## 2026-12-03: Przekaz marketingu „Ulepsz system pod siebie”
+
+- Kontekst: analiza z 3.12 zaleca sprzedawać rozwiązanie konkretnego procesu. Właściciel 3.12: „Zostaw tak, jak jest. Ja będę sam robił moduły, spersonalizowane per osoba. […] spersonalizujemy do Twojego systemu albo ulepszymy Twój system, nie wstawimy nowego.”
+- Decyzja: styl, rytm i wygląd grafik bez zmian. Główne hasło „Ulepsz system pod siebie.” (wybór właściciela 3.12), pomocnicze: „Twój Subiekt, tylko mądrzejszy.”, „Moduł pod Ciebie, nie pod średnią rynku.”, „Dopisujemy brakujący kawałek do tego, co już masz.”, „Twoje programy. Nasz moduł. Bez przesiadki.”. Przekaz w kampanie/staly-rytm.md (Przekaz, Grupa docelowa), STYL.md i marketing/wyglad-grafik.md; stopka grafik „Ulepsz system pod siebie”. Posty 3–8.12 poprawione, grafiki wyrenderowane od nowa; poprzednie wersje w posty/<folder>/stare/2026-12-03/ i stare/2026-12-03/.
+- Skutki: strona oprogramowani.com i gałąź nowa-koncepcja bez zmian; zdania strony do zmiany później w strona-przekaz-2026-12-03.md.
+- Kto: agent
+
 ## 2026-12-02: Scalenie „skróć teksty” z nową koncepcją: aktywna nowa koncepcja
 
 - Kontekst: W tresc-pl.js w 5 miejscach były sprzeczne wersje. Skrócone teksty z gałęzi „skróć teksty” używają funkcji cen „od” (OD, widelki, W, DOPLATY, lataOsoby), których po scaleniu nie ma już w pliku. Strona (Strona.jsx) i wersje DE/IT/EN czytają już sekcje z nowej koncepcji (problemy, linie, cennik.wycena/oferta).
