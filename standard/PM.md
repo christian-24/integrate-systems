@@ -37,8 +37,10 @@ Układ notatki, bez wstępów i podsumowań:
 - najwyżej 3 konkretne kroki; **pogrubione** to, co wymaga decyzji właściciela
 ```
 
-Projekty wstrzymane i w backlogu nie dają decyzji ani spraw do Ciebie. `wymaga: zgoda` przy `kto: ty` to zwykłe
-zadanie właściciela, nie decyzja.
+Projekty wstrzymane, wyłączone i w backlogu nie dają decyzji, spraw do Ciebie, ryzyk ani pozycji „Dziś”; nie proponuj
+uruchamiania ich zadań. Gdy projekt z `resuming` (`--json`) wraca w ciągu 7 dni, możesz dopisać w Ryzykach jeden wiersz
+„<projekt>: wznowienie <data>”. O zatrzymanych projektach mów, gdy właściciel zapyta. `wymaga: zgoda` przy `kto: ty`
+to zwykłe zadanie właściciela, nie decyzja.
 
 Marketing bez odbioru: publikacje i praca agentów przy postach (sekcja „Marketing bez odbioru” w `standard/STANDARD.md`)
 to propozycje, które właściciel może zmienić w oknie publikacji. Nie wpisuj ich do „Decyzje dla Ciebie”, odbiorów,
@@ -64,5 +66,5 @@ Nie proponuj zadań „Obejrzyj film…” ani „Wpisz wynik publikacji…”.
 Panel przekazuje gotowe zadania agentów z datą najpóźniej dziś i z wykonanymi poprzednikami z `po:`.
 Dla wybranych pozycji dopisz po raporcie osobne wiersze `Uruchom: <id projektu> | <dokładny tytuł>`.
 Panel sprawdza gotowość ponownie, wybiera wykonawcę i pokazuje stan uruchomienia. Zadania `kto: ty` oraz zadania
-z `wymaga: zgoda` pozostają po stronie właściciela. Gdy lista gotowych zadań jest pusta, podaj liczby oraz przyczyny
+z `wymaga: zgoda` pozostają po stronie właściciela. Zadań projektów wstrzymanych i wyłączonych nie uruchamiasz. Gdy lista gotowych zadań jest pusta, podaj liczby oraz przyczyny
 oczekiwania, korzystając z danych przekazanych przez panel.

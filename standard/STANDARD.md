@@ -19,6 +19,11 @@ Dzięki temu panel, Claude Code i Codex czytają każdy projekt tak samo, a Ty w
 Sekcja z tekstem `_Do uzupełnienia…_` liczy się jako brak. Nazw sekcji nie zmieniamy.
 
 Pod tytułem karty stoją pola (`- stan:`, `- faza:`, `- klient:`, `- próg:`, opis w `dashboard/README.md`) oraz
+`- stan: wstrzymany` albo `- stan: wyłączony` z opcjonalnym `- wznowienie: RRRR-MM-DD` (brak wiersza = bezterminowo).
+Projekt wstrzymany albo wyłączony nie daje spraw właściciela, ryzyk ani pozycji „Dziś”; jego zadań nie uruchamiają
+agenci, asystent ani PM i nie powstaje dla niego marketing. Od dnia wznowienia projekt jest aktywny, a panel przepisuje
+kartę na `- stan: aktywny` bez wiersza `wznowienie`. Zła data w `wznowienie` jest brakiem karty. Zmiana z terminala:
+`python3 standard/projekt.py stan <folder> wstrzymany --do 2027-01-15`; z panelu `POST /api/project/meta`.
 `- priorytet: 1–5`: 1 to projekt najważniejszy, brak wiersza = 3. Inna wartość jest brakiem karty. Priorytet ustala
 kolejność spraw w raporcie PM i to, które zadania przesunąć, gdy dzień jest pełny (`priority` w danych projektu).
 `- instagram: @profil` to profil Instagram projektu: panel sprawdza go przy „Udostępnij na Instagramie” i pokazuje
@@ -284,7 +289,7 @@ to propozycje: widać je na Osi czasu i w oknie publikacji, a właściciel zmien
   pobiera z API).
 - Publikacja, której dzień minął o więcej niż 2 dni i która nie jest zrobiona, panel zamyka raz dziennie jako
   `[-] … | anulowano: RRRR-MM-DD | powód: termin minął, nieopublikowane`. Na Osi czasu jest szara, z napisem
-  „pominięte”. Projekty wstrzymane i w backlogu zostają bez zmian.
+  „pominięte”. Projekty wstrzymane, wyłączone i w backlogu zostają bez zmian.
 - Reklamy (`row: reklama`), kroki właściciela (`row: zadanie`, np. wgranie reklamy, nagranie), przeglądy i zadania
   „Nagraj według scenariusza…” pozostają zwykłymi zadaniami: kosztują pieniądze albo wymagają właściciela.
 
@@ -437,7 +442,7 @@ Zadania wokół scenariusza (w „Do rozplanowania”, tytuł z dniem publikacji
 
 | Pojęcie | Reguła |
 |---|---|
-| wymaga Ciebie | otwarte zadanie z `kto: ty` albo z polem `wymaga`, oraz pytanie bez odpowiedzi; bez projektów o stanie wstrzymany i backlog |
+| wymaga Ciebie | otwarte zadanie z `kto: ty` albo z polem `wymaga`, oraz pytanie bez odpowiedzi; bez projektów o stanie wstrzymany, wyłączony i backlog (`projekt.QUIET_STATES`); ryzyka, „Dziś”, „Jutro”, publikacje i `late` też bez tych projektów |
 | zgoda na zadaniu właściciela | `wymaga: zgoda` przy `kto: ty` nie jest decyzją, tylko zwykłym zadaniem właściciela |
 | dziś / 7 dni / później | `youToday`: po terminie (data przed dziś albo etap po terminie) albo data dziś, bez zadań czekających na niezrobionego poprzednika z `po:` i bez zadań do zamknięcia; `youLate`: ile z nich jest po terminie; `youWeek`: data w ciągu 7 dni (także czekające na poprzednika); `youLater`: później albo bez daty. Te same liczby pokazuje panel (menu Asystent, start, karty) i dostaje rozmowa z asystentem |
 | po terminie | otwarte zadanie z datą wcześniejszą niż dziś albo w etapie po terminie (`late`: wszystkie, także agentów; bez marketingu, sekcja „Marketing bez odbioru”) |
@@ -458,6 +463,7 @@ Zadania wokół scenariusza (w „Do rozplanowania”, tytuł z dniem publikacji
 | bez zapasu | etap z terminem (nie po terminie, nie zrobiony), w którym najpóźniejszy koniec otwartego zadania z datą (`kiedy` plus dni z notatki `trwa: N dni`, a bez niej z „N dni” w tytule) wypada w dniu terminu albo później |
 | ponad pojemność | suma `czas:` Twoich spraw na dziś (data najpóźniej dziś albo etap po terminie) większa niż `PANEL_DZIEN_MIN` (domyślnie 120 min); do przesunięcia zadania od najniższego priorytetu, aż suma się zmieści |
 | propozycja | pytanie z wierszem `propozycja:` pokazane z „propozycja: …” |
+| wznowienia | projekty wstrzymane albo wyłączone z `wznowienie` w ciągu 7 dni (`resuming`: id, nazwa, stan, data) |
 
 Rola agenta, który raportuje, jest opisana w `standard/PM.md`. Notatki PM trafiają do `raporty/RRRR-MM-DD.md`.
 
