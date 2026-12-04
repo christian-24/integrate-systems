@@ -6,6 +6,7 @@ post_impressions* metrykami „views”, więc panel pyta o listę kandydatów i
 """
 import json
 import re
+import time
 import urllib.parse
 
 from publikacja import FB, ApiError, http as default_http
@@ -29,19 +30,35 @@ class MetricError(ApiError):
     pass
 
 
+class TransientError(ApiError):
+    """Chwilowy błąd Graph API (kod 1 „An unknown error has occurred”, kod 2, is_transient): odczyt ponawia się
+    w następnym cyklu, nie zatrzymuje się do ponownego połączenia."""
+    transient = True
+
+
+TRANSIENT = (1, 2)
+
+
 def graph(path, params, http=None):
     """GET {FB}/{path}?params -> dict. Błędy Graph API jako PermError, MetricError albo ApiError (bez tokenu w treści)."""
     url = path if path.startswith("https://") else "%s/%s?%s" % (FB, path.lstrip("/"), urllib.parse.urlencode(params))
-    status, _, raw = (http or default_http)("GET", url)
-    try:
-        data = json.loads(raw.decode("utf-8") or "{}")
-    except (ValueError, UnicodeDecodeError):
-        data = {}
-    if status < 400 and not (isinstance(data, dict) and data.get("error")):
-        return data if isinstance(data, dict) else {}
-    err = (data.get("error") if isinstance(data, dict) else None) or {}
-    code, msg = err.get("code"), str(err.get("message") or "")[:200]
-    msg = re.sub(r"access_token=[^&\s]+", "access_token=…", msg)
+    for attempt in (0, 1):                  # błąd przejściowy (kod 1, 2): jeden ponowny odczyt
+        status, _, raw = (http or default_http)("GET", url)
+        try:
+            data = json.loads(raw.decode("utf-8") or "{}")
+        except (ValueError, UnicodeDecodeError):
+            data = {}
+        if status < 400 and not (isinstance(data, dict) and data.get("error")):
+            return data if isinstance(data, dict) else {}
+        err = (data.get("error") if isinstance(data, dict) else None) or {}
+        code, msg = err.get("code"), str(err.get("message") or "")[:200]
+        msg = re.sub(r"access_token=[^&\s]+", "access_token=…", msg)
+        if not (code in TRANSIENT or err.get("is_transient") is True):
+            break
+        if attempt:
+            raise TransientError("chwilowy błąd po stronie Meta (kod %s%s); ponowię odczyt później"
+                                 % (code, ": " + msg if msg else ""))
+        time.sleep(0 if http else 3)
     if code == 190 or status == 401:
         raise PermError("token wygasł albo został unieważniony")
     if code in (10, 200, 3) or (isinstance(code, int) and 200 <= code < 300) or "permission" in msg.lower():
@@ -73,13 +90,19 @@ def insights(obj, edge, metrics, token, bad, http=None, extra=None):
 
     try:
         return ask(want)
-    except MetricError:
-        out = {}
+    except (MetricError, TransientError) as first:
+        # kod 1 przy kilku metrykach naraz (np. metryki filmu przy Reels) bywa trwały: po jednej metryce
+        out, fails = {}, 0
         for m in want:
             try:
                 out.update(ask([m]))
             except MetricError:
                 bad.add(m)
+            except TransientError:
+                fails += 1
+        if fails and not out:
+            raise first if isinstance(first, TransientError) else TransientError(
+                "chwilowy błąd po stronie Meta (kod 1); ponowię odczyt później")
         return out
 
 

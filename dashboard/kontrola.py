@@ -16,6 +16,7 @@ Twarda kontrola, osobno dla każdego miejsca publikacji z pola kanał: posta:
 
 kontrola.md (zapisuje agent po „Sprawdź post”): pierwszy wiersz „ocena: ok” albo „ocena: do poprawy”,
 potem punkty „- …”."""
+import json
 import os
 import re
 
@@ -124,6 +125,20 @@ def check_post(folder, channel=""):
             continue
         name = "Facebook" if m == "facebook" else "Instagram"
         x = dict(info, miejsce=name)
+        if m == "instagram":                    # API Instagrama odrzuca 9:16: wariant 4:5 albo przycięty środek
+            src, how = ig_source(folder, main)
+            if how == "wariant":
+                y = check_image(src)
+                out.append(dict(y, miejsce=name, opis="%s: %s; %s" % (name, ig_note(folder, main), y["opis"])))
+                continue
+            if how == "przytnij":
+                with Image.open(main) as im:
+                    hit = [n for n, d in feed_cut(im) if d > KRAWEDZ]
+                x.update(ok=info["ok"] and not hit,
+                         opis="%s: %s%s; %s" % (name, ig_note(folder, main),
+                                                " (może uciąć treść: %s)" % ", ".join(hit) if hit else "", info["opis"]))
+                out.append(x)
+                continue
         with Image.open(main) as im:
             cut = feed_cut(im)
         hit = [n for n, d in cut if d > KRAWEDZ]
@@ -258,6 +273,135 @@ def check_variants(folder, channel=""):
         elif story:
             out.append({"plik": st, "ok": False, "opis": "%s: brak (story 1080×1920)" % st})
     return out
+
+
+# ---------- Instagram: obraz w feedzie od 4:5 do 1,91:1 (9:16 API odrzuca) ----------
+IG_FILES = ("grafika-4x5.png", "grafika-instagram.png")
+_HEAD = re.compile(r"^###\s*Wariant\s+(\d{1,3})\s*(.*)$", re.I | re.M)
+
+
+def _ratio(path):
+    from PIL import Image
+    with Image.open(path) as im:
+        return im.size[0] / im.size[1]
+
+
+def _feed_ok(r):
+    return FEED[0] - 0.005 <= r <= FEED[1] + 0.005
+
+
+def _variant_titles(folder):
+    """{numer wariantu: tytuł bez numeru i bez dopisku w nawiasie} z „### Wariant N · … (…)” w post.md albo
+    w warianty.md (archiwum wariantów po planie, wyslane.py)."""
+    text = ""
+    for n in ("post.md", "warianty.md"):
+        try:
+            with open(os.path.join(folder, n), encoding="utf-8", errors="replace") as f:
+                text += f.read(40000) + "\n"
+        except OSError:
+            pass
+    out = {}
+    for m in _HEAD.finditer(text):
+        t = re.sub(r"\([^)]*\)\s*$", "", m.group(2)).strip(" ·-—:").strip().lower()
+        out[int(m.group(1))] = re.sub(r"\s+", " ", t)
+    return out
+
+
+def ig_source(folder, main):
+    """Skąd Instagram weźmie obraz do feedu: (ścieżka, sposób). sposób: "" (grafika mieści się w 4:5–1,91:1),
+    "wariant" (plik 4:5 z folderu: grafika-4x5.png, grafika-instagram.png albo wariant-N.png z tym samym tytułem
+    w „## Warianty” co wariant równy grafice), "przytnij" (środek przycięty do 4:5 albo 1,91:1)."""
+    try:
+        if _feed_ok(_ratio(main)):
+            return main, ""
+    except OSError:
+        return main, ""
+    for n in IG_FILES:
+        p = os.path.join(folder, n)
+        try:
+            if os.path.isfile(p) and _feed_ok(_ratio(p)):
+                return p, "wariant"
+        except OSError:
+            pass
+    try:
+        with open(main, "rb") as f:
+            raw = f.read()
+    except OSError:
+        return main, "przytnij"
+    dirs = [folder]
+    try:                                    # po planie warianty leżą w archiwum posta (wyslane.json: archiwum)
+        with open(os.path.join(folder, "wyslane.json"), encoding="utf-8") as f:
+            arch = str(json.load(f).get("archiwum") or "")
+        if arch and os.path.isdir(os.path.join(folder, arch)):
+            dirs.append(os.path.join(folder, arch))
+    except (OSError, ValueError, AttributeError):
+        pass
+    for d in dirs:
+        try:
+            names = sorted((n for n in os.listdir(d) if VARIANT.match(n)), key=lambda n: int(VARIANT.match(n).group(1)))
+        except OSError:
+            continue
+        same = []
+        for n in names:
+            try:
+                with open(os.path.join(d, n), "rb") as f:
+                    if f.read() == raw:
+                        same.append(int(VARIANT.match(n).group(1)))
+            except OSError:
+                pass
+        titles = _variant_titles(folder)
+        if d != folder:
+            titles.update(_variant_titles(d))
+        want = {titles.get(k) for k in same if titles.get(k)}
+        for n in names:
+            k = int(VARIANT.match(n).group(1))
+            if k in same or titles.get(k) not in want:
+                continue
+            try:
+                if _feed_ok(_ratio(os.path.join(d, n))):
+                    return os.path.join(d, n), "wariant"
+            except OSError:
+                pass
+    return main, "przytnij"
+
+
+def feed_crop(im):
+    """Środek obrazu w proporcjach feedu: wyższy niż 4:5 do 4:5 (1080×1920 -> 1080×1350, bez górnych i dolnych
+    285 px), szerszy niż 1,91:1 do 1,91:1. Inny obraz bez zmian."""
+    w, h = im.size
+    r = w / h
+    if r < FEED[0] - 0.005:
+        nh = round(w / FEED[0])
+        top = (h - nh) // 2
+        return im.crop((0, top, w, top + nh))
+    if r > FEED[1] + 0.005:
+        nw = round(h * FEED[1])
+        left = (w - nw) // 2
+        return im.crop((left, 0, left + nw, h))
+    return im
+
+
+def ig_jpeg(folder, main, out):
+    """JPEG dla Instagrama (API przyjmuje tylko JPEG) z obrazu z ig_source; przycięty środek, gdy nie ma wariantu.
+    -> (ścieżka JPEG, sposób)."""
+    from PIL import Image
+    src, how = ig_source(folder, main)
+    with Image.open(src) as im:
+        feed_crop(im.convert("RGB")).save(out, "JPEG", quality=92)
+    return out, how
+
+
+def ig_note(folder, main):
+    """Opis kontroli dla Instagrama, gdy grafika nie mieści się w kadrze feedu: "" albo „… użyję wariant-2.png (4:5)”."""
+    src, how = ig_source(folder, main)
+    if how == "wariant":
+        from PIL import Image
+        with Image.open(src) as im:
+            w, h = im.size
+        return "grafika poza 4:5–1,91:1, wyślę %s (%d×%d)" % (os.path.basename(src), w, h)
+    if how == "przytnij":
+        return "grafika poza 4:5–1,91:1, wyślę przycięty środek %s" % ("4:5" if _ratio(main) < 1 else "1,91:1")
+    return ""
 
 
 def main(argv):

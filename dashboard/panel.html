@@ -3276,6 +3276,9 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 @media (max-width:900px){.okp-cols{grid-template-columns:minmax(0,1fr)}.okp-l .os-phone{max-width:420px;width:100%;margin:0 auto}}
 @media (max-width:620px){.os-ov:has(.okp-dlg){padding:0;place-items:stretch}.okp-dlg{border-radius:0;max-height:100vh;min-height:100%}.okp-top{padding-top:var(--g-s)}}
 .okp-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+/* długie etykiety kontroli (np. wariant 4:5 dla Instagrama) zawijają się: bez przewijania okna w poziomie na 390 px */
+.okp-q .lz{white-space:normal;max-width:100%}
+.okp-bar .okp-sendb+.okp-allb{margin-left:6px}
 .okp-qp{margin:0;padding-left:18px;font-size:var(--fs-sm);color:var(--ink-2)}
 .okp-oc{margin-left:4px}
 .os-pl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -7217,7 +7220,7 @@ function osParse(raw){
 /* ---------- okno publikacji (prefiks okp): po lewej podgląd telefonu, po prawej grupy Treść, Połączenie, Recenzja,
    Wyniki; na górze zakładki Facebook / Instagram / Story i jeden przycisk „Wyślij” (lista kanałów z pola kanał:,
    jedno potwierdzenie; reklam Meta i Google panel nie tworzy) ---------- */
-const OKP={send:'',step:0,sel:{},when:{},more:{},edv:{},rev:{},busy:{},res:{}};
+const OKP={send:'',step:0,sel:{},when:{},more:{},edv:{},rev:{},busy:{},res:{},all:'',del:'',watch:{}};
 /* sekcja „## Nazwa” z post.md (ten sam podział co post_info na serwerze) */
 function okpSec(raw,name){const m=new RegExp('(?:^|\\n)## '+name+'[ \\t]*\\n([\\s\\S]*?)(?=\\n## |$)').exec(String(raw||''));return m?m[1].trim():''}
 /* tekst w podglądzie: sekcja platformy (Facebook; Instagram i Story: Instagram), inaczej treść jak dotąd */
@@ -7250,9 +7253,25 @@ function okpChans(t){
 }
 /* domyślny termin publikacji: dzień publikacji o 8:00, gdy jest w przyszłości; inaczej jutro 8:00 */
 function pubDef(day){return {day:isDay(day)&&day>D.todayKey?day:addK(D.todayKey,1),time:'08:00'}}
+/* tryb „Wyślij”: publikacja na dziś albo po terminie domyślnie „Teraz”; w przyszłości i z zapisanym planem „Zaplanuj” */
 function okpWhen(t){
   const day=t.date.slice(0,10),sc=parseSched((t.detail||{}).scheduled),f=pubDef(day);
-  return OKP.when[t.id]||(OKP.when[t.id]={mode:'plan',day:sc?sc.day:f.day,time:sc?sc.time:f.time});
+  return OKP.when[t.id]||(OKP.when[t.id]={mode:!sc&&isDay(day)&&day<=D.todayKey?'now':'plan',day:sc?sc.day:f.day,time:sc?sc.time:f.time});
+}
+/* „Wyślij wszystkie” (na razie tylko Meta): połączone Facebook, Instagram i Reels z pola kanał: wychodzą teraz po
+   jednym potwierdzeniu; reszta (Story, TikTok, LinkedIn, reklamy, niepołączone) zostaje ręcznie */
+const OKP_META=/^(facebook|instagram|reels)$/;
+function okpMeta(t){const L=okpChans(t),on=L.filter(c=>c.how==='plan'&&OKP_META.test(c.k));return {on:on,man:L.filter(c=>on.indexOf(c)<0)}}
+function okpAllBox(t){
+  const M=okpMeta(t),warn=okpWarn(t),names=M.on.map(c=>c.name).join(', ');
+  const man=M.man.filter(c=>c.k!=='story').map(c=>c.name);
+  const st=M.man.some(c=>c.k==='story')?'<p class="okp-man">Story: ręcznie, <button type="button" class="btn sec sm" data-okpstory="'+esc(t.id)+'" data-k="okpstory">Kopiuj obraz story</button></p>':'';
+  return '<div class="okp-send okp-all" role="group" aria-label="Wyślij wszystkie">'+
+    (M.on.length?'<p><b>Wysłać teraz na: '+esc(names)+'?</b></p>':'<p class="warn">Facebook i Instagram nie są połączone z tym projektem (Marketing → Kanały publikacji).</p>')+
+    (man.length?'<p class="note">ręcznie: '+esc(man.join(', '))+'</p>':'')+st+
+    (warn.length&&M.on.length?'<p class="warn">Uwagi przed wysłaniem: '+esc(warn.join('; '))+'</p>':'')+
+    '<div class="row">'+(M.on.length?'<button type="button" class="btn sm" data-okpallgo="'+esc(t.id)+'" data-k="okpallgo">Potwierdź</button>':'')+
+    '<button type="button" class="btn sec sm" data-okpall="'+esc(t.id)+'">Anuluj</button></div></div>';
 }
 /* co „Wyślij” zrobi z kanałem w wybranym trybie (Zaplanuj, Teraz, Szkic): 'plan', 'draft' albo '' (pominięty) */
 const okpAct=(c,W)=>c.how==='draft'?'draft':c.how!=='plan'?'':W.mode==='draft'?(c.draft?'draft':''):'plan';
@@ -7344,9 +7363,11 @@ function osModal(){
   const Q=OS.q[t.id];
   /* Treść: kopiowanie i opis posta (sekcje Facebook i Instagram z post.md, zapis od razu odświeża podgląd) */
   const btns='<div class="okp-btns"><button type="button" class="btn sec sm" data-ostxt="'+esc(t.id)+'" data-k="ostxt">Kopiuj tekst</button>'+
-    '<button type="button" class="btn sec sm" data-oscopy="'+esc(t.id)+'" data-k="oscopy">Kopiuj obraz</button>'+
+    '<button type="button" class="btn sec sm" data-oscopy="'+esc(t.id)+'" data-k="oscopy">Kopiuj obrazek</button>'+
     (X&&X.scenario?'<button type="button" class="btn sec sm" data-osscen="'+esc(t.id)+'" data-k="osscen">Kopiuj scenariusz</button>':'')+
-    (LIVE&&t.kind==='publikacja'&&taskChatOf(t)?'<button type="button" class="btn sec sm" data-okpchat="'+esc(t.id)+'" data-k="okpchat">Porozmawiaj o poście</button>':'')+'</div>'+
+    (LIVE&&!ad&&t.kind==='publikacja'&&!SN&&t.state!=='done'?'<button type="button" class="btn sec sm" data-okpdel="'+esc(t.id)+'" aria-expanded="'+(OKP.del===t.id)+'" data-k="okpdel">Usuń treść</button>':'')+'</div>'+
+    (OKP.del===t.id&&!SN?'<div class="okp-send" role="group" aria-label="Usuń treść"><p><b>Usunąć treść posta?</b></p><p class="note">Folder posta przejdzie do stare/ w projekcie, publikacja zostanie anulowana. Pliki zostają na dysku.</p>'+
+      '<div class="row"><button type="button" class="btn sm" data-okpdelgo="'+esc(t.id)+'" data-k="okpdelgo">Usuń treść</button><button type="button" class="btn sec sm" data-okpdel="'+esc(t.id)+'">Wróć</button></div></div>':'')+
     (LIVE&&!ad&&X&&chList(t).includes('tiktok')?ttFilmRow(t,pdK(t,day),X.filmTiktok):'');
   let ed='';
   if(!ad&&LIVE&&X&&X.ok!==false&&!SN){
@@ -7359,7 +7380,9 @@ function osModal(){
   const lnk=aid?'<p>Połączona reklama: <b>'+esc(A&&A.nazwa?A.nazwa:I.nazwa||'id '+aid)+'</b>'+((A&&A.stan)||I.stan?' · '+esc((A&&A.stan)||I.stan):'')+(auto?' · połączono automatycznie':'')+'</p>':
     link?'<p>Połączony post: <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(shortT(link.replace(/^https:\/\/(www\.)?/,''),48))+'</a>'+(auto?' · połączono automatycznie':'')+'</p>':
     '<p class="muted">Brak połączenia z postem'+(typ==='meta'?' ani reklamą':'')+'.</p>';
-  const conn=lnk+'<div class="okp-btns">'+(link?'<a class="btn sec sm" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+(aid?'Otwórz w Menedżerze reklam':'Otwórz post')+'</a>':'')+
+  /* wysłane z panelu (wyslane.json): połączone od razu, linki z wyniku publikacji; wyniki z API czyta serwer */
+  const SL=SN&&SN.stan==='opublikowane'?Object.keys(SN.linki||{}).filter(k=>/^https:\/\//.test(SN.linki[k])):[];
+  const conn=(SL.length?'<p>Połączenie: <span class="lz green">połączono</span></p><div class="okp-btns">'+SL.map(k=>'<a class="btn sec sm" href="'+esc(SN.linki[k])+'" target="_blank" rel="noopener noreferrer">'+esc(k==='instagram'?'Instagram':k==='reels'?'Facebook (Reels)':PUBN[k]||k)+'</a>').join('')+'</div>':lnk)+'<div class="okp-btns">'+(link&&!SL.length?'<a class="btn sec sm" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+(aid?'Otwórz w Menedżerze reklam':'Otwórz post')+'</a>':'')+
     (!ad&&LIVE?'<button type="button" class="btn sec sm" data-ospick="'+esc(t.id)+'">'+(link?'Zmień':'Połącz z postem')+'</button>':'')+
     (typ==='meta'&&LIVE?'<button type="button" class="btn sec sm" data-osadpick="'+esc(t.id)+'" data-k="osadpick">'+(aid?'Zmień reklamę':'Połącz z reklamą')+'</button>':'')+
     (link&&LIVE?'<button type="button" class="btn sec sm" data-osadunlink="'+esc(t.id)+'" data-k="osadunlink">Odłącz</button>':'')+'</div>';
@@ -7383,8 +7406,9 @@ function osModal(){
     '<div class="okp-top"><div class="os-dh"><b>'+esc(t.title)+'</b><button type="button" class="btn sec sm" data-osclose="1" aria-label="Zamknij">✕</button></div>'+
     '<div class="okp-bar"><div class="row os-tabs" role="group" aria-label="Widok">'+tab('fb','Facebook')+tab('ig','Instagram')+tab('st','Story')+'</div>'+
     (SN&&!OKP.busy[t.id]?'':OKP.busy[t.id]?'<button type="button" class="btn sm okp-sendb" disabled aria-busy="true"><span class="od-spin" aria-hidden="true"></span>Wysyłam…</button>':
-      '<button type="button" class="btn '+(OKP.res[t.id]&&OKP.res[t.id].ok?'sec ':'')+'sm okp-sendb" data-okpsend="'+esc(t.id)+'" aria-expanded="'+sb+'" data-k="okpsend">'+(OKP.res[t.id]&&OKP.res[t.id].ok?'Wysłane ✓':'Wyślij')+'</button>')+'</div>'+
-    (sb&&!SN?okpSendBox(t):'')+okpResBox(t)+'</div>'+qline+
+      '<button type="button" class="btn '+(OKP.res[t.id]&&OKP.res[t.id].ok?'sec ':'')+'sm okp-sendb" data-okpsend="'+esc(t.id)+'" aria-expanded="'+sb+'" data-k="okpsend">'+(OKP.res[t.id]&&OKP.res[t.id].ok?'Wysłane ✓':'Wyślij')+'</button>'+
+      (!ad&&t.kind==='publikacja'&&!(OKP.res[t.id]&&OKP.res[t.id].ok)?'<button type="button" class="btn sec sm okp-allb" data-okpall="'+esc(t.id)+'" aria-expanded="'+(OKP.all===t.id)+'" data-k="okpall">Wyślij wszystkie</button>':''))+'</div>'+
+    (sb&&!SN?okpSendBox(t):'')+(OKP.all===t.id&&!SN&&!OKP.busy[t.id]?okpAllBox(t):'')+okpResBox(t)+'</div>'+qline+
     '<div class="okp-cols"><div class="okp-l">'+okpSent(t,SN)+'<div class="os-phone">'+ph+'</div>'+vh+'</div>'+
     '<div class="okp-r">'+grp('tr','Treść',btns+ed)+grp('pl','Połączenie',conn)+(ad?'':grp('rc','Recenzja',revh))+grp('wy','Wyniki',res)+
     (OS.draft&&OS.draft[t.id]?'<p class="note">Szkic wysłany. <a href="'+esc(OS.draft[t.id])+'" target="_blank" rel="noopener noreferrer">Otwórz szkice w Meta Business Suite</a></p>':'')+
@@ -7503,7 +7527,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
   const blob=fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(x=>x.type==='image/png'?x:new Blob([x],{type:'image/png'}));
   navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>say('Skopiowano obraz. Wklej go w Messengerze (Ctrl+V albo przytrzymaj pole wiadomości → Wklej).'))
     .catch(()=>{window.open(url,'_blank','noopener');say('Przeglądarka nie pozwoliła skopiować: obraz otwarty w nowej karcie, skopiuj go stamtąd.')})
-    .finally(()=>{b.disabled=false;b.textContent='Kopiuj obraz'});
+    .finally(()=>{b.disabled=false;b.textContent='Kopiuj obrazek'});
 });
 /* połączenie przez wklejony link (gdy lista z API jest niedostępna, np. brak uprawnienia strony) */
 document.addEventListener('submit',ev=>{const fm=ev.target;if(!fm.dataset||!fm.dataset.oslink)return;ev.preventDefault();
@@ -7588,13 +7612,63 @@ async function okpGo(t){
     const pl=pick.filter(c=>okpAct(c,W)==='plan').map(c=>c.k);
     if(pl.length){const r=await post('/api/publikacja/plan',{id:t.id,title:t.title,channels:pl,at:W.day+' '+W.time,now:W.mode==='now'});
       const n=pl.map(c=>PUBN[c]||c).join(', ');
-      if(r.ok)out.push(n+': '+(W.mode==='now'?'publikuję teraz, wynik przyjdzie w powiadomieniu':'zaplanowane na '+ddl(W.day)+', '+W.time));
+      if(r.ok){out.push(n+': '+(W.mode==='now'?'publikuję teraz, wynik pojawi się tutaj':'zaplanowane na '+ddl(W.day)+', '+W.time));if(W.mode==='now')okpWatch(t)}
       else{bad=true;if(r.status!==401)out.push(n+': '+(r.error||'nie zaplanowano'))}}
     }catch(e){bad=true;out.push('Brak połączenia z panelem. Sprawdź sieć i spróbuj jeszcze raz.')}
     delete OKP.busy[t.id];OKP.res[t.id]={ok:!bad,lines:out.length?out:[bad?'Nie wysłano.':'Wysłane.']};
     if(pick.some(c=>okpAct(c,W)==='plan')){delete OS.txt[t.id];delete OS.vr[t.id]}
     if(out.length)say(out.join(' · '),12000);render(true)});
 }
+/* „Wyślij wszystkie”: jedno potwierdzenie, publikacja teraz na połączone kanały Meta (/api/publikacja/plan, now) */
+async function okpGoAll(t){
+  const M=okpMeta(t),ch=M.on.map(c=>c.k);if(!ch.length)return;
+  OKP.all='';OKP.send='';OKP.step=0;OKP.busy[t.id]=true;delete OKP.res[t.id];render(true);
+  enqueue(async()=>{const out=[];let bad=false;const n=M.on.map(c=>c.name).join(', ');
+    try{const r=await post('/api/publikacja/plan',{id:t.id,title:t.title,channels:ch,at:D.todayKey+' '+new Date().toTimeString().slice(0,5),now:true});
+      if(r.ok){out.push(n+': publikuję teraz, wynik pojawi się tutaj');okpWatch(t)}
+      else{bad=true;if(r.status!==401)out.push(n+': '+(r.error||'nie wysłano'))}}
+    catch(e){bad=true;out.push('Brak połączenia z panelem. Sprawdź sieć i spróbuj jeszcze raz.')}
+    if(M.man.length)out.push('ręcznie: '+M.man.map(c=>c.name).join(', '));
+    delete OKP.busy[t.id];OKP.res[t.id]={ok:!bad,lines:out};delete OS.txt[t.id];delete OS.vr[t.id];
+    say(out.join(' · '),12000);render(true)});
+}
+/* po „Teraz”: dane panelu co 4 s (najwyżej 8 min), aż publikacja wyjdzie albo zapisze błąd; po sukcesie okno pokazuje
+   „Połączenie: połączono” z linkami (wyslane.json), a wyniki z API czyta serwer od razu (Publisher.after) */
+function okpWatch(t){
+  const id=t.id,end=Date.now()+8*60000,left0=String((t.detail||{}).left||'');OKP.watch[id]=1;
+  const step=async()=>{if(!OKP.watch[id])return;try{await load(true)}catch(e){}
+    const x=D.tasks.find(y=>y.id===id),left=String((x&&x.detail||{}).left||'');
+    if(x&&x.state==='done'){delete OKP.watch[id];OKP.res[id]={ok:true,lines:['Opublikowane. Połączenie: połączono, wyniki z API będą się pobierać same.']};
+      delete OS.txt[id];delete OS.q[id];setTimeout(()=>osLoad(x.project,true,id),5000);render(true);return}
+    if(x&&/^publikacja nieudana/.test(left)&&left!==left0){delete OKP.watch[id];OKP.res[id]={ok:false,lines:[left.replace(/^publikacja nieudana [\d. :]+:\s*/,'Nie opublikowano: ')]};delete OS.txt[id];render(true);return}
+    if(Date.now()>end){delete OKP.watch[id];return}
+    setTimeout(step,4000)};
+  setTimeout(step,2500);
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-okpall],[data-okpallgo],[data-okpstory],[data-okpdel],[data-okpdelgo]');if(!b)return;
+  const t=D.tasks.find(x=>x.id===(b.dataset.okpall||b.dataset.okpallgo||b.dataset.okpstory||b.dataset.okpdel||b.dataset.okpdelgo));if(!t)return;
+  if(b.dataset.okpall){OKP.all=OKP.all===t.id?'':t.id;OKP.send='';OKP.step=0;render(true);return}
+  if(b.dataset.okpdel){OKP.del=OKP.del===t.id?'':t.id;render(true);return}
+  if(!LIVE){say(PRV);return}
+  if(b.dataset.okpallgo){okpGoAll(t);return}
+  if(b.dataset.okpstory){const day=t.date.slice(0,10),url='/api/reklama/grafika?project='+encodeURIComponent(t.project)+'&date='+day+'&kod=&id='+encodeURIComponent(t.id)+'&wersja=story';
+    if(!(navigator.clipboard&&window.ClipboardItem)){window.open(url,'_blank','noopener');say('Obraz story otwarty w nowej karcie: przytrzymaj go i wybierz „Kopiuj”.');return}
+    const blob=fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(x=>x.type==='image/png'?x:new Blob([x],{type:'image/png'}));
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>say('Skopiowano obraz story. Wklej go w Instagramie.'))
+      .catch(()=>{window.open(url,'_blank','noopener');say('Przeglądarka nie pozwoliła skopiować: obraz story otwarty w nowej karcie.')});return}
+  if(b.dataset.okpdelgo){b.disabled=true;
+    enqueue(async()=>{const r=await post('/api/post/usun',{project:t.project,id:t.id});
+      if(r.ok){OKP.del='';OS.open='';say('Treść usunięta: post w '+(r.data.moved||'stare/')+', publikacja anulowana.',9000);load(true)}
+      else{b.disabled=false;if(r.status!==401)say(r.error||'Nie usunięto treści.')}
+      render(true)})}
+});
+/* etykiety kontroli grafiki: plik podmieniony na dysku (inny czas zmiany) = nowa kontrola i nowy podgląd */
+setInterval(()=>{const id=OS.open,X=id&&OS.txt[id];if(!LIVE||!X||X.sent||document.hidden)return;
+  const t=D.tasks.find(x=>x.id===id);if(!t)return;
+  fetch('/api/reklama/tekst?project='+encodeURIComponent(t.project)+'&date='+t.date.slice(0,10)+'&kod='+encodeURIComponent(osCode(t))+'&id='+encodeURIComponent(id),{cache:'no-store'})
+    .then(r=>r.json()).then(j=>{const a=X.ver||{},v=j.ver||{};if(OS.txt[id]!==X||(a.grafika===v.grafika&&a.story===v.story))return;
+      j.sig=X.sig;OS.txt[id]=j;delete OS.q[id];delete OS.vr[id];render(true)}).catch(()=>{})},15000);
 /* wybór wariantu w podglądzie: wariant-N.png staje się grafiką, podpis „### Wariant N” tekstem posta */
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-osvar]');if(!b)return;
   ev.preventDefault();const t=D.tasks.find(x=>x.id===b.dataset.osvid),name=b.dataset.osvar;if(!t)return;if(!LIVE){say(PRV);return}
@@ -7602,7 +7676,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
     delete OS.vr[t.id];   /* lista wariantów od nowa: miniatury zawsze z plików, które są */
     if(x.ok){OS.vsel[t.id]=name;OS.vb[t.id]=Date.now();delete OS.txt[t.id];say('Wybrany '+name.replace(/\.\w+$/,'').replace('-',' ')+'. Post ma teraz tę grafikę i tekst.');render(true)}
     else if(x.status!==401)say(x.error||'Nie zapisano wyboru.')})});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(OS.open||OS.pick||OS.adpick)){if(OS.adpick)OS.adpick='';else if(OS.pick)OS.pick='';else if(OKP.send){OKP.send='';OKP.step=0}else OS.open='';render(true)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(OS.open||OS.pick||OS.adpick)){if(OS.adpick)OS.adpick='';else if(OS.pick)OS.pick='';else if(OKP.send){OKP.send='';OKP.step=0}else if(OKP.all||OKP.del){OKP.all='';OKP.del=''}else OS.open='';render(true)}});
 /* plansze story przełączają się same co 3,5 s (od ostatniego kliknięcia), z powrotem na początek po ostatniej */
 function osTick(){clearTimeout(OS.tm);OS.tm=setTimeout(()=>{if(!OS.open||!document.querySelector('.os-sfilm'))return;
   const n=document.querySelectorAll('.os-sfilm .os-sbars i').length||4;OS.sf=((OS.sf||0)+1)%n;osTick();render(true)},3500)}

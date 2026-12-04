@@ -71,7 +71,12 @@ def pub_state(state, t, tasks=()):
 
 
 class ApiError(Exception):
-    pass
+    code = None                 # kod błędu Graph API (error.code), gdy jest
+    transient = False           # błąd przejściowy Graph API: warto spróbować jeszcze raz
+
+
+TRANSIENT = (1, 2)              # Graph API: „An unknown error has occurred” i „Service temporarily unavailable”
+RETRY_WAIT = 5                  # sekundy przed jedynym ponownym wysłaniem przy błędzie przejściowym
 
 
 def http(method, url, headers=None, body=None, timeout=120):
@@ -127,7 +132,15 @@ def _json(status, body, what):
     if status >= 400:
         err = data.get("error") if isinstance(data, dict) else None
         msg = (err.get("message") if isinstance(err, dict) else None) or (data.get("message") if isinstance(data, dict) else None)
-        raise ApiError("%s: błąd %d%s" % (what, status, (": " + str(msg)[:200]) if msg else ""))
+        code = err.get("code") if isinstance(err, dict) else None
+        if code in TRANSIENT or (isinstance(err, dict) and err.get("is_transient") is True):
+            e = ApiError("%s: chwilowy błąd po stronie Meta (kod %s%s). Spróbuj ponownie za kilka minut."
+                         % (what, code if code is not None else status, (": " + str(msg)[:120]) if msg else ""))
+        else:
+            e = ApiError("%s: błąd %d%s" % (what, status, (": " + str(msg)[:200]) if msg else ""))
+        e.code = code
+        e.transient = code in TRANSIENT or (isinstance(err, dict) and err.get("is_transient") is True)
+        raise e
     return data
 
 
@@ -157,6 +170,18 @@ class Publisher:
         self.busy = set()
         self._stop = threading.Event()
         self.sync = False           # testy: „Opublikuj teraz” bez osobnego wątku
+        self.after = None           # po udanej publikacji: after(zadanie) (serwer czyta wyniki z API od razu)
+
+    def _api(self, *args, what=""):
+        """self.http(*args) jako JSON Graph API, z jednym ponownym wysłaniem przy błędzie przejściowym (kod 1, 2,
+        is_transient; RETRY_WAIT s odstępu). Drugi błąd idzie dalej z opisem po polsku."""
+        try:
+            return _json(*self.http(*args)[::2], what=what)
+        except ApiError as e:
+            if not getattr(e, "transient", False):
+                raise
+            time.sleep(0 if self.http is not http else RETRY_WAIT)
+            return _json(*self.http(*args)[::2], what=what)
 
     # ---------- pliki ----------
     def _read(self, name, default):
@@ -465,6 +490,11 @@ class Publisher:
                 self.projekt.set_detail(*f, "wynik", "opublikowane %s: %s" % (self.now().strftime("%d.%m %H:%M"), ", ".join(links)))
                 self.projekt.set_detail(*f, "zostało", "")
                 self.projekt.set_state(*f, "done")
+        if ok_links and self.after:             # połączenie z postem: wyniki z API od razu, bez „Połącz z postem”
+            try:
+                self.after(t)
+            except Exception:  # noqa: BLE001  (odczyt wyników nie może zepsuć publikacji)
+                pass
         inbox = [ch for ch in chans if (done.get(ch) or {}).get("note")]
         self.notify(("Nie opublikowano: %s. %s" % (t["title"], "; ".join(errors))) if errors
                     else "Opublikowano: %s (%s)%s" % (t["title"], ", ".join(ch for ch in chans),
@@ -478,18 +508,18 @@ class Publisher:
         film = self.film(pf)
         if film:
             body, ctype = multipart({"description": text, "access_token": page["token"]}, "source", film)
-            d = _json(*self.http("POST", "%s/%s/videos" % (FB_VIDEO, page["id"]), {"Content-Type": ctype}, body, 600)[::2],
+            d = self._api("POST", "%s/%s/videos" % (FB_VIDEO, page["id"]), {"Content-Type": ctype}, body, 600,
                       what="Film na Facebooku")
             return "https://www.facebook.com/%s/videos/%s" % (page["id"], d["id"])
         image = self.post_image(pf) if info.get("image") else None
         if image:
             body, ctype = multipart({"message": text, "access_token": page["token"]}, "source", image)
-            d = _json(*self.http("POST", "%s/%s/photos" % (FB, page["id"]), {"Content-Type": ctype}, body)[::2],
+            d = self._api("POST", "%s/%s/photos" % (FB, page["id"]), {"Content-Type": ctype}, body,
                       what="Zdjęcie na Facebooku")
             return "https://www.facebook.com/%s" % (d.get("post_id") or d["id"])
         form = urllib.parse.urlencode({"message": text, "access_token": page["token"]}).encode("utf-8")
-        d = _json(*self.http("POST", "%s/%s/feed" % (FB, page["id"]),
-                             {"Content-Type": "application/x-www-form-urlencoded"}, form)[::2], what="Post na Facebooku")
+        d = self._api("POST", "%s/%s/feed" % (FB, page["id"]),
+                             {"Content-Type": "application/x-www-form-urlencoded"}, form, what="Post na Facebooku")
         return "https://www.facebook.com/%s" % d["id"]
 
     def draft(self, project, folder, text):
@@ -504,18 +534,18 @@ class Publisher:
         if film:
             body, ctype = multipart({"description": text, "published": "false", "unpublished_content_type": "DRAFT",
                                      "access_token": tok}, "source", film)
-            d = _json(*self.http("POST", "%s/%s/videos" % (FB_VIDEO, page["id"]), {"Content-Type": ctype}, body, 600)[::2],
+            d = self._api("POST", "%s/%s/videos" % (FB_VIDEO, page["id"]), {"Content-Type": ctype}, body, 600,
                       what="Szkic filmu na Facebooku")
             return {"id": str(d.get("id") or ""), "link": drafts, "page": page.get("name", "")}
         image = next((os.path.join(folder, n) for n in ("grafika.png", "grafika.jpg") if os.path.isfile(os.path.join(folder, n))), None)
         form = {"message": text, "published": "false", "unpublished_content_type": "DRAFT", "access_token": tok}
         if image:
             body, ctype = multipart({"published": "false", "temporary": "true", "access_token": tok}, "source", image)
-            ph = _json(*self.http("POST", "%s/%s/photos" % (FB, page["id"]), {"Content-Type": ctype}, body)[::2],
+            ph = self._api("POST", "%s/%s/photos" % (FB, page["id"]), {"Content-Type": ctype}, body,
                        what="Grafika do szkicu")
             form["attached_media[0]"] = json.dumps({"media_fbid": ph["id"]})
-        d = _json(*self.http("POST", "%s/%s/feed" % (FB, page["id"]), {"Content-Type": "application/x-www-form-urlencoded"},
-                             urllib.parse.urlencode(form).encode("utf-8"))[::2], what="Szkic posta na Facebooku")
+        d = self._api("POST", "%s/%s/feed" % (FB, page["id"]), {"Content-Type": "application/x-www-form-urlencoded"},
+                             urllib.parse.urlencode(form).encode("utf-8"), what="Szkic posta na Facebooku")
         return {"id": str(d.get("id") or ""), "link": drafts, "page": page.get("name", "")}
 
     def _reels(self, t, pf, info):
@@ -524,18 +554,18 @@ class Publisher:
         text = caption(info, "Reels", "Facebook")
         form = lambda d: urllib.parse.urlencode(d).encode("utf-8")
         hdr = {"Content-Type": "application/x-www-form-urlencoded"}
-        start = _json(*self.http("POST", "%s/%s/video_reels" % (FB, page["id"]), hdr,
-                                 form({"upload_phase": "start", "access_token": page["token"]}))[::2], what="Reels: start")
+        start = self._api("POST", "%s/%s/video_reels" % (FB, page["id"]), hdr,
+                                 form({"upload_phase": "start", "access_token": page["token"]}), what="Reels: start")
         vid = start["video_id"]
         size = os.path.getsize(film)
         with open(film, "rb") as f:
             data = f.read()
-        _json(*self.http("POST", "%s/%s" % (FB_RUPLOAD, vid), {"Authorization": "OAuth " + page["token"],
-                                                               "offset": "0", "file_size": str(size)}, data, 900)[::2],
+        self._api("POST", "%s/%s" % (FB_RUPLOAD, vid), {"Authorization": "OAuth " + page["token"],
+                                                               "offset": "0", "file_size": str(size)}, data, 900,
               what="Reels: wysyłka filmu")
-        _json(*self.http("POST", "%s/%s/video_reels" % (FB, page["id"]), hdr,
+        self._api("POST", "%s/%s/video_reels" % (FB, page["id"]), hdr,
                          form({"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-                               "description": text, "access_token": page["token"]}))[::2], what="Reels: publikacja")
+                               "description": text, "access_token": page["token"]}), what="Reels: publikacja")
         return "https://www.facebook.com/reel/%s" % vid
 
     # ---------- Instagram (konto firmowe połączone ze stroną; pliki z publicznego adresu) ----------
@@ -562,6 +592,19 @@ class Publisher:
         Image.open(png).convert("RGB").save(out, "JPEG", quality=92)
         return out
 
+    def ig_jpeg(self, pf, png):
+        """JPEG do feedu Instagrama: proporcje 4:5–1,91:1 (grafikę 9:16 API odrzuca). Wyższa grafika: wariant 4:5
+        z folderu posta (kontrola.ig_source), a bez niego przycięty środek (kontrola.ig_jpeg)."""
+        out = os.path.join(pf, ".instagram.jpg")
+        try:
+            import kontrola
+            src, how = kontrola.ig_source(pf, png)
+            if how == "przytnij":
+                return kontrola.ig_jpeg(pf, png, out)[0]
+        except ImportError:
+            raise ApiError("Instagram przyjmuje tylko JPEG, a na serwerze nie ma biblioteki Pillow (python3-pil)")
+        return self.jpeg(src, out)
+
     def _instagram(self, t, pf, info):
         page = self._page(t["project"])
         ig, token = page["ig"]["id"], page["token"]
@@ -575,21 +618,21 @@ class Publisher:
             png = self.post_image(pf) if info.get("image") else None
             if not png:
                 raise ApiError("Instagram wymaga grafiki albo filmu")
-            fields = {"image_url": self.media_url(self.jpeg(png, os.path.join(pf, ".instagram.jpg"))), "caption": text}
-        cid = _json(*self.http("POST", "%s/%s/media" % (FB, ig), hdr, form(fields))[::2], what="Instagram: przygotowanie")["id"]
+            fields = {"image_url": self.media_url(self.ig_jpeg(pf, png)), "caption": text}
+        cid = self._api("POST", "%s/%s/media" % (FB, ig), hdr, form(fields), what="Instagram: przygotowanie")["id"]
         for _ in range(60 if film else 1):     # film: Instagram pobiera i przetwarza go chwilę
             q = urllib.parse.urlencode({"fields": "status_code", "access_token": token})
-            code = _json(*self.http("GET", "%s/%s?%s" % (FB, cid, q))[::2], what="Instagram: stan").get("status_code")
+            code = self._api("GET", "%s/%s?%s" % (FB, cid, q), what="Instagram: stan").get("status_code")
             if code in (None, "FINISHED"):
                 break
             if code == "ERROR":
                 raise ApiError("Instagram nie przetworzył pliku")
             time.sleep(0 if self.http is not http else 5)
-        mid = _json(*self.http("POST", "%s/%s/media_publish" % (FB, ig), hdr, form({"creation_id": cid}))[::2],
+        mid = self._api("POST", "%s/%s/media_publish" % (FB, ig), hdr, form({"creation_id": cid}),
                     what="Instagram: publikacja")["id"]
         q = urllib.parse.urlencode({"fields": "permalink", "access_token": token})
         try:
-            return _json(*self.http("GET", "%s/%s?%s" % (FB, mid, q))[::2], what="Instagram: link").get("permalink") \
+            return self._api("GET", "%s/%s?%s" % (FB, mid, q), what="Instagram: link").get("permalink") \
                 or "https://www.instagram.com/"
         except ApiError:
             return "https://www.instagram.com/"
