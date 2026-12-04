@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-04: Seria „Bon dnia”
+
+- Kontekst: bony świąteczne mają własną serię postów, osobno od postów dnia.
+- Decyzja: co 2 dni (6.12 do 22.12, 9 wpisów) o 8:00 post na Instagram i Facebook oraz story z bonem podarunkowym, hasło „Nie wiesz, co kupić na święta? Kup bon”. Tematy: 6.12 Mikołajki (karuzela 4 bonów), 8.12 Cisza w prezencie (przednie drzwi 1 590 zł), 10.12 Czyste święta (mycie + wnętrze 250 zł), 12.12 Blask na Nowy Rok (DETAIL 1 290 zł), 14.12 bon na dowolną kwotę, 16.12 ceramika na zimę (3 lata od 1 590 zł), 18.12 folia na reflektory 500 zł, 20.12 ostatnia wysyłka papierowa 21.12, 22.12 bon PDF od razu po płatności. Każdy wpis ma folder posty/<data>-bon-dnia/ z 4 wariantami jak posty dnia (grafika AI w jasnym układzie marki, na każdej bon w kopercie albo ręce; wzory bonów w media/bony/ wgrywa właściciel), podpis 1–3 zdania + CTA. CTA do startu sprzedaży online: „Napisz BON”; link shieldnsilent.pl/bon dopiero po potwierdzeniu startu sklepu. Ceny tylko z cennika, bez rabatu na bony. Najpierw 6.12 i 8.12.
+- Skutki: sekcja „Bony świąteczne” w kampanie/zima-bez-kompromisow.md; zadania agenta na grafiki i podpisy.
+- Kto: właściciel
+
 ## 2026-12-04: Luźny styl dla młodszych, cennik tylko na stronie, logo na końcu filmów
 
 - Kontekst: właściciel 4.12: marketing na młodszych odbiorców, „nie tak bardzo profesjonalnie to i to i to, tylko cennik po prostu na stronie”, klimat „chcesz mieć cicho?”; przepisać nadchodzące opisy; na dziś post „rusza promocja -10% na wygłuszenia” w kolorach modułu ze strony; na końcu filmów logo z Drive.
