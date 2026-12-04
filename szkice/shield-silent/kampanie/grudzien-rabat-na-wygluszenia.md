@@ -140,10 +140,10 @@ Napisz model auta, a podamy wolne terminy.
   materiał: meta-ads/Styl-reklam-i-zasady.md
 - [ ] Wgraj G1 do kampanii „Wiadomości – Cisza” | kto: ty | kanał: meta ads | kiedy: 2026-12-02 | czas: 10 | po: Przygotuj reklamę G1
   cel: druga reklama obok S1, S4, S5, budżet 12 zł/dzień bez zmian, teksty z sekcji „Reklama Meta G1”, ulepszenia Advantage+ wyłączone
-- [ ] Opublikuj post „Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA” | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10 | po: Przygotuj reklamę G1
+- [-] Opublikuj post „Grudzień: -10% na wygłuszanie z kodem ŚWIĘTA” | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10 | po: Przygotuj reklamę G1 | anulowano: 2026-12-05 | powód: termin minął, nieopublikowane
   materiał: kampanie/grudzien-rabat-na-wygluszenia.md#Post i story z ogłoszeniem
   Publikacja ok. 12:00; 18:00–20:00 zostaje dla filmu „Auto klienta (archiwum 2)”.
-- [ ] Opublikuj story z ogłoszeniem kodu | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 5 | po: Przygotuj reklamę G1
+- [-] Opublikuj story z ogłoszeniem kodu | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 5 | po: Przygotuj reklamę G1 | anulowano: 2026-12-05 | powód: termin minął, nieopublikowane
   materiał: kampanie/grudzien-rabat-na-wygluszenia.md#Post i story z ogłoszeniem
 - [ ] Przegląd kodów za tydzień do 7.12 | kto: ty | kiedy: 2026-12-07 | czas: 10 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
   cel: ile zapytań o promocję i ile zleceń umówionych z kodem (licznik), z jakiego źródła; sprawdź, czy w odpowiedziach podajesz kod i cenę

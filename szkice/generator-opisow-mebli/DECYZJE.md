@@ -9,6 +9,12 @@ Szkic z kopii na Macu; źródła: decyzje/decyzje.json i docs/adr/ (ADR 0001–0
 - Skutki: agenci, Automat, raport PM i marketing nie biorą zadań projektu; zadania, terminy i zakres bez zmian. Panel wznowi projekt sam w dniu wznowienia.
 - Kto: właściciel
 
+## 2026-12-05: Film AI „Pierwsze zdanie opisu” — przykład i język poleceń
+- Kontekst: film z 12.12 (sposób: ai) wychodzi tego samego dnia co post „Pierwsze zdanie opisu decyduje, czy kupujący czyta dalej”; narzędzia AI do wideo słabo rozumieją polskie polecenia i źle generują tekst w kadrze.
+- Decyzja: film używa tego samego własnego przykładu co post (szafka RTV, te same dwa zdania). Polecenia dla AI są po angielsku, napisy i lektor (syntetyczny, CapCut) po polsku; wszystkie napisy dodaje CapCut, nie generator. Meble w stylu ilustracji 3D „clay”, bez ludzi i rąk.
+- Skutki: film i post mówią jednym głosem; brak literówek z generatora w kadrze; brak ujęć udających prawdziwy produkt. Jedyny prawdziwy ekran to zrzut ekranu Opisarni (scena 6).
+- Kto: agent
+
 ## 2026-12-02: Zgoda na maile aktywacyjne i powiadomienie o limicie
 - Kontekst: forma D przyjęta w pytaniu 14 obejmuje instrukcje aktywacyjne i komunikat o wykorzystaniu limitu.
 - Decyzja: uzależnić dwie instrukcje od udokumentowanej zgody na e-mail marketingowy. W trzecim mailu podać wyłącznie stan limitu, a wysyłkę uzależnić od testu równowagi.

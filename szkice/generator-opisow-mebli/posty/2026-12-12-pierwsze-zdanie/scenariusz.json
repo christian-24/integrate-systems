@@ -1,0 +1,21 @@
+{
+ "typ": "objasnienie",
+ "plansza_startowa": false,
+ "plansze": [
+  {
+   "tekst": "Pierwsze zdanie decyduje, czy *czyta dalej*"
+  },
+  {
+   "tekst": "„Szafka RTV. MDF, płyta 18 mm, cichy domyk.”",
+   "podpis": "Lista cech. Kupujący nie wie, co z tego ma"
+  },
+  {
+   "tekst": "„Szafka RTV 160 cm: dwie szuflady na piloty i konsolę, zamykają się *cicho*.”",
+   "podpis": "Te same dane, najpierw to, co dostaje"
+  },
+  {
+   "tekst": "Opisarnia zaczyna opis od *konkretu*",
+   "podpis": "Z typu, wymiarów i materiału Twojego mebla"
+  }
+ ]
+}
