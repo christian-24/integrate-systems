@@ -184,6 +184,12 @@ i tekstem, `GET /api/post/film`) i „Kopiuj i otwórz LinkedIn” (edytor z wpi
   tytułu w panelu dopisuje pod publikacją `materiał: posty/<folder>/…`.
 - Instagram pobiera pliki z publicznego adresu `/media/<token>/…` (token na godzinę); wymaga `PANEL_PUBLIC_URL`
   i biblioteki Pillow (`python3-pil`) do JPEG.
+- Story: kanał `story` to relacja na Instagramie (kontener `media_type=STORIES` z `grafika-story.png` jako JPEG
+  1080×1920 pod publicznym adresem, potem `media_publish`), `fbstory` to relacja strony na Facebooku (zdjęcie
+  `published=false`, potem `/photo_stories`). Wymaga `grafika-story.png` 9:16, co najmniej 1080×1920
+  (`kontrola.story_problem`). W oknie „Wyślij” Story jest zaznaczone, gdy pole `kanał:` zawiera „story”
+  („facebook story”: Facebook Story); przy samym Instagramie wiersz Story jest niezaznaczony. Naklejki z linkiem API
+  nie dodaje.
 - TikTok (`tiktok.py`, Content Posting API): logowanie w połączeniach projektu (karta TikTok, `konta.py`; dane
   aplikacji raz: Client key, Client secret, adres powrotu `/api/konta/powrot`). Logowanie z karty projektu od razu
   przypisuje konto do projektu (`polaczenia.json` → `tiktok: {login, konto}`); token dostępu (doba) panel odświeża
