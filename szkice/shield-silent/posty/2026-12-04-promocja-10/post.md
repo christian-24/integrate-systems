@@ -2,9 +2,9 @@
 
 ## Post
 
-Chcesz mieć święty spokój na święta? 🤫
+Chcesz mieć święty spokój na święta? 🤫🎁
 
-Rusza promka: -10% na wszystkie wygłuszenia. Kod: ŚWIĘTA.
+Otwierasz prezent, a tam -10% na wszystkie wygłuszenia. Kod: ŚWIĘTA.
 
 Cennik i szczegóły 👉 shieldnsilent.pl/promocja
 
@@ -20,9 +20,9 @@ Dodaj naklejkę z linkiem: shieldnsilent.pl/promocja
 
 ### Wariant 1 · Rysunek · −10% wyskakuje z prezentu (9:16, post i Reels)
 
-Chcesz mieć święty spokój na święta? 🤫
+Chcesz mieć święty spokój na święta? 🤫🎁
 
-Rusza promka: -10% na wszystkie wygłuszenia. Kod: ŚWIĘTA.
+Otwierasz prezent, a tam -10% na wszystkie wygłuszenia. Kod: ŚWIĘTA.
 
 Cennik i szczegóły 👉 shieldnsilent.pl/promocja
 
@@ -30,9 +30,9 @@ Cennik i szczegóły 👉 shieldnsilent.pl/promocja
 
 ### Wariant 2 · Rysunek · −10% wyskakuje z prezentu (4:5)
 
-Chcesz mieć święty spokój na święta? 🤫
+Chcesz mieć święty spokój na święta? 🤫🎁
 
-Rusza promka: -10% na wszystkie wygłuszenia. Kod: ŚWIĘTA.
+Otwierasz prezent, a tam -10% na wszystkie wygłuszenia. Kod: ŚWIĘTA.
 
 Cennik i szczegóły 👉 shieldnsilent.pl/promocja
 

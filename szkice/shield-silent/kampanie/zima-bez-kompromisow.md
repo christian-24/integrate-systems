@@ -110,6 +110,7 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
   materiał: posty/2026-12-04-post-dnia/post.md
 - [ ] Opublikuj post i story „Rusza promocja -10% na wygłuszenia” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-04 | czas: 10
   materiał: posty/2026-12-04-promocja-10/post.md
+  Publikacja dziś do 21:30. Grafika 9:16 (post, Reels, story), wariant 2 w 4:5.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10
   materiał: posty/2026-12-05-post-dnia/post.md
   Piach z butów na podłodze (zdjęcie z Drive), druga blacha w drzwiach (zdjęcie z warsztatu), „oznacz kogoś” z radiem (rysunek).
