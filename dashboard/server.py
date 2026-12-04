@@ -65,7 +65,7 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/agent/automat     włącza i wyłącza Automat
   POST /api/project/add       dopisuje folder do rejestru projektów (opcjonalnie zakłada pliki standardu)
   POST /api/project/remove    usuwa projekt z rejestru; pliki zostają
-  POST /api/project/meta      zmienia pola karty projektu: faza, klient, próg (KARTA.md)
+  POST /api/project/meta      zmienia pola karty projektu: faza, klient, próg, stan, wznowienie (KARTA.md)
   POST /api/session/logout-all  unieważnia wszystkie sesje (nowy klucz sesji w ../uruchomienia/stan.json)
   GET  /api/plik              tekst pliku .md/.txt/.csv z folderu projektu albo jego karty (?project=&path=&anchor=;
                               pobierz=1: sam plik do pobrania)
@@ -988,13 +988,27 @@ def remove_project(body):
     return 200, ""
 
 
+META_STATES = {"aktywny": "active", "wstrzymany": "paused", "wyłączony": "off", "wylaczony": "off"}
+
+
 def update_meta(body):
-    """{"id", "phase"?, "client"?, "threshold"?}: pola pod tytułem KARTA.md projektu z rejestru albo ze zbieracza."""
+    """{"id", "phase"?, "client"?, "threshold"?, "stan"?, "wznowienie"?}: pola pod tytułem KARTA.md projektu z rejestru
+    albo ze zbieracza. stan: aktywny | wstrzymany | wyłączony; wznowienie: RRRR-MM-DD później niż dziś albo ""
+    (bezterminowo); stan bez wznowienia i stan aktywny usuwają wiersz „- wznowienie:” (projekt.set_card_fields)."""
     data, index = load_projects(resolve=False)
     pid = body.get("id")
     if data["projectsSource"] != "registry" or not isinstance(pid, str) or pid not in index:
         return 404, "Nie ma takiego projektu."
     changes = {k: body[k] for k in ("phase", "client", "threshold") if k in body}
+    if "stan" in body:
+        state = body["stan"].strip().lower() if isinstance(body["stan"], str) else ""
+        if state not in META_STATES:
+            return 400, "Nie zapisano: stan: aktywny, wstrzymany albo wyłączony."
+        changes["state"] = META_STATES[state]
+    if "wznowienie" in body:
+        if body["wznowienie"] is not None and not isinstance(body["wznowienie"], str):
+            return 400, "Nie zapisano: wznowienie: data RRRR-MM-DD albo pusta (bezterminowo)."
+        changes["resumeOn"] = body["wznowienie"] or ""
     if not changes:
         return 400, "Nie zapisano: brak zmian."
     try:
@@ -3702,8 +3716,29 @@ def repo_change(body, action):
     return (code, msg, extra) if code != 200 else (200, "", extra)
 
 
+def resume_cards(projects, index, source, today=None):
+    """Projekty z wznowieniem najpóźniej dziś (resumeDue) mają już stan "active"; tu panel raz przepisuje ich karty
+    (projekt.resume_due: „- stan: aktywny”, bez wiersza „- wznowienie:”). Bez zapisu na danych przykładowych.
+    Blokada zapisu bez czekania: zajęta, to następny odczyt danych przepisze kartę. Zwraca listę id przepisanych."""
+    done = []
+    due = [p["id"] for p in projects if p.get("resumeDue") and p["id"] in index]
+    if source != "registry" or not due or not _write_lock.acquire(timeout=2):
+        return done
+    try:
+        for pid in due:
+            try:
+                if projekt.resume_due(index[pid], today):
+                    done.append(pid)
+            except OSError as e:
+                log_once("wznowienie", pid, e)
+    finally:
+        _write_lock.release()
+    return done
+
+
 def build_data():
     out, index = load_projects()
+    resume_cards(out["projects"], index, out["projectsSource"])
     for p in out["projects"]:
         p["folder"] = short_path(index[p["id"]])
     gits = git_states(sorted(set(index.values())))
