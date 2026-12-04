@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
+import stan_projektu
 import wyslane
 
 FB = "https://graph.facebook.com/v26.0"
@@ -314,6 +315,10 @@ class Publisher:
         t, folder = self._task(str(body.get("id") or ""), str(body.get("title") or ""))
         if not t or t.get("kind") != "publikacja":
             return 404, "Nie ma tej publikacji."
+        quiet = stan_projektu.project_reason(self.load_projects()[0].get("projects"), t["project"],
+                                             self.projekt.QUIET_STATES)
+        if quiet:                       # projekt wstrzymany albo wyłączony: bez planowania i bez „Teraz”
+            return 409, quiet
         chans = [c for c in body.get("channels") or [] if c in CHANNELS]
         if "linkedin" in chans:             # regulamin API LinkedIn zabrania automatycznego publikowania
             return 400, "LinkedIn publikujesz sam: w poście „Udostępnij na LinkedInie”, godzinę ustawiasz w LinkedIn."
@@ -422,10 +427,13 @@ class Publisher:
                 pass
 
     def tick(self):
+        """Wysyła zaplanowane publikacje, których czas minął. Projekty z projekt.QUIET_STATES (wstrzymane, wyłączone,
+        backlog) i ich części pomija: wpis `zaplanowane:` zostaje i publikacja wychodzi dopiero po wznowieniu."""
         data, index = self.load_projects()
         now = self.now()
+        quiet = stan_projektu.quiet_ids(data.get("projects"), self.projekt.QUIET_STATES)
         for t in data["tasks"]:
-            if t.get("kind") != "publikacja" or t["state"] in ("done", "cancelled"):
+            if t.get("kind") != "publikacja" or t["state"] in ("done", "cancelled") or t.get("project") in quiet:
                 continue
             sched = parse_schedule((t.get("detail") or {}).get("scheduled"))
             if not sched or sched[0] > now:

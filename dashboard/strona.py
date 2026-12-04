@@ -814,6 +814,9 @@ class Site:
         if live:            # agent strony tego projektu pracuje: uwaga idzie do niego (jak „Wyślij do agenta”)
             return self._forward(pid, live, text, page, view, selector, el_text, where)
         data, _ = self.m.load_projects(resolve=False)
+        quiet = self.m.project_quiet(data, pid)
+        if quiet:           # projekt wstrzymany albo wyłączony: bez nowego zadania strony
+            return 409, quiet, {}
         title = self._title(data, pid, SITE_TASK + _short(text, 70))
         detail = {"cel": _short("Zmień stronę według uwagi właściciela: „%s”. %s" % (text, where), 1000),
                   "gotowe gdy": "zmianę z uwagi widać na zrzucie ekranu zbudowanej strony (widok %s, %d px), "
@@ -865,6 +868,9 @@ class Site:
             return 400, "Wskaż plik albo folder koncepcji w projekcie.", {}
         text = _clean(body.get("text"), NOTE_MAX)
         data, _ = self.m.load_projects(resolve=False)
+        quiet = self.m.project_quiet(data, pid)
+        if quiet:           # projekt wstrzymany albo wyłączony: bez nowego zadania strony
+            return 409, quiet, {}
         title = self._title(data, pid, CONCEPT_TASK + _short(path, 80))
         detail = {"cel": _short("Wykonaj nową wersję strony w folderze %s według koncepcji: %s.%s"
                                 % (p["site"]["dir"], path, " Uwagi właściciela: „%s”." % text if text else ""), 1000),

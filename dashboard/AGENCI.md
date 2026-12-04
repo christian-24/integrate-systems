@@ -385,6 +385,36 @@ Pierwszy pasujący powód; pusty tekst oznacza, że można uruchomić.
 
 Zadanie bez pola `kto` uruchamia Claude.
 
+Projekt wstrzymany albo wyłączony (`state` `paused`/`off`, także część takiego projektu): zadanie agenta dostaje
+`runBlock` „Projekt wstrzymany do 15.01” (data z `resumeOn`), „Projekt wstrzymany” albo „Projekt wyłączony”, chyba że
+pasuje już ważniejszy powód z tabeli (anulowane, przykładowe, publikacja, zrobione, `kto: ty`, w toku).
+
+### Projekty wstrzymane i wyłączone
+
+Kontrakt: `rozwoj/zlecenia/stan-projektow-KONTRAKT.md`. Wspólny pomocnik `dashboard/stan_projektu.py`: `quiet_ids`
+(stany z `projekt.QUIET_STATES` i części takich projektów) i `project_reason` (komunikat odmowy). Zbiór stanów zawsze
+z `projekt.QUIET_STATES`, nigdy własna lista.
+
+- Bez startu (projekty z `QUIET_STATES`, czyli też backlog): Automat (dzień i noc, `nextTasks`), gotowe i oczekujące
+  zadania raportu PM, kandydaci planu dnia, rytm postów (`PANEL_RYTM`, `staly-rytm.md`, plan tygodnia, scenariusze,
+  posty dnia, zdjęcia z Drive), zamykanie pominiętych publikacji, „Dziś do publikacji” i powiadomienie rano, braki
+  marketingu, publikacja automatyczna zaplanowanych postów (wpis `zaplanowane:` zostaje i wychodzi po wznowieniu),
+  Automat nagrań i kolejka nagrywarki, zadania z wyników (alerty Meta i Google, przypomnienie LinkedIn), terminy
+  i przypomnienia w `terminy.ics`, jednorazowe naprawy (`naprawy.py`), fakty asystenta.
+- Odmowa 409 z komunikatem (tylko wstrzymany i wyłączony; backlog uruchamia się ręcznie jak dotąd): `run_task`, więc
+  `/api/agent/run`, „Uruchom:” z raportu PM i rozmów, „Polecenie:”, „Do poprawy” w odbiorze, przyjęcie planu dnia,
+  zadania konfliktu scalania; przyciski, które zakładają zadanie, sprawdzają stan przed zapisem wiersza:
+  `/api/post/popraw`, `/api/post/recenzja` (popraw), `/api/post/sprawdz`, `/api/post/zlec`, `/api/scenariusz/przygotuj`,
+  `/api/scenariusz/popraw`, `/api/studio/popros`, `/api/strona/uwaga`, `/api/strona/koncepcja`, `/api/film/nagraj`,
+  `/api/post/grafika-codex`, `/api/publikacja/plan` (także „Teraz”). `/api/film/zmien` zapisuje zmianę, a nagrywa
+  dopiero po wznowieniu.
+- Trwające uruchomienie dokańcza się (wiadomości do pracującego agenta też przechodzą); zadanie, które w chwili
+  wstrzymania czekało w kolejce, kończy się stanem `stopped` („Projekt wstrzymany: zadanie nie ruszyło z kolejki.”).
+  Dokończenie zadania przerwanego restartem panelu (`_relaunch_recovered`) przechodzi.
+- Asystent i Rozmowa w projekcie: zadania i publikacje takiego projektu nie liczą się do faktów; projekt jest na
+  liście „Projekty zatrzymane” z komunikatem, asystent odpowiada o nim na pytanie, ale nie proponuje i nie uruchamia
+  jego zadań (panel i tak odmawia).
+
 ### Automat
 
 Wyłączony domyślnie; stan w `stan.json`. Co 60 s bierze zadania, które spełniają wszystko:

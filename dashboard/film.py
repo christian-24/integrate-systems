@@ -3259,6 +3259,9 @@ class Recorder:
         self.kinds = {}               # rodzaj ustalony w start(), przekazywany do nagrania
         self.versions = {}            # wersja filmu (version()) z chwili startu: czas modyfikacji nagranego pliku
         self.waiting = []             # [(folder, tytuł)]: czekają na koniec bieżącego nagrania (jedno naraz)
+        # hak serwera: folder posta -> powód, dla którego film z kolejki nie rusza (projekt wstrzymany albo
+        # wyłączony), albo ''; None: bez sprawdzania
+        self.blocked = None
 
     def available(self, kind="pokaz"):
         """Pokaz: Playwright (osobny interpreter) i ffmpeg; objaśnienie: tylko ffmpeg. Oba: plik czcionki zastępczej
@@ -3319,6 +3322,18 @@ class Recorder:
             if self.busy or not self.waiting:
                 return
             folder, title = self.waiting.pop(0)
+        why = ""
+        try:
+            why = self.blocked(folder) if self.blocked else ""
+        except Exception:  # noqa: BLE001  (hak nie zatrzymuje kolejki)
+            why = ""
+        if why:                    # bez „scenario”: tę wersję nagra Automat nagrań po wznowieniu projektu
+            if read_state(folder).get("state") == "queued":
+                try:
+                    write_state(folder, state="error", error="nagranie nie ruszyło: %s" % str(why)[:200])
+                except OSError:
+                    pass
+            return self._next()
         try:
             code, msg, _data = self.start(folder, title)
         except Exception as e:  # noqa: BLE001

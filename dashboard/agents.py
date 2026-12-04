@@ -41,12 +41,16 @@ import naprawy  # noqa: E402  (jednorazowe naprawy po starcie panelu)
 import pola  # noqa: E402  (pola formularza zadań właściciela: propozycja modelu)
 import scalanie  # noqa: E402  (scalanie automatyczne gałęzi agentów i wysyłanie na GitHub)
 import scenariusz  # noqa: E402  (scenariusz nagrania filmu właściciela)
+import stan_projektu  # noqa: E402  (projekty wstrzymane i wyłączone: pomijanie i odmowa startu)
 import strona  # noqa: E402  (podgląd strony WWW projektu)
 ROOT = os.path.dirname(HERE)
 WINDOWS = os.name == "nt"
 # Windows: serwer działa pod pythonw (bez konsoli), więc żaden proces potomny nie może otwierać okna.
 NO_WINDOW = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)} if WINDOWS else {}
 LIVE = ("queued", "running")
+# runBlock, który zostaje także w zatrzymanym projekcie (annotate): ważniejszy niż stan projektu
+QUIET_KEEPS = ("Anulowane", "Projekty przykładowe", "Publikację wykonujesz samodzielnie", "Zrobione",
+               "Zadanie po Twojej stronie", "W toku")
 KEEP = 200          # tyle rekordów zostaje na dysku
 NOT_RUNS = ("stan.json", "zamkniete.json")   # pliki w katalogu uruchomień, które nie są rekordami (dawny zamkniete.json)
 SHOWN = 40          # tyle rekordów trafia do /api/data
@@ -154,20 +158,22 @@ def post_kind(title, channel=""):
     return "post"
 
 
-def today_publications(data, today, quiet=("paused", "backlog"), days_late=7):
+def today_publications(data, today, quiet=None, days_late=7):
     """Publikacje do pokazania rano („Dziś do publikacji”): wiersze publikacji (bez reklam i kroków właściciela)
-    z aktywnych projektów z datą dziś oraz otwarte z ostatnich days_late dni (po terminie).
+    z aktywnych projektów z datą dziś oraz otwarte z ostatnich days_late dni (po terminie). quiet: projekt.QUIET_STATES
+    (None: z modułu projekt); projekty w tych stanach i ich części pomija.
     Stan: „opublikowane” (zrobione), „po terminie”, „do przygotowania” (missingMaterial z server.publication_jobs)
     albo „gotowy”. Kolejność: po terminie, dziś; w dniu według projektu i tytułu."""
     day = today.isoformat() if hasattr(today, "isoformat") else str(today)[:10]
     first = (datetime.date.fromisoformat(day) - datetime.timedelta(days=days_late)).isoformat()
     projects = {p["id"]: p for p in data.get("projects") or []}
+    skip = stan_projektu.quiet_ids(data.get("projects"), _projekt_mod().QUIET_STATES if quiet is None else quiet)
     out = []
     for t in data.get("tasks") or []:
         d = str(t.get("date") or "")[:10]
         p = projects.get(t.get("project")) or {}
         if t.get("kind") != "publikacja" or t.get("row", "publikacja") not in ("publikacja", "") \
-                or t.get("state") == "cancelled" or p.get("state") in quiet or p.get("state") == "done" \
+                or t.get("state") == "cancelled" or t.get("project") in skip or p.get("state") == "done" \
                 or not re.match(r"^\d{4}-\d\d-\d\d$", d):
             continue
         if d == day:
@@ -619,13 +625,18 @@ def click_url(link):
 AGENT_EXECUTORS = ("agent", "claude", "codex")
 
 
-def projekt_counts(data, today):
-    """Liczby spraw właściciela (projekt.owner_counts) z danych load_projects, gdy nie ma odpowiedzi /api/data."""
+def _projekt_mod():
+    """Moduł standard/projekt.py (ten sam, którego używa serwer)."""
     std = os.path.join(ROOT, "standard")
     if std not in sys.path:
         sys.path.insert(0, std)
-    import projekt  # noqa: E402  (ten sam moduł, którego używa serwer)
-    return projekt.owner_counts(data["projects"], data.get("stages") or [], data["tasks"], today)
+    import projekt  # noqa: E402
+    return projekt
+
+
+def projekt_counts(data, today):
+    """Liczby spraw właściciela (projekt.owner_counts) z danych load_projects, gdy nie ma odpowiedzi /api/data."""
+    return _projekt_mod().owner_counts(data["projects"], data.get("stages") or [], data["tasks"], today)
 
 
 def pick_agent(task, code_repo, usage, reserve, available):
@@ -1374,6 +1385,17 @@ class Manager:
                 out[z["n"]] = z.get("pyta", "")
         return out
 
+    # ---------- projekty wstrzymane i wyłączone (stan_projektu.py) ----------
+    def quiet_ids(self, data):
+        """Projekty, których zadań nie bierze Automat, PM, asystent ani marketing: stan z projekt.QUIET_STATES
+        (wstrzymany, wyłączony, backlog) oraz części takiego projektu."""
+        return stan_projektu.quiet_ids((data or {}).get("projects"), self.projekt.QUIET_STATES)
+
+    def project_quiet(self, data, pid):
+        """Odmowa ręcznego startu (409): „Projekt wstrzymany do 15.01”, „Projekt wstrzymany”, „Projekt wyłączony”;
+        '' gdy projekt pracuje (backlog też: ręczny start jak dotąd)."""
+        return stan_projektu.project_reason((data or {}).get("projects"), pid, self.projekt.QUIET_STATES)
+
     def auto_task_ready(self, task, project, folder, claude_paused):
         tool, _ = self.choose_task_tool(task, project, folder)
         return bool(tool) and (tool != "claude" or not claude_paused)
@@ -1397,9 +1419,13 @@ class Manager:
         return run_block(task, source, self._live_keys() if live is None else live,
                          tools or {"claude": self.tool_found("claude"), "codex": self.tool_found("codex")})
 
-    def annotate(self, tasks, source, today=None):
-        """Dopisuje do zadań runId, runBlock, stateSince, stalled i reviewOverdue (projekt.state_flags)."""
+    def annotate(self, tasks, source, today=None, projects=None):
+        """Dopisuje do zadań runId, runBlock, stateSince, stalled i reviewOverdue (projekt.state_flags).
+        projects (lista projektów z /api/data): zadanie agenta wstrzymanego albo wyłączonego projektu dostaje runBlock
+        z komunikatem project_quiet („Projekt wstrzymany do 15.01”), chyba że już jest w toku albo zamknięte."""
         live = self._live_keys()
+        stop = {p["id"]: why for p in projects or []
+                if (why := stan_projektu.project_reason(projects, p["id"], self.projekt.QUIET_STATES))}
         tools = {"claude": self.tool_found("claude"), "codex": self.tool_found("codex")}
         today = today or datetime.date.today()
         since = self.track_states(tasks, today) if source == "registry" else {}
@@ -1407,6 +1433,8 @@ class Manager:
         for t in tasks:
             t["runId"] = live.get((t["project"], t["file"], t["title"]), "")
             t["runBlock"] = run_block(t, source, live, tools)
+            if t["project"] in stop and t["runBlock"] not in QUIET_KEEPS:
+                t["runBlock"] = stop[t["project"]]
             k = self.projekt.task_key(t)
             t["stateSince"] = since.get(k, "")
             mark = marks.get(k) or ("", "")
@@ -1770,8 +1798,11 @@ class Manager:
                 return t, data, index
         return None, data, index
 
-    def run_task(self, task_id, title, auto=False, pm=False):
-        """Przyjmuje zadanie do uruchomienia. Zwraca (kod, błąd, dodatki)."""
+    def run_task(self, task_id, title, auto=False, pm=False, resume=False):
+        """Przyjmuje zadanie do uruchomienia. Zwraca (kod, błąd, dodatki).
+        Projekt wstrzymany albo wyłączony: 409 z komunikatem project_quiet (każda droga startu: przycisk, Automat, PM,
+        rozmowy, plan dnia, przyciski marketingu). resume: dokończenie uruchomienia przerwanego restartem panelu
+        (_relaunch_recovered); trwające uruchomienie dokańcza się także w projekcie wstrzymanym w trakcie."""
         parts = str(task_id).split("|")
         if len(parts) != 3 or not parts[2].isdigit():
             return 400, "Nieznane zadanie.", {}
@@ -1782,6 +1813,9 @@ class Manager:
                 return 404, "Nie ma takiego projektu.", {}
             if not task or task["title"] != title:
                 return 409, CONFLICT, {}
+            quiet = "" if resume else self.project_quiet(data, task["project"])
+            if quiet:
+                return 409, quiet, {}
             block = self.run_block(task, data["projectsSource"])
             if block:
                 return 409, block, {}
@@ -1825,7 +1859,8 @@ class Manager:
                             or (current.get("detail") or {}).get("executorPin") !=
                                (task.get("detail") or {}).get("executorPin")):
                         return 409, CONFLICT, {}
-                    block = self.run_block(current, data["projectsSource"])
+                    block = ("" if resume else self.project_quiet(data, current["project"])) or \
+                        self.run_block(current, data["projectsSource"])
                     if pm and not block:
                         block = self._pm_wait(current, now_iso()[:10])
                     if block:
@@ -1855,6 +1890,7 @@ class Manager:
             rec["fix"] = str((task.get("detail") or {}).get("fix") or "")[:1000]   # Automat: nowa poprawka = nowe uruchomienie
             rec["pins"] = [dict(p) for p in (task.get("detail") or {}).get("pins") or [] if isinstance(p, dict)]
             priv = {"folder": folder, "client": project.get("client") is True,
+                    "afterRestart": bool(resume),
                     "label": project.get("alias") or project.get("name") or task["project"],
                     "task": {"tool": tool, "path": path, "name": rec["projectName"], "file": task["file"],
                              "project": task["project"],
@@ -2081,6 +2117,10 @@ class Manager:
             if code != 409:                         # 409: uruchomienie właśnie się skończyło, zwykła droga niżej
                 msg["text"] = "Nie przekazano polecenia: %s" % err
                 return msg
+        if not why:                             # pracujący agent dostał polecenie wyżej; nowego startu nie ma
+            data, _ = self.load_projects(resolve=False)
+            quiet = self.project_quiet(data, task["project"])
+            why = quiet[0].lower() + quiet[1:] + "." if quiet else ""
         if why:
             msg["text"] = "Nie uruchomiono „%s”: %s" % (task["title"], why)
             return msg
@@ -2447,6 +2487,9 @@ class Manager:
         def no(why):
             msg["text"] = "Nie uruchomiono „%s”: %s" % (title, why)
             return msg
+        quiet = self.project_quiet(data, task["project"])
+        if quiet:                               # projekt wstrzymany albo wyłączony (run_task też odmówi)
+            return no(quiet[0].lower() + quiet[1:] + ".")
         block = self.run_block(task, data["projectsSource"], live)
         if block:
             return no(block[0].lower() + block[1:].rstrip(".") + ".")
@@ -2635,6 +2678,9 @@ class Manager:
                  "", "Projekt ma części z osobnymi plikami (czytasz i zmieniasz je tak samo; w wierszach działań "
                  "podaj id części):"] + ["- %s (id %s): %s" % (n, i, os.path.join(c, "ZADANIA.md")) for n, c, i in parts]
                  if parts else []) + [
+                 ] + (["", "%s. Nie zakładasz i nie uruchamiasz zadań agentów (bez „Uruchom:” i „Polecenie:”); panel ich "
+                       "nie uruchomi, dopóki właściciel nie wznowi projektu. Na pytania o projekt odpowiadasz jak zwykle."
+                       % quiet] if (quiet := stan_projektu.reason(project, self.projekt.QUIET_STATES)) else []) + [
                  "", "Zasady:",
                  "- Rozmawiacie o zadaniach, postępie, terminach i o tym, co właściciel ma zrobić w najbliższych dniach "
                  "(zadania z „kto: ty”, filmy do nagrania dzień przed publikacją, publikacje). Krótko, prostym językiem "
@@ -2876,11 +2922,17 @@ class Manager:
             return 500, "Nie udało się zapisać biblioteki kart.", {}
 
     @staticmethod
-    def assistant_facts(data, today, counts=None):
+    def assistant_facts(data, today, counts=None, quiet=None):
         """Krótkie fakty dla asystenta (bez czytania plików przy pytaniu „co mam zrobić”): Twoje sprawy na 7 dni,
-        publikacje na 7 dni, po terminie, postęp projektów. Przy sprawach id zadania (działanie „Otwórz:”)."""
+        publikacje na 7 dni, po terminie, postęp projektów. Przy sprawach id zadania (działanie „Otwórz:”).
+        Projekty z projekt.QUIET_STATES (quiet; None: z modułu projekt) i ich części: bez spraw, publikacji i postępu;
+        wstrzymane i wyłączone na osobnej liście (asystent mówi o nich tylko na pytanie i nie uruchamia ich zadań)."""
         names = {p["id"]: p.get("name") or p["id"] for p in data["projects"]}
-        active = {p["id"] for p in data["projects"] if p.get("state") not in ("backlog", "paused", "done")}
+        quiet = _projekt_mod().QUIET_STATES if quiet is None else quiet
+        skip = stan_projektu.quiet_ids(data["projects"], quiet)
+        active = {p["id"] for p in data["projects"] if p["id"] not in skip and p.get("state") != "done"}
+        stopped = ["- %s (id %s): %s" % (names[p["id"]], p["id"], why) for p in data["projects"]
+                   if (why := stan_projektu.project_reason(data["projects"], p["id"], quiet))]
         week = (today + datetime.timedelta(days=7)).isoformat()
         tk = today.isoformat()
         mine, late, pubs = [], [], []
@@ -2915,6 +2967,9 @@ class Manager:
         out += ["", "Twoje sprawy (kto: ty albo czeka na Ciebie) do %s, bez po terminie:" % week] + (sorted(mine, key=by_date)[:40] or ["- brak"])
         out += ["", "Publikacje do %s:" % week] + (sorted(pubs, key=by_date)[:20] or ["- brak"])
         out += ["", "Po terminie (wszystkie, także agentów; pokazano %d z %d):" % (min(len(late), 30), len(late))] + (late[:30] or ["- brak"])
+        if stopped:
+            out += ["", "Projekty zatrzymane (ich zadań nie proponujesz i nie uruchamiasz, bez „Uruchom:” i „Polecenie:”; "
+                        "nie liczą się do spraw; mówisz o nich, gdy właściciel zapyta):"] + sorted(stopped)
         return "\n".join(out)
 
     @staticmethod
@@ -2943,7 +2998,10 @@ class Manager:
             folder = index.get(p["id"])
             if folder:
                 cards = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
-                lines.append("- %s (id %s): %s/ZADANIA.md, kampanie: %s/kampanie" % (p.get("name") or p["id"], p["id"], cards, cards))
+                stop = self.project_quiet(data, p["id"])
+                lines.append("- %s (id %s): %s/ZADANIA.md, kampanie: %s/kampanie%s" % (
+                    p.get("name") or p["id"], p["id"], cards, cards,
+                    " (%s: bez „Uruchom:” i „Polecenie:”)" % stop if stop else ""))
         lines += ["Format wierszy zadań: %s" % os.path.join(self.root, "standard", "STANDARD.md"),
                   "", "Sterowanie panelem: na samym końcu odpowiedzi możesz dodać wiersze działań, każdy w osobnym "
                   "wierszu. Panel wykonuje je po kolei i nie pokazuje ich właścicielowi:",
@@ -4331,9 +4389,10 @@ class Manager:
         today = now_iso()[:10]
         ready, waiting = [], collections.Counter()
         by_id = {t.get("id"): t for t in data["tasks"] if t.get("id")}
+        quiet = self.quiet_ids(data)            # zatrzymane projekty: ani gotowe, ani oczekujące (PM ich nie liczy)
         for task in data["tasks"]:
             if (task.get("executor") not in AGENT_EXECUTORS or task.get("state") in self.projekt.CLOSED_TASK_STATES
-                    or task.get("kind") == "publikacja"):
+                    or task.get("kind") == "publikacja" or task.get("project") in quiet):
                 continue
             reason = self._pm_wait(task, today)
             if reason == "czeka na poprzedniki z po:" and any(
@@ -4393,9 +4452,10 @@ class Manager:
     def _plan_posts(self, data, index, today):
         """Zakłada zadanie przygotowania posta, gdy w kampanii „stały rytm” zbliża się kolejny termin. True, gdy coś dodano."""
         added = False
+        quiet = self.quiet_ids(data)
         for pid, days in self.rytm.items():
             folder = index.get(pid)
-            if not folder or not os.path.isfile(os.path.join(folder, RYTM_FILE)):
+            if not folder or pid in quiet or not os.path.isfile(os.path.join(folder, RYTM_FILE)):
                 continue
             tasks = [t for t in data["tasks"] if t["project"] == pid]
             if any(t["title"].startswith(POST_TASK) and t["title"].endswith(RYTM_SUFFIX) and t["state"] not in self.projekt.CLOSED_TASK_STATES
@@ -4961,9 +5021,10 @@ class Manager:
         tools = {"claude": self.tool_found("claude"), "codex": self.tool_found("codex")}
         names = {p["id"]: p.get("name", p["id"]) for p in data["projects"]}
         stages = {s["id"]: s for s in data["stages"]}
+        quiet = self.quiet_ids(data)            # plan dnia bez zadań zatrzymanych projektów
         out = []
         for t in data["tasks"]:
-            if t.get("state") in self.projekt.CLOSED_TASK_STATES:
+            if t.get("state") in self.projekt.CLOSED_TASK_STATES or t.get("project") in quiet:
                 continue
             pub = t.get("kind") == "publikacja"
             if pub and "zgoda" not in needs_of(t):
@@ -5155,6 +5216,9 @@ class Manager:
             return 400, "Najwyżej %d znaków." % grafiki.TEXT_MAX, {}
         if mode not in grafiki.TRYBY:
             return 400, "Nieznany tryb.", {}
+        quiet = self.project_quiet(self.load_projects(resolve=False)[0], str(pid or ""))
+        if quiet:                               # zatrzymany projekt: bez generowania grafik
+            return 409, quiet, {}
         name, source = grafiki.chat_base(folder, str(wanted or ""))
         if mode == "zachowaj" and not name:
             return 409, "Post nie ma zdjęcia do poprawy. Wyłącz „Zachowaj zdjęcie”, aby zrobić nową grafikę.", {}
@@ -5649,6 +5713,17 @@ class Manager:
             self._save(rec)
         return Detached(self.runs_dir, rec["id"], p.pid, proc=p)
 
+    def _queued_quiet(self, rec, priv):
+        """Zadanie z kolejki tuż przed startem: komunikat project_quiet, gdy projekt jest już wstrzymany albo
+        wyłączony; '' gdy może ruszyć (inne rodzaje, dokończenie po restarcie, błąd odczytu)."""
+        if rec.get("kind") != "task" or priv.get("afterRestart") or not rec.get("project"):
+            return ""
+        try:
+            data, _ = self.load_projects(resolve=False)
+            return self.project_quiet(data, rec["project"])
+        except Exception:  # noqa: BLE001  (odczyt rejestru nie zatrzymuje startu; run_task sprawdził stan)
+            return ""
+
     def _execute(self, rec):
         priv = self._priv[rec["id"]]
         st = {"result": None, "tail": collections.deque(maxlen=8), "limit": False, "rate": None, "status": None,
@@ -5657,6 +5732,9 @@ class Manager:
         try:
             if priv.get("stop"):
                 return self._finish(rec, "stopped", "")
+            quiet = self._queued_quiet(rec, priv)
+            if quiet:                           # czekało w kolejce, a projekt w tym czasie wstrzymano albo wyłączono
+                return self._finish(rec, "stopped", quiet + ": zadanie nie ruszyło z kolejki.")
             os.makedirs(self.runs_dir, exist_ok=True)
             detached = self._detachable(rec)
             if not detached:
@@ -5918,7 +5996,7 @@ class Manager:
             task, data, index = self._find_task(key=(rec["project"], rec["file"], rec["title"]))
         if not task:
             return
-        code, err, extra = self.run_task(task["id"], task["title"], auto=bool(rec.get("auto")))
+        code, err, extra = self.run_task(task["id"], task["title"], auto=bool(rec.get("auto")), resume=True)
         if code == 200:
             with self._lock:
                 new = self._runs.get(extra["id"])
@@ -6548,8 +6626,9 @@ class Manager:
             done_today = {(r["project"], r["file"], r["title"], r.get("fix") or "") for r in self._runs.values()
                           if r["kind"] == "task" and (r.get("queuedAt") or "")[:10] == today}
         paused = login or self.limit_until() or (five is not None and five >= self.auto_reserve)
+        quiet = self.quiet_ids(data)            # projekty wstrzymane, wyłączone i w backlogu: Automat ich nie bierze
         for t in data["tasks"]:
-            if t["state"] != "todo" or t["executor"] not in AGENT_EXECUTORS:
+            if t["state"] != "todo" or t["executor"] not in AGENT_EXECUTORS or t["project"] in quiet:
                 continue
             if t["machine"] != self.machine and not (not t["machine"] and self.default_node):
                 continue
