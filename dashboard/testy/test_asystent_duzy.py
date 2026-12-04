@@ -1,6 +1,6 @@
 """Asystent na danych w skali produkcji (zlecenie 2026-11-24 „Asystent na prawdziwych danych”).
 
-Zestaw: dashboard/przyklad-duzy/zbuduj.py (10 projektów, 44 sprawy dla Ciebie, 30 po terminie, długie tytuły, nazwy
+Zestaw: dashboard/przyklad-duzy/zbuduj.py (10 aktywnych projektów i 3 zatrzymane, 44 sprawy dla Ciebie, 30 po terminie, długie tytuły, nazwy
 z nawiasami, 12 publikacji w tygodniu). Sprawdza: liczby spraw z jednego źródła (projekt.owner_counts = pm.py = /api/data
 = menu = karta = listy panelu), karty domyślne bez duplikatów, start scen bez listy, brak poziomego przewijania
 390–1920 px i brak błędów JS. Zmiana zestawu = zmiana liczb w EXPECTED.
@@ -42,7 +42,10 @@ class JednoZrodlo(Duzy):
     def test_liczby_serwer_i_pm(self):
         data = self.data()
         self.assertEqual(data["projectsSource"], "registry")
-        self.assertEqual(len(data["projects"]), 10)
+        self.assertEqual(len(data["projects"]), 13)
+        quiet = {p["id"]: (p["state"], p.get("resumeOn")) for p in data["projects"] if p["id"] in ("magazyn", "lojalnosc", "sklep2019")}
+        self.assertEqual(quiet["lojalnosc"], ("paused", None))
+        self.assertEqual(quiet["magazyn"][0], "paused")                       # resumeOn po scaleniu stan-rdzen
         self.assertEqual({k: data[k] for k in EXPECTED}, EXPECTED)
         sys.path.insert(0, os.path.join(os.path.dirname(DASH), "standard"))
         import pm
