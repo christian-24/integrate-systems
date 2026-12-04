@@ -2,7 +2,7 @@
  "kanaly": {
   "facebook": {
    "link": "https://www.facebook.com/1416011748262183_122115016131539109",
-   "at": "2026-12-03T22:19:08",
+   "at": "2026-12-04T22:20:19",
    "error": "",
    "stop": false,
    "conn": "2026-11-19T19:30:50",
@@ -97,6 +97,16 @@
      "udostepnienia": 0,
      "interakcje": 0,
      "at": "2026-12-03T22:19:08"
+    },
+    {
+     "wyswietlenia": 4,
+     "zasieg": 0,
+     "klikniecia": 2,
+     "reakcje": 0,
+     "komentarze": 0,
+     "udostepnienia": 0,
+     "interakcje": 0,
+     "at": "2026-12-04T22:20:19"
     }
    ]
   }
