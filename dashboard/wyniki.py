@@ -43,6 +43,13 @@ def _norm_metric(text):
     return re.sub(r"\s+", " ", klienci.norm(text))
 
 
+
+def _transient(error):
+    """Zapisany błąd odczytu był chwilowy (kod 1, 2 Graph API): stare wpisy „błąd 1: An unknown error…” z „stop”
+    sprzed poprawki 4.12 też wracają do odczytu."""
+    e = str(error or "")
+    return e.startswith("chwilowy błąd") or bool(re.match(r"^błąd [12]: ", e))
+
 class Wyniki:
     def __init__(self, load_projects, write_lock, projekt, post_folder=None, notify=None, publisher=None,
                  klienci_dir=None, ads_dir=None, http_call=None, now=None):
@@ -886,7 +893,7 @@ class Wyniki:
                 if r.get("link") != link:
                     r.clear()
                     r["link"] = link
-                if r.get("stop") and r.get("conn") == conn:
+                if r.get("stop") and r.get("conn") == conn and not _transient(r.get("error")):
                     continue                                    # błąd: bez ponawiania do ponownego połączenia
                 every = datetime.timedelta(hours=ORG_FAST_HOURS if age < datetime.timedelta(days=ORG_FAST_DAYS) else 24)
                 last = r.get("at")
@@ -912,6 +919,10 @@ class Wyniki:
                     del r["odczyty"][:-ORG_READS]
                     perm.pop(ch, None)
                 except ApiError as e:
+                    if getattr(e, "transient", False):  # kod 1, 2: następny cykl spróbuje znowu, bez powiadomienia
+                        r.update({"at": stamp, "error": str(e)[:300], "stop": False, "conn": conn})
+                        changed = True
+                        continue
                     first = not r.get("stop")
                     r.update({"at": stamp, "error": str(e)[:300], "stop": True, "conn": conn})
                     if isinstance(e, meta.PermError):

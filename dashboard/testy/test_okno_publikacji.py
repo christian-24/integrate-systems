@@ -322,10 +322,15 @@ class WyslijPlan(unittest.TestCase):
         # koniec miesiąca i roku
         out = self.js("D.todayKey='2026-12-31';console.log(JSON.stringify(pubDef('2026-12-31')))", *DATY, "pubDef")
         self.assertEqual(out, {"day": "2027-01-01", "time": "08:00"})
-        for d, want in (("2026-11-30", "2026-12-01"), ("2026-11-29", "2026-12-01"), ("2026-12-03", "2026-12-03")):
+        # dziś i po terminie: domyślnie „Teraz” (zlecenie 4.12); w przyszłości „Zaplanuj” na ten dzień 8:00
+        for d in ("2026-11-30", "2026-11-29"):
             h = self.box(dict(self.T, date=d))
-            self.assertIn('data-okpday value="%s"' % want, h)
-            self.assertIn('data-okptime value="08:00"', h)
+            self.assertIn('data-okpmode="now" aria-pressed="true"', h)
+            self.assertIn("opublikuj teraz", h)
+            self.assertNotIn("data-okpday", h)
+        h = self.box(dict(self.T, date="2026-12-03"))
+        self.assertIn('data-okpday value="2026-12-03"', h)
+        self.assertIn('data-okptime value="08:00"', h)
         # zapisany plan (zaplanowane:) ma pierwszeństwo
         h = self.box(dict(self.T, detail={"scheduled": "2026-12-04 10:30; facebook"}))
         self.assertIn('data-okpday value="2026-12-04"', h)
@@ -526,7 +531,7 @@ class Polecenia(unittest.TestCase):
 
     def test_okno_recenzja_i_znacznik(self):
         m = js_fn("osModal")
-        for x in ("Tak, w tę stronę", "Do poprawy", "Odrzucam", "data-okpwhy", "Sprawdź post", "Porozmawiaj o poście", "grp('rc','Recenzja'"):
+        for x in ("Tak, w tę stronę", "Do poprawy", "Odrzucam", "data-okpwhy", "Sprawdź post", "grp('rc','Recenzja'"):
             self.assertIn(x, m)
         self.assertIn("osRev(t)", js_fn("osRow"))
         self.assertIn("PJD.post", js_fn("dockTarget"))

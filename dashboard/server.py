@@ -17,6 +17,7 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/task/close-checked  zamyka zadanie potwierdzone kontrolą serwera (pole sprawdza:)
   POST /api/task/detail      jeden klucz szczegółów zadania (cel, gotowe gdy, materiał, wynik…, poprawka, następne, krok)
   GET  /api/post/stan         okno publikacji: kontrola grafiki po miejscach publikacji, kontrola.md, recenzje
+  POST /api/post/usun         „Usuń treść”: folder posta do stare/posty/, publikacja anulowana (nic nie kasuje)
   POST /api/post/recenzja     recenzja właściciela (marketing/recenzje.md; odrzucam: DECYZJE.md; do poprawy: zadanie)
   POST /api/post/sprawdz      zadanie agenta „Sprawdź post na …” (wynik w kontrola.md w folderze posta)
   POST /api/task/add          dopisuje zadanie do etapu, do „Do rozplanowania” albo do harmonogramu kampanii
@@ -2309,6 +2310,7 @@ def get_publisher():
         if _publisher is None:
             _publisher = publikacja.Publisher(load_projects, _write_lock, projekt, task_post, post_info, post_image,
                                               notify=lambda text, link="#marketing": get_agents()._send_ntfy(text, link))
+            _publisher.after = _read_results_now
         return _publisher
 
 
@@ -2549,6 +2551,59 @@ def post_state(pid, day, tid):
     return 200, "", out
 
 
+def post_remove(body):
+    """POST /api/post/usun {project, id}: „Usuń treść” w oknie publikacji. Folder posta przechodzi do stare/ w karcie
+    projektu (stare/posty/<nazwa>, przy zajętej nazwie z -2, -3…), wiersz publikacji: [-] … | anulowano: <dziś> |
+    powód: usunięte przez właściciela. Nic nie kasuje; plan publikacji (zaplanowane:) znika z wiersza."""
+    pid, tid = str(body.get("project") or ""), str(body.get("id") or "")
+    t, data, index = _pub_task(pid, tid)
+    if not t or t.get("kind") != "publikacja" or t.get("row") == "reklama":
+        return 404, "Nie ma tej publikacji."
+    if t.get("state") == "done":
+        return 409, "Ten post jest już opublikowany. Usuń go w aplikacji Facebook albo Instagram."
+    if t.get("state") == "cancelled":
+        return 409, "Ta publikacja jest już anulowana."
+    folder = find_post(pid, str(t.get("date") or "")[:10], tid, data, index)
+    cards = _cards(index, pid)
+    if folder and cards:
+        pubs = [dict(x, date=resolve_date(x.get("date") or "")) for x in data["tasks"] if x["project"] == pid
+                and x.get("kind") == "publikacja" and x["id"] != tid and x.get("state") not in ("done", "cancelled")]
+        others = [x["title"] for x in pubs if post_folders({"tasks": [x]}, index, pid).get(x["id"]) == folder]
+        if others:
+            return 409, "Ten folder posta ma też publikacja „%s”. Nic nie przeniosłem." % others[0][:80]
+    root = index.get(pid)
+    with _write_lock:
+        if (t.get("detail") or {}).get("scheduled"):
+            projekt.set_detail(root, t["file"], t["line"], t["title"], "zaplanowane", "")
+        ok = projekt.change_cancellation(root, t["file"], t["line"], t["title"], True, "usunięte przez właściciela")
+        if not ok:
+            return CONFLICT
+        moved = ""
+        if folder and cards and os.path.isdir(folder):
+            dest_dir = os.path.join(cards, "stare", "posty")
+            os.makedirs(dest_dir, exist_ok=True)
+            name, dest, n = os.path.basename(folder), os.path.join(dest_dir, os.path.basename(folder)), 1
+            while os.path.exists(dest):
+                n += 1
+                dest = os.path.join(dest_dir, "%s-%d" % (name, n))
+            os.rename(folder, dest)
+            moved = os.path.relpath(dest, cards)
+    data_invalidate()
+    return 200, "", {"moved": moved}
+
+
+def _read_results_now(t):
+    """Po udanej publikacji z panelu: odczyt wyników tej publikacji z API od razu (wyniki.organic_tick only=id),
+    w tle; link do posta jest już w stan.json publikatora, więc „Połącz z postem” nie jest potrzebne."""
+    def run():
+        try:
+            data, index = load_projects(resolve=False)
+            get_wyniki().organic_tick(data, index, only=t.get("id", ""))
+        except Exception:  # noqa: BLE001  (wątek w tle)
+            pass
+    threading.Thread(target=run, daemon=True).start()
+
+
 def post_review(body):
     """POST /api/post/recenzja {project, id, ocena: tak|popraw|odrzuc, dlaczego}: wiersz w marketing/recenzje.md,
     przy „odrzuc” wpis w DECYZJE.md, przy „popraw” zadanie agenta „Popraw post na …” (fix_post)."""
@@ -2725,6 +2780,7 @@ WRITES = {"/api/task/cancel": cancel_task, "/api/task/restore": lambda b: cancel
           "/api/film/konto": film_account,
           "/api/post/popraw": fix_post,
           "/api/post/recenzja": post_review,
+          "/api/post/usun": post_remove,
           "/api/post/sprawdz": post_check,
           "/api/scenariusz/przygotuj": script_prepare,
           "/api/scenariusz/popraw": script_fix,
