@@ -14,6 +14,10 @@ Planowanie: wiersz `zaplanowane: RRRR-MM-DD GG:MM; kanał, kanał` pod publikacj
 publikuje zaplanowane na teraz albo wcześniej: tekst z post.md (sekcje Facebook, LinkedIn, Reels), grafika.png
 albo film.mp4 z folderu posta. Po sukcesie: link, wynik i stan zrobione; po błędzie: zostało: i powiadomienie.
 Stan kanałów w stan.json, więc opublikowany kanał nie wychodzi drugi raz.
+
+Story: kanał `story` to relacja na Instagramie (kontener media_type=STORIES z grafika-story.png jako JPEG 1080×1920
+pod publicznym adresem, potem media_publish), `fbstory` to relacja strony na Facebooku (zdjęcie published=false,
+potem /photo_stories). Naklejki z linkiem API nie dodaje: link do strony jest w treści grafiki.
 """
 import datetime
 import json
@@ -35,7 +39,7 @@ FB_RUPLOAD = "https://rupload.facebook.com/video-upload/v26.0"
 LI = "https://api.linkedin.com"
 LI_VERSION = os.environ.get("PANEL_LINKEDIN_VERSION", "").strip() or "202609"
 LI_DAYS = 60
-CHANNELS = ("facebook", "linkedin", "reels", "instagram", "tiktok")
+CHANNELS = ("facebook", "linkedin", "reels", "instagram", "tiktok", "story", "fbstory")
 PUBLIC_URL = os.environ.get("PANEL_PUBLIC_URL", "").strip().rstrip("/")
 MEDIA_TTL = 3600            # sekundy: tyle żyje publiczny adres pliku dla Instagrama
 FILM_NAMES = ("film.mp4", "film.mov")
@@ -388,12 +392,19 @@ class Publisher:
                 return "TikTok nie jest połączony z tym projektem (projekt → Marketing → Połączenia → TikTok)."
             if not self.tiktok_film(folder):
                 return "TikTok wymaga osobnego filmu na TikToka (bez muzyki z Meta): dodaj go w poście."
-        if "instagram" in chans:
+        if "instagram" in chans or "story" in chans:
             page = self._page(t["project"])
             if not (page or {}).get("ig"):
                 return "Strona Facebooka tego projektu nie ma połączonego konta Instagram (firmowego)."
             if not PUBLIC_URL:
                 return "Instagram wymaga PANEL_PUBLIC_URL w ustawieniach serwera."
+        if "fbstory" in chans and not self._page(t["project"]):
+            return "Facebook nie jest połączony ze stroną tego projektu (Marketing → Kanały publikacji)."
+        if "story" in chans or "fbstory" in chans:
+            import kontrola
+            problem = kontrola.story_problem(folder)
+            if problem:
+                return problem
         return ""
 
     def _page(self, project):
@@ -636,6 +647,57 @@ class Publisher:
                 or "https://www.instagram.com/"
         except ApiError:
             return "https://www.instagram.com/"
+
+    # ---------- Story (grafika-story.png 1080×1920; naklejki z linkiem API nie dodaje) ----------
+    def _story_jpeg(self, pf):
+        try:
+            import kontrola
+            problem = kontrola.story_problem(pf)
+            if problem:
+                raise ApiError(problem)
+            return kontrola.story_jpeg(pf, os.path.join(pf, ".story.jpg"))
+        except ImportError:
+            raise ApiError("Story wymaga biblioteki Pillow (python3-pil) na serwerze")
+
+    def _story(self, t, pf, info):
+        """Relacja na Instagramie: kontener STORIES z image_url, stan, media_publish, link."""
+        page = self._page(t["project"])
+        ig, token = page["ig"]["id"], page["token"]
+        form = lambda d: urllib.parse.urlencode(dict(d, access_token=token)).encode("utf-8")
+        hdr = {"Content-Type": "application/x-www-form-urlencoded"}
+        fields = {"media_type": "STORIES", "image_url": self.media_url(self._story_jpeg(pf))}
+        cid = self._api("POST", "%s/%s/media" % (FB, ig), hdr, form(fields), what="Story na Instagramie: przygotowanie")["id"]
+        for _ in range(12):                     # Instagram pobiera obraz z media_url
+            q = urllib.parse.urlencode({"fields": "status_code", "access_token": token})
+            code = self._api("GET", "%s/%s?%s" % (FB, cid, q), what="Story na Instagramie: stan").get("status_code")
+            if code in (None, "FINISHED"):
+                break
+            if code == "ERROR":
+                raise ApiError("Instagram nie przetworzył grafiki story")
+            time.sleep(0 if self.http is not http else 5)
+        mid = self._api("POST", "%s/%s/media_publish" % (FB, ig), hdr, form({"creation_id": cid}),
+                        what="Story na Instagramie: publikacja")["id"]
+        user = (page["ig"].get("username") or "").strip()
+        fallback = "https://www.instagram.com/stories/%s/%s/" % (user, mid) if user else "https://www.instagram.com/"
+        q = urllib.parse.urlencode({"fields": "permalink", "access_token": token})
+        try:
+            return self._api("GET", "%s/%s?%s" % (FB, mid, q), what="Story na Instagramie: link").get("permalink") or fallback
+        except ApiError:
+            return fallback
+
+    def _fbstory(self, t, pf, info):
+        """Relacja strony na Facebooku: zdjęcie bez publikacji (published=false), potem /photo_stories."""
+        page = self._page(t["project"])
+        body, ctype = multipart({"published": "false", "access_token": page["token"]}, "source", self._story_jpeg(pf))
+        ph = self._api("POST", "%s/%s/photos" % (FB, page["id"]), {"Content-Type": ctype}, body,
+                       what="Story na Facebooku: zdjęcie")
+        form = urllib.parse.urlencode({"photo_id": ph["id"], "access_token": page["token"]}).encode("utf-8")
+        d = self._api("POST", "%s/%s/photo_stories" % (FB, page["id"]), {"Content-Type": "application/x-www-form-urlencoded"},
+                      form, what="Story na Facebooku: publikacja")
+        if d.get("success") is False:
+            raise ApiError("Story na Facebooku: strona nie przyjęła relacji")
+        pid = str(d.get("post_id") or "")
+        return "https://www.facebook.com/%s" % pid if pid else "https://www.facebook.com/stories/%s" % page["id"]
 
     # ---------- TikTok (logowanie w konta.py; tiktok.py) ----------
     def _tiktok_login(self, project):

@@ -391,6 +391,39 @@ def ig_jpeg(folder, main, out):
     return out, how
 
 
+STORY_FILE = "grafika-story.png"
+
+
+def story_problem(folder):
+    """Czy grafika story nadaje się do publikacji przez API: "" albo powód. Wymaga grafika-story.png 9:16,
+    co najmniej 1080×1920 (większa zostaje zmniejszona do 1080×1920)."""
+    path = os.path.join(folder or "", STORY_FILE)
+    if not folder or not os.path.isfile(path) or os.path.islink(path):
+        return "Story: brak grafika-story.png (1080×1920)"
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            w, h = im.size
+    except ImportError:
+        return "Story: na serwerze nie ma biblioteki Pillow (python3-pil)"
+    except OSError:
+        return "Story: nie da się odczytać grafika-story.png"
+    if w * STORY[1] != h * STORY[0] or w < STORY[0]:
+        return "Story: grafika-story.png ma %d×%d, potrzebne 1080×1920" % (w, h)
+    return ""
+
+
+def story_jpeg(folder, out):
+    """JPEG 1080×1920 z grafika-story.png (Instagram przyjmuje tylko JPEG) -> ścieżka."""
+    from PIL import Image
+    with Image.open(os.path.join(folder, STORY_FILE)) as im:
+        im = im.convert("RGB")
+        if im.size != STORY:
+            im = im.resize(STORY, Image.LANCZOS)
+        im.save(out, "JPEG", quality=92)
+    return out
+
+
 def ig_note(folder, main):
     """Opis kontroli dla Instagrama, gdy grafika nie mieści się w kadrze feedu: "" albo „… użyję wariant-2.png (4:5)”."""
     src, how = ig_source(folder, main)

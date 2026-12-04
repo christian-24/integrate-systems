@@ -7236,7 +7236,7 @@ function okpChans(t){
     let k=c,name=c.charAt(0).toUpperCase()+c.slice(1),how='manual',note='ręcznie: kopiuj tekst i '+media;
     if(/^(facebook|fb)$/.test(c)){k='facebook';name='Facebook';
       if(pubOk&&typeof chanOk==='function'&&chanOk(t,'facebook')){how='plan';note=''}else{how='draft';note='szkic w Meta Business Suite'}}
-    else if(/story/.test(c)){k='story';name='Story';note='ręcznie: kopiuj obraz story'}
+    else if(/story/.test(c)){const o=okpStory(t,/facebook|\bfb\b/.test(c)?'fbstory':'story',pubOk);k=o.k;name=o.name;how=o.how;note=o.note}
     else if(c==='instagram'||c==='reels'){k=c;name=c==='reels'?'Reels':'Instagram';
       if(pubOk&&typeof chanOk==='function'&&chanOk(t,c)){how='plan';note=''}
       else if(pubOk)note='ręcznie: kanał niepołączony (Marketing → Kanały publikacji)'}
@@ -7248,9 +7248,23 @@ function okpChans(t){
     else if(/google/.test(c)){k='google';name='Google Ads';note='ręcznie: panel nie tworzy reklam'}
     if(seen[k])return;seen[k]=1;const o={k:k,name:name,how:how,note:note};if(k==='facebook'&&how==='plan')o.draft=true;out.push(o);
   });
+  /* Story bez „story” w kanał:, gdy wychodzi Instagram: do zaznaczenia, domyślnie wyłączone, poza „Wyślij wszystkie” */
+  if(seen.instagram&&!seen.story&&pubOk){const o=okpStory(t,'story',pubOk);if(o.how==='plan'){o.off=true;out.push(o)}}
   if(ad&&!seen.facebook)out.unshift({k:'facebook',name:'Facebook',how:'draft',note:'szkic posta w Meta Business Suite'});
   return out;
 }
+/* Story przez API (publikacja.py _story, _fbstory): Instagram (albo strona dla Facebook Story) połączony
+   i grafika-story.png 1080×1920 (storyProblem z /api/reklama/tekst); inaczej ręcznie, „Kopiuj obraz story” */
+function okpStory(t,k,pubOk){
+  const X=(OS.txt||{})[t.id],name=k==='fbstory'?'Facebook Story':'Story',man={k:k,name:name,how:'manual',note:'ręcznie: kopiuj obraz story'};
+  if(!pubOk||typeof chanOk!=='function')return man;
+  if(!chanOk(t,k))return Object.assign(man,{note:'ręcznie: '+(k==='fbstory'?'Facebook':'Instagram')+' niepołączony (Marketing → Kanały publikacji)'});
+  if(!X)return Object.assign(man,{note:'sprawdzam grafikę story…'});
+  if(X.storyProblem)return Object.assign(man,{note:'ręcznie: '+X.storyProblem});
+  return {k:k,name:name,how:'plan',note:''};
+}
+const OKP_STORY_NOTE='Naklejki z linkiem API nie dodaje; link do strony jest w treści grafiki.';
+const okpIsStory=c=>c.k==='story'||c.k==='fbstory';
 /* domyślny termin publikacji: dzień publikacji o 8:00, gdy jest w przyszłości; inaczej jutro 8:00 */
 function pubDef(day){return {day:isDay(day)&&day>D.todayKey?day:addK(D.todayKey,1),time:'08:00'}}
 /* tryb „Wyślij”: publikacja na dziś albo po terminie domyślnie „Teraz”; w przyszłości i z zapisanym planem „Zaplanuj” */
@@ -7260,22 +7274,23 @@ function okpWhen(t){
 }
 /* „Wyślij wszystkie” (na razie tylko Meta): połączone Facebook, Instagram i Reels z pola kanał: wychodzą teraz po
    jednym potwierdzeniu; reszta (Story, TikTok, LinkedIn, reklamy, niepołączone) zostaje ręcznie */
-const OKP_META=/^(facebook|instagram|reels)$/;
-function okpMeta(t){const L=okpChans(t),on=L.filter(c=>c.how==='plan'&&OKP_META.test(c.k));return {on:on,man:L.filter(c=>on.indexOf(c)<0)}}
+const OKP_META=/^(facebook|instagram|reels|story|fbstory)$/;
+function okpMeta(t){const L=okpChans(t).filter(c=>!c.off),on=L.filter(c=>c.how==='plan'&&OKP_META.test(c.k));return {on:on,man:L.filter(c=>on.indexOf(c)<0)}}
 function okpAllBox(t){
   const M=okpMeta(t),warn=okpWarn(t),names=M.on.map(c=>c.name).join(', ');
-  const man=M.man.filter(c=>c.k!=='story').map(c=>c.name);
-  const st=M.man.some(c=>c.k==='story')?'<p class="okp-man">Story: ręcznie, <button type="button" class="btn sec sm" data-okpstory="'+esc(t.id)+'" data-k="okpstory">Kopiuj obraz story</button></p>':'';
+  const man=M.man.filter(c=>!okpIsStory(c)).map(c=>c.name);
+  const st=M.man.some(okpIsStory)?'<p class="okp-man">Story: ręcznie, <button type="button" class="btn sec sm" data-okpstory="'+esc(t.id)+'" data-k="okpstory">Kopiuj obraz story</button></p>':'';
   return '<div class="okp-send okp-all" role="group" aria-label="Wyślij wszystkie">'+
     (M.on.length?'<p><b>Wysłać teraz na: '+esc(names)+'?</b></p>':'<p class="warn">Facebook i Instagram nie są połączone z tym projektem (Marketing → Kanały publikacji).</p>')+
     (man.length?'<p class="note">ręcznie: '+esc(man.join(', '))+'</p>':'')+st+
+    (M.on.some(okpIsStory)?'<p class="note">'+OKP_STORY_NOTE+'</p>':'')+
     (warn.length&&M.on.length?'<p class="warn">Uwagi przed wysłaniem: '+esc(warn.join('; '))+'</p>':'')+
     '<div class="row">'+(M.on.length?'<button type="button" class="btn sm" data-okpallgo="'+esc(t.id)+'" data-k="okpallgo">Potwierdź</button>':'')+
     '<button type="button" class="btn sec sm" data-okpall="'+esc(t.id)+'">Anuluj</button></div></div>';
 }
 /* co „Wyślij” zrobi z kanałem w wybranym trybie (Zaplanuj, Teraz, Szkic): 'plan', 'draft' albo '' (pominięty) */
 const okpAct=(c,W)=>c.how==='draft'?'draft':c.how!=='plan'?'':W.mode==='draft'?(c.draft?'draft':''):'plan';
-const okpOn=(t,c)=>c.how!=='manual'&&((OKP.sel[t.id]||{})[c.k]!=null?OKP.sel[t.id][c.k]:true);
+const okpOn=(t,c)=>c.how!=='manual'&&((OKP.sel[t.id]||{})[c.k]!=null?OKP.sel[t.id][c.k]:!c.off);
 const okpHow=(c,W)=>c.how==='draft'?c.note:c.how==='plan'?(W.mode==='draft'?(c.draft?'szkic w Meta Business Suite':'pominięty: szkic tylko dla Facebooka'):W.mode==='now'?'opublikuj teraz':'zaplanuj na '+ddl(W.day)+', '+W.time):c.note;
 /* uwagi przed wysłaniem: kontrola grafiki i kontrola modelem (kontrola.md); pusta lista = bez uwag */
 function okpWarn(t){
@@ -7288,12 +7303,14 @@ function okpSendBox(t){
   const L=okpChans(t),W=okpWhen(t),auto=L.filter(c=>c.how!=='manual'),pick=auto.filter(c=>okpOn(t,c)&&okpAct(c,W)),warn=okpWarn(t);
   if(OKP.step===2&&pick.length)return '<div class="okp-send" role="group" aria-label="Potwierdź wysłanie"><b>Wysłać?</b><ul class="okp-sl">'+
     pick.map(c=>'<li><b>'+esc(c.name)+'</b><small>'+esc(okpHow(c,W))+'</small></li>').join('')+'</ul>'+
+    (pick.some(okpIsStory)?'<p class="note">'+OKP_STORY_NOTE+'</p>':'')+
     (warn.length?'<p class="warn">Uwagi przed wysłaniem: '+esc(warn.join('; '))+'</p>':'')+
     '<div class="row"><button type="button" class="btn sm" data-okpgo="'+esc(t.id)+'" data-k="okpgo">'+(warn.length?'Wyślij mimo uwag':'Potwierdź i wyślij')+'</button>'+
     '<button type="button" class="btn sec sm" data-okpback="1">Wróć</button></div></div>';
   const sc=parseSched((t.detail||{}).scheduled);
   return '<div class="okp-send" role="group" aria-label="Kanały"><ul class="okp-sl">'+L.map(c=>'<li><label class="chk"><input type="checkbox" data-okpch="'+esc(c.k)+'"'+
       (c.how==='manual'?' disabled':'')+(okpOn(t,c)?' checked':'')+'> <b>'+esc(c.name)+'</b></label><small>'+esc(okpHow(c,W))+'</small></li>').join('')+'</ul>'+
+    (L.some(c=>okpIsStory(c)&&okpOn(t,c))?'<p class="note">'+OKP_STORY_NOTE+'</p>':'')+
     (sc?'<p class="note">Zaplanowane: '+esc(ddl(sc.day))+', '+esc(sc.time)+' · '+esc(sc.ch.map(c=>PUBN[c]).join(', '))+'. <button type="button" class="btn sec sm" data-pub="cancel" data-id="'+esc(t.id)+'">Anuluj plan</button></p>':'')+
     (auto.some(c=>c.how==='plan')?'<div class="row okp-when"><button type="button" class="seg" data-okpmode="plan" aria-pressed="'+(W.mode==='plan')+'">Zaplanuj</button>'+
       '<button type="button" class="seg" data-okpmode="now" aria-pressed="'+(W.mode==='now')+'">Teraz</button>'+
@@ -10645,10 +10662,10 @@ function normPublish(p){
     li:{connected:!!li.connected,name:String(li.name||''),expiresAt:String(li.expiresAt||'')},
     tt:{projects:(Array.isArray((p.tiktok||{}).projects)?p.tiktok.projects:[]).map(String)},state:p.state&&typeof p.state==='object'?p.state:{}};
 }
-const PUBCH=[['facebook','Facebook'],['reels','Reels'],['instagram','Instagram'],['tiktok','TikTok']],PUBN={facebook:'Facebook',linkedin:'LinkedIn',reels:'Reels',instagram:'Instagram',tiktok:'TikTok'};
+const PUBCH=[['facebook','Facebook'],['reels','Reels'],['instagram','Instagram'],['tiktok','TikTok']],PUBN={facebook:'Facebook',linkedin:'LinkedIn',reels:'Reels',instagram:'Instagram',tiktok:'TikTok',story:'Story',fbstory:'Facebook Story'};
 const PL={};          // wybór w formularzu planu: {id: {ch:{}, day, time}}
 const parseSched=v=>{const m=/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)(?:;\s*(.*))?$/.exec(v||'');return m?{day:m[1],time:m[2],ch:(m[3]||'').split(/,\s*/).filter(c=>PUBN[c])}:null};
-const chanOk=(t,c)=>{const P=D.publish;return !!P&&(c==='linkedin'?P.li.connected:c==='tiktok'?!!P.tt&&P.tt.projects.includes(t.project):P.fb.pages.some(p=>p.project===t.project&&(c!=='instagram'||p.instagram)))};
+const chanOk=(t,c)=>{const P=D.publish;return !!P&&(c==='linkedin'?P.li.connected:c==='tiktok'?!!P.tt&&P.tt.projects.includes(t.project):P.fb.pages.some(p=>p.project===t.project&&(c!=='instagram'&&c!=='story'||p.instagram)))};
 function pubPlanBox(t,day,d){
   const P=D.publish;if(!P||!LIVE)return '';
   const want=String(t.channel||'').toLowerCase().split(/[,\s]+/).filter(c=>PUBN[c]),list=PUBCH.filter(([c])=>!want.length||want.indexOf(c)>=0);

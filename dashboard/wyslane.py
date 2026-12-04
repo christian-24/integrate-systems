@@ -23,9 +23,10 @@ SECTION = re.compile(r"^## Warianty[ \t]*\n[\s\S]*?(?=^## |\Z)", re.M)
 FILM_NAMES = ("film.mp4", "film.mov")
 SCHED = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d)(?:;\s*(.*))?$")
 PUBLISHED = re.compile(r"^opublikowane (\d\d)\.(\d\d) (\d\d:\d\d)")
-LINK = re.compile(r"\b(facebook|instagram|reels|linkedin) (https://\S+?),?(?=\s|$)")
+LINK = re.compile(r"\b(facebook|instagram|reels|linkedin|story|fbstory) (https://\S+?),?(?=\s|$)")
 CHANNEL_SECTIONS = {"facebook": ("Facebook",), "instagram": ("Instagram", "Reels", "Facebook"),
-                    "reels": ("Reels", "Facebook"), "linkedin": ("LinkedIn",)}
+                    "reels": ("Reels", "Facebook"), "linkedin": ("LinkedIn",),
+                    "story": ("Instagram",), "fbstory": ("Facebook",)}
 
 
 def _plain(folder, name):

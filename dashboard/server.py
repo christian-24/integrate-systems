@@ -2303,6 +2303,17 @@ def auto_record_loop():
                 traceback.print_exception(type(e), e, e.__traceback__)
 
 
+def story_problem(folder):
+    """Powód, dla którego Story nie wyjdzie przez API (kontrola.story_problem), albo "" (okno „Wyślij”)."""
+    if not folder:
+        return "Story: brak posta"
+    try:
+        import kontrola
+        return kontrola.story_problem(folder)
+    except ImportError:
+        return "Story: brak modułu kontroli"
+
+
 def get_publisher():
     """Publikacja postów (publikacja.py); jedna na proces."""
     global _publisher
@@ -5205,7 +5216,8 @@ class Handler(BaseHTTPRequestHandler):
                               "ver": ver, "sent": sent,
                               "film": bool(folder and any(os.path.isfile(os.path.join(folder, n)) for n in ("film.mp4", "film.mov"))),
                               "filmTiktok": post_info(folder)["filmTiktok"] if folder else None,
-                              "story": bool(folder and os.path.isfile(os.path.join(folder, "grafika-story.png")))},
+                              "story": bool(folder and os.path.isfile(os.path.join(folder, "grafika-story.png"))),
+                              "storyProblem": story_problem(folder)},
                               ensure_ascii=False), "application/json; charset=utf-8", [("Cache-Control", "no-store")])
         if path == "/api/reklama/grafika":         # miniatura reklamy w przeglądzie kampanii; wersja=story: 9:16
             q = parse_qs(url.query)

@@ -22,8 +22,15 @@ NODE = shutil.which("node")
 W_REVIEW = {"id": "777", "name": "S4 · Lepsze audio", "effective_status": "PENDING_REVIEW"}   # bez insights: brak wyświetleń
 
 
+JS_DEPS = {"okpChans": ("okpStory", "OKP_STORY_NOTE", "okpIsStory")}   # pomocnicze funkcje okna razem z główną
+
+
 def js_fn(name):
-    """Źródło funkcji albo stałej z panel.html (do uruchomienia w node)."""
+    """Źródło funkcji albo stałej z panel.html (do uruchomienia w node), z funkcjami pomocniczymi z JS_DEPS."""
+    return "".join(_js_one(n) for n in (name,) + JS_DEPS.get(name, ()))
+
+
+def _js_one(name):
     m = re.search(r"\n(?:async )?function " + name + r"\(.*?\n}\n", HTML, re.S)
     if m:
         return m.group(0)
