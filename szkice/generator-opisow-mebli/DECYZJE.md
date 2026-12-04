@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Szkic z kopii na Macu; źródła: decyzje/decyzje.json i docs/adr/ (ADR 0001–0030). Uzupełnione danymi z PC (audyt 2026-11-14).
 
+## 2026-12-04: Projekt wstrzymany do 14.12.2026
+- Kontekst: właściciel skupia pracę na Oprogramowani, Shield & Silent i aplikacji parafialnej.
+- Decyzja: Projekt wstrzymany do 14.12.2026 — decyzja właściciela.
+- Skutki: agenci, Automat, raport PM i marketing nie biorą zadań projektu; zadania, terminy i zakres bez zmian. Panel wznowi projekt sam w dniu wznowienia.
+- Kto: właściciel
+
 ## 2026-12-02: Zgoda na maile aktywacyjne i powiadomienie o limicie
 - Kontekst: forma D przyjęta w pytaniu 14 obejmuje instrukcje aktywacyjne i komunikat o wykorzystaniu limitu.
 - Decyzja: uzależnić dwie instrukcje od udokumentowanej zgody na e-mail marketingowy. W trzecim mailu podać wyłącznie stan limitu, a wysyłkę uzależnić od testu równowagi.

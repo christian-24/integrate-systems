@@ -4,6 +4,8 @@
 - klient: nie
 - próg: pełna
 - priorytet: 1
+- stan: wstrzymany
+- wznowienie: 2027-01-15
 - maszyna: chmura
 - repozytorium: serwer `~/projekty/naulikapp` (GitHub, gałąź master, po migracji D13); keystore i podpisany build na Macu; wcześniej PC `C:\Users\Guest\Desktop\NaulikApp`
 

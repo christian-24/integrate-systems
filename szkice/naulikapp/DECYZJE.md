@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Uzupełnione danymi z PC (audyt 2026-11-14).
 
+## 2026-12-04: Projekt wstrzymany do 15.01.2027
+- Kontekst: właściciel skupia pracę na Oprogramowani, Shield & Silent i aplikacji parafialnej.
+- Decyzja: Projekt wstrzymany do 15.01.2027 — decyzja właściciela.
+- Skutki: agenci, Automat, raport PM i marketing nie biorą zadań projektu; zadania, terminy i zakres bez zmian. Panel wznowi projekt sam w dniu wznowienia.
+- Kto: właściciel
+
 ## 2026-11-21: Adres polityki prywatności i pozostałe pola polityki ustala agent
 - Kontekst: porządki spraw właściciela (drugie przejście). W treści polityki poza danymi wydawcy zostały trzy puste pola: publiczny adres URL, okres przechowywania korespondencji i dostawca poczty. Zadanie „Opublikuj politykę…” zostawiało właścicielowi wybór adresu i dopilnowanie, żeby adres w aplikacji był taki sam.
 - Decyzja: adres polityki to `https://christian-24.github.io/naulikapp-polityka/` (GitHub Pages, osobne publiczne repozytorium `naulikapp-polityka` na koncie właściciela, plik `index.html`). Okres przechowywania korespondencji: 12 miesięcy od zakończenia sprawy. Dostawcę poczty agent ustala z domeny adresu e-mail podanego przez właściciela. Agent wpisuje te wartości i przygotowuje `docs/compliance/index.html` w zadaniu „Zapisz politykę prywatności na gałęzi uruchomienia”.
