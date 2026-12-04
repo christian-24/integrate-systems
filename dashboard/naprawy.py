@@ -31,6 +31,8 @@ def opro_fix(m, spec=OPRO):
         return "skip" if rec.get("merged") else "retry"
     pid, branch, base = rec["project"], rec["branch"], rec.get("base") or ""
     data, index = m.load_projects(resolve=False)
+    if m.project_quiet(data, pid):           # projekt wstrzymany albo wyłączony: naprawa (zadanie agenta) po wznowieniu
+        return "retry"
     folder = index.get(pid)
     top = m._git_top(folder) if folder else ""
     if not top or not base:
