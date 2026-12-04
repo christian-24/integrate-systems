@@ -108,9 +108,13 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
   materiał: posty/2026-12-03-post-dnia/post.md
 - [ ] Opublikuj post dnia 4.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-04 | czas: 10
   materiał: posty/2026-12-04-post-dnia/post.md
-- [ ] Opublikuj post i story „Rusza promocja -10% na wygłuszenia” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-04 | czas: 10
+- [x] Opublikuj post i story „Rusza promocja -10% na wygłuszenia” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-04 | czas: 10
   materiał: posty/2026-12-04-promocja-10/post.md
   Publikacja dziś do 21:30. Grafika 9:16 (post, Reels, story), wariant 2 w 4:5.
+  wyświetlenia: 0
+  kliknięcia: 0
+  link: https://www.instagram.com/p/DgimU7uCsBg/
+  wynik: opublikowane 04.12 21:48: instagram https://www.instagram.com/p/DgimU7uCsBg/, facebook https://www.facebook.com/1370101546190686_122129781489502924
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10
   materiał: posty/2026-12-05-post-dnia/post.md
   Piach z butów na podłodze (zdjęcie z Drive), druga blacha w drzwiach (zdjęcie z warsztatu), „oznacz kogoś” z radiem (rysunek).
