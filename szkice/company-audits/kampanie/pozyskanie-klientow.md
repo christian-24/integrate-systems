@@ -36,7 +36,7 @@ Filmy na grudzień (dopisane 2026-11-24): 6 publikacji, podział z karty „nagr
   gotowe gdy: każde pasujące zlecenie z 25.11–1.12 ma wysłaną ofertę albo w notatce pod zadaniem powód odrzucenia
   materiał: KARTA.md#Zakres
   Licznik: liczba ofert wysłanych na Useme.
-- [ ] Opublikuj post „Plan produkcji ułożony rano, nieaktualny przed południem” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-02 | czas: 10
+- [-] Opublikuj post „Plan produkcji ułożony rano, nieaktualny przed południem” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-02 | czas: 10 | anulowano: 2026-12-05 | powód: termin minął, nieopublikowane
   cel: właściciel firmy meblarskiej rozpoznaje u siebie poranny plan, który sypie się po kilku telefonach, i widzi, że zamówienia mogą trafiać do kolejki produkcji bez przepisywania
   Temat: problem 1 z branza-meblarska/05-co-bola.md. Post statyczny: grafika z hasłem i krótki tekst, przygotowuje agent; bez nagrywania. Grafika umowna (hala i biuro bez prawdziwych ludzi, bez udawania konkretnej firmy). Bez cen, „system” zamiast „AI”.
 - [ ] Opublikuj post „Integracja sklepu: 30 tys. u dostawcy, 5 tys. u nas” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-07 | czas: 10

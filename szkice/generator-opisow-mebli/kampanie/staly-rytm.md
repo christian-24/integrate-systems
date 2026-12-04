@@ -93,6 +93,7 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/linkedin/drafts/2026-07-13-pierwsze-zdanie-opisu-decyduje.md
   materiał: marketing/linkedin/drafts/2026-07-20-cechy-vs-korzysci-ten-sam-mebel.md
+  materiał: posty/2026-12-12-film-pierwsze-zdanie-opisu-decyduje-czy/scenariusz.md
   Film 4 z 6. Proponowany sposób: ai (film z gotowych poleceń, plansze i sceny ilustracyjne; przykład zdania własny, nie z cudzej oferty).
 - [ ] Opublikuj film „Od miarki do opisu: prawdziwy mebel w 60 sekund” | kto: ty | kanał: reels, facebook, linkedin | kiedy: 2026-12-15 | czas: 15
   cel: pokazać na prawdziwym meblu drogę od zmierzenia go miarką do gotowego opisu po polsku i po niemiecku
@@ -112,7 +113,7 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: posty/2026-12-01-darmowy-przeglad-opisu/post.md
   materiał: marketing/przeglad-opisu.md
   Post przygotowany w zadaniu „Przygotuj ogłoszenie, przypomnienie i szablony darmowego przeglądu opisu” (ZADANIA.md, 30.11). Zgłoszenia obsługujesz według marketing/przeglad-opisu.md.
-- [ ] Opublikuj mem „Wymiary? Proszę pytać w wiadomości” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-02 | czas: 10
+- [-] Opublikuj mem „Wymiary? Proszę pytać w wiadomości” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-02 | czas: 10 | anulowano: 2026-12-05 | powód: termin minął, nieopublikowane
   cel: lekki mem dla sprzedawców mebli o opisie bez wymiarów, po którym kupujący pisze dziesięć pytań albo odsyła mebel
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   Mem bez prawdziwych osób i cudzych znaków towarowych (bez logo Allegro). Grafika z krótkim tekstem, krótki podpis.
@@ -140,6 +141,11 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   materiał: posty/2026-12-09-opis-od-dostawcy/post.md
   Plan tygodnia 3–10.12 (mem 2 z 2). Mem bez prawdziwych osób i cudzych znaków towarowych; opis „od dostawcy” to przykład własny.
+- [ ] Opublikuj przeróbkę „Stół rozkładany: opis przed i po (PL i DE)” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-11 | czas: 10
+  cel: przed i po: słaby opis stołu („Stół rozkładany, solidny, wymiary na zdjęciu”) przerobiony na opis po polsku i po niemiecku z wymiarami złożonego i rozłożonego blatu, materiałem i liczbą miejsc; podpis: opis mebla PL i DE w 10 sekund, 10 opisów miesięcznie za darmo, opisarnia.pl
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
+  materiał: posty/2026-12-11-przerobke-stol-rozkladany-opis-przed-i-p/scenariusz.md
+  Plan 5–12.12 według pola „rytm:” (przeróbka 1 z 1); 11.12 to jedyny dzień w zakresie bez publikacji. Przykład własny, nie cudza oferta; inny mebel niż komoda z 4.12 i szafa z 7.12. Opis „po” z Opisarni dla tych samych atrybutów, bez dopisanych cech. Kanał reels: zgodnie ze STYL.md post potrzebuje krótkiego filmu (przejście grafiki „przed” w „po”).
 
 ## Wyniki i wnioski
 Liczniki z zadań w ZADANIA.md (zaproszenia, przyjęte, rozmowy, linki, konta) dopisuje panel przy zamknięciu zadania.

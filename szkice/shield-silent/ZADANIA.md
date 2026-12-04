@@ -576,3 +576,12 @@ termin: 2027-01-28
   materiał: Plan-filmow-iteracje.md
   wynik: posty/2026-12-03-film-audi-sq7-czyszczenie-wnetrza/scenariusz.md: hak z okładki (tylna podłoga), 5 par przed i po w tym samym kadrze (podłoga z tyłu, progi, przy fotelach, tylna kanapa, bagażnik), 2 ujęcia zapasowe, napisy do każdej pary i plansza „Napisz model auta”; światło, kadr i prywatność według planu filmów (sekcja 3); post.md bez zmian
   zostało: w folderze posta jest już zmontowany film.mp4 (16,1 s, 5 par przed i po), zaplanowany na 3.12 o 8:00, więc scenariusz opisuje ten układ i przyda się przy ewentualnej dogrywce; filmu nie porównywałem ujęcie po ujęciu ze scenariuszem
+- [x] Przygotuj scenariusz nagrania na 2026-12-12: Reel „Przesłuchanie skrobaczki” | kto: claude | gdzie: chmura | kiedy: 2026-12-05
+  cel: scenariusz nagrania filmu do publikacji „Reel „Przesłuchanie skrobaczki”” z 2026-12-12 (reels): co nagrać, jak i po co; właściciel nagrywa sam telefonem 2026-12-11, więc pisz praktycznie i konkretnie (przeczytaj kampanię, plan filmów i dokumenty projektu)
+  gotowe gdy: obok KARTA.md jest plik posty/2026-12-12-reel-przesluchanie-skrobaczki/scenariusz.md w układzie: „# Scenariusz nagrania: <tytuł>”, pola „- stan: propozycja”, „- publikacja: 2026-12-12”, „- nagranie: 2026-12-11”, „- sposób: ty”, sekcje ## Po co (cel, dla kogo), ## Co nagrać (wiersze „- [ ] opis ujęcia / 5 s”), ## Jak (miejsce, światło, kadr, telefon pionowo albo poziomo, rekwizyty), ## Co powiedzieć (tekst albo punkty), ## Na koniec (wezwanie do działania), ## Gotowe gdy; każda sekcja wypełniona; post.md i zadania nagrania bez zmian
+  materiał: kampanie/zima-bez-kompromisow.md
+  materiał: STYL.md
+  materiał: Plan-filmow-do-28-stycznia.md
+  materiał: Plan-filmow-iteracje.md
+  wynik: posty/2026-12-12-reel-przesluchanie-skrobaczki/scenariusz.md: 3 ujęcia według filmu 5 z serii luźnej (casting, solo po szronie, skrobaczka jako mikrofon), 2 ujęcia zapasowe i plansza z logo; nagranie rano 11.12 przy szronie, a bez szronu ruch nad szybą i dograny szur kartonu; napisy, opis pod filmem zgodny ze STYL.md i wezwanie „Napisz model auta 👇”; post.md i zadania nagrania bez zmian
+  zostało: nie wiadomo, czy 11.12 rano będzie szron; scenariusz ma na to wersję zapasową

@@ -22,7 +22,7 @@ Dziennik pokładowy po polsku, który działa bez zasięgu: wpis w trzy tapnięc
 ## Harmonogram
 - [-] Opublikuj post „Szukamy testerów NaulikApp na Androida” | kto: ty | kanał: facebook, grupy FB, fora żeglarskie | kiedy: 2026-11-25 | czas: 20 | po: Wgraj AAB do ścieżki zamkniętego testu | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
 - [-] Opublikuj film „Usterka zapisana w trzech krokach” | kto: ty | kanał: facebook, reels | kiedy: 2026-11-27 | czas: 15 | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
-- [ ] Opublikuj film „Trasa rejsu zapisuje się bez zasięgu” | kto: ty | kanał: facebook, reels | kiedy: 2026-12-02 | czas: 15
+- [-] Opublikuj film „Trasa rejsu zapisuje się bez zasięgu” | kto: ty | kanał: facebook, reels | kiedy: 2026-12-02 | czas: 15 | anulowano: 2026-12-05 | powód: termin minął, nieopublikowane
 - [ ] Opublikuj post „Co poprawiłem po zgłoszeniach testerów #1” | kto: ty | kanał: facebook | kiedy: 2026-12-04 | czas: 15
 - [ ] Opublikuj film „Zamknięty rejs: podpisany dziennik i PDF” | kto: ty | kanał: facebook, reels | kiedy: 2026-12-09 | czas: 15
 

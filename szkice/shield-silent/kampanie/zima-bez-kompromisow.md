@@ -30,7 +30,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [-] Opublikuj film Wygłuszanie: „Zdjąłem boczek z drzwi Cupry. Tyle izolacji dała fabryka.” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-11-30 | czas: 15 | anulowano: 2026-12-03 | powód: termin minął, nieopublikowane
   materiał: Plan-filmow-do-28-stycznia.md#6
-- [ ] Opublikuj film Auto klienta (archiwum 2) | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-02 | czas: 15
+- [-] Opublikuj film Auto klienta (archiwum 2) | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-02 | czas: 15 | anulowano: 2026-12-05 | powód: termin minął, nieopublikowane
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [x] Opublikuj film Auto klienta: Audi SQ7, czyszczenie wnętrza | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-03 | czas: 10
   materiał: posty/2026-12-03-film-audi-sq7-czyszczenie-wnetrza/post.md
@@ -97,7 +97,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   kliknięcia: 0
   link: https://www.instagram.com/p/DgZYLp1iiGZ/
   wynik: opublikowane 01.12 07:51: instagram https://www.instagram.com/p/DgZYLp1iiGZ/, facebook https://www.facebook.com/1370101546190686_122128409769502924
-- [ ] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10
+- [-] Opublikuj post dnia (wybierz 1 z 4 wariantów) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-02 | czas: 10 | anulowano: 2026-12-05 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-02-post-dnia/post.md
 
 ### Posty dnia · 3–7 grudnia
@@ -215,6 +215,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   scenariusze.md – film 3.
 - [ ] Opublikuj reel „Przesłuchanie skrobaczki” | kto: ty | kanał: reels | kiedy: 2026-12-12 | czas: 15
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
+  materiał: posty/2026-12-12-reel-przesluchanie-skrobaczki/scenariusz.md
   scenariusze.md – film 5.
 - [ ] Opublikuj story „Szept opon” | kto: ty | kanał: instagram story | kiedy: 2026-12-17 | czas: 5
   materiał: posty/2026-12-17-mem-szept-opon/post.md

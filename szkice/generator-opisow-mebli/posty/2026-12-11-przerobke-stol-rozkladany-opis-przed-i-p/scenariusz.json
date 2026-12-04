@@ -1,0 +1,21 @@
+{
+  "typ": "objasnienie",
+  "plansza_startowa": false,
+  "plansze": [
+    {
+      "tekst": "Co mówi kupującemu „Praktyczny stół”?"
+    },
+    {
+      "tekst": "Przed: „Praktyczny stół”.",
+      "podpis": "DE: „Praktischer Tisch”."
+    },
+    {
+      "tekst": "Rozłóż blat, gdy potrzebujesz więcej miejsca przy stole.",
+      "podpis": "Po zmianie kupujący wie, co daje rozłożenie blatu."
+    },
+    {
+      "tekst": "Ziehen Sie den Tisch aus, wenn Sie mehr Platz brauchen.",
+      "podpis": "Ta sama informacja w niemieckiej ofercie."
+    }
+  ]
+}
