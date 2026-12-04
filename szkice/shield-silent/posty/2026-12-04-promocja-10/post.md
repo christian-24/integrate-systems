@@ -18,7 +18,7 @@ Dodaj naklejkę z linkiem: shieldnsilent.pl/promocja
 
 ## Warianty
 
-### Wariant 1 · Rysunek · Prezent z cichnącą falą (9:16, post i Reels)
+### Wariant 1 · Rysunek · −10% wyskakuje z prezentu (9:16, post i Reels)
 
 Chcesz mieć święty spokój na święta? 🤫
 
@@ -28,7 +28,7 @@ Cennik i szczegóły 👉 shieldnsilent.pl/promocja
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
-### Wariant 2 · Rysunek · Prezent z cichnącą falą (4:5)
+### Wariant 2 · Rysunek · −10% wyskakuje z prezentu (4:5)
 
 Chcesz mieć święty spokój na święta? 🤫
 
@@ -44,4 +44,4 @@ Czas trwania promocji: na stronie (shieldnsilent.pl/promocja) jest rezerwacja do
 
 ## Źródła
 
-Grafika: alternatywy/zrodla/prezent/ (zrob.py tworzy prezent-9x16.html i prezent-4x5.html; wybór właściciela 4.12 z 7 alternatyw w alternatywy/). Poprzednia wersja (moduł ze strony) w stare/modul-strony/.
+Grafika: alternatywy/zrodla/pudlo-7b/ (zrob.py tworzy pudlo-7-9x16.html i pudlo-7-4x5.html; wybór właściciela 4.12: −10% wyskakujące z otwartego prezentu, bez ikony głośnika). Poprzednie wersje w stare/ (modul-strony, prezent-fala), wszystkie alternatywy w alternatywy/.
