@@ -1,6 +1,6 @@
 # Karta projektu: Testy zlecone (TestNow)
 
-- stan: aktywny
+- stan: wyłączony
 - faza: budowa
 - klient: tak
 - próg: lekka

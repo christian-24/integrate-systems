@@ -4,7 +4,8 @@
 - klient: nie
 - próg: pełna
 - priorytet: 1
-- stan: aktywny
+- stan: wstrzymany
+- wznowienie: 2026-12-14
 - maszyna: chmura
 - nagrywa: panel 50, ai 40, ty 10
 - repozytorium: serwer `~/projekty/generator-opisow-mebli` (GitHub, po migracji D13); wcześniej PC `C:\Users\Guest\Desktop\generator-opisow-mebli`

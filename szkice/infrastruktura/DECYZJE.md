@@ -2,6 +2,12 @@
 
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 
+## 2026-12-04: Projekt wyłączony bezterminowo
+- Kontekst: właściciel skupia pracę na Oprogramowani, Shield & Silent i aplikacji parafialnej.
+- Decyzja: Projekt wyłączony bezterminowo — decyzja właściciela.
+- Skutki: agenci, Automat, raport PM i marketing nie biorą zadań projektu; zadania, terminy i zakres bez zmian. Wznowienie: „Wznów” w panelu.
+- Kto: właściciel
+
 ## 2026-11-24: Konektory agentów przez własną konfigurację na projekt
 - Kontekst: konektory z claude.ai są wspólne dla całego konta, nie dają zakresu do jednego folderu ani twardego trybu tylko do odczytu; uruchomienia z panelu mają je wyłączone (`--strict-mcp-config`). Google Drive i Notion nie są podłączone na koncie.
 - Decyzja: agenci nie używają konektorów konta. Dostęp nadaje panel na projekt: Google Drive przez rclone (`drive.readonly`, jeden folder, montowanie tylko do odczytu), Notion przez własną integrację z uprawnieniem odczytu w pliku `--mcp-config` projektu. `--strict-mcp-config` zostaje.
