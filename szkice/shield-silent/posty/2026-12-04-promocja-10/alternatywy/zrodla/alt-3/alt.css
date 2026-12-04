@@ -1,0 +1,36 @@
+/* Alt 3: prawdziwe zdjęcie z warsztatu + jeden czerwony blok z tekstem (4.12.2026) */
+@font-face { font-family: "Inter"; font-weight: 400; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-Regular.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-Medium.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-SemiBold.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-Regular.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; font-style: italic; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-Italic.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 600; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-SemiBold.ttf"); }
+
+:root { --red: #D7192B; --red2: #A80F1E; --red3: #8F0D1A; --gold-l: #FFE08A; --m: 80px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--red); }
+.c { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: #fff; background: var(--red); }
+
+.photo { position: absolute; left: var(--m); top: var(--m); width: 920px; height: 624px; overflow: hidden; }
+.photo img { position: absolute; left: -80px; top: -530px; width: 1125px; height: 2000px;
+  filter: grayscale(1) brightness(.9) contrast(1); }
+
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo svg { width: 46px; height: 52px; display: block; }
+.logo .n { font-family: "Playfair Display"; font-weight: 600; font-size: 27px; line-height: 1; color: #fff; }
+.logo .s { font-family: "Inter"; font-weight: 500; font-size: 12px; letter-spacing: .42em; color: #fff; margin-top: 6px; }
+
+.panel { position: absolute; left: var(--m); right: var(--m); top: 752px; }
+.eyebrow { font-family: "Inter"; font-weight: 600; font-size: 28px; letter-spacing: .01em; color: var(--gold-l); line-height: 1; }
+.hook { font-family: "Playfair Display"; font-weight: 400; font-size: 72px; line-height: 1.04; letter-spacing: -.015em; margin-top: 18px; }
+.hook em { font-style: italic; }
+.offer { display: grid; grid-template-columns: 460px 1fr; align-items: center; margin-top: 52px; }
+.pct { font-family: "Inter"; font-weight: 600; font-size: 184px; line-height: .8; letter-spacing: -.04em; margin-left: -8px; }
+.what { font-family: "Inter"; font-weight: 600; font-size: 40px; line-height: 1.15; }
+.code { font-family: "Inter"; font-weight: 500; font-size: 34px; margin-top: 16px; line-height: 1; color: #fff; }
+.code b { font-weight: 600; letter-spacing: .08em; color: var(--gold-l); }
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); border-top: 2px solid rgba(255,255,255,.35); padding-top: 24px;
+  display: flex; align-items: center; justify-content: space-between; }
+.url { font-family: "Inter"; font-weight: 500; font-size: 28px; }
+.photo::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 620px 440px at 44% 52%, rgba(0,0,0,0) 45%, rgba(0,0,0,.38) 100%); }

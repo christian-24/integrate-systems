@@ -1,0 +1,33 @@
+/* Alt 5 „Jasny układ marki”: promocja -10% w rodzinie postów dnia (marketing/wyglad-grafik.md, marka.css).
+   Jedyny czerwony element: „-10%”. Reszta: papier, tusz, złoto marki. */
+@font-face { font-family: "Inter"; font-weight: 400; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-Regular.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-Medium.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-SemiBold.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-Regular.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; font-style: italic; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-Italic.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 600; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-SemiBold.ttf"); }
+
+:root { --paper: #F5F3EF; --ink: #1C1C1C; --muted: #6D6A64; --gold: #9A7B4F; --gold-em: #8D7757; --line: #D6D2CA;
+  --red: #D7192B; --m: 80px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--paper); }
+.c { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); color: var(--ink); }
+
+/* pasek z logo jak w postach dnia */
+.bar { position: absolute; top: 0; left: 0; right: 0; height: 96px; padding-left: 76px; display: flex; align-items: center; gap: 14px; z-index: 2; }
+.bar svg { width: 47px; height: 54px; display: block; }
+.bar .n { font-family: "Playfair Display"; font-weight: 600; font-size: 28px; line-height: 1; letter-spacing: -0.01em; }
+.bar .s { font-family: "Inter"; font-weight: 500; font-size: 13px; letter-spacing: 0.42em; color: var(--muted); margin-top: 8px; }
+
+.eyebrow { font-family: "Inter"; font-weight: 600; font-size: 28px; letter-spacing: 0.32em; color: var(--gold); text-transform: uppercase; line-height: 1; }
+.hook { font-family: "Playfair Display"; font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
+.hook em { font-style: italic; color: var(--gold-em); }
+.pct { font-family: "Playfair Display"; font-weight: 400; color: var(--red); line-height: .8; letter-spacing: -0.03em; }
+.what { font-family: "Inter"; font-weight: 500; color: var(--ink); line-height: 1.2; }
+.code { display: inline-flex; align-items: center; gap: 18px; }
+.code .k { font-family: "Inter"; font-weight: 500; font-size: 22px; letter-spacing: 0.3em; color: var(--muted); }
+.code .v { font-family: "Inter"; font-weight: 600; font-size: 38px; letter-spacing: 0.16em; color: var(--ink);
+  border: 2px solid var(--ink); padding: 12px 22px 12px 28px; line-height: 1; }
+.url { font-family: "Inter"; font-weight: 400; font-size: 32px; color: var(--muted); }
+.rule { position: absolute; left: var(--m); right: var(--m); height: 2px; background: var(--line); }
+.drawing { position: absolute; background-repeat: no-repeat; background-size: contain; background-position: 50% 50%; }

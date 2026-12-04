@@ -5,7 +5,9 @@ Użycie (Python z Playwright, na serwerze /home/agent/narzedzia/pw/bin/python):
 Nowa animacja: wpis w ANIM (rysunek bazowy z marketing/wzory/animacje/, tekst, warstwy SVG we współrzędnych
 rysunku 1536×1024 i funkcja draw(t) w JS); opis w marketing/wyglad-grafik.md, „Animacje”.
 Wynik: film.mp4 (1080×1920, Reels i Story) i film-4x5.mp4 (1080×1350), 30 kl./s, cicha ścieżka dźwięku,
-źródła w <folder>/zrodla/ (animacja.html, rysunek)."""
+źródła w <folder>/zrodla/ (animacja.html, rysunek, plansza-logo.mp4).
+Na końcu filmu plansza z logo z Dysku (Marketing/shield_silent_end_card.mp4): z media/logo/, a gdy jej tam nie ma,
+z <folder>/zrodla/plansza-logo.mp4; przenikanie z ostatnią klatką animacji."""
 import os
 import shutil
 import subprocess
@@ -16,6 +18,8 @@ from playwright.sync_api import sync_playwright
 UKLAD = os.path.dirname(os.path.abspath(__file__))
 RYS = os.path.join(os.path.dirname(UKLAD), "wzory", "animacje") + os.sep   # rysunki bazowe bez złota
 FPS = 30
+# Plansza z logo (1080×1920, 5 s; logo do 1 s, kontakt do 2,5 s): od KONIEC_OD s planszy przez KONIEC_S s.
+KONIEC_OD, KONIEC_S, PRZENIKANIE = 1.0, 2.5, 0.4
 
 LOGO = ('<svg viewBox="285 222 510 593" width="47" height="54"><defs><filter id="g" color-interpolation-filters="sRGB">'
         '<feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.11  0 0 0 0 0.11  1.2 2.3 0.5 0 -0.45"/></filter>'
@@ -148,10 +152,34 @@ FORMATS = {   # nazwa pliku: (wysokość, pasek logo, góra rysunku, góra tekst
 }
 
 
+def plansza_logo(src):
+    """Plansza z logo do <folder>/zrodla/plansza-logo.mp4 (z media/logo/, gdy tam jest)."""
+    cel = os.path.join(src, "plansza-logo.mp4")
+    wzor = os.path.join(os.path.dirname(os.path.dirname(UKLAD)), "media", "logo", "shield_silent_end_card.mp4")
+    if os.path.exists(wzor) and (not os.path.exists(cel) or os.path.getsize(cel) != os.path.getsize(wzor)):
+        tmp = os.path.join(src, ".plansza-logo.mp4.tmp")
+        shutil.copyfile(wzor, tmp)
+        os.chmod(tmp, 0o664)
+        os.replace(tmp, cel)
+    if not os.path.exists(cel):
+        raise SystemExit("Brak planszy z logo: %s ani %s" % (wzor, cel))
+    return cel
+
+
+def koniec_filtr(h, seconds):
+    """Animacja (wejście 0) przechodzi w planszę z logo (wejście 1); przy 4:5 wycinek wokół logo i kontaktu."""
+    y = max(0, min(1920 - h, 850 - h // 2))   # treść planszy leży w pasie ok. 250–1450 px
+    return ("[1:v]trim=start=%.3f:duration=%.3f,setpts=PTS-STARTPTS,crop=1080:%d:0:%d,fps=%d,format=yuv420p,"
+            "setsar=1,settb=1/%d[e];[0:v]format=yuv420p,setsar=1,settb=1/%d[a];"
+            "[a][e]xfade=transition=fade:duration=%.3f:offset=%.3f[v]") % (
+        KONIEC_OD - PRZENIKANIE, KONIEC_S + PRZENIKANIE, h, y, FPS, FPS, FPS, PRZENIKANIE, seconds - PRZENIKANIE)
+
+
 def main(kind, folder):
     a = ANIM[kind]
     src = os.path.join(folder, "zrodla")
     os.makedirs(src, exist_ok=True)
+    koniec = plansza_logo(src)
     shutil.copyfile(os.path.join(RYS, a["img"]), os.path.join(src, "rysunek.png"))
     css = os.path.relpath(os.path.join(UKLAD, "marka.css"), src)
     logo = LOGO % os.path.relpath(os.path.join(os.path.dirname(os.path.dirname(UKLAD)), "media",
@@ -170,7 +198,9 @@ def main(kind, folder):
             page.evaluate("document.fonts.ready")
             tmp = os.path.join(folder, "." + out + ".tmp.mp4")
             ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
-                                   "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
+                                   "-i", koniec, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                                   "-filter_complex", koniec_filtr(h, a["seconds"]), "-map", "[v]", "-map", "2:a",
+                                   "-shortest",
                                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium",
                                    "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", tmp],
                                   stdin=subprocess.PIPE)
