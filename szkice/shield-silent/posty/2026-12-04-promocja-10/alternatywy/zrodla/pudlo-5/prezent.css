@@ -1,0 +1,33 @@
+/* Shield & Silent, promocja -10% (4.12.2026), „Otwarte pudło” (pudło-3, cicha noc): 9:16 i 4:5 z jednego źródła (zrob.py) */
+@font-face { font-family: "Inter"; font-weight: 400; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-Regular.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-Medium.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Inter-SemiBold.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-Regular.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; font-style: italic; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-Italic.ttf"); }
+@font-face { font-family: "Playfair Display"; font-weight: 600; src: url("file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-SemiBold.ttf"); }
+
+:root { --cream: #FFFAF2; --red: #D7192B; --red2: #A80F1E; --gold: #F5C542; --ink: #2A1A1A; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--cream); }
+.c { position: relative; width: 1080px; overflow: hidden; background: var(--cream); color: var(--ink); }
+.c.s916 { height: 1920px; }
+.c.s45 { height: 1350px; }
+/* blok treści 1080×1234: w 9:16 mieści się między strefami 285 px (góra) i 340 px (dół), w 4:5 jest na środku */
+.k { position: absolute; left: 0; width: 1080px; height: 1234px; }
+.s916 .k { top: 315px; }
+.s45 .k { top: 58px; }
+
+.logo { position: absolute; left: 0; right: 0; top: 20px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.logo svg { width: 48px; height: 54px; display: block; }
+.logo .n { font-family: "Playfair Display"; font-weight: 400; font-size: 28px; line-height: 1; color: var(--ink); }
+.logo .s { font-family: "Inter"; font-weight: 500; font-size: 12px; letter-spacing: 0.42em; color: var(--ink); margin-top: 6px; }
+
+.hook { position: absolute; left: 0; right: 0; top: 186px; text-align: center; font-family: "Playfair Display";
+  font-weight: 400; font-size: 92px; line-height: 1.04; letter-spacing: -0.015em; }
+.hook em { font-style: italic; color: var(--red); }
+
+.gift { position: absolute; left: 0; top: 480px; width: 1080px; height: 640px; }
+
+.what { position: absolute; left: 0; right: 0; top: 1132px; text-align: center; font-family: "Inter"; font-weight: 600; font-size: 44px; }
+.url { position: absolute; left: 0; right: 0; top: 1202px; text-align: center; font-family: "Inter"; font-weight: 600; font-size: 30px; letter-spacing: 0.01em; color: var(--red); }
+.eyebrow { position: absolute; left: 0; right: 0; top: 132px; text-align: center; font-family: "Inter"; font-weight: 500; font-size: 26px; letter-spacing: 0.02em; color: var(--ink); }
