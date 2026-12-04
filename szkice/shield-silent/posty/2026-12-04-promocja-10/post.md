@@ -18,7 +18,17 @@ Dodaj naklejkę z linkiem: shieldnsilent.pl/promocja
 
 ## Warianty
 
-### Wariant 1 · Układ graficzny · Moduł promocji ze strony
+### Wariant 1 · Rysunek · Prezent z cichnącą falą (9:16, post i Reels)
+
+Chcesz mieć święty spokój na święta? 🤫
+
+Rusza promka: -10% na wszystkie wygłuszenia. Kod: ŚWIĘTA.
+
+Cennik i szczegóły 👉 shieldnsilent.pl/promocja
+
+#wygłuszanie #wygłuszaniesamochodu #wrocław
+
+### Wariant 2 · Rysunek · Prezent z cichnącą falą (4:5)
 
 Chcesz mieć święty spokój na święta? 🤫
 
@@ -34,4 +44,4 @@ Czas trwania promocji: na stronie (shieldnsilent.pl/promocja) jest rezerwacja do
 
 ## Źródła
 
-Grafika: zrodla/post.html i zrodla/story.html (moduł „Zima w ciszy” ze strony, kolory promocji z DECYZJE.md 2026-11-30). Render: dashboard/html-do-pdf.py, 1080×1350 i 1080×1920.
+Grafika: alternatywy/zrodla/prezent/ (zrob.py tworzy prezent-9x16.html i prezent-4x5.html; wybór właściciela 4.12 z 7 alternatyw w alternatywy/). Poprzednia wersja (moduł ze strony) w stare/modul-strony/.
