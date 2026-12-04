@@ -127,6 +127,19 @@ code{font:12.5px/1.45 var(--mono);background:var(--sunk);border:1px solid var(--
 .plist .av{width:22px;height:22px;font-size:10px}
 .plist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plist .ph{font-size:11px;color:var(--ink-3);white-space:nowrap}
+/* zatrzymane projekty pod aktywnymi: zwinięta grupa, wiersze przygaszone */
+.pl-stop{margin-top:var(--g-xs);border-top:1px solid var(--line);padding-top:var(--g-xs)}
+.pl-stop>summary{list-style:none;display:flex;align-items:center;min-height:32px;padding:4px 8px;border-radius:var(--r);cursor:pointer;font-size:var(--fs-xs);font-weight:600;color:var(--ink-3)}
+.pl-stop>summary:hover{background:var(--hover);color:var(--ink)}
+.pl-stop>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pl-stop>summary .num{margin-left:4px;font-weight:400}
+.pl-in{display:grid;gap:1px;grid-template-columns:minmax(0,1fr)}
+.pl-in a:not([aria-current]) .av{opacity:.6}
+.pl-in a:not([aria-current]) .nm{color:var(--ink-3)}
+.mk-stop{font-size:var(--fs-xs);color:var(--l-yellow)}
+.bs-stop>summary.bs-h{display:flex;align-items:center;min-height:44px;list-style:none;cursor:pointer;margin-top:4px}
+.bs-stop>summary .num{margin-left:4px;font-weight:400}
+.bs-st{margin-left:auto;font-size:var(--fs-xs);color:var(--ink-3);white-space:nowrap}
 .sidefoot{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding:0 6px}
 /* wersje panelu (wersje.py): numer w stopce menu, sekcja Wersje w Serwerze, komunikat po wdrożeniu */
 .sf-ver{flex-basis:100%;font-size:12px;color:var(--ink-3);text-decoration:none;padding:2px 0}
@@ -2854,6 +2867,20 @@ body.ap-on.as-sc-on .content{padding-bottom:0}
 .phead .pj-sum{display:flex;flex-wrap:wrap;margin:0;font-size:var(--fs-md);color:var(--ink-2);font-weight:400}
 .phead .pj-sum>span+span::before{content:"·";margin:0 var(--g-s);color:var(--ink-3)}
 .phead .pj-ovb{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:var(--g-m) var(--g-p)}
+/* stan projektu: wiersz zatrzymanego projektu (żółta lewa krawędź = coś czeka) i działania w „Szczegóły” */
+.pj-stop{display:flex;align-items:center;flex-wrap:wrap;gap:var(--g-s);margin:0;padding:var(--g-s) var(--g-m);border:1px solid var(--line);border-left:3px solid var(--l-yellow);border-radius:var(--r-lg);background:var(--surface);font-size:var(--fs-md);color:var(--ink-2)}
+.pj-stop>span{flex:1 1 240px;min-width:0}
+.pj-stop b{color:var(--ink);font-weight:600}
+.pj-st{display:flex;align-items:center;flex-wrap:wrap;gap:var(--g-s);margin:var(--g-m) 0}
+.pj-stl{font-size:var(--fs-md);color:var(--ink-2)}
+.pj-stl b{color:var(--ink);font-weight:600}
+.pj-stb{display:flex;flex-wrap:wrap;gap:var(--g-s);margin-left:auto}
+.pj-stb .btn,.pj-stf .row .btn{flex:none}
+.pj-stf{display:grid;gap:var(--g-s);margin:0 0 var(--g-m);padding:var(--g-m) var(--g-p);border:1px solid var(--line);border-radius:var(--r-lg)}
+.pj-stf .fl{max-width:220px}
+.pj-stf .row{display:flex;flex-wrap:wrap;gap:var(--g-s)}
+.pj-stf .note{margin:0}
+@media (max-width:820px){.pj-stb{margin-left:0}.pj-stop .btn,.pj-stb .btn,.pj-stf .btn{min-height:44px}}
 /* przełącznik części: przyciski segmentowe w jednym wierszu */
 .pj-parts.hscroll{display:flex;gap:var(--g-s);border:0;margin-top:var(--g-xs)}
 .pj-parts.hscroll a{display:inline-block;line-height:30px;min-height:32px;padding:0 var(--g-m);border:1px solid var(--line);border-radius:999px;font-size:var(--fs-md);font-weight:600;color:var(--ink-2);text-decoration:none;max-width:280px;overflow:hidden;text-overflow:ellipsis}
@@ -3362,7 +3389,17 @@ const PHI={};PHASES.forEach((x,i)=>PHI[x[0]]=i);
 const WHO={agent:{n:'Agent',c:'var(--who-none)',i:'A'},claude:{n:'Claude',c:'var(--who-claude)',i:'C'},codex:{n:'Codex',c:'var(--who-codex)',i:'X'},ty:{n:'Ty',c:'var(--who-ty)',i:'Ty'},'':{n:'Nieprzypisane',c:'var(--who-none)',i:'–'}};
 const COLS=[['todo','Do zrobienia'],['wip','W toku'],['rev','Do odbioru'],['done','Zrobione']];
 const ST={ok:['out','w normie'],risk:['yellow','zagrożony'],late:['red','po terminie'],you:['purple','czeka na Ciebie'],done:['grey','zrobione'],none:['out','bez terminu'],
-  backlog:['grey','backlog'],paused:['grey','wstrzymany'],finished:['grey','zakończony']};
+  backlog:['grey','backlog'],paused:['grey','wstrzymany'],off:['grey','wyłączony'],finished:['grey','zakończony']};
+/* stan projektu (kontrakt stan-projektow): paused = wstrzymany, off = wyłączony, oba z opcjonalnym resumeOn (RRRR-MM-DD).
+   QUIET jak projekt.QUIET_STATES: projekty, których zadania nie liczą się do spraw właściciela ani do pracy agentów;
+   wszystkie filtry stanu projektu idą przez quietP/stopP, nie przez własne listy */
+const QUIET=['paused','off','backlog'];
+const quietP=p=>!!p&&QUIET.indexOf(p.state)>=0;
+const stopP=p=>!!p&&(p.state==='paused'||p.state==='off');
+/* „wstrzymany do 15.01” / „wyłączony” — znacznik w nagłówku projektu i komunikat blokady uruchomienia */
+const stopT=p=>!stopP(p)?'':(p.state==='off'?'wyłączony':'wstrzymany')+(isDay(p.resumeOn)?' do '+dd(p.resumeOn):'');
+/* krótki opis w liście zatrzymanych po lewej: data wznowienia, a bez niej sam stan */
+const stopS=p=>isDay(p.resumeOn)?'wznowienie '+dd(p.resumeOn):p.state==='off'?'wyłączony':'wstrzymany';
 const taskClosed=t=>t.state==='done'||t.state==='cancelled';
 const TS={cancelled:['grey','anulowane'],todo:['grey','do zrobienia'],doing:['blue','w toku'],blocked:['red','zablokowane'],done:['green','zrobione']};
 const CST={plan:['out','planowana'],active:['green','w toku'],done:['grey','zakończona'],paused:['yellow','wstrzymana']};
@@ -3441,7 +3478,8 @@ function normalize(raw){
   const projects=(raw.projects||[]).map(p=>{
     const o=Object.assign({},p,{docs:Array.isArray(p.docs)?p.docs:[],lastDecision:p.lastDecision?Object.assign({},p.lastDecision,{date:rr(p.lastDecision.date)}):null});
     o.name=o.name||o.id;
-    o.state=['active','paused','done','backlog'].indexOf(o.state)>=0?o.state:'active';
+    o.state=['active','paused','off','done','backlog'].indexOf(o.state)>=0?o.state:'active';
+    o.resumeOn=(o.state==='paused'||o.state==='off')&&typeof o.resumeOn==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.resumeOn)?o.resumeOn:null;
     o.description=String(o.description||o.goal||'');
     o.client=typeof o.client==='boolean'?o.client:true;
     o.questions=(Array.isArray(o.questions)?o.questions:[]).filter(x=>x&&typeof x.text==='string').map((x,i)=>{const qd=String(rr(x.date)||'');
@@ -3690,7 +3728,7 @@ function derive(o){
     p.phase=p.phaseIn||calcPhase(p,o);p.phaseSource=p.phaseIn?p.phaseSrcIn:'wyliczona';
     p.next=p.nextIn===undefined||p.mem.size>1?calcNext(p,o):p.nextIn;
     const st=p.stagesL.filter(s=>!s.done).map(s=>s.st);
-    p.pst=p.state==='backlog'?'backlog':p.state==='paused'?'paused':p.state==='done'?'finished':
+    p.pst=p.state==='backlog'?'backlog':p.state==='paused'?'paused':p.state==='off'?'off':p.state==='done'?'finished':
       (st.indexOf('late')>=0||p.lateTasks)?'late':st.indexOf('you')>=0?'you':st.indexOf('risk')>=0?'risk':'ok';
   });
   return o;
@@ -3861,7 +3899,10 @@ const sameTask=(r,t)=>(r.taskId===t.id&&r.title===t.title)||(r.project===t.proje
 const taskOfRun=r=>r.kind!=='task'?null:(D.tasks.find(t=>t.runId===r.id)||D.tasks.find(t=>sameTask(r,t))||null);
 const lastRunOf=t=>runs().find(r=>r.kind==='task'&&!isAct(r)&&sameTask(r,t));
 const toolOf=t=>t.executor==='codex'?'codex':'claude';
-const blockOf=t=>A.starting[t.id]?'Uruchamianie':LIVE?(t.runBlock||''):prvBlock(t);
+/* projekt zatrzymany (sam albo projekt główny części): agenci nie biorą jego zadań; tekst jak 409 serwera */
+const stopOf=id=>{const p=P(id),t=topP(p);return stopP(p)?p:stopP(t)?t:null};
+const stopBlock=id=>{const p=stopOf(id);if(!p)return '';const s=stopT(p);return 'Projekt '+s};
+const blockOf=t=>A.starting[t.id]?'Uruchamianie':stopBlock(t.project)||(LIVE?(t.runBlock||''):prvBlock(t));
 function prvBlock(t){
   const k=toolOf(t);
   return isFilmTask(t)?'Film nagrywa panel; Ty go oglądasz':t.kind==='publikacja'?'Publikację wykonujesz samodzielnie':t.state==='done'?'Zrobione':t.executor==='ty'?'Zadanie po Twojej stronie':t.needsYou==='zgoda'?'Czeka na Twoją zgodę':
@@ -3988,7 +4029,7 @@ const NOWR=x=>x.late?0:x.need==='zgoda'?1:x.need==='odbiór'?2:x.q?4:3;
 const isChecked=t=>!taskClosed(t)&&!!t.check&&t.check.ok===true;
 function youState(){
   const f=facts();if(f.ys)return f.ys;
-  const endW=addK(D.todayKey,7),on=p=>!!p&&p.state!=='paused'&&p.state!=='backlog';
+  const endW=addK(D.todayKey,7),on=p=>!!p&&!quietP(p);
   const youToday=[],youWeek=[],youLater=[],checked=[];
   const put=(x,now)=>{if(now)youToday.push(x);else if(x.d&&x.d<=endW)youWeek.push(x);else youLater.push(x)};
   f.open.forEach(t=>{if(!on(P(t.project)))return;
@@ -4438,7 +4479,7 @@ function normActivity(a){
     runs:L(a.runs).map(normRun).filter(r=>r.id),recorder:a.recorder!==false,error:s(a.error)};
 }
 const NW_DAY=864e5,NW_SHOW=3,NW_NOW=3,NW_NOW_M=2,NW_PLAN=3,NW_PLAN_M=1,NW_LATE=10*6e4,NW_ERR=2,NW_STUCK=15*6e4;
-const PST_N={paused:'wstrzymany',backlog:'w backlogu',done:'zakończony'};
+const PST_N={paused:'wstrzymany',off:'wyłączony',backlog:'w backlogu',done:'zakończony'};
 const nwAct=()=>D&&D.activity?D.activity:{films:[],chats:[],chatsDone:[],closed:[],runs:[],recorder:true,error:''};
 /* odpytywanie: 2 = często (3 s), gdy coś trwa albo nagrywarka tego komputera zaraz weźmie film z kolejki;
    1 = rzadziej (20 s), gdy film czeka na nagrywarkę serwera albo odczyt aktywności ma błąd (to się nie zmienia co chwilę);
@@ -4597,7 +4638,7 @@ function nwPlanRow(x,now){
     act=(re.length?'<button class="btn sec sm" data-nwpub="'+esc(t.id)+'" data-ch="'+esc(re.join(','))+'" data-first="1" data-k="nw:pn:'+esc(t.id)+'">Opublikuj teraz</button>':'')+
       (re.length<x.sc.ch.length?'<button class="btn sec sm" data-task="'+esc(t.id)+'" data-k="nw:pl:'+esc(t.id)+'">LinkedIn: opublikuj ręcznie</button>':'')}
   else lab=nwLz('out','zaplanowane');
-  return {bad:!!act||lab.indexOf('red')>=0,h:nwRow(lab,nwTitle(t.title,{task:t,k:'plan'}),[nwM([nwProj(t.project),p&&p.state!=='active'?'<span>projekt '+esc(PST_N[p.state]||p.state)+'</span>':'',x.sc.ch.length?'<span>'+esc(x.sc.ch.map(c=>PUBN[c]).join(', '))+'</span>':'']),why?nwWhy(why):''],esc(whenT(isoL(new Date(x.at)))),act)};
+  return {bad:!!act||lab.indexOf('red')>=0,h:nwRow(lab,nwTitle(t.title,{task:t,k:'plan'}),[nwM([nwProj(t.project),p&&p.state!=='active'?'<span>projekt '+esc(stopT(p)||PST_N[p.state]||p.state)+'</span>':'',x.sc.ch.length?'<span>'+esc(x.sc.ch.map(c=>PUBN[c]).join(', '))+'</span>':'']),why?nwWhy(why):''],esc(whenT(isoL(new Date(x.at)))),act)};
 }
 function nwPlanPanel(compact){
   const pb=nwPubs(),now=Date.now(),nar=nwNarrow();
@@ -5602,7 +5643,7 @@ function vProjekt(p,tab){
     (s?'<span>'+esc(s.title)+(isDay(s.date)?', '+(sLate?'<span class="pj-late">po terminie ('+ddl(s.date)+')</span>':'do '+ddl(s.date)):'')+'</span>':'');
   const det=[c.done+' z '+c.all+' zadań'].concat(c.wip+c.blocked?['w toku '+(c.wip+c.blocked)]:[],c.rev?['czeka na odbiór '+c.rev]:[]).join(' · ');
   const ov='<div class="stepper" role="group" aria-label="Faza projektu">'+PHASES.map((x,i)=>'<button data-phase="'+x[0]+'" data-pid="'+esc(p.id)+'" class="'+(i<pi?'done':i===pi?'cur':'')+'"'+(cm?'':' disabled')+' aria-pressed="'+(i===pi)+'" title="'+(cm?'Ustaw fazę: '+x[1]:'Projekty przykładowe: bez zmiany fazy')+'"><b>'+x[1]+'</b><span class="sr-only">, </span>'+(i<pi?'zakończona':i===pi?'teraz':'')+'</button>').join('')+'</div>'+
-    (cm?'<p class="note">Kliknij fazę, aby ją zmienić.</p>':'')+
+    (cm?'<p class="note">Kliknij fazę, aby ją zmienić.</p>':'')+pjStCtl(p,cm)+
     '<div class="facts">'+
     '<div class="fact"><span class="l">Postęp</span><span class="v num">'+(c.all?pct+'%':'—')+'</span><span class="d num">'+det+'</span></div>'+
     '<div class="fact"><span class="l">Bieżący etap</span><span class="v">'+(s?esc(s.title):'—')+'</span><span class="d">'+(s?(isDay(s.date)?ddl(s.date)+' · '+rel(s.date):'bez terminu'):'brak etapów')+'</span></div>'+
@@ -5614,9 +5655,53 @@ function vProjekt(p,tab){
   const open=PF.more['pj-ov']===true,tp=topP(p);
   const btns='<div class="pj-hb"><button type="button" class="btn sec sm" data-more="pj-ov" data-k="more:pj-ov" aria-expanded="'+open+'" aria-controls="pj-ovb">'+(open?'Zwiń':'Szczegóły')+'</button>'+
     '<button type="button" class="btn sm pjh-chat" data-pjd="open" data-k="pjh:open" aria-controls="pchat">Rozmowa<span class="pjd-b" data-pjhb hidden></span></button></div>';
-  return '<div class="phead"><div class="ptitle">'+av(p)+'<div class="pt-nm"><h1>'+esc(tp.name)+'</h1>'+(tp.alias?'<span class="muted">'+esc(tp.alias)+'</span>':'')+lz(p.pst)+partSw(p,tab)+'</div>'+btns+'</div>'+
-    '<p class="pj-sum">'+sum+'</p>'+wsProjRow(p)+(open?'<div class="pj-ovb" id="pj-ovb">'+ov+'</div>':'')+'</div>'+
+  return '<div class="phead"><div class="ptitle">'+av(p)+'<div class="pt-nm"><h1>'+esc(tp.name)+'</h1>'+(tp.alias?'<span class="muted">'+esc(tp.alias)+'</span>':'')+(stopP(p)?'<span class="lz grey">'+esc(stopT(p))+'</span>':lz(p.pst))+partSw(p,tab)+'</div>'+btns+'</div>'+
+    '<p class="pj-sum">'+sum+'</p>'+pjStopRow(p,cm)+wsProjRow(p)+(open?'<div class="pj-ovb" id="pj-ovb">'+ov+'</div>':'')+'</div>'+
     '<nav class="tabs ptabs hscroll" aria-label="Widoki projektu">'+ptabsOf(p).map(([k,n])=>'<a href="'+phref(p,k)+'"'+(tab===k?' aria-current="page"':'')+'>'+n+wsTabDot(p,k)+'</a>').join('')+'</nav>'+body;
+}
+/* stan projektu (kontrakt stan-projektow): wiersz pod faktami przy zatrzymanym projekcie z „Wznów”, a w „Szczegóły” stan
+   i działania „Wstrzymaj…”, „Wyłącz…”, „Zmień termin…” (formularz: data wznowienia albo bez terminu). Zapis: POST /api/project/meta
+   {stan, wznowienie}, potem odświeżenie danych. Formularz otwarty: A.pjSt = {pid, stan, d} */
+const PJST_V={wstrzymany:['Wstrzymaj','Wstrzymaj projekt'],'wyłączony':['Wyłącz','Wyłącz projekt']};
+const PJST_N='Agenci, asystent i marketing pomijają jego zadania.';
+function pjStopRow(p,cm){
+  if(!stopP(p))return '';
+  return '<p class="pj-stop"><span><b>Projekt '+esc(stopT(p))+'.</b> '+PJST_N+'</span>'+
+    (cm?'<button type="button" class="btn sec sm" data-pjres="'+esc(p.id)+'" data-k="pjres:'+esc(p.id)+'">Wznów</button>':'')+'</p>';
+}
+function pjStCtl(p,cm){
+  const st=stopP(p),act=p.state==='active';
+  const cur=st?stopT(p):p.state==='done'?'zakończony':p.state==='backlog'?'w backlogu':'aktywny';
+  const dis=cm?'':' disabled title="Projekty przykładowe: bez zmiany stanu"',id=esc(p.id);
+  const op=(stan,lab)=>'<button type="button" class="btn sec sm" data-pjst="'+stan+'" data-pid="'+id+'" data-k="pjst:'+stan+'" aria-expanded="'+!!(A.pjSt&&A.pjSt.pid===p.id&&A.pjSt.stan===stan)+'"'+dis+'>'+lab+'</button>';
+  let h='<div class="pj-st" role="group" aria-label="Stan projektu"><span class="pj-stl">Stan: <b>'+esc(cur)+'</b></span>';
+  /* „Wznów” zatrzymanego jest w wierszu nad zakładkami (pjStopRow), tu tylko zmiana stanu i terminu */
+  if(st||act)h+='<span class="pj-stb">'+
+    op('wstrzymany',p.state==='paused'?'Zmień termin…':'Wstrzymaj…')+op('wyłączony',p.state==='off'?'Zmień termin…':'Wyłącz…')+'</span>';
+  h+='</div>';
+  const f=cm&&A.pjSt&&A.pjSt.pid===p.id?A.pjSt:null;
+  if(f){const v=PJST_V[f.stan],d=f.d!=null?f.d:(p.resumeOn||'');
+    h+='<form class="pj-stf" data-pjstf="'+id+'" data-stan="'+esc(f.stan)+'" aria-label="'+esc(v[1])+'">'+
+      '<label class="fl"><span>Wznowienie</span><input class="fi" type="date" name="d" data-pjstd="1" data-k="pjst-d" min="'+addK(D.todayKey,1)+'" value="'+esc(d)+'"></label>'+
+      '<div class="row"><button type="submit" class="btn sm" data-k="pjst-ok">'+v[0]+' do daty</button>'+
+      '<button type="button" class="btn sec sm" data-pjstnod="1" data-k="pjst-nod">'+v[0]+' bez terminu</button>'+
+      '<button type="button" class="btn sec sm" data-pjstx="1" data-k="pjst-x">Anuluj</button></div>'+
+      '<p class="note">'+PJST_N+' Po dacie projekt wraca do pracy sam.</p></form>'}
+  return h;
+}
+/* zapis stanu: od razu w widoku, potem serwer i odświeżenie danych (enqueue → load) */
+function setPjState(pid,stan,d){
+  const p=P(pid);if(!p||!canMeta(p))return;
+  if(stan!=='aktywny'&&d&&!(isDay(d)&&d>D.todayKey)){say('Data wznowienia musi być późniejsza niż dziś.');focusK('pjst-d');return}
+  const was={state:p.state,resumeOn:p.resumeOn};
+  p.state=stan==='aktywny'?'active':stan==='wyłączony'?'off':'paused';p.resumeOn=stan==='aktywny'?null:d||null;
+  A.pjSt=null;derive(D);render(true);
+  const msg=stan==='aktywny'?'Projekt wznowiony.':'Projekt '+stopT(p)+'.';
+  if(!LIVE){say(PRV);return}
+  enqueue(async()=>{const r=await post('/api/project/meta',stan==='aktywny'?{id:pid,stan:stan}:{id:pid,stan:stan,wznowienie:d||''});
+    if(r.ok)say(msg);
+    else{Object.assign(p,was);derive(D);render(true);
+      if(r.status!==401)say(r.status===404&&!r.error?'Serwer nie obsługuje jeszcze zmiany stanu projektu.':failMsg(r,'Nie zapisano stanu projektu.'))}});
 }
 /* GitHub zwykłymi słowami (Szczegóły projektu): bez „origin”, „pola github:” i „niewypchniętych” */
 function gitPlain(p){
@@ -6652,6 +6737,11 @@ function wyMetaBox(){
     '<div class="row"><button type="submit" class="btn sm">Połącz konto reklamowe</button>'+(M.connected?'<button type="button" class="btn sec sm danger" data-wymetaoff="1">Odłącz</button>':'')+'</div></form>'+(M.connected?'</details>':'');
   return h+'</div>';
 }
+document.addEventListener('submit',ev=>{const fm=ev.target;if(!fm.dataset||!fm.dataset.pjstf)return;ev.preventDefault();ev.stopPropagation();
+  const d=fm.d.value;if(!d){say('Wybierz datę wznowienia albo „bez terminu”.');focusK('pjst-d');return}
+  setPjState(fm.dataset.pjstf,fm.dataset.stan,d);
+});
+document.addEventListener('input',ev=>{const el=ev.target;if(el&&el.dataset&&el.dataset.pjstd&&A.pjSt)A.pjSt.d=el.value});
 document.addEventListener('submit',ev=>{const fm=ev.target;if(!fm.dataset||!fm.dataset.wymeta)return;ev.preventDefault();ev.stopPropagation();
   const body={token:fm.token.value.trim(),rodzaj:fm.rodzaj.value};fm.token.value='';
   if(!LIVE){say(PRV);return}
@@ -8021,7 +8111,7 @@ function wkBody(){
   if(PF.ms!=='all'&&!P(PF.ms))PF.ms='all';
   const L=PF.ms==='all'?D.projects.filter(p=>p.state!=='backlog'):[P(PF.ms)],one=PF.ms==='all'?null:L[0];
   const opt=p=>'<option value="'+esc(p.id)+'"'+(PF.ms===p.id?' selected':'')+'>'+esc(p.name)+'</option>';
-  const grp=[['W toku',p=>p.state==='active'],['Wstrzymane',p=>p.state==='paused'],['Zakończone',p=>p.state==='done'],['Backlog',p=>p.state==='backlog']].map(([n,f])=>{const ps=D.projects.filter(f);return ps.length?'<optgroup label="'+n+'">'+ps.map(opt).join('')+'</optgroup>':''}).join('');
+  const grp=[['W toku',p=>p.state==='active'],['Zatrzymane',stopP],['Zakończone',p=>p.state==='done'],['Backlog',p=>p.state==='backlog']].map(([n,f])=>{const ps=D.projects.filter(f);return ps.length?'<optgroup label="'+n+'">'+ps.map(opt).join('')+'</optgroup>':''}).join('');
   return '<div class="toolbar"><label class="muted" for="ms">Projekt</label><select id="ms"><option value="all">Wszystkie projekty</option>'+grp+'</select></div>'+metrics(L,one);
 }
 
@@ -10633,7 +10723,7 @@ function mCard(t,day,inLate){
   return '<article class="tl-card'+(why||(st[2]==='late'&&!inLate)?' mk-err':'')+(media?'':' mk-nomedia')+'">'+media+'<div class="mk-main"><button type="button" class="tl-body" data-medit="'+ed+'" aria-labelledby="mkt-'+id+'" aria-describedby="'+(pill?'mks-'+id+' ':'')+'mkp-'+id+'">'+
     (pill?'<span class="lz '+st[0]+'" id="mks-'+id+'">'+esc(st[1])+'</span>':'')+
     '<span class="mk-ttl"><b id="mkt-'+id+'">'+esc(title)+'</b></span>'+
-    '<span class="mk-proj" id="mkp-'+id+'"><span class="mk-pj" title="'+esc(projName(t.project))+'">'+av(p,'sm')+'<span class="mk-pn">'+esc(p?pShort(p):projName(t.project))+'</span></span><span class="mk-ch">'+mkChan(t)+'</span></span>'+
+    '<span class="mk-proj" id="mkp-'+id+'"><span class="mk-pj" title="'+esc(projName(t.project))+'">'+av(p,'sm')+'<span class="mk-pn">'+esc(p?pShort(p):projName(t.project))+'</span></span><span class="mk-ch">'+mkChan(t)+'</span>'+(stopOf(t.project)?'<span class="mk-stop" title="Publikacja nie wyjdzie automatycznie">projekt '+esc(stopT(stopOf(t.project)))+'</span>':'')+'</span>'+
     (prep?'<span class="muted">'+esc(prep)+'</span>':'')+'</button>'+
     (why?'<p class="mk-why">'+esc(why)+'</p>':'')+(act?'<div class="row mk-act">'+act+'</div>':'')+'</div></article>';
 }
@@ -11784,7 +11874,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&ev.t
 /*karty:start*/
 const KQ_COL={todo:'do zrobienia',wip:'w toku',rev:'do odbioru',blocked:'zablokowane',done:'zrobione'};
 const KQ_WHO={agent:'Agent',ty:'Ty',claude:'Claude',codex:'Codex','':'Nieprzypisane'};
-const KQ_PST={active:'aktywne',paused:'wstrzymane',backlog:'backlog',done:'zakończone'};
+const KQ_PST={active:'aktywne',paused:'wstrzymane',off:'wyłączone',backlog:'backlog',done:'zakończone'};
 function kqKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function kqAdd(k,n){const a=k.split('-').map(Number);return kqKey(new Date(a[0],a[1]-1,a[2]+n))}
 function kqDay(v,today){v=String(v||'').trim();
@@ -11822,7 +11912,7 @@ function kqRows(q,data,today){
   /* filtry */
   const st=kqList(f.stan);
   if(st.length)rows=rows.filter(r=>st.some(s=>s==='otwarte'?r.open:s==='zrobione'?r.col!=='cancelled'&&(!r.open||r.col==='done'):s==='po terminie'?r.open&&!!r.data&&r.data<today:
-    s==='aktywne'||s==='wstrzymane'||s==='backlog'||s==='zakończone'?r.stan===s:r.stan===s));
+    s==='wstrzymane'?r.stan===s||r.stan==='wyłączone':r.stan===s));
   const who=kqList(f.kto);
   if(who.length)rows=rows.filter(r=>who.some(w=>w==='agenci'?['agent','claude','codex'].includes(r.kto):w==='dla-ciebie'?r.kto==='ty'||!!r.czeka:r.kto===w));
   if(f.czeka)rows=rows.filter(r=>f.czeka==='dowolne'?!!r.czeka:r.czeka===f.czeka);
@@ -13278,15 +13368,27 @@ function renderSide(r){
        Zwykła nawigacja (lista linków), bez ról menu; Escape i dotknięcie tła zamykają */
     setHtml(sh,'<div class="bs-top"><h2 class="bs-t">Więcej</h2><button type="button" class="btn sec sm" data-bnmore="1" data-k="bnclose">Zamknij</button></div>'+VIEWS.filter(v=>BNAV.indexOf(v)<0).map(h=>'<a href="#'+h+'" aria-label="'+bnl(h)+'"'+(r.v===h?' aria-current="page"':'')+'>'+ICON[VICON[h]]+'<span class="bs-n">'+esc(VNAME[h])+'</span>'+(C[h]&&C[h][0]?'<span class="count '+(C[h][1]||'')+'" aria-hidden="true">'+C[h][0]+'</span>':'')+'</a>').join('')+
       (srvsCanAdd()?'<button type="button" class="bs-add" data-srvs="padd" data-k="bs-add">'+esc('+ Dodaj projekt')+'</button>':'')+
-      (D.projects.length?'<h3 class="bs-h">Przejdź do projektu</h3>'+D.projects.map(p=>{const ws=wsSide(p);return '<a href="'+phref(p)+'" title="'+esc(ws?ws.t:p.name)+'"'+(r.p&&topP(r.p)===p?' aria-current="page"':'')+'>'+av(p,'sm')+'<span class="bs-n">'+esc(pShort(p))+'</span>'+(ws?ws.h:'')+'</a>'}).join(''):'')+
+      (D.projects.length?(()=>{const row=p=>{const ws=wsSide(p);return '<a href="'+phref(p)+'" title="'+esc(ws?ws.t:p.name)+'"'+(r.p&&topP(r.p)===p?' aria-current="page"':'')+'>'+av(p,'sm')+'<span class="bs-n">'+esc(pShort(p))+'</span>'+(ws?ws.h:stopP(p)?'<span class="bs-st">'+esc(stopS(p))+'</span>':'')+'</a>'},
+        Ga=D.projects.filter(p=>!stopP(p)),Gs=D.projects.filter(stopP);
+        /* zatrzymane jak w menu bocznym: zwinięta grupa, ten sam stan rozwinięcia (PF.more['side-stop']) */
+        return (Ga.length?'<h3 class="bs-h">Przejdź do projektu</h3>'+Ga.map(row).join(''):'')+
+          (Gs.length?'<details class="bs-stop" data-pvdet="side-stop"'+(PF.more['side-stop']?' open':'')+'><summary class="bs-h" data-k="bs-stop">Zatrzymane <span class="num">('+Gs.length+')</span></summary>'+Gs.map(row).join('')+'</details>':'')})():'')+
       '<div class="bs-foot"><button type="button" class="btn sec" data-bnref="1" data-k="bnref">Odśwież</button><button type="button" class="btn sec" data-bntheme="1" data-k="bntheme">'+themeL()+'</button></div>')}
   $('#pcount').textContent=D.projects.length;$('#srvs-add').hidden=!srvsCanAdd();
   /* grupa wskazniki: przy projekcie z pracą agenta znacznik „pracuje” zamiast fazy (faza jest w nagłówku projektu i w podpowiedzi) */
-  setHtml($('#plist'),L.map(p=>{const ws=wsSide(p);return '<a href="'+phref(p)+'" title="'+esc(ws?ws.t+'\nFaza: '+PHASES[PHI[p.phase]][1]:p.name)+'"'+(r.p&&topP(r.p)===p?' aria-current="page"':'')+'>'+av(p)+'<span class="nm">'+esc(p.name)+'</span>'+(ws?ws.h:'<span class="ph">'+PHASES[PHI[p.phase]][1]+'</span>')+'</a>'}).join('')||'<p class="muted side-empty">Brak wyników</p>');
+  /* zatrzymane (wstrzymane i wyłączone) pod aktywnymi w grupie „Zatrzymane (N)”, domyślnie zwiniętej (stan w PF.more['side-stop']);
+     przy wyszukiwaniu grupa z wynikami jest otwarta (bez zapisu stanu). Zakończone i backlog zostają na liście jak dotąd */
+  const pRow=(p,stp)=>{const ws=wsSide(p),ph=PHASES[PHI[p.phase]][1],st=stp?stopS(p):'';
+    return '<a href="'+phref(p)+'" title="'+esc((ws?ws.t:p.name)+(stp?'\nStan: '+stopT(p):'\nFaza: '+ph))+'"'+(r.p&&topP(r.p)===p?' aria-current="page"':'')+'>'+av(p)+'<span class="nm">'+esc(p.name)+'</span>'+
+      (ws?ws.h:'<span class="ph">'+esc(stp?st:ph)+'</span>')+'</a>'};
+  const Ls=L.filter(stopP),La=L.filter(p=>!stopP(p)),sOpen=!!q&&Ls.length>0;
+  setHtml($('#plist'),(La.map(p=>pRow(p)).join('')||(Ls.length?'':'<p class="muted side-empty">Brak wyników</p>'))+
+    (Ls.length?'<details class="pl-stop"'+(sOpen?'':' data-pvdet="side-stop"')+(sOpen||PF.more['side-stop']?' open':'')+'><summary data-k="side-stop" title="Wstrzymane i wyłączone projekty">Zatrzymane <span class="num">('+Ls.length+')</span></summary>'+
+      '<div class="pl-in">'+Ls.map(p=>pRow(p,true)).join('')+'</div></details>':''));
   const opts=VIEWS.map(v=>['#'+v,VNAME[v]+(v==='asystent'&&you.today?' ('+you.today+')':'')]);
   const curH=r.v==='projekt'?phref(topP(r.p)):'#'+r.v,ms=$('#mnav');
   if(document.activeElement!==ms)setHtml(ms,opts.map(([h,n])=>'<option value="'+esc(h)+'"'+(h===curH?' selected':'')+'>'+esc(n)+'</option>').join('')+
-    '<optgroup label="Projekty">'+D.projects.map(p=>'<option value="'+esc(phref(p))+'"'+(phref(p)===curH?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</optgroup>');
+    [['Projekty',D.projects.filter(p=>!stopP(p))],['Zatrzymane',D.projects.filter(stopP)]].map(([g,G])=>G.length?'<optgroup label="'+g+'">'+G.map(p=>'<option value="'+esc(phref(p))+'"'+(phref(p)===curH?' selected':'')+'>'+esc(p.name+(stopP(p)?' ('+stopS(p)+')':''))+'</option>').join('')+'</optgroup>':'').join(''));
 }
 function renderCrumbs(r){
   if(r.v==='asystent'){setHtml($('#crumbs'),'');return}       /* jeden nagłówek: h1 strony */
@@ -14001,6 +14103,11 @@ document.addEventListener('click',async ev=>{
     if(t&&k==='done'&&(needsResult(t)||needsCount(t)))openForm(t.id,'done');else patchTask(DR.id,{state:k})}return}
   if(el=qq('[data-dq]')){if(DR&&DR.kind==='task'){const v=el.dataset.dq;patchTask(DR.id,{date:v===''?'':addK(D.todayKey,+v)})}return}
   if(el=qq('[data-phase]')){if(!el.disabled)setMeta(el.dataset.pid,{phase:el.dataset.phase});return}
+  if(el=qq('[data-pjst]')){if(el.disabled)return;const pid=el.dataset.pid,stan=el.dataset.pjst,o=A.pjSt&&A.pjSt.pid===pid&&A.pjSt.stan===stan;
+    A.pjSt=o?null:{pid:pid,stan:stan,d:null};render(true);focusK(o?'pjst:'+stan:'pjst-d');return}
+  if(el=qq('[data-pjstx]')){const stan=A.pjSt&&A.pjSt.stan;A.pjSt=null;render(true);if(stan)focusK('pjst:'+stan);return}
+  if(el=qq('[data-pjstnod]')){const fm=el.closest('form');if(fm)setPjState(fm.dataset.pjstf,fm.dataset.stan,'');return}
+  if(el=qq('[data-pjres]')){if(!el.disabled)setPjState(el.dataset.pjres,'aktywny','');return}
   if(el=qq('[data-toggle]')){const t=document.getElementById(el.dataset.toggle);if(t){t.hidden=!t.hidden;(A.tgl||(A.tgl={}))[el.dataset.toggle]=!t.hidden;el.setAttribute('aria-expanded',String(!t.hidden));el.setAttribute('aria-controls',el.dataset.toggle);el.textContent=t.hidden?(el.dataset.show||'Pokaż liczby w tabeli'):(el.dataset.hide||'Ukryj tabelę');if(!t.hidden)dsA11y(t.parentElement)}return}
   if(el=qq('#bm')){PF.mine=!PF.mine;savePF();render(true);return}
   if(el=qq('[data-cal]')){const id=el.dataset.cal,off=!hiddenCals.has(id);if(off)hiddenCals.add(id);else hiddenCals.delete(id);savePF();render(true);focusK('cal:'+id);
@@ -14141,6 +14248,8 @@ document.addEventListener('keydown',ev=>{
   const a=document.activeElement,tg=a&&a.tagName,k=ev.key,inField=tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT';
   if(DR&&k==='Tab'&&!(a&&a.closest&&a.closest('#pjdock'))){const box=$('#drawer');if(box){const f=Array.prototype.filter.call(box.querySelectorAll(FOCUSABLE),x=>!x.disabled&&x.offsetParent!==null);
     if(f.length){const i=f.indexOf(a);if(ev.shiftKey&&(i<=0)){ev.preventDefault();f[f.length-1].focus()}else if(!ev.shiftKey&&(i<0||i===f.length-1)){ev.preventDefault();f[0].focus()}}}return}
+  /* formularz „Wstrzymaj…/Wyłącz…”: Esc = Anuluj, fokus wraca na przycisk, który go otworzył */
+  if(k==='Escape'&&A.pjSt&&a&&a.closest&&a.closest('.pj-stf')){ev.preventDefault();const st=A.pjSt.stan;A.pjSt=null;render(true);focusK('pjst:'+st);return}
   if(inField){
     if(k==='Escape'){ev.preventDefault();
       if(a.id==='q'&&a.value){a.value='';q='';renderSide(route());return}
