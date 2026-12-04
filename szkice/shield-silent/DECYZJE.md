@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-04: Luźny styl dla młodszych, cennik tylko na stronie, logo na końcu filmów
+
+- Kontekst: właściciel 4.12: marketing na młodszych odbiorców, „nie tak bardzo profesjonalnie to i to i to, tylko cennik po prostu na stronie”, klimat „chcesz mieć cicho?”; przepisać nadchodzące opisy; na dziś post „rusza promocja -10% na wygłuszenia” w kolorach modułu ze strony; na końcu filmów logo z Drive.
+- Decyzja: podpisy, story i opisy filmów piszemy luźno, krótko, na „ty”, bez wyliczania pakietów, parametrów i cen; wezwanie „Cennik na stronie 👉 shieldnsilent.pl/cennik” albo „Napisz model auta”. Bez wulgaryzmów w publikowanych tekstach (mocniejszy wariant tylko jako propozycja dla właściciela). Promocja: „-10% na wygłuszenia”, kod ŚWIĘTA, link shieldnsilent.pl/promocja, bez cen po rabacie. Filmy kończą się planszą z logo z Drive. Zasady w STYL.md.
+- Skutki: przepisane opisy postów i filmów od 4.12 (grafiki bez zmian, chyba że tekst na grafice podaje ceny); nowy post posty/2026-12-04-promocja-10/; „Przekaz” kampanii „Zima bez kompromisów” bez cen. Zastępuje „podpisy z cenami z KARTA.md” z wpisu o postach dnia (2026-11-30).
+- Kto: agent (polecenie właściciela)
+
 ## 2026-12-02: Posty 09–15.12: które obrazy zostają, bony nie codziennie
 
 - Kontekst: porządki postów 09–15.12 po uwadze właściciela z 2.12 (obrazy AI, teksty jednym blokiem, za dużo promocji). Zostały rysunki techniczne na papierze z siatką (ten sam rodzaj co w zamkniętym zadaniu 02–08.12); grafiki bonów miały prawie fotograficzne wstążki, głośnik i kluczyk; w każdym dniu były 4 warianty, w tym bon.

@@ -8,7 +8,7 @@
 ## Po co
 - A · Hak: „Ceramika czy PPF?”
 - A · Nagraj: karuzela ze zdjęć połysku
-- A · Napis: „od 1 390 zł / od 3 490 zł”
+- A · Napis: „Cennik na stronie”
 - B · Hak: „Lewa: nic. Prawa: ceramika.”
 - B · Nagraj: woda na masce Cupry, slow-mo (z 30.11)
 - B · Napis: „Lewa: nic. Prawa: ceramika.”
@@ -26,7 +26,10 @@ Telefon pionowo, bez twarzy i tablic.
 Lektor AI czyta tylko hak.
 
 ## Na koniec
-Napisz model auta.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
+
+## Opis do publikacji
+Ceramika czy PPF? 💧 Nie wiesz, co wybrać do swojego auta? Pomożemy. Napisz model auta 👇 #detailing #wrocław
 
 ## Gotowe gdy
 Film do 15 s.

@@ -31,11 +31,11 @@ Film działa na napisach i dźwiękach z ujęć. Wstaw tekst w kolejności uję�
 
 ## Na koniec
 
-Zostaw planszę „Napisz model auta” przez ostatnie 3 sekundy.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
 
 ## Opis do publikacji
 
-Monety, klucze i inne drobiazgi potrafią brzęczeć w kieszeniach drzwi. Opróżnij schowki i sprawdź, czy ten sam dźwięk wróci. Napisz model auta.
+Szukasz brzęczenia po całym aucie? Zacznij od kieszeni w drzwiach 😅 Drobne potrafią grać głośniej niż głośniki. Napisz model auta 👇 #caraudio #wrocław
 
 ## Gotowe gdy
 

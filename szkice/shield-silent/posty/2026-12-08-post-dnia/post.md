@@ -4,40 +4,40 @@
 
 Po co dociskać matę wałkiem?
 
-Dokładne przyleganie maty do blachy pomaga ograniczyć drgania panelu. Na zdjęciu widać fragment prac w naszym warsztacie.
+Ma siedzieć na blasze bez pustych miejsc, wtedy blacha mniej drga. Na zdjęciu nasze prace. Chcesz mieć cicho?
 
-Napisz model auta, jeśli chcesz wycenę.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #wrocław
 
 ## Warianty
 
 ### Wariant 1 · Rysunek · Test pukania w drzwi
 
-Jak długo wybrzmiewa blacha drzwi po lekkim stuknięciu?
+Puk, puk. Słyszysz puszkę?
 
-Na postoju delikatnie stuknij knykciem w zewnętrzny panel i posłuchaj, jak szybko dźwięk cichnie.
+Na postoju stuknij knykciem w drzwi i posłuchaj, jak długo dzwoni blacha.
 
-Opisz brzmienie i podaj model auta w komentarzu.
+Jak brzmią Twoje? Napisz z modelem auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ### Wariant 2 · Rysunek · Fabryczne tłumienie drzwi
 
-Ile blachy przykrywa fabryczne tłumienie?
+Fabryczne wyciszenie? Kilka łatek i tyle.
 
-Wielkość i ułożenie łat zależą od konstrukcji drzwi. Rysunek pokazuje przykładowy układ.
+W wielu autach reszta blachy w drzwiach jest goła. Ile dokładnie, zależy od modelu.
 
-Napisz model auta, jeśli chcesz omówić wyciszenie.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #wrocław
 
 ### Wariant 3 · Zdjęcie z media · Montaż maty
 
 Po co dociskać matę wałkiem?
 
-Dokładne przyleganie maty do blachy pomaga ograniczyć drgania panelu. Na zdjęciu widać fragment prac w naszym warsztacie.
+Ma siedzieć na blasze bez pustych miejsc, wtedy blacha mniej drga. Na zdjęciu nasze prace. Chcesz mieć cicho?
 
-Napisz model auta, jeśli chcesz wycenę.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #wrocław

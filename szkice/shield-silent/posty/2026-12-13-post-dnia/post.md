@@ -2,42 +2,42 @@
 
 ## Post
 
-Co jest za nadkolem?
+Co siedzi za nadkolem?
 
-Opona pracuje centymetry od nadkola, przez które część szumu może docierać do kabiny.
+Opona kręci się kilka centymetrów od niego. Tędy część szumu wbija się do kabiny.
 
-Napisz model auta, jeśli ten dźwięk najbardziej Ci przeszkadza.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #szumopon #wrocław
 
 ## Warianty
 
 ### Wariant 1 · Rysunek · Nadkole od środka
 
-Co jest za nadkolem?
+Co siedzi za nadkolem?
 
-Opona pracuje centymetry od nadkola, przez które część szumu może docierać do kabiny.
+Opona kręci się kilka centymetrów od niego. Tędy część szumu wbija się do kabiny.
 
-Napisz model auta, jeśli ten dźwięk najbardziej Ci przeszkadza.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #szumopon #wrocław
 
 ### Wariant 2 · Rysunek · Fabryczna mata
 
-Ile maty jest w drzwiach fabrycznie?
+Ile ciszy dała Ci fabryka?
 
-Po zdjęciu boczka widać, gdzie producent położył fabryczne tłumienie. Rozmieszczenie zależy od konstrukcji drzwi.
+Zdejmij boczek i zobacz sam. W każdym aucie wygląda to inaczej.
 
-Napisz model auta, jeśli chcesz zapytać o możliwości wygłuszenia.
+Napisz model auta 👇
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ### Wariant 3 · Zdjęcie z media · Brzęczenie przy basie
 
-Gdy przybywa basu, co zaczyna drgać?
+Podkręcasz bas i coś zaczyna drgać? 🔊
 
-Jeśli przy basie coś brzęczy, sprawdź balansem, czy dźwięk nasila się po jednej stronie. Na zdjęciu głośnik w drzwiach z matą, w trakcie naszych prac.
+Przesuń balans na jedną stronę. Brzęczy mocniej? Masz winne drzwi. Na fotce głośnik w drzwiach w trakcie naszej roboty.
 
-Wyślij ten test komuś, kto szuka źródła brzęczenia.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław

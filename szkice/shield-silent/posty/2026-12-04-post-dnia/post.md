@@ -2,50 +2,44 @@
 
 ## Post
 
-Jaki zakres wygłuszenia wybrać na prezent?
+Wybierz jeden z 3 🤫
 
-Bon kupisz do 21 grudnia.
+Drzwi, drzwi z nadkolami albo całe auto. Im więcej, tym ciszej.
 
-Drzwi przód: 1 590 zł.
-Drzwi + nadkola przód: 2 790 zł.
-Wygłuszenie rozszerzone: 5 290 zł.
+Szukasz prezentu dla kierowcy? Bon kupisz do 21.12.
 
-Napisz BON lub podaj model auta, a pomożemy dobrać zakres.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
-#bonnaprezent #wygłuszanie #wrocław
+#wygłuszanie #bonnaprezent #wrocław
 
 ## Warianty
 
 ### Wariant 1 · Rysunek · Trzy zakresy wygłuszenia
 
-Jaki zakres wygłuszenia wybrać na prezent?
+Wybierz jeden z 3 🤫
 
-Bon kupisz do 21 grudnia.
+Drzwi, drzwi z nadkolami albo całe auto. Im więcej, tym ciszej.
 
-Drzwi przód: 1 590 zł.
-Drzwi + nadkola przód: 2 790 zł.
-Wygłuszenie rozszerzone: 5 290 zł.
+Szukasz prezentu dla kierowcy? Bon kupisz do 21.12.
 
-Napisz BON lub podaj model auta, a pomożemy dobrać zakres.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
-#bonnaprezent #wygłuszanie #wrocław
+#wygłuszanie #bonnaprezent #wrocław
 
 ### Wariant 2 · Rysunek · Szum opon
 
-Czy na mokrej nawierzchni słyszysz wyraźniej szum opon?
+Piątek, 18:00. Słyszysz siebie czy opony? 🔊
 
-Gdy szum zmienia się wraz z nawierzchnią, warto zacząć od sprawdzenia okolic nadkoli.
+Szum wchodzi do auta przez nadkola. Da się go uciszyć.
 
-Napisz model auta, a podpowiemy, od czego zacząć.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ### Wariant 3 · Zdjęcie z Drive · Mycie felgi
 
-Felgi po zimowej trasie warto umyć osobno.
+Weekend z solą? Zacznij od kół.
 
-Sól i pył z hamulców zbierają się między ramionami felgi. Użyj osobnej szczotki do kół, zanim umyjesz nadwozie.
-
-Zapisz tę poradę na następne mycie.
+Felgi i nadkola myj osobną szczotką, nie tą od lakieru. Zapisz na sobotę.
 
 #detailingwrocław #zimowapielęgnacja

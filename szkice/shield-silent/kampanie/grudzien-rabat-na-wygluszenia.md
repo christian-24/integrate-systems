@@ -18,7 +18,7 @@ Kierowcy z Wrocławia i okolic (Google: Wrocław + 50 km, Meta: Wrocław + 40 km
 
 ## Przekaz
 
-W grudniu wygłuszysz auto o 10% taniej z kodem ŚWIĘTA. Drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł.
+Luźno, dla młodszych (STYL.md, decyzja 2026-12-04): „Rusza promka: -10% na wszystkie wygłuszenia. Kod ŚWIĘTA.” W postach i story bez cen: „Cennik i szczegóły 👉 shieldnsilent.pl/promocja”. Ceny z kodem zostają w reklamach i na stronie: drzwi przód 1 430 zł, drzwi + nadkola przód 2 510 zł.
 
 Kod ŚWIĘTA (działa też SWIETA) podaj w formularzu na stronie lub przez telefon przy rezerwacji do 31.12.2026. Rabat 10% obejmuje wyłącznie wygłuszanie z cennika i nie łączy się z pakietami. Odbiór auta gratis od 1 000 zł, poniżej 99 zł.
 

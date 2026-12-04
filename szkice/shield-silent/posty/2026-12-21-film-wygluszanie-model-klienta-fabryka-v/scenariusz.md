@@ -11,7 +11,7 @@
 - A · Napis: „Przed” / „Po”
 - B · Hak: „PUK #3: [model klienta]. Fabryka vs po.”
 - B · Nagraj: puk w auto klienta i w prawe drzwi Cupry
-- B · Napis: „Inne auto – porównaj brzmienie”
+- B · Napis: „Inne auto. Słyszysz różnicę?”
 
 ## Co nagrać
 - [ ] Wybrany wariant | 10 s
@@ -23,7 +23,10 @@ Telefon pionowo, bez twarzy i tablic.
 Lektor AI czyta tylko hak.
 
 ## Na koniec
-Napisz model auta.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
+
+## Opis do publikacji
+Chcesz mieć cicho? 🤫 Posłuchaj fabryki, a potem tych samych drzwi po wygłuszeniu. Z dźwiękiem! Napisz model auta 👇 #wygłuszanie #wrocław
 
 ## Gotowe gdy
 Film do 15 s.

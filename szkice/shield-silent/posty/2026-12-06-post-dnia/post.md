@@ -2,11 +2,11 @@
 
 ## Post
 
-Wygłuszenie nie zmieści się do buta, ale bon zmieści się do koperty.
+Wygłuszenie do buta nie wejdzie. Bon do koperty wejdzie 🎁
 
-Bon na wygłuszenie kupisz do 21 grudnia, więc zdążysz też przed świętami.
+Prezent dla kogoś, kto dużo jeździ. Bony kupisz do 21.12, więc zdążysz też przed świętami.
 
-Napisz BON, a podamy szczegóły.
+Napisz BON 👇
 
 #bonnaprezent #mikołajki #wygłuszanie #wrocław
 
@@ -14,32 +14,32 @@ Napisz BON, a podamy szczegóły.
 
 ### Wariant 1 · Mikołajkowy bon · Rysunek
 
-Wygłuszenie nie zmieści się do buta, ale bon zmieści się do koperty.
+Wygłuszenie do buta nie wejdzie. Bon do koperty wejdzie 🎁
 
-Bon na wygłuszenie kupisz do 21 grudnia, więc zdążysz też przed świętami.
+Prezent dla kogoś, kto dużo jeździ. Bony kupisz do 21.12, więc zdążysz też przed świętami.
 
-Napisz BON, a podamy szczegóły.
+Napisz BON 👇
 
 #bonnaprezent #mikołajki #wygłuszanie #wrocław
 
 ### Wariant 2 · Mikołajkowa porada · Zdjęcie z Drive (Mercedes A220)
 
-Słodycze z Mikołajek zjedzone, a okruszki zostały.
+Mikołaj był, okruszki zostały.
 
-Na zdjęciu uchwyty na kubki w aucie klienta przed czyszczeniem. Jeśli wkładka się wyjmuje, wytrzep ją i przetrzyj wilgotną ściereczką, zanim okruszki się przykleją.
+To uchwyty na kubki w aucie klienta przed czyszczeniem. Wyjmij wkładkę, wytrzep i przetrzyj na wilgotno, zanim wszystko się przyklei.
 
-Zapisz tę poradę na weekendowe sprzątanie.
+Zapisz na weekend 📌
 
 #detailingwrocław #mikołajki #wrocław
 
 ### Wariant 3 · Mikołajkowy quiz · Rysunek
 
-Mikołajkowy quiz: skąd w Twoim aucie słychać najwięcej szumu?
+Mikołajkowy quiz: skąd u Ciebie najbardziej szumi?
 
 A: drzwi
 B: nadkola
 C: podszybie
 
-Napisz literę i model auta, a podpowiemy, od czego zacząć.
+Napisz literę i model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #mikołajki #wrocław
+#wygłuszanie #mikołajki #wrocław

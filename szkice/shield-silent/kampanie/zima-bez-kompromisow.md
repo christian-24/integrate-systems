@@ -17,7 +17,7 @@ Nagrywasz i publikujesz Ty. Reklamy, wizytówka i kontrole są w ZADANIA.md. Bez
 Kierowcy z Wrocławia i okolic (do 40 km), 25–60 lat, którym przeszkadza hałas w aucie; kupujący bony na prezent do 21.12; od stycznia właściciele aut pod ceramikę i PPF.
 
 ## Przekaz
-To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Jawne ceny (drzwi przód 1 590 zł, drzwi i nadkola przód 2 790 zł). Wezwanie: „Napisz model auta”.
+Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo auto, dwa dźwięki: drzwi wygłuszone i fabryczne. Bez wyliczania pakietów i cen: „Cennik na stronie 👉 shieldnsilent.pl/cennik”. Wezwanie: „Napisz model auta”. W grudniu: -10% na wygłuszenia z kodem ŚWIĘTA (shieldnsilent.pl/promocja). Styl w STYL.md (decyzja 2026-12-04).
 
 ## Harmonogram
 - [x] Opublikuj post „Tak wygląda wygłuszenie od środka” | kto: ty | kanał: instagram, facebook | kiedy: 2026-11-22 | czas: 10 | po: Przygotuj post „Tak wygląda wygłuszenie od środka”
@@ -108,6 +108,8 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
   materiał: posty/2026-12-03-post-dnia/post.md
 - [ ] Opublikuj post dnia 4.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-04 | czas: 10
   materiał: posty/2026-12-04-post-dnia/post.md
+- [ ] Opublikuj post i story „Rusza promocja -10% na wygłuszenia” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-04 | czas: 10
+  materiał: posty/2026-12-04-promocja-10/post.md
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10
   materiał: posty/2026-12-05-post-dnia/post.md
   Piach z butów na podłodze (zdjęcie z Drive), druga blacha w drzwiach (zdjęcie z warsztatu), „oznacz kogoś” z radiem (rysunek).

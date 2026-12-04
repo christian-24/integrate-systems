@@ -23,7 +23,10 @@ Telefon pionowo, bez twarzy i tablic.
 Lektor AI czyta tylko hak.
 
 ## Na koniec
-Napisz model auta.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
+
+## Opis do publikacji
+Zamknij drzwi i posłuchaj 👂 To samo auto przed i po wygłuszeniu. Czujesz różnicę? Napisz model auta 👇 #wygłuszanie #wrocław
 
 ## Gotowe gdy
 Film do 15 s.

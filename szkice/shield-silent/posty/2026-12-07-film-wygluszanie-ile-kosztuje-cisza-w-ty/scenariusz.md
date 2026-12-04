@@ -8,13 +8,13 @@
 ## Po co
 - A · Hak: „Ile kosztuje cisza w tych drzwiach?”
 - A · Nagraj: puk w prawe drzwi, odliczanie 3-2-1
-- A · Napis: „Drzwi przód 1 590 zł · z nadkolami 2 790 zł”
-- B · Hak: „Za co płacisz 1 590 zł?”
+- A · Napis: „Cennik na stronie”
+- B · Hak: „Za co właściwie płacisz?”
 - B · Nagraj: zdjęcia z posta 22.11 i ujęcia Cupry
-- B · Napis: „demontaż, mata, montaż, 2 dni”
-- C · Hak: „Cena na piśmie, zanim zaczniemy.”
+- B · Napis: „Rozkręcamy, wyciszamy, skręcamy.”
+- C · Hak: „Cenę znasz, zanim zaczniemy.”
 - C · Nagraj: kartka wyceny bez danych klienta na drzwiach
-- C · Napis: „Bez dopisków po pracy.”
+- C · Napis: „Zero niespodzianek na koniec.”
 
 ## Co nagrać
 - [ ] Wybrany wariant | 10 s
@@ -26,7 +26,10 @@ Telefon pionowo, bez twarzy i tablic.
 Lektor AI czyta tylko hak.
 
 ## Na koniec
-Napisz model auta.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
+
+## Opis do publikacji
+Ile kosztuje cisza w drzwiach? 🤫 Bez zgadywania w komentarzach. Cennik na stronie 👉 shieldnsilent.pl/cennik #wygłuszanie #wrocław
 
 ## Gotowe gdy
 Film do 15 s.

@@ -2,42 +2,42 @@
 
 ## Post
 
-Szum na chropowatym asfalcie rośnie wraz z prędkością?
+Opony głośniejsze niż playlista?
 
-Przednie nadkola to jedno z miejsc, od których warto zacząć. Opona pracuje tuż pod nimi.
+Na szorstkim asfalcie szum rośnie z prędkością. Przednie nadkola to dobry start, opona kręci się tuż pod nimi.
 
-Napisz model auta, a podpowiemy, od czego zacząć.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ## Warianty
 
 ### Wariant 1 · Rysunek · Którędy wchodzi szum opon
 
-Szum na chropowatym asfalcie rośnie wraz z prędkością?
+Opony głośniejsze niż playlista?
 
-Przednie nadkola to jedno z miejsc, od których warto zacząć. Opona pracuje tuż pod nimi.
+Na szorstkim asfalcie szum rośnie z prędkością. Przednie nadkola to dobry start, opona kręci się tuż pod nimi.
 
-Napisz model auta, a podpowiemy, od czego zacząć.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ### Wariant 2 · Rysunek · Test stuknięcia
 
-Krótki stuk czy długie brzmienie?
+Krótkie „tup” czy długie „dzyń”?
 
-Na postoju stuknij lekko w blachę drzwi i posłuchaj, jak długo wybrzmiewa.
+Stuknij lekko w blachę drzwi na postoju i posłuchaj, ile to wybrzmiewa.
 
-Jak brzmią Twoje drzwi? Napisz w komentarzu.
+Jak grają Twoje drzwi? Daj znać w komentarzu 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #wrocław
 
 ### Wariant 3 · Zdjęcie z media · Mata pod tapicerką
 
-Co jest pod tapicerką?
+Co masz pod tapicerką? 👀
 
-Tapicerka zasłania blachę, a mata pod nią pomaga tłumić jej drgania. Na zdjęciu mata z naszych prac.
+Blachę, która lubi drgać. Tu już z wygłuszeniem, na zdjęciu nasze prace. Chcesz mieć cicho?
 
-Napisz model auta, jeśli chcesz omówić zakres prac.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #wrocław

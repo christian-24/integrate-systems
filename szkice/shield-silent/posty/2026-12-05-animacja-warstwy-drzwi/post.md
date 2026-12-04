@@ -2,25 +2,25 @@
 
 ## Post
 
-Co kryje się pod boczkiem wygłuszonych drzwi?
+Co siedzi w wyciszonych drzwiach?
 
-Animacja pokazuje kolejno blachę, matę, piankę i boczek.
+Rozbieramy je warstwa po warstwie, aż do boczka. Tak wygląda cisza od środka.
 
-Napisz model auta, jeśli chcesz sprawdzić, co da się zrobić w Twoich drzwiach.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ## Warianty
 
 ### Wariant 1 · Rysunek · Klatka z animacji
 
-Co kryje się pod boczkiem wygłuszonych drzwi?
+Co siedzi w wyciszonych drzwiach?
 
-Animacja pokazuje kolejno blachę, matę, piankę i boczek.
+Rozbieramy je warstwa po warstwie, aż do boczka. Tak wygląda cisza od środka.
 
-Napisz model auta, jeśli chcesz sprawdzić, co da się zrobić w Twoich drzwiach.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ## Pliki
 

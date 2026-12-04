@@ -2,11 +2,11 @@
 
 ## Post
 
-Cisza absolutna po wygłuszeniu to mit.
+Cisza absolutna po wygłuszeniu? Bajka. 🤫
 
-Po wygłuszeniu nadal możesz słyszeć opony albo wiatr. Dobór zakresu zaczyna się od ustalenia, co najbardziej przeszkadza w kabinie.
+Opony albo wiatr i tak trochę usłyszysz. Liczy się to, co najbardziej gra Ci na nerwach w kabinie.
 
-Napisz model auta i opisz, co słyszysz.
+Napisz model auta i co słyszysz 👇
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
@@ -14,30 +14,30 @@ Napisz model auta i opisz, co słyszysz.
 
 ### Wariant 1 · Rysunek · Mit absolutnej ciszy
 
-Cisza absolutna po wygłuszeniu to mit.
+Cisza absolutna po wygłuszeniu? Bajka. 🤫
 
-Po wygłuszeniu nadal możesz słyszeć opony albo wiatr. Dobór zakresu zaczyna się od ustalenia, co najbardziej przeszkadza w kabinie.
+Opony albo wiatr i tak trochę usłyszysz. Liczy się to, co najbardziej gra Ci na nerwach w kabinie.
 
-Napisz model auta i opisz, co słyszysz.
+Napisz model auta i co słyszysz 👇
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ### Wariant 2 · Zdjęcie z media · Przednie drzwi
 
-Same przednie drzwi mają sens?
+Tylko przednie drzwi? Spoko start.
 
-Mogą być dobrym początkiem, kiedy problemem są drgania blachy albo brzęczenie przy muzyce. Na zdjęciu przednie drzwi z matą w trakcie naszych prac.
+Brzęczy przy muzyce albo drży blacha? Od nich warto zacząć. Na fotce przednie drzwi w trakcie naszej roboty.
 
-Napisz model auta i opisz, co słyszysz.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ### Wariant 3 · Rysunek · Porównanie blachy
 
-Ten sam panel, dwa stuknięcia.
+Puk, puk. Kto brzmi krócej?
 
-Zapukaj w ten sam panel przed montażem maty i po nim. Na którym nagraniu dźwięk wybrzmiewa krócej?
+Zapukaj w ten sam panel przed matą i po niej. Nagraj oba i porównaj.
 
-Wyślij ten pomysł komuś, kto lubi takie testy.
+Napisz model auta 👇
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław

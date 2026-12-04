@@ -31,11 +31,11 @@ Film działa na napisach i dźwiękach z ujęć. Wstaw tekst w kolejności uję�
 
 ## Na koniec
 
-Zostaw planszę „Napisz model auta” przez ostatnie 3 sekundy.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
 
 ## Opis do publikacji
 
-Pakiet Cisza Absolutna™. W zestawie jedno kliknięcie w montażu i bardzo poważna czcionka. Parodia reklamowych cudów.
+Cisza absolutna w trzech kliknięciach 🔇 Spoiler: to był przycisk mute. My wyciszamy drzwi, nie montaż. Cennik na stronie 👉 shieldnsilent.pl/cennik #wygłuszanie #wrocław
 
 ## Gotowe gdy
 

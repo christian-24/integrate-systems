@@ -2,13 +2,11 @@
 
 ## Post
 
-Opony mówią półgłosem. Cała kabina zna już szczegóły.
+Opony szepczą. Cała kabina słyszy. 🤫
 
-Szum toczenia wchodzi do środka głównie przez nadkola i podłogę.
+Przy 100 km/h to stały podkład pod każdą rozmowę. Leci głównie przez nadkola i podłogę.
 
-Przy 100 km/h robi się z niego stały podkład pod każdą rozmowę.
-
-Oznacz kogoś, kto w trasie podgłaśnia radio, żeby nie słuchać opon.
+Chcesz mieć cicho? Cennik na stronie 👉 shieldnsilent.pl/cennik
 
 #wygłuszanie #szumopon #wrocław
 
@@ -16,12 +14,10 @@ Oznacz kogoś, kto w trasie podgłaśnia radio, żeby nie słuchać opon.
 
 ### Wariant 1 · Rysunek (auto z boku, szum od opon)
 
-Opony mówią półgłosem. Cała kabina zna już szczegóły.
+Opony szepczą. Cała kabina słyszy. 🤫
 
-Szum toczenia wchodzi do środka głównie przez nadkola i podłogę.
+Przy 100 km/h to stały podkład pod każdą rozmowę. Leci głównie przez nadkola i podłogę.
 
-Przy 100 km/h robi się z niego stały podkład pod każdą rozmowę.
-
-Oznacz kogoś, kto w trasie podgłaśnia radio, żeby nie słuchać opon.
+Chcesz mieć cicho? Cennik na stronie 👉 shieldnsilent.pl/cennik
 
 #wygłuszanie #szumopon #wrocław

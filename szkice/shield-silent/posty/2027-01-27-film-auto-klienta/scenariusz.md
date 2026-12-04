@@ -7,11 +7,11 @@
 
 ## Po co
 - A · Hak: „Wiosna: ceramika i PPF.”
-- A · Nagraj: grafika z cenami
-- A · Napis: „od 1 390 zł · od 3 490 zł”
-- B · Hak: „Wiosna: ceramika od 1 390 zł.”
+- A · Nagraj: grafika ceramika vs PPF, bez cen
+- A · Napis: „Cennik na stronie”
+- B · Hak: „Wiosna idzie. Lakier gotowy?”
 - B · Nagraj: woda na masce po zimie (z 19.01)
-- B · Napis: ceny 1 / 3 / 5 lat
+- B · Napis: „Cennik na stronie”
 - C · Hak: Auto klienta przed/po
 - C · Nagraj: nowe auto: ten sam kadr przed i po
 - C · Napis: „Ceramika i PPF na marzec”
@@ -26,7 +26,10 @@ Telefon pionowo, bez twarzy i tablic.
 Lektor AI czyta tylko hak.
 
 ## Na koniec
-Napisz model auta.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
+
+## Opis do publikacji
+Wiosna za pasem 🌱 Lakier po zimie zasłużył na ceramikę albo PPF. Cennik na stronie 👉 shieldnsilent.pl/cennik #detailing #wrocław
 
 ## Gotowe gdy
 Film do 15 s.

@@ -31,11 +31,11 @@ Film działa na napisach i dźwiękach z ujęć. Wstaw tekst w kolejności uję�
 
 ## Na koniec
 
-Puenta na ekranie „Blacha nie czyta ulotek”. Wezwanie „Napisz model auta” zostaw w opisie.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
 
 ## Opis do publikacji
 
-Trzy słowa więcej na etykiecie i już można robić konfetti. Blacha nie czyta ulotek. Masz zagadkę z hałasem? Napisz model auta.
+ULTRA PREMIUM PRO MAX 😏 Nowa naklejka, ten sam puk. Blacha nie czyta ulotek. Napisz model auta 👇 #wygłuszanie #wrocław
 
 ## Gotowe gdy
 

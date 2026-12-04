@@ -2,11 +2,11 @@
 
 ## Post
 
-Ile kosztuje wygłuszenie przednich drzwi?
+Ile kosztują ciche przednie drzwi? 🔇
 
-Drzwi przód: 1 590 zł
+Bez zgadywania i bez pisania po ceny. Wszystko masz na stronie.
 
-Napisz model auta, a omówimy, co obejmuje praca w Twoim przypadku.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
@@ -14,30 +14,30 @@ Napisz model auta, a omówimy, co obejmuje praca w Twoim przypadku.
 
 ### Wariant 1 · Rysunek · Co obejmuje cena drzwi
 
-Ile kosztuje wygłuszenie przednich drzwi?
+Ile kosztują ciche przednie drzwi? 🔇
 
-Drzwi przód: 1 590 zł
+Bez zgadywania i bez pisania po ceny. Wszystko masz na stronie.
 
-Napisz model auta, a omówimy, co obejmuje praca w Twoim przypadku.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ### Wariant 2 · Rysunek · Konkretny objaw
 
-Szum na trasie czy brzęczenie przy basie?
+Szum na trasie czy brzęk przy basie?
 
-Od objawu zależy, od czego zacząć: od nadkoli czy od drzwi.
+Od tego zależy, czy zaczynamy od nadkoli, czy od drzwi.
 
-Dopisz w komentarzu model auta i to, co słyszysz częściej.
+Napisz model auta i co słyszysz częściej 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ### Wariant 3 · Rysunek · Tydzień do końca bonów
 
-Zostało siedem dni na świąteczny bon.
+Zostało 7 dni na bon pod choinkę.
 
-Bony na wygłuszenie są dostępne do 21.12.
+Bon na wygłuszenie kupisz do 21.12.
 
-Napisz BON.
+Napisz BON 👇
 
-#wygłuszanie #wrocław #pomysłnaprezent
+#wygłuszanie #bonnaprezent #pomysłnaprezent

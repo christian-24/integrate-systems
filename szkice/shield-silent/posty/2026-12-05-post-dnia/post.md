@@ -2,11 +2,11 @@
 
 ## Post
 
-Tyle piachu przynoszą do auta buty.
+Tyle piachu wnosisz do auta na butach.
 
-Zimą dochodzi do tego sól z chodników. Na zdjęciu podłoga kierowcy w aucie klienta, zanim zabraliśmy się za sprzątanie.
+Zimą dochodzi sól z chodników. To podłoga kierowcy w aucie klienta, zanim ją ogarnęliśmy. W weekend wytrzep dywaniki i odkurz też pod nimi.
 
-W weekend wytrzep dywaniki i odkurz także pod nimi. Napisz w komentarzu, co w Twoim aucie brudzi się najszybciej.
+Co u Ciebie brudzi się najszybciej? Pisz 👇
 
 #detailingwrocław #zimowapielęgnacja #wrocław
 
@@ -14,30 +14,30 @@ W weekend wytrzep dywaniki i odkurz także pod nimi. Napisz w komentarzu, co w T
 
 ### Wariant 1 · Zimowa porada · Zdjęcie z Drive (Ford Fusion)
 
-Tyle piachu przynoszą do auta buty.
+Tyle piachu wnosisz do auta na butach.
 
-Zimą dochodzi do tego sól z chodników. Na zdjęciu podłoga kierowcy w aucie klienta, zanim zabraliśmy się za sprzątanie.
+Zimą dochodzi sól z chodników. To podłoga kierowcy w aucie klienta, zanim ją ogarnęliśmy. W weekend wytrzep dywaniki i odkurz też pod nimi.
 
-W weekend wytrzep dywaniki i odkurz także pod nimi. Napisz w komentarzu, co w Twoim aucie brudzi się najszybciej.
+Co u Ciebie brudzi się najszybciej? Pisz 👇
 
 #detailingwrocław #zimowapielęgnacja #wrocław
 
 ### Wariant 2 · Wygłuszanie od środka · Inne prawdziwe zdjęcie (media, drzwi od środka)
 
-Za otworami w drzwiach jest jeszcze jedna blacha.
+Myślisz, że drzwi to jedna blacha?
 
-Na zdjęciu z warsztatu widać zewnętrzne poszycie drzwi z matą, zanim otwory zostały zamknięte. To ta blacha drga od szumu opon i wiatru.
+Za otworami siedzi druga. To ona drga od szumu opon i wiatru. Tu już wyciszona, zanim zamknęliśmy otwory.
 
-Napisz model auta, a podpowiemy, co da się zrobić w Twoich drzwiach.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ### Wariant 3 · Oznacz kogoś · Rysunek
 
-Co kilometr o kreskę głośniej?
+Co kilometr o kreskę głośniej? 🔊
 
-Szum opon rośnie razem z prędkością, a radio razem z nim. Często wchodzi do kabiny przez drzwi i nadkola.
+Opony szumią coraz mocniej, a Ty kręcisz gałką. Znamy to.
 
-Oznacz kierowcę, który tak ma, albo napisz model auta, a podpowiemy, od czego zacząć.
+Oznacz kierowcę, który tak ma 👇
 
 #wygłuszanie #caraudio #wrocław

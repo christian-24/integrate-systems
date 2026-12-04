@@ -31,11 +31,11 @@ Film działa na napisach i dźwiękach z ujęć. Wstaw tekst w kolejności uję�
 
 ## Na koniec
 
-Zostaw planszę „Napisz model auta” przez ostatnie 3 sekundy.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
 
 ## Opis do publikacji
 
-Balans i fader pozwalają zawęzić miejsce, z którego słychać brzęczenie przy muzyce. Gdy dźwięk dochodzi z drzwi, sprawdzenia może wymagać też boczek lub mocowanie. Napisz model auta.
+Bas gra, a coś brzęczy? 🔊 Przesuń balans i fader, od razu wiesz, z której strony. Napisz model auta 👇 #caraudio #wrocław
 
 ## Gotowe gdy
 

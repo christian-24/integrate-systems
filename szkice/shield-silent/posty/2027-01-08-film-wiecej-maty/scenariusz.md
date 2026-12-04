@@ -31,11 +31,11 @@ Film działa na napisach i dźwiękach z ujęć. Wstaw tekst w kolejności uję�
 
 ## Na koniec
 
-Zostaw planszę „Napisz model auta” przez ostatnie 3 sekundy.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
 
 ## Opis do publikacji
 
-Jeszcze jedna warstwa. I jeszcze jedna. Boczek wyszedł z czatu. W montażu liczy się też miejsce na fabryczne elementy.
+Jeszcze jedna warstwa i będzie cicho… prawda? 😅 Boczek się nie domknął. Więcej nie zawsze znaczy lepiej. Napisz model auta 👇 #wygłuszanie #wrocław
 
 ## Gotowe gdy
 

@@ -2,42 +2,42 @@
 
 ## Post
 
-Ten sam utwór, ta sama głośność.
+Ten sam kawałek. Ta sama głośność. 🔊
 
-Tak porównasz dźwięk przed wygłuszeniem i po nim. Zmień tylko jedno: drzwi.
+Tak robisz uczciwy test przed i po wygłuszeniu. Zmieniasz tylko jedno: drzwi.
 
-Napisz model auta, jeśli chcesz zacząć od drzwi.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ## Warianty
 
 ### Wariant 1 · Rysunek · Test audio
 
-Ten sam utwór, ta sama głośność.
+Ten sam kawałek. Ta sama głośność. 🔊
 
-Tak porównasz dźwięk przed wygłuszeniem i po nim. Zmień tylko jedno: drzwi.
+Tak robisz uczciwy test przed i po wygłuszeniu. Zmieniasz tylko jedno: drzwi.
 
-Napisz model auta, jeśli chcesz zacząć od drzwi.
+Napisz model auta 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ### Wariant 2 · Rysunek · Co brzęczy
 
-Co brzęczy przy niskich tonach?
+Twoje drzwi grają solo przy basie?
 
-Brzęczenie przy basie może pochodzić z elementów boczka drzwi.
+Czasem to nie głośnik, tylko boczek drzwi.
 
-Napisz, z których drzwi je słyszysz i przy jakim utworze.
+Napisz, które drzwi brzęczą i przy jakim kawałku 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #caraudio #wrocław
 
 ### Wariant 3 · Rysunek · Wałek do maty
 
-Co dociska ten mały wałek?
+Mały wałek, a robi robotę.
 
-Wałek dociska matę do blachy przy montażu, żeby przylegała bez pustych miejsc.
+Dociska matę do blachy, żeby nie zostały puste miejsca.
 
-Napisz model auta, jeśli chcesz poznać zakres prac w drzwiach.
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław

@@ -11,7 +11,7 @@
 - A · Napis: „Jak to?” / „…czy jak to?”
 - B · Hak: „Gdzie szumi najbardziej: drzwi czy nadkola?”
 - B · Nagraj: drzwi przód i nadkole przód Cupry
-- B · Napis: „Drzwi + nadkola: 2 790 zł”
+- B · Napis: „Drzwi czy nadkola? Ucho wie.”
 
 ## Co nagrać
 - [ ] Wybrany wariant | 10 s
@@ -23,7 +23,10 @@ Telefon pionowo, bez twarzy i tablic.
 Lektor AI czyta tylko hak.
 
 ## Na koniec
-Napisz model auta.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
+
+## Opis do publikacji
+Puknij w swoje drzwi 👊 Puszka czy sejf? Sprawdzimy Twoje. Napisz model auta 👇 #wygłuszanie #wrocław
 
 ## Gotowe gdy
 Film do 15 s.

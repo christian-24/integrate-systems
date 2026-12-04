@@ -2,11 +2,11 @@
 
 ## Post
 
-Radio gra głośniej.
+Radio na full, a szum dalej w składzie 🔊
 
-Szum dalej ma to samo miejsce w składzie.
+Podgłaśniasz, a on razem z Tobą. Klasyk.
 
-Podeślij to komuś, kto zawsze podgłaśnia radio w trasie.
+Oznacz kogoś, kto zawsze podkręca radio w trasie 👇
 
 #wygłuszanie #caraudio
 
@@ -14,10 +14,10 @@ Podeślij to komuś, kto zawsze podgłaśnia radio w trasie.
 
 ### Wariant 1 · Rysunek · Głośnik i szum w drzwiach
 
-Radio gra głośniej.
+Radio na full, a szum dalej w składzie 🔊
 
-Szum dalej ma to samo miejsce w składzie.
+Podgłaśniasz, a on razem z Tobą. Klasyk.
 
-Podeślij to komuś, kto zawsze podgłaśnia radio w trasie.
+Oznacz kogoś, kto zawsze podkręca radio w trasie 👇
 
 #wygłuszanie #caraudio

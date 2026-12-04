@@ -2,13 +2,11 @@
 
 ## Post
 
-W prezentacji rozmiar 72. A jaki jest zakres prac?
+W prezentacji rozmiar 72. A co jest pod boczkiem?
 
-Przy wygłuszeniu liczy się to, czego nie widać po założeniu boczka.
+Liczy się to, czego potem nie widać. Rozpiszemy Ci to czarno na białym.
 
-Mata na blasze, zaklejone otwory, uszczelniony głośnik: każdy z tych punktów powinien być w ofercie czarno na białym.
-
-Napisz model auta, a rozpiszemy zakres prac dla Twoich drzwi.
+Napisz model auta 👇
 
 #wygłuszanie #wygłuszaniedrzwi #wrocław
 
@@ -16,24 +14,20 @@ Napisz model auta, a rozpiszemy zakres prac dla Twoich drzwi.
 
 ### Wariant 1 · Rysunek (drzwi bez boczka, zakres prac)
 
-W prezentacji rozmiar 72. A jaki jest zakres prac?
+W prezentacji rozmiar 72. A co jest pod boczkiem?
 
-Przy wygłuszeniu liczy się to, czego nie widać po założeniu boczka.
+Liczy się to, czego potem nie widać. Rozpiszemy Ci to czarno na białym.
 
-Mata na blasze, zaklejone otwory, uszczelniony głośnik: każdy z tych punktów powinien być w ofercie czarno na białym.
-
-Napisz model auta, a rozpiszemy zakres prac dla Twoich drzwi.
+Napisz model auta 👇
 
 #wygłuszanie #wygłuszaniedrzwi #wrocław
 
 ### Wariant 2 · Inne prawdziwe zdjęcie (mata w drzwiach, media/ 22.11)
 
-W prezentacji rozmiar 72. A jaki jest zakres prac?
+Tak to wygląda, zanim wróci boczek.
 
-Tak wygląda mata na blasze drzwi, zanim wróci boczek. Potem już jej nie widać.
+Potem już tego nie zobaczysz. Dlatego rozpiszemy Ci wszystko czarno na białym.
 
-Dlatego każdy punkt wygłuszenia powinien być w ofercie czarno na białym.
-
-Napisz model auta, a rozpiszemy zakres prac dla Twoich drzwi.
+Napisz model auta 👇
 
 #wygłuszanie #wygłuszaniedrzwi #wrocław

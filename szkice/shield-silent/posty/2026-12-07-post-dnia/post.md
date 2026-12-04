@@ -2,11 +2,11 @@
 
 ## Post
 
-W świetle lamp widać, co zostawia na lakierze brud z drogi.
+Pod lampami nic się nie ukryje.
 
-Na zdjęciu maska auta klienta przed myciem w studiu. Zacieki i plamki najlepiej widać w odbiciu mocnego światła.
+Maska auta klienta przed myciem. Każdy zaciek z drogi wychodzi w mocnym świetle. Podpowiemy, jak ogarnąć lakier zimą.
 
-Napisz model auta, a podpowiemy, jak zadbać o lakier zimą.
+Napisz model auta 👇
 
 #detailingwrocław #zimowapielęgnacja #wrocław
 
@@ -14,30 +14,30 @@ Napisz model auta, a podpowiemy, jak zadbać o lakier zimą.
 
 ### Wariant 1 · Pielęgnacja lakieru · Zdjęcie z Drive (Ford Fusion)
 
-W świetle lamp widać, co zostawia na lakierze brud z drogi.
+Pod lampami nic się nie ukryje.
 
-Na zdjęciu maska auta klienta przed myciem w studiu. Zacieki i plamki najlepiej widać w odbiciu mocnego światła.
+Maska auta klienta przed myciem. Każdy zaciek z drogi wychodzi w mocnym świetle. Podpowiemy, jak ogarnąć lakier zimą.
 
-Napisz model auta, a podpowiemy, jak zadbać o lakier zimą.
+Napisz model auta 👇
 
 #detailingwrocław #zimowapielęgnacja #wrocław
 
 ### Wariant 2 · Częste pytanie · Rysunek
 
-Czy wygłuszenie samych przednich drzwi ma sens?
+Same przednie drzwi? Ma to sens?
 
-Przednie drzwi są najbliżej kierowcy, więc często od nich się zaczyna. Gdy najbardziej słychać opony, warto pomyśleć też o nadkolach.
+Zależy, skąd Ci szumi. Drzwi są najbliżej Ciebie, ale jak najgłośniej grają opony, zerknij też na nadkola.
 
-Napisz model auta i skąd słyszysz szum, a podpowiemy zakres.
+Napisz model auta i skąd słyszysz szum 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #wrocław
 
 ### Wariant 3 · Bon na prezent · Rysunek
 
-Do końca sprzedaży bonów zostało 14 dni.
+14 dni na bon pod choinkę ⏳
 
-Bon na wygłuszenie kupisz do 21 grudnia. To prezent dla kogoś, kto dużo jeździ.
+Bon na wygłuszenie kupisz do 21 grudnia. Dla kogoś, kto dużo jeździ i ma dość szumu.
 
-Napisz BON, a podamy szczegóły.
+Napisz BON 👇
 
 #bonnaprezent #wygłuszanie #wrocław

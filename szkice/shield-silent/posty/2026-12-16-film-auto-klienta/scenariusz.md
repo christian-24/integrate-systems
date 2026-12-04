@@ -11,10 +11,10 @@
 - A · Napis: nazwa usługi po 5 s
 - B · Hak: „Lampa nie kłamie.”
 - B · Nagraj: lampa nad lakierem Cupry w ciemnym studiu
-- B · Napis: „Korekta od 750 zł.”
-- C · Hak: „Zanim zaczniemy korektę: mierzymy lakier.”
+- B · Napis: „Cennik na stronie”
+- C · Hak: „Najpierw miernik, potem polerka.”
 - C · Nagraj: miernik grubości na masce, 3 miejsca
-- C · Napis: „Pomiar na oględzinach bezpłatnie.”
+- C · Napis: „Pomiar na oględzinach gratis.”
 
 ## Co nagrać
 - [ ] Wybrany wariant | 10 s
@@ -26,7 +26,10 @@ Telefon pionowo, bez twarzy i tablic.
 Lektor AI czyta tylko hak.
 
 ## Na koniec
-Napisz model auta.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
+
+## Opis do publikacji
+Lampa nie kłamie 🔦 Każda rysa wychodzi na wierzch. Po robocie też widać różnicę. Napisz model auta 👇 #detailing #korektalakieru #wrocław
 
 ## Gotowe gdy
 Film do 15 s.

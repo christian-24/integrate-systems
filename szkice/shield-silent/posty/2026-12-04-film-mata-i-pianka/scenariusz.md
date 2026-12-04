@@ -31,11 +31,11 @@ Film działa na napisach i dźwiękach z ujęć. Wstaw tekst w kolejności uję�
 
 ## Na koniec
 
-Zostaw planszę „Napisz model auta” przez ostatnie 3 sekundy.
+Ostatnie 2–3 sekundy: plansza z logo Shield & Silent (wersja na ciemne tło z Google Drive).
 
 ## Opis do publikacji
 
-Mata tłumi drgania blachy, a miękka pianka odsprzęgająca pomaga ograniczyć odgłosy styku plastików. Warto wiedzieć, które zjawisko chcesz ograniczyć. Napisz model auta.
+Mata czy pianka? Jedno i drugie 😉 Mata ucisza blachę, pianka kończy z brzęczeniem plastików. Chcesz mieć cicho? Cennik na stronie 👉 shieldnsilent.pl/cennik #wygłuszanie #wrocław
 
 ## Gotowe gdy
 
