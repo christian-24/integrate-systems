@@ -253,9 +253,9 @@ class Okno(unittest.TestCase):
     def test_zaplanuj_na(self):
         t = dict(self.T, date="2026-12-02")
         h = self.js("D.tasks=[T];console.log(JSON.stringify(okpSendBox(T)))".replace("T", json.dumps(t)))
-        self.assertIn("<b>Story</b></label><small>zaplanuj na 2026-12-02, 08:00</small>", h)
+        self.assertIn("<b>Story</b></label><small>zaplanuj na 2026-12-02, 19:00</small>", h)
         h = self.js("D.tasks=[T];console.log(JSON.stringify(okpSendBox(T)))".replace("T", json.dumps(t)), step=2)
-        self.assertIn("<li><b>Story</b><small>zaplanuj na 2026-12-02, 08:00</small></li>", h)
+        self.assertIn("<li><b>Story</b><small>zaplanuj na 2026-12-02, 19:00</small></li>", h)
         self.assertIn("Naklejki z linkiem", h)
 
     def test_bez_story_w_kanale_wylaczone(self):

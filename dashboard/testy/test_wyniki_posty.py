@@ -46,6 +46,9 @@ class Graph:
 
     def __call__(self, method, url, headers=None, body=None, timeout=120):
         assert method == "GET", "odczyt wyników nie może nic zmieniać w Meta"
+        if "followers_count" in url or "/555/insights" in url or "/111/insights" in url:
+            # odbiorcy konta (odbiorcy.py, raz na dobę): osobny odczyt, nie liczy się do rytmu postów
+            return 400, {}, json.dumps({"error": {"code": 100, "message": "(#100) brak w atrapie"}}).encode("utf-8")
         self.calls.append(url)
         ok = lambda d: (200, {}, json.dumps(d).encode("utf-8"))
         if self.expired:

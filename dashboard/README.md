@@ -278,6 +278,22 @@ z `marketing/recenzje.md`, skrót `marketing/wyglad-grafik.md`, wyniki 4 tygodni
 danych) i `marketing/STRATEGIA.md` w „Szczegółach”. „Zmień” zapisuje w tym samym pliku (z wersją: zmiana pliku w tym
 czasie to konflikt). „Porozmawiaj o strategii” wysyła pierwszą wiadomość Rozmowy w projekcie z kontekstem strategii.
 
+Odbiorcy i polecana pora (Marketing → „Odbiorcy”, zlecenie 5.12; `odbiorcy.py`, `GET /api/odbiorcy?project=`):
+- Odczyt z Meta (tylko GET) raz na dobę od 6:00 w cyklu wyników (`Wyniki.audience_tick`) dla każdego projektu ze stroną
+  połączoną w publikacji: Instagram `online_followers` (godziny, 30 dni, przeliczone z czasu pacyficznego na lokalny),
+  `follower_demographics` (wiek, płeć, miasta), `engaged_audience_demographics` (wiek), liczba obserwujących, dzienny
+  zasięg; Facebook: obserwujący, `page_total_media_view_unique`, `page_follows`. Godzin i demografii fanów strony API
+  już nie podaje. Zapis atomowy `odbiorcy-<projekt>.json` (0660) w katalogu odczytów (`PANEL_REKLAMY_DIR`).
+  Błąd przejściowy: ponowna próba po godzinie; brak uprawnienia: opis w widoku, próba następnego dnia.
+- Własne publikacje wg pory: wyslane.json (godzina) i wyniki.json (zasięg z odczytu najbliższego 24 h po publikacji,
+  nie wcześniej niż 18 h); post, Reels i story osobno.
+- Polecana pora na dzień tygodnia i rodzaj: wynik godziny = (1 − w)·obserwujący online + w·zasięg własnych publikacji
+  (oba względem najlepszej godziny), w = n / (n + 3) dla n publikacji o tej godzinie; godziny 7–22; bez danych 19:00.
+  Co 5. publikacja „test pory”: godzina co najmniej 3 h od polecanej, najmniej sprawdzona. `/api/data` → `pora`.
+- Okno „Wyślij”: plan domyślnie o polecanej porze z powodem pod polem; na dziś zostaje „Teraz” i „Dziś o GG:MM”;
+  „Wyślij wszystkie” ma drugą opcję z polecaną porą; dwie publikacje projektu jednego dnia co najmniej 3 h od siebie;
+  zapisany plan poza polecaną porą (ponad godzinę) dostaje „Przesuń na GG:MM” (właściciel klika, panel sam nie zmienia).
+
 Kontrola grafik (`agents.marketing_gaps`, `/api/data` → `marketingGaps`): publikacja w ciągu 7 dni bez gotowego posta
 (post.md i grafika.png; film: scenariusz albo film) daje na Asystencie jedną linię „Marketing: brakuje grafik na X dni
 (projekt)”. Automat (`_plan_rhythm`) zakłada wtedy „Przygotować post na …” albo „Popraw post na …”.

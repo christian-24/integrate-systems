@@ -61,7 +61,7 @@ class Okno(unittest.TestCase):
         self.assertIn("Story: ręcznie", h)
         self.assertIn("Kopiuj obraz story", h)
         self.assertIn('data-okpallgo="a"', h)
-        self.assertIn(">Potwierdź<", h)
+        self.assertIn(">Wyślij teraz<", h)
         # TikTok i LinkedIn bez zmian: ręcznie
         t = dict(self.T, channel="facebook, instagram, tiktok, linkedin")
         h = self.js("console.log(JSON.stringify(okpAllBox(%s)))" % json.dumps(t))

@@ -22,7 +22,9 @@ NODE = shutil.which("node")
 W_REVIEW = {"id": "777", "name": "S4 · Lepsze audio", "effective_status": "PENDING_REVIEW"}   # bez insights: brak wyświetleń
 
 
-JS_DEPS = {"okpChans": ("okpStory", "OKP_STORY_NOTE", "okpIsStory")}   # pomocnicze funkcje okna razem z główną
+PORA = ("poraDef", "poraWd", "poraMin", "poraHm", "poraNowHm", "poraKind", "poraRaw", "poraFit", "poraFor", "poraNote")
+JS_DEPS = {"okpChans": ("okpStory", "OKP_STORY_NOTE", "okpIsStory"),   # pomocnicze funkcje okna razem z główną
+           "pubDef": PORA, "okpSendBox": ("okpToday", "okpMove") + PORA, "okpAllBox": ("okpAllAt",) + PORA}
 
 
 def js_fn(name):
@@ -220,7 +222,7 @@ class Okno(unittest.TestCase):
         h = self.js(("const T=%s;" % json.dumps(t)) + (base % 1) + "console.log(JSON.stringify(okpSendBox(T)))", *names)
         self.assertIn("data-okpnext", h)
         self.assertNotIn("data-okpgo", h)                 # krok 1: lista, bez wysyłki
-        self.assertIn("zaplanuj na 2026-12-01, 08:00", h)
+        self.assertIn("zaplanuj na 2026-12-01, 19:00", h)
         h = self.js(("const T=%s;" % json.dumps(t)) + (base % 2) + "console.log(JSON.stringify(okpSendBox(T)))", *names)
         self.assertIn("Potwierdź i wyślij", h)
         self.assertIn("data-okpgo", h)
@@ -270,7 +272,7 @@ def picture(path, size=(1080, 1350), blur=0):
 
 class WyslijPlan(unittest.TestCase):
     """Zlecenie wyslij-plan: Facebook w „Wyślij” planuje jak Instagram (Zaplanuj, Teraz) i ma dodatkowo Szkic;
-    domyślnie dzień publikacji o 8:00 albo jutro 8:00; bez atrybutu onload z funkcją panelu; kolumny okna się nie nakładają."""
+    domyślnie dzień publikacji o polecanej porze (bez danych 19:00) albo jutro; bez atrybutu onload z funkcją panelu; kolumny okna się nie nakładają."""
     T = {"id": "a", "project": "p", "title": "Opublikuj post S1", "kind": "publikacja", "channel": "facebook, instagram",
          "date": "2026-12-01", "detail": {}}
     NAMES = DATY + ("osTyp", "okpChans", "pubDef", "okpWhen", "okpAct", "okpOn", "okpHow", "okpWarn", "okpSendBox")
@@ -294,7 +296,7 @@ class WyslijPlan(unittest.TestCase):
         self.assertIn(">Zaplanuj<", h)
         self.assertIn(">Teraz<", h)
         self.assertIn(">Szkic<", h)
-        self.assertEqual(h.count("zaplanuj na 2026-12-01, 08:00"), 2)       # Facebook i Instagram
+        self.assertEqual(h.count("zaplanuj na 2026-12-01, 19:00"), 2)       # Facebook i Instagram
         self.assertNotIn("Meta Business Suite", h)
         h = self.box(self.T, "okpWhen(T).mode='now';")
         self.assertEqual(h.count("opublikuj teraz"), 2)
@@ -323,13 +325,13 @@ class WyslijPlan(unittest.TestCase):
     def test_domyslna_data_i_godzina(self):
         out = self.js("console.log(JSON.stringify([pubDef('2026-11-30'),pubDef('2026-11-20'),pubDef('2026-12-05'),pubDef(''),pubDef('2026-12-31')]))",
                       *DATY, "pubDef")
-        self.assertEqual(out, [{"day": "2026-12-01", "time": "08:00"}, {"day": "2026-12-01", "time": "08:00"},
-                               {"day": "2026-12-05", "time": "08:00"}, {"day": "2026-12-01", "time": "08:00"},
-                               {"day": "2026-12-31", "time": "08:00"}])
+        self.assertEqual(out, [{"day": "2026-12-01", "time": "19:00"}, {"day": "2026-12-01", "time": "19:00"},
+                               {"day": "2026-12-05", "time": "19:00"}, {"day": "2026-12-01", "time": "19:00"},
+                               {"day": "2026-12-31", "time": "19:00"}])
         # koniec miesiąca i roku
         out = self.js("D.todayKey='2026-12-31';console.log(JSON.stringify(pubDef('2026-12-31')))", *DATY, "pubDef")
-        self.assertEqual(out, {"day": "2027-01-01", "time": "08:00"})
-        # dziś i po terminie: domyślnie „Teraz” (zlecenie 4.12); w przyszłości „Zaplanuj” na ten dzień 8:00
+        self.assertEqual(out, {"day": "2027-01-01", "time": "19:00"})
+        # dziś i po terminie: domyślnie „Teraz” (zlecenie 4.12); w przyszłości „Zaplanuj” na ten dzień o 19:00 (bez danych o odbiorcach)
         for d in ("2026-11-30", "2026-11-29"):
             h = self.box(dict(self.T, date=d))
             self.assertIn('data-okpmode="now" aria-pressed="true"', h)
@@ -337,7 +339,7 @@ class WyslijPlan(unittest.TestCase):
             self.assertNotIn("data-okpday", h)
         h = self.box(dict(self.T, date="2026-12-03"))
         self.assertIn('data-okpday value="2026-12-03"', h)
-        self.assertIn('data-okptime value="08:00"', h)
+        self.assertIn('data-okptime value="19:00"', h)
         # zapisany plan (zaplanowane:) ma pierwszeństwo
         h = self.box(dict(self.T, detail={"scheduled": "2026-12-04 10:30; facebook"}))
         self.assertIn('data-okpday value="2026-12-04"', h)

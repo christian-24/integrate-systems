@@ -13,6 +13,7 @@ import threading
 import urllib.parse
 
 import klienci
+import odbiorcy
 import stan_projektu
 import scenariusz
 import kontrola
@@ -65,6 +66,7 @@ class Wyniki:
         self.konta = None           # konta.Konta (logowania OAuth); ustawia server.py
         self.lock = threading.Lock()
         self._stop = threading.Event()
+        self._pora = {}             # polecana pora: {"at": czas liczenia, "data": {pid: …}}
 
     # ---------- pliki (0600, katalogi 0700) ----------
     @staticmethod
@@ -118,6 +120,7 @@ class Wyniki:
         self.google_tick(data, index)
         self.linkedin_remind(data, index)
         self.auto_tick(data, index)
+        self.audience_tick(data, index)
 
     # ---------- etap 5: LinkedIn ----------
     def read_linkedin(self, token, org, link):
@@ -961,6 +964,105 @@ class Wyniki:
                 if vals and detail.get(field) != int(sum(vals)):
                     self.projekt.set_detail(folder, t["file"], t["line"], t["title"], key, str(int(sum(vals))))
 
+    # ---------- odbiorcy i polecana pora (odbiorcy.py) ----------
+    def audience_file(self, pid):
+        return self._ads_path("odbiorcy-%s.json" % pid)
+
+    def audience(self, pid):
+        return self._read_json(self.audience_file(pid), {})
+
+    def audience_tick(self, data, index, force=False):
+        """Raz na dobę od META_HOUR: odbiorcy każdego projektu ze stroną połączoną w publikacji (tylko odczyt).
+        Błąd przejściowy (kod 1, 2): bez zapisu dnia, ponowna próba najwcześniej po godzinie. Brak uprawnienia:
+        opis w pliku, następna próba jutro."""
+        pub = self._pub()
+        if not pub:
+            return
+        now = self.now()
+        today = now.date().isoformat()
+        if not force and now.hour < META_HOUR:
+            return
+        st = self.state()
+        done = dict(st.get("odbiorcy") or {})
+        changed = False
+        for page in pub._read("facebook.json", {}).get("pages") or []:
+            pid = page.get("project")
+            if not pid or pid not in index or not page.get("token") or not page.get("id"):
+                continue
+            mark = str(done.get(pid) or "")
+            if not force and (mark == today or (mark.startswith("ponow ") and mark[6:] > now.isoformat(timespec="seconds"))):
+                continue
+            old = self.audience(pid)
+            try:
+                rec = odbiorcy.read_account(page, self.http, now)
+                done[pid] = today
+            except Exception as e:  # noqa: BLE001  (odbiorcy nie mogą zatrzymać odczytu wyników)
+                if not isinstance(e, ApiError):
+                    e = ApiError("błąd odczytu: %s" % type(e).__name__)
+                rec = dict(old, blad=str(e)[:200], bladAt=now.isoformat(timespec="seconds"))
+                if getattr(e, "transient", False):
+                    done[pid] = "ponow " + (now + datetime.timedelta(hours=1)).isoformat(timespec="seconds")
+                else:
+                    done[pid] = today
+                    if isinstance(e, meta.PermError):
+                        rec["uprawnienia"] = True
+            try:
+                odbiorcy.write_json(self.audience_file(pid), rec)
+            except OSError:
+                pass
+            changed = True
+        if changed:
+            st = self.state()
+            st["odbiorcy"] = done
+            self._save_state(st)
+            self._pora = {}
+
+    def own_samples(self, pid, data, index):
+        """(próbki publikacji projektu z godziną i zasięgiem po ok. 24 h, liczba wysłanych publikacji)."""
+        import wyslane
+        out, sent = [], 0
+        for t in data.get("tasks") or []:
+            if t.get("project") != pid or t.get("kind") != "publikacja" or t.get("state") == "cancelled":
+                continue
+            day = str(t.get("date") or "")[:10]
+            pf = self.post_folder(pid, day, index, tid=t.get("id", "")) if self.post_folder else None
+            w = wyslane.read(pf) if pf else None
+            if not w:
+                continue
+            sent += 1
+            s = odbiorcy.sample(w, self._read_json(os.path.join(pf, "wyniki.json"), {}))
+            if s:
+                out.append(dict(s, tytul=str(t.get("title") or "")[:120]))
+        return out, sent
+
+    def pora(self, data, index):
+        """Polecana pora dla projektów z publikacjami: {pid: {"0".."6": {rodzaj: …}}}; liczona najwyżej co 10 min."""
+        now = self.now()
+        P = self._pora
+        if P.get("at") and now - P["at"] < datetime.timedelta(minutes=10) and P.get("day") == now.date():
+            return P["data"]
+        out = {}
+        pids = sorted({t.get("project") for t in data.get("tasks") or [] if t.get("kind") == "publikacja"} - {None})
+        for pid in pids:
+            if pid not in index:
+                continue
+            samples, sent = self.own_samples(pid, data, index)
+            out[pid] = odbiorcy.recommend(self.audience(pid), odbiorcy.own_stats(samples), sent)
+        self._pora = {"at": now, "day": now.date(), "data": out}
+        return out
+
+    def audience_view(self, pid, data, index):
+        """GET /api/odbiorcy: odczyt z Meta, własne publikacje wg pory, polecane pory i 3 najlepsze."""
+        pub = self._pub()
+        page = pub._page(pid) if pub else None
+        aud = self.audience(pid)
+        samples, sent = self.own_samples(pid, data, index)
+        own = odbiorcy.own_stats(samples)
+        return {"polaczone": bool(page), "instagram": bool(page and (page.get("ig") or {}).get("id")),
+                "strona": str((page or {}).get("name") or ""), "odbiorcy": aud, "wlasne": own,
+                "polecane": odbiorcy.recommend(aud, own, sent), "najlepsze": odbiorcy.top_times(aud, own),
+                "wyslane": sent, "testCo": odbiorcy.TEST_EVERY}
+
     # ---------- pomocnicze ----------
     def _project(self, pid):
         """(projekt z danych, folder) albo (None, None)."""
@@ -1005,6 +1107,10 @@ class Wyniki:
             rec = self.organic_record(t, day, index).get("kanaly") or {}
             if rec:
                 t["auto"] = {ch: {"at": r.get("at", ""), "error": r.get("error", "")} for ch, r in rec.items()}
+        try:
+            out["pora"] = self.pora(out, index)
+        except Exception:  # noqa: BLE001  (polecana pora nie może zatrzymać /api/data)
+            out["pora"] = {}
 
     # ---------- API ----------
     def timeline(self, pid, data, index, fresh=""):
@@ -1450,6 +1556,12 @@ class Wyniki:
                 return 200, {"ok": True, "days": self.history(p["id"], one("kod"))}
             data, index = self.load_projects(resolve=False)
             return 200, dict(self.report(p["id"], one("okres") or "30", one("kampania"), data, index), ok=True)
+        if path == "/api/odbiorcy":
+            p, _ = self._project(one("project"))
+            if not p:
+                return 404, {"ok": False, "error": "Nie ma takiego projektu."}
+            data, index = self.load_projects(resolve=False)
+            return 200, dict(self.audience_view(p["id"], data, index), ok=True)
         if path == "/api/klienci":
             p, folder = self._project(one("project"))
             if not p:
