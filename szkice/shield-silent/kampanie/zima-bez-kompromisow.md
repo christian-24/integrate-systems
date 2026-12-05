@@ -104,7 +104,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
 
 Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i bonów z rysunkiem jako pierwszym wariantem, bo na Drive nie ma zdjęć wygłuszania).
 
-- [ ] Opublikuj post dnia 3.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-03 | czas: 10
+- [-] Opublikuj post dnia 3.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-03 | czas: 10 | anulowano: 2026-12-06 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-03-post-dnia/post.md
 - [ ] Opublikuj post dnia 4.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-04 | czas: 10
   materiał: posty/2026-12-04-post-dnia/post.md
@@ -174,7 +174,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 
 ### Animacje · pętle z rysunków marki
 
-- [ ] Opublikuj animację „Hałas przez nadkola i drzwi” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-03 | czas: 10
+- [-] Opublikuj animację „Hałas przez nadkola i drzwi” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-03 | czas: 10 | anulowano: 2026-12-06 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-03-animacja-fale/post.md
 - [ ] Opublikuj animację „Drzwi warstwa po warstwie” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-05 | czas: 10
   materiał: posty/2026-12-05-animacja-warstwy-drzwi/post.md
@@ -193,7 +193,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   materiał: posty/2026-12-01-luzne-memy-i-story/zrodla/wariant-9.html
   materiał: posty/2026-12-01-luzne-memy-i-story/zrodla/wariant-10.html
   scenariusze.md – film 6, opis.md – warianty 9 i 10. Do publikacji potrzebny jest eksport aktualnych grafik z kodem ŚWIĘTA.
-- [ ] Opublikuj story „Prognoza hałasu” | kto: ty | kanał: instagram story | kiedy: 2026-12-03 | czas: 10
+- [-] Opublikuj story „Prognoza hałasu” | kto: ty | kanał: instagram story | kiedy: 2026-12-03 | czas: 10 | anulowano: 2026-12-06 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   scenariusze.md – film 1.
 - [ ] Opublikuj reel „Radio kontra szum” | kto: ty | kanał: reels | kiedy: 2026-12-05 | czas: 10

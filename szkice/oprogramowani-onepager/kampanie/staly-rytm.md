@@ -29,7 +29,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   cel: przed i po: integrator podaje termin „3 miesiące”, a przez ten czas zamówienia dalej przepisuje się ręcznie; zamiast tego jedna rzecz naraz, od tej, która zabiera najwięcej czasu
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Zastępuje mem „Plik zamowienia_FINAL_v7_poprawione.xlsx” (właściciel 1.12: mem bez sensu); stary post w posty/2026-12-01-plik-zamowienia-final/stare/. Wariant 2 to mem tekstowy (ocena drugiego modelu 8/10).
-- [ ] Opublikuj przeróbkę „Jedno zamówienie przepisane trzy razy” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-03 | czas: 10
+- [-] Opublikuj przeróbkę „Jedno zamówienie przepisane trzy razy” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-03 | czas: 10 | anulowano: 2026-12-06 | powód: termin minął, nieopublikowane
   cel: przed i po: zamówienie przepisywane ręcznie ze sklepu do Excela i do programu sprzedaży, a obok to samo zamówienie przechodzące samo między systemami
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Przeróbka na jednej grafice: po lewej „przed” (trzy okna, kopiuj-wklej), po prawej „po” (jedna strzałka). Bez nazw i logotypów cudzych programów na grafice; w tekście nazwy systemów wolno.
