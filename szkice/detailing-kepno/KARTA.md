@@ -1,6 +1,6 @@
 # Karta projektu: Detailing Kępno (Shield & Silent)
 
-- stan: aktywny
+- stan: wyłączony
 - priorytet: 4
 - maszyna: chmura
 - repozytorium: /home/panel/projekty/detailing-kepno (lokalne, bez GitHuba)

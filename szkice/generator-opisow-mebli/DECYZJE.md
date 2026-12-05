@@ -3,6 +3,18 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Szkic z kopii na Macu; źródła: decyzje/decyzje.json i docs/adr/ (ADR 0001–0030). Uzupełnione danymi z PC (audyt 2026-11-14).
 
+## 2026-12-04: Projekt wstrzymany do 14.12.2026
+- Kontekst: właściciel skupia pracę na Oprogramowani, Shield & Silent i aplikacji parafialnej.
+- Decyzja: Projekt wstrzymany do 14.12.2026 — decyzja właściciela.
+- Skutki: agenci, Automat, raport PM i marketing nie biorą zadań projektu; zadania, terminy i zakres bez zmian. Panel wznowi projekt sam w dniu wznowienia.
+- Kto: właściciel
+
+## 2026-12-05: Film AI „Pierwsze zdanie opisu” — przykład i język poleceń
+- Kontekst: film z 12.12 (sposób: ai) wychodzi tego samego dnia co post „Pierwsze zdanie opisu decyduje, czy kupujący czyta dalej”; narzędzia AI do wideo słabo rozumieją polskie polecenia i źle generują tekst w kadrze.
+- Decyzja: film używa tego samego własnego przykładu co post (szafka RTV, te same dwa zdania). Polecenia dla AI są po angielsku, napisy i lektor (syntetyczny, CapCut) po polsku; wszystkie napisy dodaje CapCut, nie generator. Meble w stylu ilustracji 3D „clay”, bez ludzi i rąk.
+- Skutki: film i post mówią jednym głosem; brak literówek z generatora w kadrze; brak ujęć udających prawdziwy produkt. Jedyny prawdziwy ekran to zrzut ekranu Opisarni (scena 6).
+- Kto: agent
+
 ## 2026-12-02: Zgoda na maile aktywacyjne i powiadomienie o limicie
 - Kontekst: forma D przyjęta w pytaniu 14 obejmuje instrukcje aktywacyjne i komunikat o wykorzystaniu limitu.
 - Decyzja: uzależnić dwie instrukcje od udokumentowanej zgody na e-mail marketingowy. W trzecim mailu podać wyłącznie stan limitu, a wysyłkę uzależnić od testu równowagi.

@@ -9,6 +9,7 @@
 - nagrywa: panel
 - marketing: posty statyczne (grafika i tekst przygotowuje agent); bez filmów do nagrywania przez właściciela (decyzja 2026-11-26)
 - repozytorium: serwer `~/projekty/company-audits` i `~/projekty/asystent-useme` (GitHub, po migracji D13); strona `oprogramowani-onepager` na GitHubie; wcześniej PC `C:\Users\Guest\Desktop\CompanyAudits`
+- github: christian-24/company-audits
 - założono: 2026-05-17
 
 Szkic uzupełniony danymi z PC (audyt 2026-11-14, `szkice/AUDYT-PC-2026-11-14.md`).

@@ -1,5 +1,11 @@
 # Decyzje: Detailing Kępno (Shield & Silent)
 
+## 2026-12-04: Projekt wyłączony bezterminowo
+- Kontekst: właściciel skupia pracę na Oprogramowani, Shield & Silent i aplikacji parafialnej.
+- Decyzja: Projekt wyłączony bezterminowo — decyzja właściciela.
+- Skutki: agenci, Automat, raport PM i marketing nie biorą zadań projektu; zadania, terminy i zakres bez zmian. Wznowienie: „Wznów” w panelu.
+- Kto: właściciel
+
 ## 2026-11-25: Ustawienia kampanii testowej Google Ads
 - Kontekst: Faza 0 mierzy popyt na wygłuszanie i PPF w Kępnie, Ostrzeszowie i Sycowie przy budżecie 1 500 zł miesięcznie.
 - Decyzja: jedna kampania w wyszukiwarce z dwiema grupami i wspólnym budżetem 49,34 zł dziennie. Reklamy podają Piławę jako miejsce realizacji. Wynik testu opiera się na unikalnych, kwalifikowanych zapytaniach.

@@ -13,6 +13,7 @@ import threading
 import urllib.parse
 
 import klienci
+import stan_projektu
 import scenariusz
 import kontrola
 import wyniki_google as google
@@ -605,7 +606,11 @@ class Wyniki:
         return made
 
     def owner_task(self, pid, folder, data, title, goal, minutes=5):
-        """Zadanie „kto: ty” na dziś w ZADANIA.md, przypisane polem kampania: do kampanii w toku. False przy błędzie."""
+        """Zadanie „kto: ty” na dziś w ZADANIA.md, przypisane polem kampania: do kampanii w toku. False przy błędzie.
+        Projekt w projekt.QUIET_STATES (wstrzymany, wyłączony, backlog) i jego części: bez zadania (False; alert nie
+        jest zapamiętany jako wysłany, wraca po wznowieniu)."""
+        if pid in stan_projektu.quiet_ids(data.get("projects"), self.projekt.QUIET_STATES):
+            return False
         camp = next((c for c in data.get("campaigns") or [] if c.get("project") == pid and c.get("state") == "active"), None)
         today = self.now().date().isoformat()
         try:

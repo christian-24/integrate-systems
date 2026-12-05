@@ -412,12 +412,24 @@ Wiersze pod tytułem `KARTA.md`, obok `- stan:`:
 | `- klient:` | tak, nie | decyzja zbieracza, inaczej tak |
 | `- część projektu:` | folder projektu głównego, np. `company-audits` | samodzielny projekt |
 | `- próg:` | lekka, pełna | pełna dla projektu klienta, lekka dla własnego |
-| `- stan:` | aktywny, wstrzymany, zakończony, backlog | decyzja zbieracza, inaczej aktywny |
+| `- stan:` | aktywny, wstrzymany, wyłączony (odczyt także `wylaczony`), zakończony, backlog | decyzja zbieracza, inaczej aktywny |
+| `- wznowienie:` | data RRRR-MM-DD, tylko przy stanie wstrzymany albo wyłączony | bezterminowo |
+
+Stan w `/api/data` (`state`) jest efektywny: `active`, `paused`, `off`, `done`, `backlog`. Przy wstrzymanym albo
+wyłączonym projekcie z `wznowienie` najpóźniej dziś `state` to `active`, a panel przy odczycie danych raz przepisuje
+kartę na `- stan: aktywny` i usuwa wiersz `wznowienie` (`projekt.resume_due`, przez `write_atomic`; dane przykładowe
+bez zapisu). `resumeOn`: data wznowienia albo `null` (bezterminowo albo projekt aktywny); `resumeDue`: `true` tylko
+w odczycie, który przepisuje kartę. Zła data albo `wznowienie` przy innym stanie to brak karty, stan zostaje.
+Projekty zatrzymane (`projekt.QUIET_STATES`: `paused`, `off`, `backlog`; sprawdzenie `projekt.is_quiet(p)`) nie dają
+spraw właściciela, ryzyk ani pozycji „Dziś” w raporcie PM; moduły panelu filtrują tylko przez te dwie nazwy.
+Część projektu (`- część projektu:`) zatrzymanego projektu głównego dostaje jego `state` i `resumeOn`, z polem
+`stateFrom` (id projektu głównego). Z terminala: `python3 ../standard/projekt.py stan <folder> wstrzymany --do RRRR-MM-DD`
+(bez `--do` bezterminowo; `aktywny` usuwa wznowienie).
 
 Faza wyliczona (pierwsza pasująca): backlog → pomysł; brak karty albo karta z brakami → księga;
 kampania w toku → marketing; wszystkie etapy zrobione → utrzymanie; inaczej budowa.
 Błędna wartość pola jest brakiem karty. W `/api/data` pola projektu: `phase`, `phaseSource` (`karta`, `wyliczona`),
-`client`, `threshold` (`lekka`, `pelna`), `description` (pierwszy akapit „Cel”, do 300 znaków), `alias`, `book`, `bookOk`, `bookTotal`, `questions`,
+`state`, `resumeOn`, `resumeDue`, `client`, `threshold` (`lekka`, `pelna`), `description` (pierwszy akapit „Cel”, do 300 znaków), `alias`, `book`, `bookOk`, `bookTotal`, `questions`,
 `nextStep`.
 
 ### Szczegóły zadania i następny krok
@@ -460,7 +472,7 @@ i `result` kampanii, szczegóły publikacji), serwer przekazuje bez filtrowania.
 niezrobionych poprzedników. Dzień wejścia w stan panel zapisuje w `../uruchomienia/stan.json` (pole `since`), skąd
 czyta go też `pm.py`.
 
-Liczniki spraw właściciela na najwyższym poziomie `/api/data` (projekty poza stanem wstrzymany i backlog, zadania
+Liczniki spraw właściciela na najwyższym poziomie `/api/data` (projekty poza stanem wstrzymany, wyłączony i backlog, zadania
 i pytania bez odpowiedzi): `youToday` (dziś i po terminie), `youWeek` (w ciągu 7 dni), `youLater` (później albo bez daty).
 
 Projekt ma `nextStep`: `{"title", "taskId", "executor", "date"}` dla otwartego zadania z najwcześniejszą datą,
@@ -551,7 +563,7 @@ Panel zmienia `ZADANIA.md`, `kampanie/*.md` i pola karty (`KARTA.md`) projektów
 | `POST /api/agent/automat` | włącza i wyłącza Automat |
 | `POST /api/project/add` | dopisuje folder do rejestru; opcjonalnie zakłada brakujące pliki standardu |
 | `POST /api/project/remove` | usuwa projekt z rejestru; pliki zostają |
-| `POST /api/project/meta` | `faza`, `klient`, `próg` w `KARTA.md` projektu z rejestru albo ze zbieracza |
+| `POST /api/project/meta` | `{"id", "phase"?, "client"?, "threshold"?, "stan"?, "wznowienie"?}`: pola w `KARTA.md` projektu z rejestru albo ze zbieracza (dane przykładowe: 404). `stan`: `aktywny`, `wstrzymany`, `wyłączony`; `wznowienie`: data RRRR-MM-DD późniejsza niż dziś albo `""` (bezterminowo). Stan bez `wznowienie` i stan `aktywny` usuwają wiersz `wznowienie`. Zła wartość: 400 z komunikatem |
 | `POST /api/session/logout-all` | `{}`: unieważnia wszystkie sesje (nowy losowy klucz sesji w `../uruchomienia/stan.json`) |
 
 Gdy plik zmienił się w międzyczasie (agent albo edytor), serwer odmawia (409), a panel wczytuje stan od nowa.

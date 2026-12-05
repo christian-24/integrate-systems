@@ -34,6 +34,7 @@ MD = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "si
 STAGE = {"late": ("■", "po terminie"), "you": ("◆", "czeka na Ciebie"), "risk": ("▲", "zagrożony"),
          "ok": ("●", "w normie"), "done": ("✓", "zrobione"), "": ("·", "bez terminu")}
 WORST = ["late", "risk", "you", "ok", "done", ""]
+STOPPED = {"paused": "wstrzymany", "off": "wyłączony"}
 
 
 def is_day(value):
@@ -210,7 +211,10 @@ def facts(today=None, runs_dir=None):
     for s in d["stages"]:
         s["state"] = stage_state(s, d["tasks"], today)
     open_tasks = [t for t in d["tasks"] if t["state"] not in projekt.CLOSED_TASK_STATES]
-    quiet = {p["id"] for p in d["projects"] if p.get("state") in projekt.QUIET_STATES}
+    # projekty wstrzymane, wyłączone i w backlogu (stan efektywny): bez spraw, ryzyk, „Dziś”, „Jutro” i publikacji
+    quiet = {p["id"] for p in d["projects"] if projekt.is_quiet(p)}
+    loud_tasks = [t for t in open_tasks if t["project"] not in quiet]
+    loud_stages = [s for s in d["stages"] if s["project"] not in quiet]
     since, live, ended = runs_info(runs_dir) if d["source"] == "registry" else ({}, set(), {})
     health = projekt.read_health()
     for t in d["tasks"]:
@@ -298,14 +302,14 @@ def facts(today=None, runs_dir=None):
     closable = {(t["project"], t["where"]) for t in to_close}
 
     no_slack = []
-    for s in d["stages"]:
+    for s in loud_stages:
         if s["state"] in ("", "late", "done"):
             continue
         end, t = stage_end(s, d["tasks"])
         if end and end >= s["date"]:
             no_slack.append(dict(stage_brief(s), end=end, task=t["title"], days=duration_days(t)))
 
-    late_stages = {s["id"] for s in d["stages"] if s["state"] == "late"}
+    late_stages = {s["id"] for s in loud_stages if s["state"] == "late"}
     mine_today = [brief(t) for t in you if (is_day(t["date"]) and t["date"] <= key) or t["stage"] in late_stages]
     today_minutes = sum(t["minutes"] for t in mine_today)
     capacity = {"minutes": today_minutes, "limit": limit, "over": today_minutes > limit,
@@ -329,10 +333,10 @@ def facts(today=None, runs_dir=None):
                                    "gaps": x["gaps"]} for m in members[p["id"]] for x in m["docs"]
                                   if x["status"] != "ok"]})
     # marketing bez odbioru: publikacje od dziś do 7 dni, bez „po terminie” (minione panel zamyka jako pominięte)
-    pubs = [t for t in open_tasks if projekt.is_publication(t) and is_day(t["date"]) and key <= t["date"] <= week]
+    pubs = [t for t in loud_tasks if projekt.is_publication(t) and is_day(t["date"]) and key <= t["date"] <= week]
     counts = {"you": len(you) + len(questions),
-              "risk": sum(1 for s in d["stages"] if s["state"] == "risk"),
-              "blocked": sum(1 for t in open_tasks if t["state"] == "blocked"),
+              "risk": sum(1 for s in loud_stages if s["state"] == "risk"),
+              "blocked": sum(1 for t in loud_tasks if t["state"] == "blocked"),
               "noNextStep": len(no_next), "stagesNoDate": len(no_date), "noSlack": len(no_slack),
               "overCapacity": 1 if capacity["over"] else 0, "toClose": len(to_close)}
     counts.update(projekt.owner_counts(d["projects"], d["stages"], d["tasks"], today))   # youToday… i late: jedno źródło z panelem
@@ -344,11 +348,11 @@ def facts(today=None, runs_dir=None):
         "topMinutes": sum(t["minutes"] for t in top),
         "noNextStep": [{"project": p["name"], "nextStep": p.get("nextStep")} for p in no_next],
         "stagesNoDate": [stage_brief(s) for s in no_date],
-        "stagesLate": [stage_brief(s) for s in d["stages"] if s["state"] == "late"],
-        "stagesRisk": [stage_brief(s) for s in d["stages"] if s["state"] == "risk"],
+        "stagesLate": [stage_brief(s) for s in loud_stages if s["state"] == "late"],
+        "stagesRisk": [stage_brief(s) for s in loud_stages if s["state"] == "risk"],
         "stagesNoSlack": no_slack,
         "capacity": capacity,
-        "blocked": [brief(t) for t in open_tasks if t["state"] == "blocked"],
+        "blocked": [brief(t) for t in loud_tasks if t["state"] == "blocked"],
         "order": order,
         "waitingOnYou": waiting_you,
         "waitingOnYouBy": waiting_groups(waiting_you),
@@ -356,14 +360,18 @@ def facts(today=None, runs_dir=None):
         "stalled": stalled,
         "reviewWaiting": review,
         "questionsLate": questions_late,
-        "late": [brief(t) for t in open_tasks if late(t) and not projekt.is_marketing(t)],
-        "today_tasks": sorted((b for b in (brief(t) for t in open_tasks if t["date"] == key
+        "late": [brief(t) for t in loud_tasks if late(t) and not projekt.is_marketing(t)],
+        "today_tasks": sorted((b for b in (brief(t) for t in loud_tasks if t["date"] == key
                                                      and not projekt.is_publication(t))
                                if (b["project"], b["where"]) not in closable), key=today_key),
-        "tomorrow_tasks": sorted((brief(t) for t in open_tasks if t["date"] == tomorrow
+        "tomorrow_tasks": sorted((brief(t) for t in loud_tasks if t["date"] == tomorrow
                                   and not projekt.is_publication(t)), key=today_key),
         "publications": [brief(t) for t in sorted(pubs, key=lambda t: t["date"])],
         "projects": projects,
+        # projekty zatrzymane z datą wznowienia w ciągu 7 dni (karta: „- wznowienie: RRRR-MM-DD”)
+        "resuming": sorted(({"id": p["id"], "name": p["name"], "state": p["state"], "date": p["resumeOn"]}
+                            for p in d["projects"] if p.get("resumeOn") and not p.get("stateFrom")
+                            and key < p["resumeOn"] <= week), key=lambda r: (r["date"], r["name"])),
         "campaigns": [{"project": names.get(c["project"], c["project"]), "name": c["name"], "state": c["state"],
                        "metric": c["metric"], "result": c["result"], "target": c["target"], "end": c["end"],
                        "progress": round(100 * c["result"] / c["target"]) if c["target"] and c["result"] is not None
@@ -479,6 +487,9 @@ def text(f):
              for s in f["stagesNoDate"]])
     block("DZIŚ", [task(t, " · " + (t["executor"] or "bez wykonawcy")) for t in f["today_tasks"]])
     block("JUTRO", [task(t, " · " + (t["executor"] or "bez wykonawcy")) for t in f["tomorrow_tasks"]])
+    block("WZNOWIENIA (7 dni)", ["↻ %s: %s, wznowienie %s (%s)" % (r["name"], STOPPED.get(r["state"], r["state"]),
+                                                                 r["date"], when(r["date"], today))
+                                 for r in f.get("resuming") or []])
     block("PROJEKTY", [
         "%s %-22s %2d/%-2d  %s" % (STAGE[p["state"]][0], p["name"][:22], p["done"], p["total"],
                                   "najbliższy termin: %s, %s" % (p["next"]["title"], when(p["next"]["date"], today))

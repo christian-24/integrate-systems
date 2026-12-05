@@ -4,7 +4,7 @@
 - klient: nie
 - próg: lekka
 - priorytet: 2
-- stan: aktywny
+- stan: wyłączony
 - założono: 2026-11-17
 
 Karta jest umową między właścicielem a agentami pracującymi w tym projekcie. Agent czyta ją na początku każdej sesji.

@@ -6,6 +6,8 @@ Polecenia:
   python3 projekt.py kampania <folder> "Nazwa kampanii"            zakłada kampanie/<nazwa>.md
   python3 projekt.py sprawdz [<folder> ...]                        raport zgodności ze standardem
   python3 projekt.py dodaj <folder> | usun <folder> | lista        rejestr projektów widocznych w panelu
+  python3 projekt.py stan <folder> aktywny|wstrzymany|wyłączony [--do RRRR-MM-DD]
+                                                                   stan projektu w KARTA.md; bez --do bezterminowo
 
 Ten sam plik jest modułem, z którego panel (dashboard/server.py) czyta projekty.
 Tylko biblioteka standardowa Pythona. Istniejących plików nigdy nie nadpisuje.
@@ -56,8 +58,11 @@ WHO = {"agent": "agent", "claude": "claude", "claude code": "claude", "codex": "
 WHERE = {"pc": "pc", "windows": "pc", "mac": "mac", "chmura": "cloud", "cloud": "cloud"}
 SLOT = {"dzień": "dzień", "dzien": "dzień", "noc": "noc"}
 NEEDS = {"zgoda": "zgoda", "odbiór": "odbiór", "odbior": "odbiór"}
-PROJECT_STATE = {"aktywny": "active", "wstrzymany": "paused", "zakończony": "done", "zakonczony": "done",
-                 "backlog": "backlog"}
+PROJECT_STATE = {"aktywny": "active", "wstrzymany": "paused", "wyłączony": "off", "wylaczony": "off",
+                 "zakończony": "done", "zakonczony": "done", "backlog": "backlog"}
+# Stany projektu ustawiane z panelu i CLI (set_card_fields, „projekt.py stan”); zapis z polskimi znakami.
+PROJECT_STATE_OUT = {"active": "aktywny", "paused": "wstrzymany", "off": "wyłączony"}
+RESUMABLE_STATES = ("paused", "off")      # stany z polem „- wznowienie: RRRR-MM-DD” (brak wiersza = bezterminowo)
 # Fazy projektu (pole „- faza:” w KARTA.md); zapis z polskimi znakami, odczyt także bez nich.
 PHASES = ["pomysl", "ksiega", "budowa", "wdrozenie", "marketing", "utrzymanie"]
 PHASE_OUT = {"pomysl": "pomysł", "ksiega": "księga", "budowa": "budowa", "wdrozenie": "wdrożenie",
@@ -1054,10 +1059,11 @@ def _check_sections(key, label, rel, text, titles):
     return _doc(key, label, rel, "gaps" if gaps else "ok", gaps)
 
 
-def read_project(path, pid=None, decision=None):
+def read_project(path, pid=None, decision=None, today=None):
     """Czyta folder projektu. Zwraca {"project", "stages", "tasks", "campaigns"}; brakujące pliki to braki, nie błędy.
 
     decision: ostatnia decyzja zbieracza dla folderu (stan, klient, alias), gdy projekt pochodzi ze zbieracza.
+    today: data do stanu efektywnego (wznowienie najpóźniej dziś = aktywny); domyślnie dziś.
     """
     path = os.path.abspath(os.path.expanduser(path))
     pid = pid or slug(os.path.basename(path))
@@ -1075,7 +1081,7 @@ def read_project(path, pid=None, decision=None):
             goal = next(l.strip().lstrip("- ").strip() for _, l in cel["body"] if l.strip() and PLACEHOLDER not in l)
             description = first_paragraph(cel["body"])
     karta_doc = _check_sections("karta", "Karta", "KARTA.md", karta, DOCS[0][4])
-    fields = card_fields(meta, decision)
+    fields = card_fields(meta, decision, today)
     questions = parse_questions(sections) if karta is not None else []
     q_gaps = question_gaps(questions)
     if karta is not None and (fields["errors"] or q_gaps):
@@ -1133,6 +1139,7 @@ def read_project(path, pid=None, decision=None):
 
     docs_ok = sum(1 for d in docs if d["status"] == "ok")
     project = {"id": pid, "name": name, "goal": goal, "description": description, "state": fields["state"],
+               "resumeOn": fields["resumeOn"], "resumeDue": fields["resumeDue"],
                "machine": WHERE.get(meta.get("maszyna", "").lower(), ""), "repo": meta.get("repozytorium", ""),
                "decisions": len(decisions), "lastDecision": decisions[0] if decisions else None,
                "docs": docs, "docsOk": docs_ok, "docsTotal": len(docs),
@@ -1163,6 +1170,7 @@ def _cap(text):
 def link_parts(projects, folders=None):
     """Projekty z częściami (pole karty „- część projektu: <projekt główny>”): zmienia listę projektów na miejscu.
 
+    Część aktywnego projektu dostaje stan zatrzymanego projektu głównego (QUIET_STATES) i "stateFrom" (id głównego).
     Projekt główny wskazujemy po id (folder projektu), po nazwie folderu projektu albo folderu jego karty (folders:
     {id: folder}). Część dostaje "partOf" (id głównego), "partLabel" (nazwa części: tytuł karty bez nazwy projektu
     głównego) i "name" w postaci „Główny · Część”; projekt główny "parts" [{"id", "label"}], "partLabel" (nazwa jego
@@ -1210,6 +1218,9 @@ def link_parts(projects, folders=None):
         part["partOf"], part["partLabel"] = main, _cap(label)
         part["name"] = base + PART_SEP + part["partLabel"]
         head["parts"].append({"id": pid, "label": part["partLabel"]})
+        if is_quiet(head) and not is_quiet(part) and part.get("state") != "done":
+            # zatrzymany projekt główny zatrzymuje swoje części (stan i data wznowienia głównego, "stateFrom")
+            part["state"], part["resumeOn"], part["stateFrom"] = head["state"], head.get("resumeOn"), main
     return out
 
 
@@ -1272,17 +1283,21 @@ def first_paragraph(body, limit=DESCRIPTION_MAX):
     return cut[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
 
 
-def card_fields(meta, decision=None):
-    """Pola karty: stan, faza, klient, próg, alias, priorytet (1–5, brak = 3), instagram i tiktok (profil, bez @),
+def card_fields(meta, decision=None, today=None):
+    """Pola karty: stan (efektywny, z wznowieniem), faza, klient, próg, alias, priorytet (1–5, brak = 3), instagram i tiktok (profil, bez @),
     facebook i linkedin (nazwa strony albo profilu jak na ekranie; opcjonalne, sprawdza je rozszerzenie), nagrywa (ty:
     filmy nagrywa właściciel według scenariusza nagrania; panel albo brak: film robi panel). Karta wygrywa z decyzją zbieracza.
 
     decision: ostatnia decyzja zbieracza dla tego folderu ({"stan", "klient", "alias"}) albo None.
+    today: data do stanu efektywnego (domyślnie dziś). „- wznowienie: RRRR-MM-DD” przy stanie wstrzymany albo
+    wyłączony: data najpóźniej dziś daje stan "active" i resumeDue (panel przepisuje kartę, resume_due); resumeOn to
+    data wznowienia albo None (bezterminowo, zła data, stan efektywnie aktywny).
     Zwraca też listę błędów w wartościach pól (trafiają do braków karty).
     """
     decision = decision if isinstance(decision, dict) else {}
     errors = []
     state = PROJECT_STATE.get(meta.get("stan", "").strip().lower()) or COLLECTOR_STATE.get(str(decision.get("stan", "")).strip().lower()) or "active"
+    state, resume_on, resume_due = effective_state(state, meta.get("wznowienie", ""), errors, today)
 
     raw = meta.get("faza", "").strip()
     phase = slug(raw) if raw else ""
@@ -1350,9 +1365,44 @@ def card_fields(meta, decision=None):
     part_of = slug(raw) if re.search(r"[A-Za-z0-9]", raw) else ""   # projekt główny, którego ten jest częścią
     if raw and not part_of:
         errors.append("część projektu: %s (folder projektu głównego, np. company-audits)" % raw[:60])
-    return {"partOf": part_of, "github": github, "githubBranch": github_branch, "state": state, "phase": phase, "client": client, "threshold": threshold, "alias": alias,
+    return {"partOf": part_of, "github": github, "githubBranch": github_branch, "state": state,
+            "resumeOn": resume_on, "resumeDue": resume_due, "phase": phase, "client": client, "threshold": threshold, "alias": alias,
             "priority": priority, "instagram": instagram.lower(), "facebook": pages["facebook"],
             "linkedin": pages["linkedin"], "tiktok": tiktok.lower(), "filmOwner": film_owner, "filmMix": film_mix, "dailyPosts": daily_posts, "site": site, "errors": errors}
+
+
+def resume_day(value, today=None):
+    """Data wznowienia z pola karty: "RRRR-MM-DD" (także zapis względny „+3” w danych przykładowych) albo ""."""
+    raw = str(value or "").strip()
+    if not DATE.match(raw):
+        return ""
+    day = date_key(raw, today)
+    try:
+        datetime.date.fromisoformat(day)
+    except ValueError:
+        return ""
+    return day
+
+
+def effective_state(state, raw, errors=None, today=None):
+    """Stan z karty i pole „wznowienie” → (stan efektywny, resumeOn, resumeDue).
+
+    Wznowienie tylko przy RESUMABLE_STATES; przy innym stanie i przy złej dacie trafia do errors, stan zostaje.
+    Data najpóźniej dziś: ("active", None, True)."""
+    errors = errors if errors is not None else []
+    raw = str(raw or "").strip()
+    if not raw:
+        return state, None, False
+    if state not in RESUMABLE_STATES:
+        errors.append("wznowienie: tylko przy stanie wstrzymany albo wyłączony")
+        return state, None, False
+    day = resume_day(raw, today)
+    if not day:
+        errors.append("wznowienie: %s (data RRRR-MM-DD)" % raw[:40])
+        return state, None, False
+    if day <= (today or datetime.date.today()).isoformat():
+        return "active", None, True
+    return state, day, False
 
 
 GITHUB_REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9_.-]{1,100}$")
@@ -1415,7 +1465,18 @@ def compute_phase(state, karta_doc, stages, tasks, campaigns):
 
 
 # ---------- sprawy właściciela: wspólne reguły dla pm.py i panelu (STANDARD.md, „Raport PM”) ----------
-QUIET_STATES = ("paused", "backlog")      # projekty wstrzymane i w backlogu nie liczą się do spraw właściciela
+# Projekty wstrzymane, wyłączone i w backlogu: bez spraw właściciela, bez uruchomień agentów i bez marketingu.
+# Każdy moduł filtruje przez QUIET_STATES albo is_quiet, nigdy przez własną listę stanów. Stan "done" nie należy tu.
+QUIET_STATES = ("paused", "off", "backlog")
+
+
+def is_quiet(p):
+    """Czy projekt jest zatrzymany (QUIET_STATES). p: słownik projektu z /api/data (pole "state", stan efektywny)
+    albo sam stan jako tekst."""
+    state = p.get("state") if isinstance(p, dict) else p
+    return state in QUIET_STATES
+
+
 STALLED_DAYS = 3                          # [~] bez agenta dłużej niż tyle dni: ryzyko „zawieszone”
 REVIEW_DAYS = 2                           # odbiór czekający dłużej niż tyle dni: ryzyko
 
@@ -1512,10 +1573,11 @@ def owner_counts(projects, stages, tasks, today):
     youToday: po terminie (data przed dziś albo etap po terminie) albo z datą dziś, o ile zadanie nie czeka na
     niezrobionego poprzednika z `po:`; youLate: ile z youToday jest po terminie; youWeek: data najpóźniej za 7 dni
     (także czekające na poprzednika); youLater: później albo bez daty.
-    late: wszystkie otwarte zadania po terminie (także agentów i projektów wstrzymanych); bez marketingu (is_marketing)."""
+    late: wszystkie otwarte zadania po terminie (także agentów); bez marketingu (is_marketing) i bez projektów
+    zatrzymanych (QUIET_STATES: wstrzymane, wyłączone, backlog)."""
     key = today.isoformat()
     week = (today + datetime.timedelta(days=7)).isoformat()
-    quiet = {p["id"] for p in projects if p.get("state") in QUIET_STATES}
+    quiet = {p["id"] for p in projects if is_quiet(p)}
     late_stages = {s["id"] for s in stages if re.match(r"^\d{4}-\d\d-\d\d$", s.get("date") or "")
                    and s["date"] < key and not stage_done(s, tasks)}
 
@@ -1538,7 +1600,7 @@ def owner_counts(projects, stages, tasks, today):
                 items.append((day, bool(day and day < key), bool(day and day <= key)))
     out = {"youToday": 0, "youLate": 0, "youWeek": 0, "youLater": 0,
            "late": sum(1 for t in tasks if t.get("state") not in CLOSED_TASK_STATES and is_late(t)
-                       and not is_marketing(t))}
+                       and not is_marketing(t) and t.get("project") not in quiet)}
     for day, late, now in items:
         if now:
             out["youToday"] += 1
@@ -2481,14 +2543,53 @@ def check_task(task, server_checks=None, root=None):
             "at": at if state else ""}
 
 
-def set_card_fields(root, changes):
-    """Zmienia albo dopisuje wiersze „- faza:”, „- klient:”, „- próg:”, „- priorytet:” pod tytułem KARTA.md.
+def set_card_fields(root, changes, today=None):
+    """Zmienia albo dopisuje wiersze „- faza:”, „- klient:”, „- próg:”, „- priorytet:”, „- stan:” i „- wznowienie:”
+    pod tytułem KARTA.md.
 
-    changes: {"phase"?, "client"?, "threshold"?, "priority"? (1–5)}. ValueError przy złej wartości, OSError bez pliku karty.
+    changes: {"phase"?, "client"?, "threshold"?, "priority"? (1–5), "state"?, "resumeOn"?}.
+    state: aktywny, wstrzymany, wyłączony (albo active, paused, off). resumeOn: "RRRR-MM-DD" później niż today
+    albo "" (bezterminowo); tylko przy stanie wstrzymany albo wyłączony (z changes albo z karty). Zmiana stanu bez
+    resumeOn oraz stan aktywny usuwają wiersz „- wznowienie:”.
+    ValueError przy złej wartości, OSError bez pliku karty.
     """
-    values = {}
+    values, drop = {}, set()
     if not isinstance(changes, dict):
         raise ValueError("brak zmian")
+    changes = dict(changes)
+    state = changes.pop("state", None)
+    has_resume, resume = "resumeOn" in changes, changes.pop("resumeOn", None)
+    if state is not None:
+        key = state.strip().lower() if isinstance(state, str) else ""
+        state = key if key in PROJECT_STATE_OUT else PROJECT_STATE.get(key)
+        if state not in PROJECT_STATE_OUT:
+            raise ValueError("stan: aktywny, wstrzymany albo wyłączony")
+        values["stan"] = PROJECT_STATE_OUT[state]
+        if state == "active" and has_resume and resume:
+            raise ValueError("wznowienie tylko przy stanie wstrzymany albo wyłączony")
+        if state == "active" or not has_resume:
+            drop.add("wznowienie")
+    if has_resume and not (state == "active" and not resume):
+        if resume is None:
+            resume = ""
+        if not isinstance(resume, str):
+            raise ValueError("wznowienie: data RRRR-MM-DD albo pusta (bezterminowo)")
+        resume = resume.strip()
+        if resume:
+            if not re.match(r"^\d{4}-\d\d-\d\d$", resume) or not resume_day(resume):
+                raise ValueError("wznowienie: data RRRR-MM-DD")
+            if resume <= (today or datetime.date.today()).isoformat():
+                raise ValueError("data wznowienia musi być późniejsza niż dziś")
+        if state is None:
+            meta = _card_meta(root)
+            current = PROJECT_STATE.get(meta.get("stan", "").strip().lower(), "active")
+            if current not in RESUMABLE_STATES:
+                raise ValueError("wznowienie tylko przy stanie wstrzymany albo wyłączony")
+        if resume:
+            values["wznowienie"] = resume
+            drop.discard("wznowienie")
+        else:
+            drop.add("wznowienie")
     for k, v in changes.items():
         if k == "phase":
             v = slug(v) if isinstance(v, str) else ""
@@ -2510,23 +2611,45 @@ def set_card_fields(root, changes):
             values["priorytet"] = str(v)
         else:
             raise ValueError("nieznane pole")
-    if not values:
+    if not values and not drop:
         raise ValueError("brak zmian")
+    write_card_fields(root, values, drop)
+    return True
+
+
+def _card_meta(root):
+    """Pola spod tytułu KARTA.md ({klucz: wartość}); OSError bez pliku karty."""
+    path = os.path.join(os.path.realpath(os.path.expanduser(root)), "KARTA.md")
+    with open(path, encoding="utf-8", newline="") as f:
+        return meta_of(parse_doc(f.read())[1])
+
+
+def write_card_fields(root, values, drop=()):
+    """Zapis pól karty bez sprawdzania wartości: values {klucz karty: wartość} zmienia albo dopisuje wiersz,
+    drop: klucze, których wiersze usuwa. Zapis przez write_atomic; plik bez zmian nie jest zapisywany.
+    Zwraca True, gdy plik się zmienił. OSError bez pliku karty."""
+    values, drop = dict(values), set(drop) - set(values)
+    aliases = {"prog": "próg"}
+
+    def key_of(line):
+        m = META.match(line)
+        return aliases.get(m.group(1).strip().lower(), m.group(1).strip().lower()) if m else None
+
     root = os.path.realpath(os.path.expanduser(root))
     path = os.path.join(root, "KARTA.md")
     with open(path, encoding="utf-8", newline="") as f:
         text = f.read()
     lines = text.split("\n")
-    _, head, _ = parse_doc(text)
-    aliases = {"prog": "próg"}
+    for no, line in reversed(parse_doc(text)[1]):
+        if key_of(line) in drop:
+            del lines[no - 1]
+    _, head, _ = parse_doc("\n".join(lines))
     last = None
     for no, line in head:
-        m = META.match(line)
-        if not m:
+        key = key_of(line)
+        if key is None:
             continue
         last = no
-        key = m.group(1).strip().lower()
-        key = aliases.get(key, key)
         if key in values:
             cr = "\r" if lines[no - 1].endswith("\r") else ""
             lines[no - 1] = "- %s: %s%s" % (key, values.pop(key), cr)
@@ -2535,7 +2658,7 @@ def set_card_fields(root, changes):
         if last is None:
             # bez wierszy pól: wstawiamy blok zaraz pod tytułem, oddzielony pustym wierszem
             fence, title = False, 0
-            for i, line in enumerate(strip_comments(text).split("\n"), 1):
+            for i, line in enumerate(strip_comments("\n".join(lines)).split("\n"), 1):
                 if line.lstrip().startswith("```"):
                     fence = not fence
                 elif not fence and line.startswith("# "):
@@ -2546,8 +2669,29 @@ def set_card_fields(root, changes):
             new = [""] + new if title else new + [""]
             last = title
         lines[last:last] = new
-    write_atomic(path, "\n".join(lines))
+    out = "\n".join(lines)
+    if out == text:
+        return False
+    write_atomic(path, out)
     return True
+
+
+def resume_due(root, today=None):
+    """Karta ze stanem wstrzymany albo wyłączony i wznowieniem najpóźniej dziś: zapisuje „- stan: aktywny” i usuwa
+    wiersz „- wznowienie:”. Idempotentne: zwraca True tylko wtedy, gdy kartę przepisało. Wywołujący trzyma blokadę
+    zapisu panelu. Bez pliku karty albo przy złej dacie: False."""
+    try:
+        meta = _card_meta(root)
+    except OSError:
+        return False
+    raw = meta.get("stan", "").strip()
+    state = PROJECT_STATE.get(raw.lower()) if raw else "paused"    # bez wiersza stanu: stan z decyzji zbieracza
+    if state not in RESUMABLE_STATES:
+        return False
+    _, _, due = effective_state(state, meta.get("wznowienie", ""), [], today)
+    if not due:
+        return False
+    return write_card_fields(root, {"stan": PROJECT_STATE_OUT["active"]}, {"wznowienie"})
 
 
 # ---------- projekty ze zbieracza (system/zbieracz.py, kontrakt system/KONTRAKT.md) ----------
@@ -2757,18 +2901,37 @@ def cmd_usun(folder):
     return 0
 
 
+def cmd_stan(folder, state, until=None):
+    changes = {"state": state}
+    if until is not None:
+        changes["resumeOn"] = until
+    try:
+        set_card_fields(folder, changes)
+    except ValueError as e:
+        print("Nie zapisano: %s." % e)
+        return 1
+    except OSError:
+        print("Nie ma pliku KARTA.md w folderze:", os.path.abspath(os.path.expanduser(folder)))
+        return 1
+    print("Stan projektu: %s%s" % (PROJECT_STATE_OUT.get(PROJECT_STATE.get(state.strip().lower(), ""), state),
+                                   ", wznowienie %s" % until if until else ""))
+    return 0
+
+
 def main(argv):
     if len(argv) < 2 or argv[1] in ("-h", "--help", "pomoc"):
         print(__doc__)
         return 0
     cmd, args = argv[1], argv[2:]
     flags = [a for a in args if a.startswith("--")]
-    pos, name, skip = [], None, False
+    pos, name, until, skip = [], None, None, False
     for i, a in enumerate(args):
         if skip:
             skip = False
         elif a == "--nazwa" and i + 1 < len(args):
             name, skip = args[i + 1], True
+        elif a == "--do" and i + 1 < len(args):
+            until, skip = args[i + 1], True
         elif not a.startswith("--"):
             pos.append(a)
     if cmd == "nowy" and pos:
@@ -2782,6 +2945,8 @@ def main(argv):
         return cmd_dodaj(pos[0])
     if cmd == "usun" and pos:
         return cmd_usun(pos[0])
+    if cmd == "stan" and len(pos) >= 2:
+        return cmd_stan(pos[0], pos[1], until)
     if cmd == "lista":
         print("\n".join(registry()) or "Rejestr jest pusty. Panel pokazuje projekty przykładowe.")
         return 0

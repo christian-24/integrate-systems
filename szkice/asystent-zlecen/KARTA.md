@@ -4,7 +4,7 @@
 - klient: nie
 - próg: lekka
 - priorytet: 5
-- stan: aktywny
+- stan: wyłączony
 - maszyna: chmura
 - repozytorium: serwer `~/projekty/szukanie-auta` (GitHub, od 2026-11-16); rozszerzenie w Chrome na Macu; wcześniej PC `C:\Users\Guest\Zlecenia`
 - założono: 2026-10-29

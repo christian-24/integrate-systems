@@ -3,7 +3,8 @@
 Użycie:  python3 dashboard/przyklad-duzy/zbuduj.py <katalog>
 Potem:   PANEL_REGISTRY=<katalog>/projekty.json PANEL_PORT=4803 python3 dashboard/server.py
 
-Zawartość: 10 aktywnych projektów (nazwy z nawiasami i znakami „&”), 44 sprawy dla Ciebie, w tym 30 po terminie
+Zawartość: 10 aktywnych projektów (nazwy z nawiasami i znakami „&”) i 3 zatrzymane (wstrzymany do daty, wstrzymany
+bezterminowo, wyłączony; bez spraw dla Ciebie, więc liczby się nie zmieniają), 44 sprawy dla Ciebie, w tym 30 po terminie
 (28 Twoich zadań i 2 zgody), 7 na dziś, 4 w ciągu 7 dni, 3 później; tytuły do 150 znaków; 12 publikacji w najbliższych
 7 dniach; pytania z opcjami i propozycją, zgody, odbiory, zadania zablokowane, w toku i zrobione (postęp projektów).
 Liczby są stałe (test_asystent_duzy.py je sprawdza): zmiana zestawu = zmiana testu.
@@ -44,20 +45,27 @@ PROJECTS = [
     ("newsletter", "Newsletter (co tydzień)", "utrzymanie", 5),
     ("niemcy", "Badanie rynku (Niemcy, Austria)", "pomysl", 5),
 ]
+# zatrzymane: id, nazwa, faza, priorytet, stan, wznowienie (dni od dziś albo None = bezterminowo)
+QUIET = [
+    ("magazyn", "Nowy magazyn (hala B, Wrocław)", "budowa", 4, "wstrzymany", 42),
+    ("lojalnosc", "Program lojalnościowy (karty stałego klienta)", "pomysl", 5, "wstrzymany", None),
+    ("sklep2019", "Stary sklep (wersja 2019)", "utrzymanie", 5, "wyłączony", None),
+]
 PHASE_OUT = {"pomysl": "pomysł", "budowa": "budowa", "wdrozenie": "wdrożenie", "marketing": "marketing",
              "utrzymanie": "utrzymanie"}
 
 LEGEND = "> Zestaw testowy panelu (dashboard/przyklad-duzy). Dane syntetyczne.\n"
 
 
-def karta(name, phase, prio, questions):
+def karta(name, phase, prio, questions, stan="aktywny", resume=None):
     q = ""
     if questions:
         q = "\n## Pytania do właściciela\n" + "".join(questions)
-    return ("# Karta projektu: %s\n\n- stan: aktywny\n- faza: %s\n- priorytet: %d\n- klient: nie\n- próg: lekka\n"
+    st = "- stan: %s\n" % stan + ("- wznowienie: %s\n" % day(resume) if resume is not None else "")
+    return ("# Karta projektu: %s\n\n%s- faza: %s\n- priorytet: %d\n- klient: nie\n- próg: lekka\n"
             "- maszyna: chmura\n- założono: %s\n\n## Cel\nProjekt testowy panelu.\n\n## Zakres\n- Zadania i publikacje "
             "w skali produkcji.\n\n## Poza zakresem\n- Prawdziwe dane.\n\n## Definicja ukończenia\n- Wszystkie zadania "
-            "zrobione.\n%s" % (name, PHASE_OUT[phase], prio, day(-60), q))
+            "zrobione.\n%s" % (name, st, PHASE_OUT[phase], prio, day(-60), q))
 
 
 def question(n, text, date, options, proposal, effects=()):
@@ -134,6 +142,22 @@ def build(root):
             f.write("\n".join(body))
         with open(os.path.join(folder, "KARTA.md"), "w", encoding="utf-8") as f:
             f.write(karta(name, phase, prio, questions.get(pid)))
+        for doc in ("DECYZJE.md", "README.md"):
+            with open(os.path.join(folder, doc), "w", encoding="utf-8") as f:
+                f.write("# %s\n\n_Do uzupełnienia._\n" % doc[:-3].capitalize())
+        paths.append(folder)
+    # zatrzymane: tylko zadania agentów (otwarte z datą w przyszłości) i zrobione; bez Twoich spraw i publikacji
+    for i, (pid, name, phase, prio, stan, resume) in enumerate(QUIET):
+        folder = os.path.join(root, pid)
+        os.makedirs(folder, exist_ok=True)
+        body = ["# Zadania: %s" % name, "", LEGEND, "## Etap: Prace wstrzymane", "termin: %s" % day(30 + i), "",
+                "- [x] Zadanie zrobione przed wstrzymaniem | kto: claude",
+                "- [ ] Dokończ opis wymagań | kto: claude | kiedy: %s" % day(8 + i),
+                "- [ ] Przygotuj zestawienie kosztów | kto: codex | kiedy: %s" % day(10 + i), ""]
+        with open(os.path.join(folder, "ZADANIA.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(body))
+        with open(os.path.join(folder, "KARTA.md"), "w", encoding="utf-8") as f:
+            f.write(karta(name, phase, prio, None, stan, resume))
         for doc in ("DECYZJE.md", "README.md"):
             with open(os.path.join(folder, doc), "w", encoding="utf-8") as f:
                 f.write("# %s\n\n_Do uzupełnienia._\n" % doc[:-3].capitalize())

@@ -100,10 +100,21 @@
   },
   "facebook": {
    "link": "https://www.facebook.com/reel/1414470517425731",
-   "at": "2026-12-03T08:09:05",
-   "error": "błąd 1: An unknown error has occurred.",
-   "stop": true,
-   "conn": "2026-11-26T21:59:31"
+   "at": "2026-12-04T22:10:14",
+   "error": "",
+   "stop": false,
+   "conn": "2026-11-26T21:59:31",
+   "kind": "video",
+   "id": "1414470517425731",
+   "liczby": {
+    "wyswietlenia": 9
+   },
+   "odczyty": [
+    {
+     "wyswietlenia": 9,
+     "at": "2026-12-04T22:10:14"
+    }
+   ]
   }
  }
 }

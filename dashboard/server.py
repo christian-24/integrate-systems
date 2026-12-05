@@ -65,7 +65,7 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/agent/automat     włącza i wyłącza Automat
   POST /api/project/add       dopisuje folder do rejestru projektów (opcjonalnie zakłada pliki standardu)
   POST /api/project/remove    usuwa projekt z rejestru; pliki zostają
-  POST /api/project/meta      zmienia pola karty projektu: faza, klient, próg (KARTA.md)
+  POST /api/project/meta      zmienia pola karty projektu: faza, klient, próg, stan, wznowienie (KARTA.md)
   POST /api/session/logout-all  unieważnia wszystkie sesje (nowy klucz sesji w ../uruchomienia/stan.json)
   GET  /api/plik              tekst pliku .md/.txt/.csv z folderu projektu albo jego karty (?project=&path=&anchor=;
                               pobierz=1: sam plik do pobrania)
@@ -157,6 +157,7 @@ import grafiki  # noqa: E402  (grafiki do postów przez Codex: warianty w folder
 import miniatury  # noqa: E402  (zmniejszone podglądy grafik: okno publikacji, oś czasu, warianty)
 import wyslane  # noqa: E402  (wysłana wersja posta: wyslane.json, archiwum wariantów)
 import kopie  # noqa: E402  (kopia projektu a GitHub: stan, wysłanie, klon, kosz)
+import stan_projektu  # noqa: E402  (projekty wstrzymane i wyłączone: pomijanie i odmowa startu)
 SHARES = udostepnij.Shares()
 COSTS = koszty.Costs()
 HOST = os.environ.get("PANEL_HOST", "").strip() or "127.0.0.1"
@@ -988,13 +989,27 @@ def remove_project(body):
     return 200, ""
 
 
+META_STATES = {"aktywny": "active", "wstrzymany": "paused", "wyłączony": "off", "wylaczony": "off"}
+
+
 def update_meta(body):
-    """{"id", "phase"?, "client"?, "threshold"?}: pola pod tytułem KARTA.md projektu z rejestru albo ze zbieracza."""
+    """{"id", "phase"?, "client"?, "threshold"?, "stan"?, "wznowienie"?}: pola pod tytułem KARTA.md projektu z rejestru
+    albo ze zbieracza. stan: aktywny | wstrzymany | wyłączony; wznowienie: RRRR-MM-DD później niż dziś albo ""
+    (bezterminowo); stan bez wznowienia i stan aktywny usuwają wiersz „- wznowienie:” (projekt.set_card_fields)."""
     data, index = load_projects(resolve=False)
     pid = body.get("id")
     if data["projectsSource"] != "registry" or not isinstance(pid, str) or pid not in index:
         return 404, "Nie ma takiego projektu."
     changes = {k: body[k] for k in ("phase", "client", "threshold") if k in body}
+    if "stan" in body:
+        state = body["stan"].strip().lower() if isinstance(body["stan"], str) else ""
+        if state not in META_STATES:
+            return 400, "Nie zapisano: stan: aktywny, wstrzymany albo wyłączony."
+        changes["state"] = META_STATES[state]
+    if "wznowienie" in body:
+        if body["wznowienie"] is not None and not isinstance(body["wznowienie"], str):
+            return 400, "Nie zapisano: wznowienie: data RRRR-MM-DD albo pusta (bezterminowo)."
+        changes["resumeOn"] = body["wznowienie"] or ""
     if not changes:
         return 400, "Nie zapisano: brak zmian."
     try:
@@ -1099,17 +1114,46 @@ _publisher = None
 _recorder = None
 
 
+def project_stopped(pid, data=None):
+    """Projekt wstrzymany albo wyłączony (kontrakt stanu projektów): komunikat odmowy 409 („Projekt wstrzymany do
+    15.01”, „Projekt wstrzymany”, „Projekt wyłączony”) albo ''. Przyciski, które zakładają zadanie agenta albo coś
+    generują, sprawdzają to przed zapisem wiersza zadania."""
+    if data is None:
+        data, _ = load_projects(resolve=False)
+    return stan_projektu.project_reason(data.get("projects"), str(pid or ""), projekt.QUIET_STATES)
+
+
+def quiet_projects(data):
+    """{id} projektów z projekt.QUIET_STATES i ich części: bez działań automatycznych (nagrania, kolejki)."""
+    return stan_projektu.quiet_ids(data.get("projects"), projekt.QUIET_STATES)
+
+
+def film_blocked(folder):
+    """Hak Recorder.blocked: film z kolejki nagrywarki nie rusza, gdy jego projekt jest wstrzymany albo wyłączony."""
+    data, index = load_projects(resolve=False)
+    real = os.path.realpath(folder)
+    for pid, card in index.items():
+        base = os.path.join(os.path.dirname(os.path.realpath(os.path.join(card, "KARTA.md"))), "posty")
+        if real.startswith(base + os.sep):
+            return project_stopped(pid, data)
+    return ""
+
+
 def get_recorder():
     """Nagrywanie filmów (film.py); jedno na proces."""
     global _recorder
     with _agents_lock:
         if _recorder is None:
             _recorder = film.Recorder(notify=lambda text: get_agents()._send_ntfy(text, "#marketing"))
+            _recorder.blocked = film_blocked
         return _recorder
 
 
 def record_film(body):
     """POST /api/film/nagraj {project, date}: nagranie filmu posta w tle (widok Teraz widzi je od razu)."""
+    stop = project_stopped(body.get("project"))
+    if stop:
+        return 409, stop, {}
     res = get_recorder().start(find_post(str(body.get("project") or ""), str(body.get("date") or ""),
                                          str(body.get("id") or "")), str(body.get("title") or ""))
     with _films_lock:
@@ -1134,6 +1178,9 @@ def fix_post(body):
         return 404, "Nie ma posta na ten dzień."
     if not 3 <= len(note) <= 1000:
         return 400, "Napisz, co poprawić (do 1000 znaków)."
+    stop = project_stopped(pid)
+    if stop:
+        return 409, stop
     try:                                        # miejsce w filmie z edytora: sekunda i napis sceny
         at = float(body.get("czas")) if body.get("czas") not in (None, "") else None
     except (TypeError, ValueError):
@@ -1341,6 +1388,9 @@ def assign_publication(body):
             return 400, "Publikacja musi mieć termin.", {}
         if data["projectsSource"] != "registry":
             return 409, "Wybierz projekt z rejestru.", {}
+        stop = project_stopped(pid, data)
+        if stop:
+            return 409, stop, {}
         name = agents.publication_task_title(pub, projekt)
         folder = index[pid]
 
@@ -1456,6 +1506,9 @@ def script_prepare(body):
     if len(ctx) == 2:
         return ctx
     data, folder, proj, pub, day = ctx
+    stop = project_stopped(proj["id"], data)
+    if stop:
+        return 409, stop
     again = body.get("od_nowa") is True
     if _prep_open(data, proj["id"], pub, day):
         return 409, "Agent już przygotowuje ten scenariusz."
@@ -1500,6 +1553,9 @@ def script_fix(body):
     note = str(body.get("uwaga") or "").strip()
     if not 3 <= len(note) <= 1000:
         return 400, "Napisz, co zmienić (do 1000 znaków)."
+    stop = project_stopped(proj["id"], data)
+    if stop:
+        return 409, stop
     post = _script_post(data, folder, pub)
     if not post or not os.path.isfile(os.path.join(post, scenariusz.FILE)):
         return 404, "Scenariusza jeszcze nie ma. Najpierw go przygotuj."
@@ -1682,6 +1738,12 @@ def film_change(body):
             _films_cache["at"] = 0.0
         return 200, "", {"recording": False, "queued": False, "seconds": 0,
                          "note": "Brakuje jeszcze pliku w polu „%s”; film nagra się po jego wgraniu." % info["missing"]}
+    stop = project_stopped(pid)
+    if stop:                             # zmiana zapisana; nagranie po wznowieniu projektu (Automat nagrań)
+        with _films_lock:
+            _films_cache["at"] = 0.0
+        return 200, "", {"recording": False, "queued": False, "seconds": info.get("seconds", 0),
+                         "note": "%s: film nagra się po wznowieniu projektu." % stop}
     code, msg, data = get_recorder().start(folder, str(body.get("title") or ""))
     with _films_lock:
         _films_cache["at"] = 0.0
@@ -1705,6 +1767,9 @@ def studio_request(body):
         return 404, "Nie ma takiego projektu."
     if kind not in STUDIO_KINDS:
         return 400, "Rodzaj: marka albo szablon."
+    stop = project_stopped(pid, data)
+    if stop:
+        return 409, stop
     if not 3 <= len(note) <= 1000:
         return 400, "Napisz, co zmienić (do 1000 znaków)."
     title = projekt._clean("%s%s: %s" % (agents.STUDIO_TASK, STUDIO_KINDS[kind], note), 120)
@@ -2248,7 +2313,7 @@ def auto_record():
                 film.write_state(pf, state="error", error=err, **keep)
             except OSError:
                 pass
-    for _pid, n, pf, mt in film_queue(index, published=published):
+    for _pid, n, pf, mt in film_queue(index, published=published, skip=quiet_projects(data)):
         try:
             if not pokaz and film.describe(pf)["kind"] == "pokaz":     # pokaz czeka na maszynę z Playwright
                 continue
@@ -2659,6 +2724,9 @@ def post_check(body):
     folder = find_post(pid, day, tid, data, index)
     if not folder:
         return 404, "Nie ma posta na ten dzień."
+    stop = project_stopped(pid, data)
+    if stop:
+        return 409, stop
     title = projekt._clean("Sprawdź post na %s: %s" % (day, t["title"]), 120)
     if any(x["project"] == pid and x["title"] == title and x["state"] not in projekt.CLOSED_TASK_STATES for x in data["tasks"]):
         return 409, "Kontrola tego posta już czeka albo trwa."
@@ -3045,12 +3113,15 @@ def published_days(tasks, index=None):
     return out
 
 
-def film_queue(index, today=None, published=None):
+def film_queue(index, today=None, published=None, skip=()):
     """Posty czekające na automatyczne nagranie, najstarszy scenariusz najpierw: [(projekt, folder, ścieżka, mtime)].
-    published: {(projekt, dzień)} opublikowanych postów (zmiana studia ich nie nagrywa)."""
+    published: {(projekt, dzień)} opublikowanych postów (zmiana studia ich nie nagrywa); skip: projekty pominięte
+    (quiet_projects: wstrzymane, wyłączone, backlog)."""
     out = []
     published = published or set()
     for pid, n, pf in _post_dirs(index, (film.SCENARIO,)):
+        if pid in skip:
+            continue
         try:
             mt = film_pending(pf, today=today, published=(pid, n[:10]) in published or (pid, n) in published)
         except Exception as e:  # noqa: BLE001  (jeden uszkodzony post nie zatrzymuje kolejki pozostałych)
@@ -3081,7 +3152,7 @@ def _post_title(pf, n):
     return projekt._clean(n, 160)
 
 
-def film_activity(index, now=None, busy=(), queue=False, published=None):
+def film_activity(index, now=None, busy=(), queue=False, published=None, skip=()):
     """Filmy z .film-stan.json folderów posty/: nagrywane teraz, czekające w kolejce Automatu nagrań oraz nagrane
     albo z błędem w ostatnich 24 h.
 
@@ -3127,7 +3198,7 @@ def film_activity(index, now=None, busy=(), queue=False, published=None):
         seen.add(pf)
         out.append(item)
     if queue:
-        for i, (pid, n, pf, mt) in enumerate(film_queue(index, published=published)):
+        for i, (pid, n, pf, mt) in enumerate(film_queue(index, published=published, skip=skip)):
             try:
                 at = datetime.datetime.fromtimestamp(mt).replace(microsecond=0).isoformat()
                 out.append({"project": pid, "post": n, "day": n[:10] if POST_DAY.match(n[:10]) else "",
@@ -3163,14 +3234,15 @@ def mark_interrupted_films(index):
     return n
 
 
-def films_cached(index, busy=(), queue=False, published=None):
+def films_cached(index, busy=(), queue=False, published=None, skip=()):
     """film_activity najwyżej co ACTIVITY_TTL s; zmiana rejestru albo nagrywanych folderów odświeża od razu."""
-    key = (tuple(sorted(index.items())), tuple(sorted(busy)), bool(queue), tuple(sorted(published or ())))
+    key = (tuple(sorted(index.items())), tuple(sorted(busy)), bool(queue), tuple(sorted(published or ())),
+           tuple(sorted(skip)))
     with _films_lock:
         if _films_cache["key"] != key or time.time() - _films_cache["at"] >= ACTIVITY_TTL:
             _film_bad.clear()
             try:
-                value, err = film_activity(index, busy=busy, queue=queue, published=published), None
+                value, err = film_activity(index, busy=busy, queue=queue, published=published, skip=skip), None
             except Exception as e:  # noqa: BLE001  (np. rejestr projektów zmienił się w trakcie skanu)
                 value, err = [], "%s: %s" % (type(e).__name__, e)
             _films_cache.update(value=value, key=key, at=time.time(), error=err)
@@ -3344,7 +3416,8 @@ def activity(out, index, manager):
             busy = set(rec.busy)
         res["recorder"] = bool(part("nagrywarka", rec.available, False))
     res["films"] = part("filmy", lambda: films_cached(index, busy, queue=True,
-                                                      published=published_days(out["tasks"], index)), [])
+                                                      published=published_days(out["tasks"], index),
+                                                      skip=quiet_projects(out)), [])
     res["chats"] = part("rozmowy", manager.chat_pending, [])
     done = getattr(manager, "chat_recent", None)
     res["chatsDone"] = part("rozmowy", lambda: done(RECENT_HOURS), []) if done else []
@@ -3702,8 +3775,29 @@ def repo_change(body, action):
     return (code, msg, extra) if code != 200 else (200, "", extra)
 
 
+def resume_cards(projects, index, source, today=None):
+    """Projekty z wznowieniem najpóźniej dziś (resumeDue) mają już stan "active"; tu panel raz przepisuje ich karty
+    (projekt.resume_due: „- stan: aktywny”, bez wiersza „- wznowienie:”). Bez zapisu na danych przykładowych.
+    Blokada zapisu bez czekania: zajęta, to następny odczyt danych przepisze kartę. Zwraca listę id przepisanych."""
+    done = []
+    due = [p["id"] for p in projects if p.get("resumeDue") and p["id"] in index]
+    if source != "registry" or not due or not _write_lock.acquire(timeout=2):
+        return done
+    try:
+        for pid in due:
+            try:
+                if projekt.resume_due(index[pid], today):
+                    done.append(pid)
+            except OSError as e:
+                log_once("wznowienie", pid, e)
+    finally:
+        _write_lock.release()
+    return done
+
+
 def build_data():
     out, index = load_projects()
+    resume_cards(out["projects"], index, out["projectsSource"])
     for p in out["projects"]:
         p["folder"] = short_path(index[p["id"]])
     gits = git_states(sorted(set(index.values())))
@@ -3731,7 +3825,7 @@ def build_data():
     out["dayMinutes"] = day_minutes()
     today = datetime.date.fromisoformat(out["today"])
     manager = get_agents()
-    manager.annotate(out["tasks"], out["projectsSource"], today)
+    manager.annotate(out["tasks"], out["projectsSource"], today, out["projects"])   # runBlock: projekt wstrzymany
     publication_jobs(out, index)
     out["publishToday"] = agents.today_publications(out, today, projekt.QUIET_STATES)   # „Dziś do publikacji”
     campaign_ads(out, index)
@@ -4438,6 +4532,7 @@ def build_ics():
     d, _ = load_projects()
     names = {p["id"]: p["name"] for p in d["projects"]}
     camps = {c["id"]: c["name"] for c in d["campaigns"]}
+    quiet = quiet_projects(d)           # wstrzymane, wyłączone, backlog: bez terminów i przypomnień o publikacji
     stamp = datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Panel agentow//Terminy POC//PL",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Terminy projektów",
@@ -4446,7 +4541,7 @@ def build_ics():
         tasks = [t for t in d["tasks"] if t["stage"] == st["id"]]
         done = sum(1 for t in tasks if t["state"] == "done")
         day = as_day(st["date"])
-        if not day or projekt.stage_done(st, tasks):
+        if not day or st["project"] in quiet or projekt.stage_done(st, tasks):
             continue
         name = names.get(st["project"], st["project"])
         lines += ics_event(st["id"], day, "Termin: %s (%s)" % (st["title"], name),
@@ -4454,7 +4549,7 @@ def build_ics():
                            "Jutro termin: " + st["title"], stamp)
     for t in d["tasks"]:
         day = as_day(t["date"])
-        if t["kind"] != "publikacja" or t["state"] in projekt.CLOSED_TASK_STATES or not day:
+        if t["kind"] != "publikacja" or t["state"] in projekt.CLOSED_TASK_STATES or not day or t["project"] in quiet:
             continue
         where = " (%s)" % t["channel"] if t["channel"] else ""
         lines += ics_event("pub-" + t["id"], day, "Publikacja: %s%s" % (t["title"], where),

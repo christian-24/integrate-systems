@@ -1,6 +1,6 @@
 # Karta projektu: Analiza surowicy płodowej
 
-- stan: aktywny
+- stan: wyłączony
 - priorytet: 4
 - maszyna: chmura
 - repozytorium: /home/panel/projekty/analiza-surowicy (lokalne, bez GitHuba)
