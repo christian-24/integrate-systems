@@ -1039,7 +1039,11 @@ class Wyniki:
         """Polecana pora dla projektów z publikacjami: {pid: {"0".."6": {rodzaj: …}}}; liczona najwyżej co 10 min."""
         now = self.now()
         P = self._pora
-        if P.get("at") and now - P["at"] < datetime.timedelta(minutes=10) and P.get("day") == now.date():
+        # plan, publikacja albo anulowanie zmienia wiersz: pora liczy się od nowa od razu (licznik testu pory)
+        sig = tuple(sorted((str(t.get("id")), str((t.get("detail") or {}).get("scheduled") or ""), str(t.get("state")))
+                           for t in data.get("tasks") or [] if t.get("kind") == "publikacja"))
+        if (P.get("at") and now - P["at"] < datetime.timedelta(minutes=10) and P.get("day") == now.date()
+                and P.get("sig") == sig):
             return P["data"]
         out = {}
         pids = sorted({t.get("project") for t in data.get("tasks") or [] if t.get("kind") == "publikacja"} - {None})
@@ -1048,7 +1052,7 @@ class Wyniki:
                 continue
             samples, sent = self.own_samples(pid, data, index)
             out[pid] = odbiorcy.recommend(self.audience(pid), odbiorcy.own_stats(samples), sent)
-        self._pora = {"at": now, "day": now.date(), "data": out}
+        self._pora = {"at": now, "day": now.date(), "sig": sig, "data": out}
         return out
 
     def audience_view(self, pid, data, index):

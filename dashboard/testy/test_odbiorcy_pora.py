@@ -239,6 +239,11 @@ class Odczyt(unittest.TestCase):
         self.assertEqual(out["polecane"]["0"]["post"]["time"], "12:00")
         self.assertEqual(w.api_get("/api/odbiorcy", {"project": ["x"]})[0], 404)
         self.assertEqual(w.pora(self.data, {"p": self.tmp})["p"]["0"]["post"]["time"], "12:00")
+        # 10 wysłanych: 11. publikacja bez testu; po wysłaniu kolejnych pora liczy się od razu, bez czekania na cache
+        self.assertFalse(w.pora(self.data, {"p": self.tmp})["p"]["0"]["post"]["test"])
+        for i in range(4):
+            self.post("n%d" % i, "2026-12-0%d 12:00" % (1 + i), ["instagram"], 900)
+        self.assertTrue(w.pora(self.data, {"p": self.tmp})["p"]["0"]["post"]["test"])     # 15. publikacja: test pory
 
 
 class Wybor(unittest.TestCase):
