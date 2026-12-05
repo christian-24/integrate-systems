@@ -52,3 +52,9 @@ Na 28.01.2027: 60+ zapytań z reklam łącznie, 11+ nowych klientów z marketing
    termin: 2026-12-02
    propozycja: Zachować wymóg grafik bez logo, tablic i twarzy oraz dodać zdanie „Grafika AI nie jest realizacją ani naszym autem”. Realizacje pokazujemy na prawdziwych zdjęciach.
    Odpowiedź: Zachować wymóg grafik bez logo, tablic i twarzy oraz dodać zdanie „Grafika AI nie jest realizacją ani naszym autem”. Realizacje pokazujemy na prawdziwych zdjęciach.
+
+3. Bon „Blask” w poście 12.12 ma pakiet 01 DETAIL za 1 290 zł (Twoja decyzja z 4.12). W audycie i w Strategia-zysku.md 1 290 zł to cena promocyjna, a cena z cennika to 1 990 zł; bony mają być w pełnej cenie. Ile ma kosztować bon na 01 DETAIL?
+   termin: 2026-12-11
+   opcja: 1 290 zł, tak jak w poście
+   opcja: 1 990 zł, post 12.12 do poprawy
+   propozycja: 1 290 zł, tak jak w poście
