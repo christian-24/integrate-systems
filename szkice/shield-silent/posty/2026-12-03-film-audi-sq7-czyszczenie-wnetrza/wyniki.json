@@ -5,7 +5,7 @@
    "kind": "reels",
    "id": "18019348880967770",
    "reels": true,
-   "at": "2026-12-05T08:09:15",
+   "at": "2026-12-05T14:07:58",
    "liczby": {
     "zasieg": 524,
     "wyswietlenia": 759,
@@ -14,7 +14,7 @@
     "udostepnienia": 7,
     "zapisania": 0,
     "interakcje": 28,
-    "czasOgladania": 4909
+    "czasOgladania": 4930
    },
    "error": "",
    "stop": false,
@@ -117,6 +117,17 @@
      "interakcje": 28,
      "czasOgladania": 4909,
      "at": "2026-12-05T08:09:15"
+    },
+    {
+     "zasieg": 524,
+     "wyswietlenia": 759,
+     "reakcje": 18,
+     "komentarze": 0,
+     "udostepnienia": 7,
+     "zapisania": 0,
+     "interakcje": 28,
+     "czasOgladania": 4930,
+     "at": "2026-12-05T14:07:58"
     }
    ]
   },
