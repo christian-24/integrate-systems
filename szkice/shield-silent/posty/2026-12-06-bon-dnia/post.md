@@ -6,7 +6,7 @@ Publikacja: 6.12, 8:00, Instagram i Facebook (karuzela: wariant-1 … wariant-4 
 
 Nie wiesz, co kupić na święta? Kup bon 🎁
 
-Na Mikołajki masz cztery do wyboru: Cisza, Czyste, Blask albo dowolna kwota.
+Na Mikołajki masz cztery do wyboru: Cisza, Czyste, Blask albo bon kwotowy od 400 zł.
 
 Napisz BON 👇
 
@@ -34,7 +34,7 @@ Napisz BON 👇
 
 Nie wiesz, co kupić na święta? Kup bon 🎁
 
-Bon „Czyste”: mycie i wnętrze ogarnięte, zanim auto pojedzie na Wigilię.
+Bon „Czyste”: Wnętrze PREMIUM, żeby auto pojechało na Wigilię czyste w środku.
 
 Napisz BON 👇
 
@@ -50,11 +50,11 @@ Napisz BON 👇
 
 #bonpodarunkowy #prezentnaświęta #detailing #wrocław
 
-### Wariant 4 · Bon na dowolną kwotę w ręce
+### Wariant 4 · Bon kwotowy od 400 zł w ręce
 
 Nie wiesz, co kupić na święta? Kup bon 🎁
 
-Nie wiesz, co wybrać? Bon na dowolną kwotę, a usługę wybierze obdarowany.
+Nie wiesz, co wybrać? Bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł), a usługę wybierze obdarowany.
 
 Napisz BON 👇
 
@@ -63,6 +63,7 @@ Napisz BON 👇
 ## Uwagi
 
 - Bez linku do sklepu: link do bonów wchodzi dopiero po potwierdzeniu startu sprzedaży online.
-- Bez cen na grafikach i w podpisach tego dnia (cennik bonów jest w kolejnych wpisach serii); bez rabatu na bony.
+- Bony tylko na nasze usługi od 400 zł (decyzja właściciela z 5.12). Jedyna kwota tego dnia to „od 400 zł” przy bonie
+  kwotowym; Cisza, Czyste (Wnętrze PREMIUM 450 zł) i Blask bez cen, ceny są w kolejnych wpisach serii; bez rabatu na bony.
 - Bon na grafikach jest rysunkiem ogólnym, bo wzorów z media/bony/ jeszcze nie ma. Po wgraniu wzorów warianty
   można złożyć od nowa (źródła w zrodla/, wspólny skład w marketing/uklad/bon.js).

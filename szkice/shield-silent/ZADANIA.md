@@ -184,6 +184,12 @@ termin: 2027-01-28
   materiał: Plan-filmow-do-28-stycznia.md
 
 ## Do rozplanowania
+- [x] Popraw posty „Bon dnia” 6.12 i 8.12 pod minimum bonu 400 zł | kto: agent | gdzie: chmura | kiedy: 2026-12-05
+  cel: w posty/2026-12-06-bon-dnia/ i posty/2026-12-08-bon-dnia/ nie ma bonu poniżej 400 zł ani „dowolnej kwoty”; bon Czyste to Wnętrze PREMIUM 450 zł (wzór media/bony/bon-czyste.png ma 450 zł), bon kwotowy „od 400 zł (np. 500, 1 000, 1 500, 2 000 zł)”; zmieniasz tylko te dwa foldery
+  gotowe gdy: post.md i napisy na grafikach w obu folderach nie mają 250 zł ani „dowolną kwotę” (jest „od 400 zł”), bon Czyste jest opisany jako Wnętrze PREMIUM 450 zł albo bez ceny; grafiki ze zmienionym napisem przerobione, stare w stare/; nic nie opublikowano
+  materiał: DECYZJE.md#2026-12-05: Bony od 400 zł
+  materiał: kampanie/zima-bez-kompromisow.md#Bony świąteczne
+  wynik: 6.12 poprawiony: posty/2026-12-06-bon-dnia/post.md (post główny „albo bon kwotowy od 400 zł”, wariant 2 Czyste = Wnętrze PREMIUM bez ceny, wariant 4 „Bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł)”, uwagi), nowe posty/2026-12-06-bon-dnia/wariant-2.png, wariant-2-story.png, wariant-4.png, wariant-4-story.png (bon „Kwota · od 400 zł”), stare w posty/2026-12-06-bon-dnia/stare/; 8.12 bez zmian, bo nie miał 250 zł ani „dowolnej kwoty” (tylko Cisza 1 590 zł); nic nie opublikowano
 - [x] Przygotuj posty „Bon dnia” na 6.12 i 8.12 (po 4 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-04
   cel: foldery posty/2026-12-06-bon-dnia/ (Mikołajki, karuzela z 4 bonami) i posty/2026-12-08-bon-dnia/ (Cisza w prezencie, wygłuszenie przednich drzwi 1 590 zł) z 4 wariantami jak posty dnia; grafiki AI w jasnym układzie marki, na każdej bon w kopercie albo ręce; wzory bonów w media/bony/ (bon-cisza.png, bon-czyste.png, bon-blask.png, bon-kwota.png) wgra właściciel
   gotowe gdy: w każdym z dwóch folderów jest wariant-1.png … wariant-4.png (1080×1350), wariant-N-story.png (1080×1920) i post.md z „## Post” oraz „### Wariant N · <temat>” (1–3 zdania, hasło „Nie wiesz, co kupić na święta? Kup bon”, CTA „Napisz BON”, bez linku do sklepu, maks. 5 hashtagów); ceny tylko z cennika (KARTA.md i strona), bez rabatu na bony; bez słowa „ilustracja”; jeśli wzorów z media/bony/ jeszcze nie ma, agent rysuje bon bez konkretnego wzoru i pisze to w „zostało:”; nic nie opublikowano
@@ -193,7 +199,7 @@ termin: 2027-01-28
   wynik: posty/2026-12-06-bon-dnia/ (karuzela Mikołajki: bony „Cisza”, „Czyste”, „Blask”, „Dowolna kwota”, na przemian w kopercie i w ręce, bez cen) i posty/2026-12-08-bon-dnia/ (Cisza w prezencie, bon na wygłuszenie drzwi przód 1 590 zł z cennika, 2× koperta, 2× ręka): w każdym wariant-1…4.png (1080×1350), wariant-1…4-story.png (1080×1920) i post.md z „## Post”, „## Story” i 4 wariantami (hasło, „Napisz BON”, 4 hashtagi, bez linku do sklepu i bez rabatu). Rysunki cienką kreską na papierze z siatką, złote akcenty, jasny układ marki; wspólny skład marketing/uklad/bon.js, źródła w zrodla/ każdego folderu. Niczego nie opublikowano.
   zostało: wzorów bonów w media/bony/ jeszcze nie ma, więc na grafikach jest bon narysowany bez konkretnego wzoru; po wgraniu wzorów warianty trzeba złożyć od nowa. Ceny 250 zł i 1 290 zł (Czyste, Blask) są tylko w decyzji z 4.12, nie sprawdziłem ich na stronie, dlatego post z 6.12 nie podaje cen. Grafik nie przepuściłem przez automatyczną kontrolę, obejrzałem je sam.
 - [ ] Przygotuj posty „Bon dnia” na 10.12–22.12 (po 4 warianty) | kto: agent | kiedy: 2026-12-06 | po: Przygotuj posty „Bon dnia” na 6.12 i 8.12
-  cel: foldery posty/<data>-bon-dnia/ na 10, 12, 14, 16, 18, 20 i 22.12 w tym samym formacie co 6.12 i 8.12, tematy i ceny z DECYZJE.md z 2026-12-04
+  cel: foldery posty/<data>-bon-dnia/ na 10, 12, 14, 16, 18, 20 i 22.12 w tym samym formacie co 6.12 i 8.12, tematy i ceny z DECYZJE.md z 2026-12-04 i 2026-12-05 (bony tylko od 400 zł; 10.12 Wnętrze PREMIUM 450 zł, 14.12 bon kwotowy od 400 zł)
   gotowe gdy: każdy z 7 folderów ma wariant-1…4.png, wariant-N-story.png i post.md w formacie z zadania na 6.12 i 8.12; linki do sklepu dopiero po potwierdzeniu startu sklepu; nic nie opublikowano
   materiał: DECYZJE.md#2026-12-04: Seria „Bon dnia”
   materiał: kampanie/zima-bez-kompromisow.md#Bony świąteczne

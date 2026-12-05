@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-05: Bony od 400 zł
+
+- Kontekst: seria „Bon dnia” miała bony od 250 zł (Czyste) i „na dowolną kwotę”.
+- Decyzja: bony tylko na nasze usługi od 400 zł; bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł). Wpis z 10.12 zmieniony na „Czyste święta: Wnętrze PREMIUM 450 zł” (link po starcie sklepu /bon?usluga=m-premium). Wzór media/bony/bon-czyste.png ma teraz 450 zł (właściciel wgra nową wersję). Wpis z 14.12 to bon kwotowy od 400 zł. Ta decyzja zastępuje 250 zł (Czyste) i „dowolną kwotę” z wpisu z 4.12.
+- Skutki: wpisy 10.12 i 14.12 w kampanie/zima-bez-kompromisow.md zmienione; posty 6.12 i 8.12 do poprawy (zadanie agenta). Reklama B1 („bon na wygłuszenie albo dowolną kwotę”) i post z 29.11 mówią jeszcze „dowolną kwotę”; zmiana reklam wymaga zgody właściciela.
+- Kto: właściciel
+
 ## 2026-12-04: Seria „Bon dnia”
 
 - Kontekst: bony świąteczne mają własną serię postów, osobno od postów dnia.

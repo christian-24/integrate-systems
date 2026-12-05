@@ -240,13 +240,13 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
 - [ ] Opublikuj post „Bon dnia”: Cisza w prezencie, wygłuszenie przednich drzwi 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-08 | czas: 10
   materiał: posty/2026-12-08-bon-dnia/post.md
   Publikacja o 8:00. Po starcie sklepu link /bon?usluga=w-drzwi.
-- [ ] Opublikuj post „Bon dnia”: Czyste święta, mycie + wnętrze 250 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-10 | czas: 10
+- [ ] Opublikuj post „Bon dnia”: Czyste święta, Wnętrze PREMIUM 450 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-10 | czas: 10
   materiał: posty/2026-12-10-bon-dnia/post.md
-  Publikacja o 8:00. Po starcie sklepu link /bon?usluga=m-pakiet.
+  Publikacja o 8:00. Po starcie sklepu link /bon?usluga=m-premium.
 - [ ] Opublikuj post „Bon dnia”: Blask na Nowy Rok, DETAIL 1 290 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-12 | czas: 10
   materiał: posty/2026-12-12-bon-dnia/post.md
   Publikacja o 8:00. Po starcie sklepu link /bon?usluga=d-detail.
-- [ ] Opublikuj post „Bon dnia”: 10 dni do Wigilii, bon na dowolną kwotę | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-14 | czas: 10
+- [ ] Opublikuj post „Bon dnia”: 10 dni do Wigilii, bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł) | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-14 | czas: 10
   materiał: posty/2026-12-14-bon-dnia/post.md
   Publikacja o 8:00. Po starcie sklepu link /bon?kategoria=kwota.
 - [ ] Opublikuj post „Bon dnia”: ceramika na zimę, 3 lata od 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-16 | czas: 10
