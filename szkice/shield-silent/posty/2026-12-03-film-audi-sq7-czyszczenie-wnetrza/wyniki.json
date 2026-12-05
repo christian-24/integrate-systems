@@ -144,14 +144,14 @@
   },
   "facebook": {
    "link": "https://www.facebook.com/reel/1414470517425731",
-   "at": "2026-12-05T16:08:03",
+   "at": "2026-12-05T22:08:21",
    "error": "",
    "stop": false,
    "conn": "2026-11-26T21:59:31",
    "kind": "video",
    "id": "1414470517425731",
    "liczby": {
-    "wyswietlenia": 9
+    "wyswietlenia": 10
    },
    "odczyty": [
     {
@@ -169,6 +169,10 @@
     {
      "wyswietlenia": 9,
      "at": "2026-12-05T16:08:03"
+    },
+    {
+     "wyswietlenia": 10,
+     "at": "2026-12-05T22:08:21"
     }
    ]
   }
