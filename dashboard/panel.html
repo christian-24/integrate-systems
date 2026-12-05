@@ -1013,6 +1013,12 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 .sg-l{margin:4px 0 0;padding-left:18px;font-size:13px}.sg-l li{margin:2px 0;overflow-wrap:anywhere}
 .sg-more{margin-top:10px}.sg-more>summary{cursor:pointer;color:var(--ink-2);font-weight:600;min-height:32px;display:flex;align-items:center}
 .sg-sub{font-size:13px;margin:12px 0 6px}.sg-t{width:100%;border-collapse:collapse;font-size:13px}.sg-t th,.sg-t td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.sg-t th:first-child{text-align:left}
+.odb-hm{display:grid;grid-template-columns:22px repeat(24,minmax(0,1fr));gap:1px;font-size:10px;color:var(--ink-3);min-width:0}
+.odb-hm i{display:block;height:14px;border-radius:2px;background:var(--accent);min-width:0}.odb-hm i.z{background:var(--line);opacity:.5}.odb-hm span{text-align:center;overflow:hidden;white-space:nowrap}
+.odb-bars{list-style:none;margin:0;padding:0;font-size:13px}.odb-bars li{display:grid;grid-template-columns:minmax(0,7.5em) 1fr 3.2em;gap:6px;align-items:center;margin:3px 0}.odb-bars li>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.odb-bars b{display:block;height:8px;border-radius:3px;background:var(--accent)}.odb-bars small{text-align:right;color:var(--ink-2)}
+.odb-top{margin:0;padding-left:18px;font-size:13.5px}.odb-top li{margin:3px 0}.odb-days td.test{color:var(--l-yellow)}
+.okp-pora{margin:4px 0 0}
 .sg-ed .sg-f{display:grid;gap:2px;margin-bottom:6px;font-size:12.5px;color:var(--ink-2)}.sg-f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg-ta{width:100%;min-height:6em;font:inherit;font-size:13.5px}
 .mdx{padding:8px 12px 10px;font-size:13.5px;color:var(--ink-2);max-height:360px;overflow:auto;overflow-wrap:anywhere}
 .mdx h3{font-size:12px;margin:10px 0 4px}
@@ -3535,6 +3541,7 @@ function normalize(raw){
       id:x.id,project:String(x.project||''),projectName:String(x.projectName||x.project||''),title:x.title,type:String(x.type||'post'),
       date:String(x.date||'').slice(0,10),channels:Array.isArray(x.channels)?x.channels.map(String):[],state:String(x.state||'')})),
     wyniki:raw.wyniki&&typeof raw.wyniki==='object'?raw.wyniki:null,   /* wyniki.py: połączenia, uprawnienia, miesiąc (bez tokenów) */
+    pora:raw.pora&&typeof raw.pora==='object'?raw.pora:{},              /* odbiorcy.py: polecana pora publikacji (poraFor) */
     film:raw.film&&typeof raw.film==='object'?{available:!!raw.film.available,explainer:!!raw.film.explainer,account:String(raw.film.account||'')}:null,
     studio:raw.studio&&typeof raw.studio==='object'&&!Array.isArray(raw.studio)?raw.studio:{},
     campaigns:(raw.campaigns||[]).map(c=>{
@@ -7013,12 +7020,12 @@ function wyTab(p){
   const pids=p.mem?[...p.mem]:[p.id];
   const sb=OS.sub['p:'+p.id];
   const mk=pids.filter(id=>(D.campaigns||[]).some(c=>c.project===id)||D.tasks.some(t=>t.project===id&&t.kind==='publikacja'));
-  return mkSub('p:'+p.id)+(sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):osView(pids));
+  return mkSub('p:'+p.id)+(sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):sb==='od'?odbView(mk.length?mk:[p.id]):osView(pids));
 }
 /* Marketing: zakładki Oś czasu, Statystyki (decyzja właściciela 26.11) i Strategia (2.12) */
 function mkSub(key){
   const cur=OS.sub[key]||'os',b=(k,n)=>'<button type="button" class="seg" data-mksub="'+k+'" data-mkkey="'+esc(key)+'" aria-pressed="'+(cur===k)+'" data-k="mksub:'+k+'">'+n+'</button>';
-  return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+b('sg','Strategia')+'</div>';
+  return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+b('sg','Strategia')+b('od','Odbiorcy')+'</div>';
 }
 /* Marketing → Strategia (3.12): dla każdego projektu z marketingiem cel i miernik kampanii z wynikiem, grupa docelowa
    i przekaz, rytm i kanały, kierunek z recenzji właściciela, zasady wyglądu (skrót z linkiem), wyniki 4 tygodni
@@ -7125,6 +7132,66 @@ document.addEventListener('submit',ev=>{
     if(r.ok){SG.ed='';say('Zapisano: '+SG_PART[part]+'.')}else if(r.status!==401)say(failMsg(r,'Nie zapisano.'));
     if(r.ok||r.status===409)sgLoad(pid,true);render(true)});
 });
+/* Marketing → Odbiorcy (5.12): dla każdego projektu siatka 7 dni × 24 h obserwujących Instagrama online, 3 najlepsze
+   pory, polecana pora na każdy dzień (post, Reels, story), wiek, płeć i miasta, własne publikacje wg godziny, data
+   odczytu i źródło. Dane: GET /api/odbiorcy (wyniki.audience_view, odbiorcy.py); odczyt z Meta raz na dobę. */
+const ODB={d:{}},ODB_DAYS=['pn','wt','śr','cz','pt','sb','nd'],ODB_KIND={post:'Posty',reels:'Reels',story:'Story'};
+function odbLoad(pid,force){
+  if(ODB.d[pid]!==undefined&&!force)return;ODB.d[pid]=null;
+  fetch('/api/odbiorcy?project='+encodeURIComponent(pid),{cache:'no-store'}).then(r=>r.json())
+    .then(j=>{ODB.d[pid]=j&&j.ok?j:{err:(j&&j.error)||'Nie wczytano odbiorców.'};render(true)}).catch(()=>{ODB.d[pid]={err:'Nie wczytano odbiorców.'};render(true)});
+}
+function odbView(pids){
+  if(!LIVE)return '<p class="note">Odbiorcy działają w panelu na serwerze.</p>';
+  if(!pids.length)return '<section class="panel"><div class="pad">'+sgEmpty('Żaden projekt nie ma jeszcze publikacji.')+'</div></section>';
+  pids.forEach(pid=>odbLoad(pid));return pids.map(pid=>odbOne(pid,pids.length>1)).join('');
+}
+const odbCard=(title,body,wide)=>'<div class="sg-c'+(wide?' sg-wide':'')+'"><div class="sg-ch"><h3>'+esc(title)+'</h3></div>'+body+'</div>';
+function odbBars(L,total){const sum=total||L.reduce((a,x)=>a+x.v,0)||1,top=Math.max(...L.map(x=>x.v),1);
+  return '<ul class="odb-bars">'+L.map(x=>'<li><span title="'+esc(x.k)+'">'+esc(x.k)+'</span><b style="width:'+Math.max(2,Math.round(100*x.v/top))+'%"></b><small>'+Math.round(100*x.v/sum)+'%</small></li>').join('')+'</ul>'}
+function odbHeat(G){
+  const top=Math.max(1,...G.flat());let h='<div class="odb-hm" role="img" aria-label="Obserwujący online wg dnia i godziny, najwięcej '+top+'"><span></span>';
+  for(let x=0;x<24;x++)h+='<span>'+(x%3===0?x:'')+'</span>';
+  G.forEach((row,d)=>{h+='<span>'+ODB_DAYS[d]+'</span>'+row.map((v,x)=>'<i'+(v?' style="opacity:'+(0.12+0.88*v/top).toFixed(2)+'"':' class="z"')+' title="'+ODB_DAYS[d]+' '+x+':00 · '+v+' online"></i>').join('')});
+  return h+'</div>'}
+function odbOne(pid,multi){
+  const X=ODB.d[pid],p=P(pid),name=p?pShort(p):pid;
+  if(!X)return '<p class="muted">Wczytuję odbiorców…</p>';
+  if(X.err)return '<section class="panel sg-p"><p class="err">'+esc(X.err)+'</p></section>';
+  const A=X.odbiorcy||{},I=A.instagram,F=A.facebook,G=I&&I.godziny;
+  let h='<section class="panel sg-p" aria-label="Odbiorcy: '+esc(name)+'"><div class="sg-top">'+(multi?'<h2>'+esc(name)+'</h2>':'')+
+    '<span class="muted">'+(A.at?'Odczyt '+esc(dd(A.at.slice(0,10))+' '+A.at.slice(11,16))+' · źródło: '+esc(A.zrodlo||'Meta'):'Bez odczytu z Meta')+'</span></div>';
+  if(!X.polaczone)h+='<p class="note">Połącz stronę Facebook tego projektu w Marketing → Kanały publikacji. Panel odczyta odbiorców raz na dobę; do tego czasu pora opiera się na Twoich wynikach albo 19:00.</p>';
+  else if(!A.at)h+='<p class="note">Strona połączona. Pierwszy odczyt odbiorców po 6:00, potem raz na dobę.</p>';
+  if(A.blad)h+='<p class="warn">Ostatni odczyt nieudany: '+esc(A.blad)+(A.uprawnienia?'. Połącz Facebook ponownie (Marketing → Kanały publikacji) z uprawnieniami read_insights i instagram_manage_insights.':'.')+'</p>';
+  const nums=[I&&I.obserwujacy!=null?'Instagram'+(I.konto?' @'+I.konto:'')+': '+fmtN(I.obserwujacy)+' obserwujących':'',F&&F.obserwujacy!=null?'Facebook: '+fmtN(F.obserwujacy)+' obserwujących':''].filter(Boolean);
+  const zI=I&&I.zasieg&&I.zasieg.length?I.zasieg[I.zasieg.length-1].v:null,zF=F&&F.zasieg&&F.zasieg.length?F.zasieg[F.zasieg.length-1].v:null;
+  if(zI!=null)nums.push('zasięg Instagrama ostatniego dnia: '+fmtN(zI));if(zF!=null)nums.push('zasięg Facebooka ostatniego dnia: '+fmtN(zF));
+  if(nums.length)h+='<p class="sg-m">'+esc(nums.join(' · '))+'</p>';
+  h+='<div class="sg-grid">';
+  const T=X.najlepsze||[];
+  h+=odbCard('3 najlepsze pory',T.length?'<ol class="odb-top">'+T.map(x=>'<li><b>'+esc(x.dzien+' '+x.time)+'</b>'+(x.online!=null?' <span class="muted">· '+fmtN(x.online)+' online</span>':'')+(x.n?' <span class="muted">· '+x.n+' Twoich publikacji</span>':'')+'</li>').join('')+'</ol>':sgEmpty('Brak danych: panel poleca 19:00.'));
+  const R=X.polecane||{},today=poraWd(D.todayKey);
+  h+=odbCard('Polecana pora','<div class="tw"><table class="sg-t odb-days"><thead><tr><th scope="col">Dzień</th>'+Object.keys(ODB_KIND).map(k=>'<th scope="col">'+ODB_KIND[k]+'</th>').join('')+'</tr></thead><tbody>'+
+    [0,1,2,3,4,5,6].map(d=>'<tr><th scope="row">'+(d===today?'<b>'+ODB_DAYS[d]+' (dziś)</b>':ODB_DAYS[d])+'</th>'+Object.keys(ODB_KIND).map(k=>{const r=(R[String(d)]||{})[k]||poraDef();
+      return '<td'+(r.test?' class="test"':'')+' title="'+esc(r.why)+'">'+esc(r.time)+(r.test?' test':'')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'+
+    '<p class="note">'+esc(((R[String(today)]||{}).post||poraDef()).why)+'. Co '+(X.testCo||5)+'. publikacja ma inną godzinę („test pory”), żeby panel poznał wyniki.</p>');
+  h+=odbCard('Obserwujący online (Instagram)',G?odbHeat(G)+'<p class="note">Średnia z '+(I.dniGodzin||0)+' dni, czas lokalny. Ciemniej = więcej osób online.</p>':
+    sgEmpty(X.instagram?'Meta nie podała godzin obserwujących (konto potrzebuje co najmniej 100 obserwujących). Pora opiera się na Twoich wynikach.':'Brak konta Instagram połączonego ze stroną: godzin obserwujących nie ma.'),true);
+  if(I&&(I.wiek.length||I.plec.length||I.miasta.length)){
+    if(I.wiek.length)h+=odbCard('Wiek obserwujących',odbBars(I.wiek));
+    if(I.plec.length)h+=odbCard('Płeć',odbBars(I.plec));
+    if(I.miasta.length)h+=odbCard('Miasta (top '+I.miasta.length+')',odbBars(I.miasta,I.miasta.reduce((a,x)=>a+x.v,0)));
+  }else h+=odbCard('Wiek, płeć, miasta',sgEmpty(X.instagram?'Meta nie podała demografii (od 100 obserwujących).':'Demografię podaje tylko Instagram połączony ze stroną.'));
+  const W=X.wlasne||{},rows=Object.keys(ODB_KIND).filter(k=>(W[k]||{}).publikacje);
+  h+=odbCard('Twoje publikacje wg godziny',rows.length?'<div class="tw"><table class="sg-t"><thead><tr><th scope="col">Rodzaj, godzina</th><th scope="col">Publikacje</th><th scope="col">Mediana zasięgu</th><th scope="col">Interakcje</th><th scope="col">Dni</th></tr></thead><tbody>'+
+    rows.map(k=>W[k].godziny.map((r,i)=>'<tr><th scope="row">'+(i?'':esc(ODB_KIND[k])+' ')+esc(String(r.h).padStart(2,'0')+':00')+'</th><td>'+r.n+'</td><td>'+(r.zasieg==null?'—':fmtN(Math.round(r.zasieg)))+'</td><td>'+(r.interakcje==null?'—':fmtN(Math.round(r.interakcje)))+'</td><td>'+esc(r.dni.map(x=>ODB_DAYS[x.wd]+(x.n>1?' ×'+x.n:'')).join(', '))+'</td></tr>').join('')).join('')+
+    '</tbody></table></div><p class="note">Zasięg ok. 24 h po publikacji (Facebook i Instagram razem). Story: API nie podaje zasięgu relacji, tylko liczba. „—” to brak odczytu, nie zero.</p>':
+    sgEmpty('Brak publikacji wysłanych przez panel. Tabela zapełni się po pierwszych publikacjach z odczytem wyników.'),true);
+  h+='</div>';
+  if(A.braki&&A.braki.length)h+='<details class="sg-more"><summary>Czego Meta nie podaje ('+A.braki.length+')</summary><ul class="sg-l">'+A.braki.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>';
+  return h+'</section>';
+}
 /* Statystyki: najpierw reklamy (Google Ads, Meta Ads) z /api/wyniki, potem posty Facebook i Instagram z odczytów API (/api/wyniki/os) */
 const stN=v=>v==null||v===''?'—':fmtN(Math.round(+v));
 function stView(pids){
@@ -7174,7 +7241,7 @@ function stOne(pid){
   });
   return h+'</div>';
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;if(b.dataset.mksub==='sg'){SG.d={};SG.ed=''}render(true)});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;if(b.dataset.mksub==='sg'){SG.d={};SG.ed=''}if(b.dataset.mksub==='od')ODB.d={};render(true)});
 /* ---------- Oś publikacji (prefiks os): jedyny widok Marketingu (projekt i menu). Wiersz = film, post, reklama Meta
    albo reklama Google z dniem, stanem i wyświetleniami z API (GET /api/wyniki/os). Publikacja bez połączenia:
    „Połącz z postem” wybiera post z API (GET /api/wyniki/posty-api) i zapisuje link w polu link: zadania.
@@ -7355,11 +7422,35 @@ function okpStory(t,k,pubOk){
 }
 const OKP_STORY_NOTE='Naklejki z linkiem API nie dodaje; link do strony jest w treści grafiki.';
 const okpIsStory=c=>c.k==='story'||c.k==='fbstory';
-/* domyślny termin publikacji: dzień publikacji o 8:00, gdy jest w przyszłości; inaczej jutro 8:00 */
-function pubDef(day){return {day:isDay(day)&&day>D.todayKey?day:addK(D.todayKey,1),time:'08:00'}}
+/* domyślny termin publikacji: dzień publikacji, gdy jest w przyszłości (inaczej jutro), o polecanej porze (poraFor);
+   bez danych 19:00 (zlecenie 5.12: 8:00 było za wcześnie) */
+function pubDef(day,t){const d=isDay(day)&&day>D.todayKey?day:addK(D.todayKey,1);return {day:d,time:t&&typeof poraFor==='function'?poraFor(t,d).time:'19:00'}}
+/* polecana pora (odbiorcy.py → D.pora {projekt: {dzień tygodnia 0=pn: {post|reels|story: {time, why, test}}}}):
+   godziny obserwujących online i zasięg własnych publikacji; bez danych 19:00. Dwie publikacje projektu jednego dnia:
+   odstęp co najmniej 3 h. Zapisanych planów panel sam nie zmienia („Przesuń na” to propozycja). */
+function poraDef(){return {time:'19:00',why:'brak danych o odbiorcach, domyślnie 19:00',test:false}}
+function poraWd(day){return (new Date(day+'T12:00:00').getDay()+6)%7}
+function poraMin(s){return +String(s).slice(0,2)*60+ +String(s).slice(3,5)}
+function poraHm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function poraNowHm(){return new Date().toTimeString().slice(0,5)}
+function poraKind(t){const c=String(t&&t.channel||'').toLowerCase().split(/\s*,\s*/).filter(Boolean);
+  if(c.some(x=>/reels|rolk/.test(x)))return 'reels';if(c.length&&c.every(x=>/story/.test(x)))return 'story';return 'post'}
+function poraRaw(t,day){const R=((D.pora||{})[t.project]||{})[String(poraWd(day))],r=R&&R[poraKind(t)];return r&&/^\d\d:\d\d$/.test(r.time)?r:poraDef()}
+function poraFit(m,taken){const ok=x=>x>=7*60&&x<=22*60&&taken.every(y=>Math.abs(y-x)>=180);
+  for(const d of [0,180,-180,360,-360,540,-540,720,-720])if(ok(m+d))return m+d;return m}
+function poraFor(t,day){
+  const r=poraRaw(t,day),taken=[],free=[];
+  (D.tasks||[]).forEach(x=>{if(x.id===t.id||x.kind!=='publikacja'||x.project!==t.project||x.state==='cancelled')return;
+    const sc=parseSched((x.detail||{}).scheduled);
+    if(sc){if(sc.day===day)taken.push(poraMin(sc.time))}else if(x.state!=='done'&&String(x.date).slice(0,10)===day&&String(x.id)<String(t.id))free.push(x)});
+  free.forEach(x=>taken.push(poraFit(poraMin(poraRaw(x,day).time),taken)));
+  const want=poraMin(r.time),m=poraFit(want,taken);
+  return m===want?r:Object.assign({},r,{time:poraHm(m),why:r.why+'; odstęp 3 h od innej publikacji tego dnia',gap:true});
+}
+function poraNote(r){return (r.test?'<span class="lz yellow">test pory</span> ':'')+esc((r.test?'Test pory ':'Polecana ')+r.time+': '+(r.test?r.why.replace(/^test pory: /,''):r.why))}
 /* tryb „Wyślij”: publikacja na dziś albo po terminie domyślnie „Teraz”; w przyszłości i z zapisanym planem „Zaplanuj” */
 function okpWhen(t){
-  const day=t.date.slice(0,10),sc=parseSched((t.detail||{}).scheduled),f=pubDef(day);
+  const day=t.date.slice(0,10),sc=parseSched((t.detail||{}).scheduled),f=pubDef(day,t);
   return OKP.when[t.id]||(OKP.when[t.id]={mode:!sc&&isDay(day)&&day<=D.todayKey?'now':'plan',day:sc?sc.day:f.day,time:sc?sc.time:f.time});
 }
 /* „Wyślij wszystkie” (na razie tylko Meta): połączone Facebook, Instagram i Reels z pola kanał: wychodzą teraz po
@@ -7367,7 +7458,7 @@ function okpWhen(t){
 const OKP_META=/^(facebook|instagram|reels|story|fbstory)$/;
 function okpMeta(t){const L=okpChans(t).filter(c=>!c.off),on=L.filter(c=>c.how==='plan'&&OKP_META.test(c.k));return {on:on,man:L.filter(c=>on.indexOf(c)<0)}}
 function okpAllBox(t){
-  const M=okpMeta(t),warn=okpWarn(t),names=M.on.map(c=>c.name).join(', ');
+  const M=okpMeta(t),warn=okpWarn(t),names=M.on.map(c=>c.name).join(', '),A2=M.on.length?okpAllAt(t):null;
   const man=M.man.filter(c=>!okpIsStory(c)).map(c=>c.name);
   const st=M.man.some(okpIsStory)?'<p class="okp-man">Story: ręcznie, <button type="button" class="btn sec sm" data-okpstory="'+esc(t.id)+'" data-k="okpstory">Kopiuj obraz story</button></p>':'';
   return '<div class="okp-send okp-all" role="group" aria-label="Wyślij wszystkie">'+
@@ -7375,8 +7466,16 @@ function okpAllBox(t){
     (man.length?'<p class="note">ręcznie: '+esc(man.join(', '))+'</p>':'')+st+
     (M.on.some(okpIsStory)?'<p class="note">'+OKP_STORY_NOTE+'</p>':'')+
     (warn.length&&M.on.length?'<p class="warn">Uwagi przed wysłaniem: '+esc(warn.join('; '))+'</p>':'')+
-    '<div class="row">'+(M.on.length?'<button type="button" class="btn sm" data-okpallgo="'+esc(t.id)+'" data-k="okpallgo">Potwierdź</button>':'')+
+    (A2?'<p class="note okp-pora">'+poraNote(A2.r)+'</p>':'')+
+    '<div class="row">'+(M.on.length?'<button type="button" class="btn sm" data-okpallgo="'+esc(t.id)+'" data-k="okpallgo">Wyślij teraz</button>':'')+
+    (A2?'<button type="button" class="btn sec sm" data-okpallgo="'+esc(t.id)+'" data-at="'+esc(A2.day+' '+A2.r.time)+'" data-k="okpallplan">'+esc(A2.day===D.todayKey?'Dziś o '+A2.r.time:'Zaplanuj na '+ddl(A2.day)+', '+A2.r.time)+'</button>':'')+
     '<button type="button" class="btn sec sm" data-okpall="'+esc(t.id)+'">Anuluj</button></div></div>';
+}
+/* „Wyślij wszystkie”, druga opcja: polecana pora dnia publikacji (dziś, gdy jeszcze przed nami; po terminie i po porze: jutro) */
+function okpAllAt(t){
+  const day=t.date.slice(0,10);let d=isDay(day)&&day>D.todayKey?day:D.todayKey,r=poraFor(t,d);
+  if(d===D.todayKey&&r.time<=poraNowHm()){d=addK(D.todayKey,1);r=poraFor(t,d)}
+  return {day:d,r:r};
 }
 /* co „Wyślij” zrobi z kanałem w wybranym trybie (Zaplanuj, Teraz, Szkic): 'plan', 'draft' albo '' (pominięty) */
 const okpAct=(c,W)=>c.how==='draft'?'draft':c.how!=='plan'?'':W.mode==='draft'?(c.draft?'draft':''):'plan';
@@ -7389,6 +7488,17 @@ function okpWarn(t){
   if(Q.kontrola&&Q.kontrola.ocena==='do poprawy')w.push('kontrola: do poprawy'+(Q.kontrola.punkty&&Q.kontrola.punkty.length?' ('+shortT(Q.kontrola.punkty[0],80)+')':''));
   return w;
 }
+/* publikacja na dziś w trybie „Teraz”: polecana pora, gdy jeszcze przed nami („Dziś o GG:MM”), inaczej null */
+function okpToday(t,W){
+  const day=t.date.slice(0,10);if(W.mode!=='now'||!isDay(day)||day>D.todayKey||parseSched((t.detail||{}).scheduled))return null;
+  const r=poraFor(t,D.todayKey);return r.time>poraNowHm()?r:null;
+}
+/* zapisany plan więcej niż godzinę od polecanej pory tego dnia: propozycja „Przesuń na GG:MM” (właściciel decyduje) */
+function okpMove(t,sc){
+  if(!sc||t.state==='done')return null;const r=poraFor(t,sc.day);
+  if(r.test||Math.abs(poraMin(r.time)-poraMin(sc.time))<=60)return null;
+  return sc.day+' '+r.time>D.todayKey+' '+poraNowHm()?r:null;
+}
 function okpSendBox(t){
   const L=okpChans(t),W=okpWhen(t),auto=L.filter(c=>c.how!=='manual'),pick=auto.filter(c=>okpOn(t,c)&&okpAct(c,W)),warn=okpWarn(t);
   if(OKP.step===2&&pick.length)return '<div class="okp-send" role="group" aria-label="Potwierdź wysłanie"><b>Wysłać?</b><ul class="okp-sl">'+
@@ -7397,15 +7507,18 @@ function okpSendBox(t){
     (warn.length?'<p class="warn">Uwagi przed wysłaniem: '+esc(warn.join('; '))+'</p>':'')+
     '<div class="row"><button type="button" class="btn sm" data-okpgo="'+esc(t.id)+'" data-k="okpgo">'+(warn.length?'Wyślij mimo uwag':'Potwierdź i wyślij')+'</button>'+
     '<button type="button" class="btn sec sm" data-okpback="1">Wróć</button></div></div>';
-  const sc=parseSched((t.detail||{}).scheduled);
+  const sc=parseSched((t.detail||{}).scheduled),DZ=okpToday(t,W),MV=okpMove(t,sc);
   return '<div class="okp-send" role="group" aria-label="Kanały"><ul class="okp-sl">'+L.map(c=>'<li><label class="chk"><input type="checkbox" data-okpch="'+esc(c.k)+'"'+
       (c.how==='manual'?' disabled':'')+(okpOn(t,c)?' checked':'')+'> <b>'+esc(c.name)+'</b></label><small>'+esc(okpHow(c,W))+'</small></li>').join('')+'</ul>'+
     (L.some(c=>okpIsStory(c)&&okpOn(t,c))?'<p class="note">'+OKP_STORY_NOTE+'</p>':'')+
     (sc?'<p class="note">Zaplanowane: '+esc(ddl(sc.day))+', '+esc(sc.time)+' · '+esc(sc.ch.map(c=>PUBN[c]).join(', '))+'. <button type="button" class="btn sec sm" data-pub="cancel" data-id="'+esc(t.id)+'">Anuluj plan</button></p>':'')+
+    (MV?'<p class="note okp-pora">Plan poza polecaną porą ('+poraNote(MV)+'). <button type="button" class="btn sec sm" data-okpmove="'+esc(MV.time)+'" data-id="'+esc(t.id)+'" data-k="okpmove">Przesuń na '+esc(MV.time)+'</button></p>':'')+
     (auto.some(c=>c.how==='plan')?'<div class="row okp-when"><button type="button" class="seg" data-okpmode="plan" aria-pressed="'+(W.mode==='plan')+'">Zaplanuj</button>'+
       '<button type="button" class="seg" data-okpmode="now" aria-pressed="'+(W.mode==='now')+'">Teraz</button>'+
       (auto.some(c=>c.draft)?'<button type="button" class="seg" data-okpmode="draft" aria-pressed="'+(W.mode==='draft')+'">Szkic</button>':'')+
-      (W.mode==='plan'?'<input class="fi" type="date" data-okpday value="'+esc(W.day)+'" aria-label="Dzień publikacji"><input class="fi" type="time" step="300" data-okptime value="'+esc(W.time)+'" aria-label="Godzina publikacji">':'')+'</div>':'')+
+      (W.mode==='plan'?'<input class="fi" type="date" data-okpday value="'+esc(W.day)+'" aria-label="Dzień publikacji"><input class="fi" type="time" step="300" data-okptime value="'+esc(W.time)+'" aria-label="Godzina publikacji">':'')+
+      (W.mode==='now'&&DZ?'<button type="button" class="btn sec sm" data-okpdzis="'+esc(DZ.time)+'" data-id="'+esc(t.id)+'" data-k="okpdzis">Dziś o '+esc(DZ.time)+'</button>':'')+'</div>'+
+      (W.mode==='plan'&&isDay(W.day)?'<p class="note okp-pora">'+poraNote(poraFor(t,W.day))+'</p>':W.mode==='now'&&DZ?'<p class="note okp-pora">'+poraNote(DZ)+'</p>':''):'')+
     (warn.length?'<p class="warn">'+esc(warn.join('; '))+'</p>':'')+
     '<div class="row"><button type="button" class="btn sm" data-okpnext="'+esc(t.id)+'"'+(pick.length?'':' disabled')+'>Dalej</button>'+
     '<button type="button" class="btn sec sm" data-okpsend="'+esc(t.id)+'">Anuluj</button></div>'+
@@ -7527,11 +7640,12 @@ const okpAt=c=>{const m=/^(\d{4}-\d\d-\d\d)(?: (\d\d:\d\d))?/.exec(String(c||'')
 /* wysłana wersja (wyslane.json): stan, czas, kanały, linki; przy planie „Anuluj plan” (warianty wracają z archiwum) */
 function okpSent(t,SN){
   if(!SN)return '';
-  const pub=SN.stan==='opublikowane',L=SN.linki||{};
+  const pub=SN.stan==='opublikowane',L=SN.linki||{},MV=!pub&&LIVE&&typeof okpMove==='function'?okpMove(t,parseSched((t.detail||{}).scheduled)):null;
   const ln=Object.keys(L).filter(k=>/^https:\/\//.test(L[k])).map(k=>'<a class="btn sec sm" href="'+esc(L[k])+'" target="_blank" rel="noopener noreferrer">'+esc(PUBN[k]||k)+'</a>').join('');
   return '<div class="okp-sent" role="status"><p><span class="lz '+(pub?'green':'blue')+'">'+(pub?'opublikowane':'zaplanowane na')+'</span> '+esc(okpAt(SN.czas))+
     ((SN.kanaly||[]).length?' · '+esc(SN.kanaly.map(c=>PUBN[c]||c).join(', ')):'')+'</p>'+
     (ln||(!pub&&LIVE)?'<div class="okp-btns">'+ln+(!pub&&LIVE?'<button type="button" class="btn sec sm" data-pub="cancel" data-id="'+esc(t.id)+'" data-k="okpcancel">Anuluj plan</button>':'')+'</div>':'')+
+    (MV?'<p class="note okp-pora">Plan poza polecaną porą ('+poraNote(MV)+'). <button type="button" class="btn sec sm" data-okpmove="'+esc(MV.time)+'" data-id="'+esc(t.id)+'" data-k="okpmove">Przesuń na '+esc(MV.time)+'</button></p>':'')+
     '<p class="note">'+(pub?'Pokazuję wysłaną wersję. Warianty są w archiwum posta.':'Ta wersja wyjdzie o czasie. Po „Anuluj plan” warianty wrócą.')+'</p></div>';
 }
 /* film bez nagrania: krótkie story ze scenariusza (hak, ujęcie, napis, wezwanie), plansze przełączane jak w Stories.
@@ -7676,6 +7790,15 @@ document.addEventListener('click',ev=>{
       render(true)});
   }
 });
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-okpdzis],[data-okpmove]');if(!b)return;
+  const t=D.tasks.find(x=>x.id===b.dataset.id);if(!t)return;
+  if(b.dataset.okpdzis){const W=okpWhen(t);W.mode='plan';W.day=D.todayKey;W.time=b.dataset.okpdzis;render(true);return}
+  const sc=parseSched((t.detail||{}).scheduled);if(!sc)return;if(!LIVE){say(PRV);return}
+  const at=sc.day+' '+b.dataset.okpmove;b.disabled=true;
+  enqueue(async()=>{const r=await post('/api/publikacja/plan',{id:t.id,title:t.title,channels:sc.ch,at:at});
+    if(r.ok){delete OKP.when[t.id];say('Przesunięto na '+ddl(sc.day)+', '+b.dataset.okpmove+'.');load(true)}else{b.disabled=false;if(r.status!==401)say(failMsg(r,'Nie przesunięto.'))}});
+});
 document.addEventListener('change',ev=>{const el=ev.target;if(!el.closest||!el.closest('.okp-send'))return;
   const t=D.tasks.find(x=>x.id===OKP.send);if(!t)return;
   if(el.dataset.okpch){(OKP.sel[t.id]=OKP.sel[t.id]||{})[el.dataset.okpch]=el.checked;render(true);return}
@@ -7727,12 +7850,13 @@ async function okpGo(t){
     if(out.length)say(out.join(' · '),12000);render(true)});
 }
 /* „Wyślij wszystkie”: jedno potwierdzenie, publikacja teraz na połączone kanały Meta (/api/publikacja/plan, now) */
-async function okpGoAll(t){
+async function okpGoAll(t,at){
   const M=okpMeta(t),ch=M.on.map(c=>c.k);if(!ch.length)return;
+  if(at&&at<=D.todayKey+' '+poraNowHm()){say('Ta godzina już minęła. Wybierz „Wyślij teraz”.');return}
   OKP.all='';OKP.send='';OKP.step=0;OKP.busy[t.id]=true;delete OKP.res[t.id];render(true);
   enqueue(async()=>{const out=[];let bad=false;const n=M.on.map(c=>c.name).join(', ');
-    try{const r=await post('/api/publikacja/plan',{id:t.id,title:t.title,channels:ch,at:D.todayKey+' '+new Date().toTimeString().slice(0,5),now:true});
-      if(r.ok){out.push(n+': publikuję teraz, wynik pojawi się tutaj');okpWatch(t)}
+    try{const r=await post('/api/publikacja/plan',at?{id:t.id,title:t.title,channels:ch,at:at}:{id:t.id,title:t.title,channels:ch,at:D.todayKey+' '+new Date().toTimeString().slice(0,5),now:true});
+      if(r.ok){if(at)out.push(n+': zaplanowane na '+ddl(at.slice(0,10))+', '+at.slice(11));else{out.push(n+': publikuję teraz, wynik pojawi się tutaj');okpWatch(t)}}
       else{bad=true;if(r.status!==401)out.push(n+': '+(r.error||'nie wysłano'))}}
     catch(e){bad=true;out.push('Brak połączenia z panelem. Sprawdź sieć i spróbuj jeszcze raz.')}
     if(M.man.length)out.push('ręcznie: '+M.man.map(c=>c.name).join(', '));
@@ -7758,7 +7882,7 @@ document.addEventListener('click',ev=>{
   if(b.dataset.okpall){OKP.all=OKP.all===t.id?'':t.id;OKP.send='';OKP.step=0;render(true);return}
   if(b.dataset.okpdel){OKP.del=OKP.del===t.id?'':t.id;render(true);return}
   if(!LIVE){say(PRV);return}
-  if(b.dataset.okpallgo){okpGoAll(t);return}
+  if(b.dataset.okpallgo){okpGoAll(t,b.dataset.at||'');return}
   if(b.dataset.okpstory){const day=t.date.slice(0,10),url='/api/reklama/grafika?project='+encodeURIComponent(t.project)+'&date='+day+'&kod=&id='+encodeURIComponent(t.id)+'&wersja=story';
     if(!(navigator.clipboard&&window.ClipboardItem)){window.open(url,'_blank','noopener');say('Obraz story otwarty w nowej karcie: przytrzymaj go i wybierz „Kopiuj”.');return}
     const blob=fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(x=>x.type==='image/png'?x:new Blob([x],{type:'image/png'}));
@@ -10640,7 +10764,7 @@ function vMarketing(){
   const pids=[...new Set(D.tasks.filter(t=>t.state!=='cancelled'&&(t.kind==='publikacja'||mkRow(t)==='reklama')).map(t=>t.project))];
   let h='<div class="pagehead"><div class="ph-main"><h1 title="'+esc(VDESC.marketing)+'">Marketing</h1></div></div>'+
     (pids.length>1||fp?'<div class="row mk-bar"><select class="fi md-sel" data-mkp aria-label="Projekt">'+opt([['','Wszystkie projekty']].concat(D.allP.filter(p=>pids.includes(p.id)||p.id===fp).map(p=>[p.id,pShort(p)])),fp)+'</select></div>':'');
-  const key='all',sk=OS.sub[key];h+=mkSub(key)+(sk==='st'?stView(fp?[fp]:pids):sk==='sg'?sgView(fp?[fp]:[...new Set(pids.concat((D.campaigns||[]).map(c=>c.project)))].filter(id=>P(id))):osView(fp?[fp]:pids));
+  const key='all',sk=OS.sub[key];h+=mkSub(key)+(sk==='st'?stView(fp?[fp]:pids):sk==='od'?odbView(fp?[fp]:pids.filter(id=>P(id))):sk==='sg'?sgView(fp?[fp]:[...new Set(pids.concat((D.campaigns||[]).map(c=>c.project)))].filter(id=>P(id))):osView(fp?[fp]:pids));
   const days=[...Array(7)].map((_,i)=>addK(D.todayKey,i));
   return h+'<details class="pj-fold mk-more" data-pvdet="mk-more"'+(PF.more['mk-more']?' open':'')+'><summary>Kanały i studio</summary>'+pubPanel()+studioHead(days)+'</details>';
 }
@@ -10768,7 +10892,7 @@ function pubPlanBox(t,day,d){
   if(tt)h+=ttFilmRow(t,pdK(t,day),ttf);
   if(sc)h+='<p class="move">Zaplanowane: <b>'+esc(ddl(sc.day))+', '+esc(sc.time)+'</b> · '+esc(sc.ch.map(c=>PUBN[c]).join(', '))+'. Panel opublikuje sam i wyśle powiadomienie.</p><div class="row"><button class="btn sec sm" data-pub="cancel" data-id="'+esc(t.id)+'">Anuluj plan</button></div>';
   else{
-    const f=PL[t.id]||(PL[t.id]=Object.assign({ch:{}},pubDef(day)));
+    const f=PL[t.id]||(PL[t.id]=Object.assign({ch:{}},pubDef(day,t)));
     h+='<div class="row">'+avail.map(([c,n])=>{const on=f.ch[c]!=null?f.ch[c]:!((c==='reels'&&!film)||(c==='tiktok'&&!ttf));return '<label class="chk"><input type="checkbox" data-pch="'+c+'"'+(on?' checked':'')+'> '+n+'</label>'}).join('')+'</div>'+
       '<div class="row">'+dpk('<input class="fi dpk-i" type="date" tabindex="-1" aria-hidden="true" data-pday value="'+esc(f.day)+'" aria-label="Dzień publikacji">',f.day,'Dzień publikacji')+'<input class="fi" type="time" data-ptime value="'+esc(f.time)+'" step="300" aria-label="Godzina publikacji">'+
       '<button class="btn sec sm" data-pub="plan" data-id="'+esc(t.id)+'">Zaplanuj</button><button class="btn sec sm" data-pub="now" data-id="'+esc(t.id)+'">Opublikuj teraz</button></div>';
