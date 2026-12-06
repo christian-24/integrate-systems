@@ -49,6 +49,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   Film 3D, 29 s, zaakceptowany przez właściciela 6.12. Muzyka wybrana przez właściciela, bez licencji Meta/TikTok (ryzyko wyciszenia).
 - [ ] Opublikuj film Ceramika: „Matowy po zimie?” (garaż w stylu starej gry) | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-10 | czas: 10
   materiał: posty/2026-12-10-film-garaz-ceramika-retro/post.md
+  zaplanowane: 2026-12-10 18:00; instagram, reels
   Odcinek 2 serii „Garaż”, zaakceptowany przez właściciela 6.12. Muzyka Mixkit (licencja na reklamy).
 - [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-09 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6

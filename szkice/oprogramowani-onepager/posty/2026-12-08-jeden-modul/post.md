@@ -1,33 +1,23 @@
 ## Facebook
 
-Pytasz o jedną rzecz, np. żeby zamówienia z Allegro same trafiały do Subiekta. Dostajesz ofertę na licencje, wdrożenie w całej firmie i szkolenia. Czasem wystarczy ulepszyć to, co już masz: jeden moduł dopisany do Twoich programów, zrobiony pod Twoją firmę.
+Zapytałeś o jedną rzecz: żeby zamówienia z Allegro same trafiały do Subiekta. Dostajesz ofertę na wdrożenie całego systemu, czternaście stron licencji, szkoleń i modułów, a to, o co pytałeś, jest gdzieś na końcu.
+
+Czasem wystarczy ulepszyć to, co już masz: jeden moduł dopisany do Twoich programów, zrobiony pod Twoją firmę.
 
 oprogramowani.com
 
 ## LinkedIn
 
-Firma potrzebuje jednej funkcji: zamówienia z Allegro mają same trafiać do Subiekta.
+Firma potrzebuje jednej funkcji: zamówienia z platformy sprzedażowej mają same trafiać do programu sprzedaży.
 
-Oferta, która przychodzi, wygląda jak za wdrożenie całego systemu: licencje, konsultanci, szkolenia, nowy program dla całej firmy.
+Przychodzi oferta. Licencje na cały system, wdrożenie w całej firmie, migracja danych, szkolenia dla wszystkich działów, moduły, o które nikt nie pytał.
 
-Często Subiekt, Excel i sklep działają dobrze, a brakuje tylko połączenia między nimi albo jednego prostego modułu.
+To, o co pytali, jest na ostatniej stronie, jednym wierszem.
 
-Nie wstawiamy nowego systemu. Dopisujemy moduł do tego, co już macie, pod Waszą firmę. Jaką jedną rzecz chcielibyście mieć z głowy? Napiszcie przez oprogramowani.com.
+Często Subiekt, Excel i sklep działają dobrze, a brakuje tylko połączenia między nimi. Nie wstawiamy nowego systemu. Dopisujemy moduł do tego, co już macie, pod Waszą firmę.
+
+Jaką jedną rzecz chcielibyście mieć z głowy? oprogramowani.com
 
 ## Alt
 
-Pod nagłówkiem „Pytasz o jeden moduł. Dostajesz ofertę na cały system.” biała karta z ofertą: licencje na cały system, wdrożenie i szkolenia w całej firmie, a na końcu na czerwono „Moduł, o który pytałeś”; niżej czarna karta „Inaczej: moduł do systemu, który już masz”.
-
-## Warianty
-
-### Wariant 1 · Przed i po (oferta jak w cenniku strony)
-
-Pytasz o jedną rzecz, np. żeby zamówienia z Allegro same trafiały do Subiekta. Dostajesz ofertę na licencje, wdrożenie w całej firmie i szkolenia. Czasem wystarczy ulepszyć to, co już masz: jeden moduł dopisany do Twoich programów, zrobiony pod Twoją firmę.
-
-oprogramowani.com
-
-### Wariant 2 · Cytat
-
-Za jedną funkcję dostajesz ofertę jak za wdrożenie całej firmy. Czasem wystarczy jeden moduł dopisany do programów, które już masz.
-
-oprogramowani.com
+Animacja: mail z ofertą wdrożenia systemu, otwarty załącznik PDF przewijany przez czternaście stron licencji, szkoleń i modułów; na ostatniej stronie zaznaczony jeden wiersz: integracja zamówień z platformy sprzedażowej z programem sprzedaży.

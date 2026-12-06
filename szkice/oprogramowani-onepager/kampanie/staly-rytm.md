@@ -51,18 +51,20 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   gotowe gdy: film opublikowany w kanałach z wiersza (feed: film-4x5.mp4), w podpisie adres oprogramowani.com
   materiał: posty/2026-12-07-cztery-arkusze/post.md
   Animacja z marketing/animacje/cztery-excele (6.12, właściciel: „idealne”). Bez dźwięku; muzykę można dodać przy publikacji.
-- [ ] Opublikuj przeróbkę „Cena jak za cały system, a chodzi o jeden moduł” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-08 | czas: 10
-  cel: przed i po: za jedną funkcję (np. zamówienia z Allegro w Subiekcie) firma dostaje ofertę jak za wdrożenie całego systemu; zamiast tego moduł dopisany do programów, które już ma, pod tę firmę
+- [ ] Opublikuj film „Cena jak za cały system, a chodzi o jeden moduł” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-08 | czas: 10
+  cel: animacja: mail z ofertą i PDF na 14 stron, a to, o co firma pytała, jest jednym wierszem na ostatniej stronie; za jedną funkcję (np. zamówienia z Allegro w Subiekcie) firma dostaje ofertę jak za wdrożenie całego systemu; zamiast tego moduł dopisany do programów, które już ma, pod tę firmę
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
-  Bez cen i kwot, także przykładowych. Post przygotowany 1.12 razem z przeróbką tygodnia (folder posty/2026-12-08-jeden-modul).
+  Bez cen i kwot, także przykładowych. Do 6.12 przeróbka z kartą; właściciel 6.12 kazał zamienić na animację (marketing/animacje/oferta-caly-system), stara wersja w posty/2026-12-08-jeden-modul/stare/2026-12-06/.
+  materiał: posty/2026-12-08-jeden-modul/post.md
 - [ ] Opublikuj film „Zamówienie przyszło mailem” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-09 | czas: 10
   cel: animacja: zamówienie z maila przepisywane ręcznie do starego programu sprzedaży (nowy kontrahent, literówka, zapis), a w tym czasie przychodzi następny mail; odpowiedź: zamówienie z maila samo w programie, który firma już ma
   gotowe gdy: film opublikowany w kanałach z wiersza (feed: film-4x5.mp4), w podpisie adres oprogramowani.com
   materiał: posty/2026-12-09-zamowienie-z-maila/post.md
   Animacja z marketing/animacje/mail-erp (6.12). Wygląd starego programu bez nazwy i logo. Bez dźwięku.
-- [ ] Opublikuj przeróbkę „Zestawienie na poniedziałek, sklejane w piątek po południu” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-10 | czas: 10
-  cel: przed i po: zestawienie sprzedaży albo zamówień ręcznie składane w Excelu z kilku plików i wydruków z programu; zamiast tego zestawienie dopisane do programu, który firma już ma (Subiekt, Optima, Excel), gotowe od ręki w jej układzie
+- [ ] Opublikuj film „Zestawienie na poniedziałek, sklejane w piątek po południu” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-10 | czas: 10
+  cel: animacja: piątek 15:40, kopiuj-wklej z eksportu i pliku z zamówieniami do zestawienia, cofanie, #N/D, zegar do 17:15; zestawienie sprzedaży albo zamówień ręcznie składane w Excelu z kilku plików i wydruków z programu; zamiast tego zestawienie dopisane do programu, który firma już ma (Subiekt, Optima, Excel), gotowe od ręki w jej układzie
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
-  Przeróbka na jednej grafice: „przed” (kilka okien Excela, kopiuj-wklej, piątek 15:40), „po” (jedno okno zestawienia w programie firmy). Bez liczb oszczędzonego czasu, cen i nazw cudzych programów na grafice. Temat nowy w kampanii: dotąd były zamówienia, integracja i cena modułu, nie zestawienia (Grupa docelowa: „połączenia, modułu, zestawienia”).
+  Pierwotnie przeróbka na jednej grafice: „przed” (kilka okien Excela, kopiuj-wklej, piątek 15:40), „po” (jedno okno zestawienia w programie firmy). Bez liczb oszczędzonego czasu, cen i nazw cudzych programów na grafice. Temat nowy w kampanii: dotąd były zamówienia, integracja i cena modułu, nie zestawienia (Grupa docelowa: „połączenia, modułu, zestawienia”). Do 6.12 przeróbka z kartą; właściciel 6.12 kazał zamienić na animację (marketing/animacje/zestawienie-piatek), stara wersja w posty/2026-12-10-zestawienie-w-piatek/stare/2026-12-06/.
+  materiał: posty/2026-12-10-zestawienie-w-piatek/post.md
 
 ## Wyniki i wnioski
