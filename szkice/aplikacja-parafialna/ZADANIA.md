@@ -66,36 +66,36 @@ termin: 2026-12-10
 - [ ] Dodaj Web Push: VAPID, zapis subskrypcji, wysyłka przy publikacji (P1) | kto: agent | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
   gotowe gdy: ksiądz publikuje ogłoszenie, a telefon z subskrypcją dostaje powiadomienie
   materiał: docs/01-produkt.md
-- [ ] Zrób porządek mszy: szablon tygodniowy i wyjątki w panelu (M1) | kto: agent | kiedy: 2026-12-08 | czas: 15 | po: Połącz projekt w panelu
+- [ ] Zrób porządek mszy: szablon tygodniowy i wyjątki w panelu (M1) | kto: agent | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
   gotowe gdy: ksiądz ustawia szablon tygodnia i wyjątek w panelu, parafianin widzi porządek mszy bez logowania
   materiał: docs/01-produkt.md
-- [ ] Zrób intencje: zgłoszenie, akceptacja i odrzucenie, „Moje intencje” (M2) | kto: agent | kiedy: 2026-12-08 | czas: 20 | po: Zrób porządek mszy
+- [ ] Zrób intencje: zgłoszenie, akceptacja i odrzucenie, „Moje intencje” (M2) | kto: agent | kiedy: 2026-12-07 | czas: 20 | po: Zrób porządek mszy
   gotowe gdy: dwie osoby nie zajmą tego samego terminu ponad limit, odrzucenie zwalnia termin, ksiądz widzi listę do akceptacji na starcie panelu
   materiał: docs/01-produkt.md
-- [ ] Zrób kolędę: dni i ulice w panelu (K1) | kto: agent | kiedy: 2026-12-09 | czas: 10 | po: Połącz projekt w panelu
+- [ ] Zrób kolędę: dni i ulice w panelu (K1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   gotowe gdy: ksiądz wpisuje dni i ulice kolędy w panelu, parafianin widzi plan bez logowania
   materiał: docs/01-produkt.md
-- [ ] Dodaj przypomnienie push o kolędzie dla ulicy o 18:00 dzień wcześniej (K2) | kto: agent | kiedy: 2026-12-10 | czas: 10 | po: Zrób kolędę, Dodaj Web Push
+- [ ] Dodaj przypomnienie push o kolędzie dla ulicy o 18:00 dzień wcześniej (K2) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Zrób kolędę, Dodaj Web Push
   gotowe gdy: przypomnienie przychodzi tylko dla wybranej ulicy, bez logowania
-- [ ] Dodaj nekrolog w panelu (N1) | kto: agent | kiedy: 2026-12-10 | czas: 10 | po: Połącz projekt w panelu
+- [ ] Dodaj nekrolog w panelu (N1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   gotowe gdy: ksiądz dodaje nekrolog (imię i nazwisko, data śmierci, data i godzina pogrzebu, notatka), parafianin go widzi
-- [ ] Dodaj kontakt i godziny kancelarii z panelu (C1) | kto: agent | kiedy: 2026-12-10 | czas: 5 | po: Połącz projekt w panelu
+- [ ] Dodaj kontakt i godziny kancelarii z panelu (C1) | kto: agent | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
   gotowe gdy: przycisk „Zadzwoń” działa, godziny kancelarii pochodzą z panelu
 
 ## Etap: Reszta modułów
 termin: 2026-12-16
 
-- [ ] Zrób grupy: tworzenie, członkowie po numerze, opiekun (G1) | kto: agent | kiedy: 2026-12-14 | czas: 15 | po: Połącz projekt w panelu
+- [ ] Zrób grupy: tworzenie, członkowie po numerze, opiekun (G1) | kto: agent | kiedy: 2026-12-08 | czas: 15 | po: Połącz projekt w panelu
   gotowe gdy: ksiądz tworzy grupę, dodaje osobę po numerze telefonu i nadaje jej rolę opiekuna
-- [ ] Dodaj ogłoszenia dla grupy i osoby z push (O2) | kto: agent | kiedy: 2026-12-14 | czas: 10 | po: Zrób grupy, Dodaj Web Push
+- [ ] Dodaj ogłoszenia dla grupy i osoby z push (O2) | kto: agent | kiedy: 2026-12-08 | czas: 10 | po: Zrób grupy, Dodaj Web Push
   gotowe gdy: ogłoszenie grupowe jest niewidoczne poza grupą
-- [ ] Dodaj motto dnia: wpisy na tydzień (T1) | kto: agent | kiedy: 2026-12-15 | czas: 5 | po: Połącz projekt w panelu
+- [ ] Dodaj motto dnia: wpisy na tydzień (T1) | kto: agent | kiedy: 2026-12-08 | czas: 5 | po: Połącz projekt w panelu
   gotowe gdy: ksiądz wpisuje motta na tydzień, a dzień bez wpisu nie pokazuje sekcji
 - [ ] Dodaj wygląd parafii: logo, kolor, ikona z panelu (W1) | kto: agent | kiedy: 2026-12-15 | czas: 10 | po: Połącz projekt w panelu, Zbierz od księdza dane parafii
   gotowe gdy: nazwa, logo, kolor i ikona aplikacji zmieniają się z panelu
   - [ ] Rozmowa albo e-mail do księdza z listą danych
   - [ ] Wpisanie danych w formularz zadania
-- [ ] Dodaj RODO: klauzula, polityka prywatności, eksport danych, AuditLog (R1) | kto: agent | kiedy: 2026-12-15 | czas: 15 | po: Połącz projekt w panelu
+- [ ] Dodaj RODO: klauzula, polityka prywatności, eksport danych, AuditLog (R1) | kto: agent | kiedy: 2026-12-08 | czas: 15 | po: Połącz projekt w panelu
   gotowe gdy: jest klauzula informacyjna, polityka prywatności, eksport danych i usunięcie konta, a dostęp do danych trafia do AuditLog
 - [ ] Przejrzyj interfejs i zleć poprawki agentowi ui-review (U1) | kto: ty | kiedy: 2026-12-16 | czas: 180 | po: Zrób grupy, Dodaj wygląd parafii
   gotowe gdy: poprawki z przeglądu są zrobione albo mają powód w wyniku

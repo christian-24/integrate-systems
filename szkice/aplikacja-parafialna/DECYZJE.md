@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
 
+## 2026-12-06: Układ aplikacji i szybsze moduły
+- Kontekst: właściciel obejrzał trzy warianty wyglądu; poprzedni układ był zbity, a „dzisiaj” i „jutro” nieczytelne.
+- Decyzja: start z kaflami sekcji, każda sekcja na osobnym ekranie w swoim kolorze, zwykły kalendarz miesięczny z panelem dnia; najpierw telefon, potem komputer. Zadania P1, M1, M2, K1, K2, N1, C1 przesunięte na 2026-12-07, a G1, O2, T1, R1 na 2026-12-08.
+- Skutki: układ jest w repozytorium parafia-app (commit 993b5b1), zasady w docs/04-design-brief.md; kolejne moduły trzymają się tego układu.
+- Kto: właściciel
+
 ## 2026-12-06: Migracje bazy uruchamiane przy starcie API (B1)
 - Kontekst: zadanie B1 zastępuje EnsureCreated migracjami EF Core; trzeba wybrać, kiedy migracje trafiają do bazy, i co z lokalnymi bazami założonymi wcześniej.
 - Decyzja: API przy starcie wywołuje `Database.MigrateAsync()` (jeden kontener, jedna instancja, więc bez osobnego kroku wdrożenia); pierwsza migracja `InitialCreate` odtwarza obecny model 1:1; lokalne bazy z EnsureCreated kasujemy (są w nich tylko dane startowe), bez kodu przejściowego. Na produkcji bazy jeszcze nie ma.
