@@ -86,3 +86,4 @@ STYL.md).
    opcja: faktura 14 dni, reakcja na awarię w 1 dzień roboczy, prace pon–pt 8:00–16:00, telefon pon–pt 9:00–17:00, jedna bezpłatna rozmowa na firmę
    opcja: faktura 7 dni, reakcja na awarię w 2 dni robocze, prace pon–pt 9:00–17:00, telefon pon–pt 9:00–17:00, jedna bezpłatna rozmowa na firmę
    propozycja: faktura 14 dni, reakcja na awarię w 1 dzień roboczy, prace pon–pt 8:00–16:00, telefon pon–pt 9:00–17:00, jedna bezpłatna rozmowa na firmę
+   Odpowiedź: faktura 14 dni, reakcja na awarię w 1 dzień roboczy, prace pon–pt 8:00–16:00, telefon pon–pt 9:00–17:00, jedna bezpłatna rozmowa na firmę
