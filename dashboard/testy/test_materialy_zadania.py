@@ -82,7 +82,8 @@ class Widok(unittest.TestCase):
     def run_js(self, body):
         html = read(PANEL).decode("utf-8")
         code = panel_parts(html, ["esc", "pl", "shortT", "MDSEP", "mdCells", "mdInl", "md", "isTxt", "resFiles",
-                                  "MO_EXT", "MO_TAG", "MO_NAMES", "moKind", "moKey", "ownMatList", "moHuman", "moName",
+                                  "MO_EXT", "MO_TAG", "MO_NAMES", "moGh", "moGhLabel", "moGhBtn",
+                                  "moKind", "moKey", "ownMatList", "moHuman", "moName",
                                   "moBox", "moMatch", "mdSecs", "mdSecText", "mdMsg", "mdSig", "csvParse", "moVal",
                                   "moCp", "moBody", "moMdHtml", "moCsvHtml", "moUrl", "moView"])
         js = """let LIVE=true,DR=null,MOC=[];const MV={},loads=[];

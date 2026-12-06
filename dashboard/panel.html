@@ -9281,6 +9281,10 @@ async function loadChat(id){
    .csv tabelą (na wąskim ekranie kartami) z „Pobierz”, obraz i film jak w Media. Kotwica (#Sekcja) przewija do sekcji.
    Odczyt: GET /api/plik (.md, .txt, .csv; pobierz=1) i /api/plik/surowy (obraz, PDF, film), tylko w folderze projektu. */
 const MO_EXT=/\.(md|txt|csv|png|jpe?g|webp|pdf|mp4|mov)$/i;
+/* materiał jako adres pliku na GitHubie: serwer czyta go z kopii repozytorium projektu, a bez niej daje link (pole github) */
+const moGh=p=>{p=String(p||'');return /^https:\/\/(www\.)?github\.com\/[^\s"'<>]+$/i.test(p)?p:''};
+const moGhLabel=p=>{const m=/^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\/[^/]+\/(.+)$/i.exec(p);let f=m?m[2]:p;try{f=decodeURIComponent(f)}catch(e){}return m?m[1]+' · '+f:p};
+const moGhBtn=(u,sec)=>'<a class="btn '+(sec?'sec ':'')+'sm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Otwórz na GitHubie</a>';
 const MO_TAG={csv:'tabela',txt:'tekst',img:'obraz',vid:'film',pdf:'PDF'};
 const MO_NAMES={'karta.md':'Karta projektu','strategia.md':'Strategia','readme.md':'Opis projektu','decyzje.md':'Decyzje'};
 const moKind=p=>/\.csv$/i.test(p)?'csv':/\.(md|txt)$/i.test(p)?'txt':/\.(png|jpe?g|webp)$/i.test(p)?'img':/\.(mp4|mov)$/i.test(p)?'vid':'pdf';
@@ -9318,7 +9322,7 @@ function moBox(t){
     const k=moKey(t,r),kind=moKind(r.path);
     if(kind==='txt'&&LIVE&&MV[k]===undefined){MV[k]=null;loadMat(t.project,{path:r.path,anchor:''},r.br)}
     const nm=moName(t,r);
-    h+='<li class="mo-i"><span class="mo-n"><b'+(r.anchor?'':' data-mok="'+esc(k)+'" data-moi="'+i+'"')+'>'+esc(nm)+'</b><small>'+MO_TAG[kind]+' · '+esc(r.path.split('/').pop())+'</small></span>'+
+    h+='<li class="mo-i"><span class="mo-n"><b'+(r.anchor?'':' data-mok="'+esc(k)+'" data-moi="'+i+'"')+'>'+esc(nm)+'</b><small>'+MO_TAG[kind]+' · '+esc(r.path.split('/').pop())+(moGh(r.path)?' · GitHub':'')+'</small></span>'+
       '<button type="button" class="btn sm" data-mopen="'+i+'" data-k="mo:'+i+'" aria-label="'+esc('Otwórz: '+nm)+'">Otwórz</button></li>';
   });
   return h+'</ul></div>';
@@ -9453,9 +9457,10 @@ function moUrl(t,v,raw,dl){
 }
 function moView(t,v){
   MOC=[];
-  const nm=moName(t,v),fn=v.path.split('/').pop();
+  const nm=moName(t,v),fn=v.path.split('/').pop(),gh=moGh(v.path);
   let h='<div class="dhead"><button type="button" class="btn sec sm" data-moback="1" data-k="mo:back">← Wróć do zadania</button><button class="x" data-close="1" data-k="close">Zamknij</button></div>'+
-    '<h2 class="dttl" id="dtitle">'+esc(nm)+'</h2><p class="mo-path muted">'+esc(shortT(t.title,90))+' · '+esc(v.path)+'</p>';
+    '<h2 class="dttl" id="dtitle">'+esc(nm)+'</h2><p class="mo-path muted">'+esc(shortT(t.title,90))+' · '+esc(gh?'GitHub: '+moGhLabel(gh):v.path)+'</p>';
+  if(gh&&(!LIVE||!/^(txt|csv)$/.test(v.kind)))return h+(LIVE?'<p class="note">Panel pokazuje z GitHuba tylko pliki .md, .txt i .csv.</p>':'')+'<div class="mo-top">'+moGhBtn(gh)+'</div>';
   if(!LIVE)return h+'<p class="note">Podgląd pliku działa w panelu na serwerze.</p>';
   if(v.kind==='img')return h+'<div class="mo-media"><img src="'+esc(moUrl(t,v,true))+'" alt="'+esc(fn)+'"></div><div class="mo-top"><a class="btn sec sm" href="'+esc(moUrl(t,v,true))+'" target="_blank" rel="noopener">Pełny rozmiar</a></div>';
   if(v.kind==='vid')return h+'<div class="mo-media"><video controls playsinline preload="metadata" src="'+esc(moUrl(t,v,true))+'"></video></div>';
@@ -9463,11 +9468,11 @@ function moView(t,v){
   const m=MV[v.k];
   if(m===undefined){MV[v.k]=null;loadMat(t.project,{path:v.path,anchor:''},v.br)}
   if(!m)return h+'<p class="note" role="status">Wczytuję…</p>';
-  if(!m.ok)return h+'<p class="warn" role="alert">'+esc(m.error)+'</p>';
-  if(v.kind==='csv')return h+'<div class="mo-top"><a class="btn sm" href="'+esc(moUrl(t,v,false,true))+'" download="'+esc(fn)+'">Pobierz CSV</a>'+moCp(m.text,'Kopiuj całość')+'</div>'+moCsvHtml(m.text);
-  if(/\.txt$/i.test(v.path))return h+'<div class="mo-top">'+moCp(m.text,'Kopiuj całość')+'</div><pre class="mo-txt">'+esc(m.text)+'</pre>';
+  if(!m.ok){const u=gh||moGh(m.github);return h+'<p class="warn" role="alert">'+esc(m.error)+'</p>'+(u?'<div class="mo-top">'+moGhBtn(u)+'</div>':'')}
+  if(v.kind==='csv')return h+'<div class="mo-top">'+(gh?moGhBtn(gh):'<a class="btn sm" href="'+esc(moUrl(t,v,false,true))+'" download="'+esc(fn)+'">Pobierz CSV</a>')+moCp(m.text,'Kopiuj całość')+'</div>'+moCsvHtml(m.text);
+  if(/\.txt$/i.test(v.path))return h+'<div class="mo-top">'+moCp(m.text,'Kopiuj całość')+(gh?moGhBtn(gh,1):'')+'</div><pre class="mo-txt">'+esc(m.text)+'</pre>';
   const doc=moMdHtml(m.text,v.anchor);
-  return h+'<div class="mo-top">'+moCp(m.text,'Kopiuj całość')+'<a class="btn sec sm" href="'+esc(moUrl(t,v,false,true))+'" download="'+esc(fn)+'">Pobierz</a></div>'+
+  return h+'<div class="mo-top">'+moCp(m.text,'Kopiuj całość')+(gh?moGhBtn(gh,1):'<a class="btn sec sm" href="'+esc(moUrl(t,v,false,true))+'" download="'+esc(fn)+'">Pobierz</a>')+'</div>'+
     (v.anchor&&doc.indexOf('mo-hit')<0?'<p class="note">Nie ma sekcji „'+esc(v.anchor)+'”, pokazuję cały plik.</p>':'')+doc;
 }
 async function moCopy(i){const x=MOC[+i];if(x==null)return;say(await copyText(x)?'Skopiowano.':'Nie udało się skopiować. Zaznacz tekst ręcznie.')}
@@ -9771,7 +9776,7 @@ function matInner(t,r){
   if(!LIVE)body='<p class="mdx muted">Podgląd materiału działa w panelu na serwerze.</p>';
   else if(m===undefined){MV[k]=null;loadMat(t.project,r,readBranch(t));body='<p class="mdx muted">Wczytuję…</p>'}
   else if(m===null)body='<p class="mdx muted">Wczytuję…</p>';
-  else if(!ok)body='<p class="mdx">'+esc(m.error)+'</p>';
+  else if(!ok){const u=moGh(r.path)||moGh(m.github);body='<p class="mdx">'+esc(m.error)+'</p>'+(u?'<p class="mdx">'+moGhBtn(u)+'</p>':'')}
   else body='<div class="mdx">'+(md(m.text)||'<p class="muted">Sekcja jest pusta.</p>')+'</div>';
   return '<div class="mh"><b>'+esc(ok&&m.title?m.title:refLabel(r))+'</b><span>'+(ok?'<button class="btn sec sm" data-matcopy="1" data-k="matcopy">Kopiuj</button>':'')+
     '<button class="btn sec sm" data-matclose="1" data-k="matclose">Zwiń</button></span></div>'+body;
@@ -9782,7 +9787,7 @@ async function loadMat(pid,r,br){
     const res=await fetch('/api/plik?project='+encodeURIComponent(pid)+'&path='+encodeURIComponent(r.path)+(r.anchor?'&anchor='+encodeURIComponent(r.anchor):'')+(br?'&branch='+encodeURIComponent(br):''),{cache:'no-store'});
     if(res.status===401){location.assign('/wejscie');return}
     let j={};try{j=await res.json()}catch(e){}
-    d=res.ok&&j.ok!==false&&typeof j.text==='string'?{ok:true,title:String(j.title||''),text:j.text}:{ok:false,error:String(j.error||(res.status===404?'Nie znaleziono pliku albo sekcji.':'Nie udało się wczytać pliku.'))};
+    d=res.ok&&j.ok!==false&&typeof j.text==='string'?{ok:true,title:String(j.title||''),text:j.text}:{ok:false,error:String(j.error||(res.status===404?'Nie znaleziono pliku albo sekcji.':'Nie udało się wczytać pliku.')),github:moGh(j.github)};
   }catch(e){}
   MV[k]=d;
   moLoaded(k);

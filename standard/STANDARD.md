@@ -174,7 +174,7 @@ Należą do zadania nad nimi i kończą się na pierwszym wierszu bez wcięcia (
 | `wykonawca: tylko claude` albo `wykonawca: tylko codex` | przypięcie narzędzia przed startem zadania agenta | właściciel |
 | `cel:` | co ma powstać lub się zmienić, jedno zdanie | właściciel, PM |
 | `gotowe gdy:` | sprawdzalny warunek ukończenia | właściciel, PM |
-| `materiał:` | ścieżka względem folderu projektu, opcjonalnie `#5` (sekcja `## 5.`) albo `#Nagłówek`; może wystąpić kilka razy | właściciel, PM |
+| `materiał:` | ścieżka względem folderu projektu (albo adres pliku na GitHubie: `https://github.com/<repo>/blob/<gałąź>/<ścieżka>`), opcjonalnie `#5` (sekcja `## 5.`) albo `#Nagłówek`; może wystąpić kilka razy | właściciel, PM |
 | `  - [ ] krok` | krok zadania; `[x]` zrobiony. Kroki nie są osobnymi zadaniami | wszyscy |
 | `wynik:` | krótki wynik pracy | agent |
 | `decyzja:` | co właściciel ma zatwierdzić przy odbiorze | agent |
