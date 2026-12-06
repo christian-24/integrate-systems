@@ -1,0 +1,52 @@
+# Decyzje: Aplikacja parafialna
+
+Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
+Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
+
+## 2026-12-06: Projekt w panelu połączony z repozytorium parafia-app
+- Kontekst: zadania agentów z panelu muszą trafiać do kodu w `christian-24/parafia-app`, a nie do osobnego folderu na serwerze.
+- Decyzja: karta, zadania i decyzje są w `szkice/aplikacja-parafialna/` w IntegrateSystems; karta ma pole `github: christian-24/parafia-app`; folder projektu na serwerze ma tylko dowiązania karty, a panel klonuje repozytorium przed pierwszym zadaniem agenta. Poprzedni folder z dokumentami z 4–6.12 jest w `/home/panel/projekty/.kosz/aplikacja-parafialna-2026-12-06`.
+- Skutki: zadania agentów (B1 i dalej) mogą ruszyć; agent pracuje na swojej gałęzi w klonie, na GitHub wysyła panel na przycisk; błąd klonu (np. brak dostępu klucza SSH panelu do prywatnego repozytorium) zatrzymuje start z powodem w panelu.
+- Kto: właściciel
+
+## 2026-12-06: Ustalenia z repozytorium parafia-app zastępują plan z panelu
+- Kontekst: projekt w panelu założono 2026-12-04 z jednego zdania, bez repozytorium `christian-24/parafia-app` (od 2026-12-03: kod, `docs/01-produkt.md`, `docs/05-plan.md`; od 2026-12-06 `docs/00-kontekst.md` z ustaleniami z księdzem). Agenci wymyślili moduły, pytania, analizę rynku i stos Django.
+- Decyzja: źródłem prawdy są dokumenty repozytorium. Zakres: 9 modułów z `docs/01-produkt.md`, PWA bez sklepów, logowanie numerem telefonu i kodem SMS, treści publiczne bez logowania; stos ASP.NET Core 10, PostgreSQL, React z Vite jako PWA, Hetzner, SMSAPI, Web Push; klient parafia w gminie Konopnica, wariant B abonamentu; 18.12 aplikacja do testów, 19–23.12 testy z księdzem. Zadania w ZADANIA.md odpowiadają ID z `docs/05-plan.md`. Wpisy z 2026-12-04 do 2026-12-06 poniżej są wycofane.
+- Skutki: zadania agentów czekają na połączenie projektu w panelu z repozytorium (`po: Połącz projekt w panelu`), żeby nikt nie budował drugiej aplikacji w folderze na serwerze; dokumenty agentów z 4–6.12 przeniesione do `docs/wycofane/`.
+- Kto: właściciel
+
+## 2026-12-06: Stos aplikacji: Django, PostgreSQL, panel w szablonach, API JSON (wycofane 2026-12-06)
+- Kontekst: zadanie „Rozpisz model danych i architekturę” wymaga jednego opisu dla backendu, panelu księdza i aplikacji parafian; termin 2026-12-18 jest krótki, a platforma aplikacji parafian (pytanie 1) jest jeszcze otwarta.
+- Decyzja: Python 3.12 i Django 5.2 LTS z Django REST Framework; PostgreSQL 16 na serwerze, SQLite lokalnie i w testach; panel księdza jako szablony Django z własnym CSS, bez budowania JS; API publiczne `/api/v1/` w JSON, z którego korzysta aplikacja parafian na dowolnej platformie z pytania 1; e-mail przez SMTP z kolejką w bazie; Gunicorn za Caddy; testy `python manage.py test`. Szczegóły w `docs/ARCHITEKTURA.md`.
+- Skutki: backend, panel i moduły M1–M5, M9 powstają przed odpowiedzią na pytanie 1; klient parafian dochodzi później bez zmian w API. Gotowe konta, sesje, CSRF, migracje i testy z Django skracają budowę. Zmiana stosu jest odwracalna do zadania „Załóż szkielet aplikacji”.
+- Kto: agent
+
+## 2026-12-06: Podział uprawnień proboszcza i wikariusza, jedna parafia w bazie (wycofane 2026-12-06)
+- Kontekst: karta nie rozstrzyga, co wolno wikariuszowi poza kontem zakładanym przez proboszcza; model wdrożenia (M10, pytanie 6) jest otwarty.
+- Decyzja: wikariusz pisze i publikuje ogłoszenia, wyjątki w porządku mszy i intencje oraz odpowiada na prośby; tylko proboszcz zmienia stały plan tygodnia, zakłada i blokuje konta, usuwa prośby, ogląda dziennik dostępu i zmienia dane parafii. W bazie jest jeden zapis Parafia, encje nie mają pola `parafia_id`.
+- Skutki: tabela uprawnień w `docs/ARCHITEKTURA.md` jest podstawą testów M1; zmiana podziału to zmiana jednego dekoratora i testów. Wybór wariantu „dane gotowe na wiele parafii” w pytaniu 6 oznacza migrację dodającą `parafia_id` w zadaniu M10.
+- Kto: agent
+
+## 2026-12-05: Klient, zakres i termin aplikacji (wycofane 2026-12-06)
+- Kontekst: właściciel poprawił kartę po pierwszym planie; klient jest pozyskany, projekt idzie od razu do budowy.
+- Decyzja: klient i płatnik to parafia (Parafia Konopnice), nazwa aplikacji „Parafia Konopnice”; finalna aplikacja do 2026-12-18; hosting na własnym serwerze w UE; parafianie czytają bez konta, sprawy potwierdzają e-mailem z linkiem; role proboszcz, wikariusz, parafianin (bez roli „kancelaria”); M2 ogłoszenia wpisywane albo wklejane w panelu; M3 stały plan tygodnia z wyjątkami; M4 lista intencji wystawiana przez księdza, bez prośby o intencję i bez potwierdzania; M5 jako prośba o termin wizyty do księdza; M9 panel w przeglądarce.
+- Skutki: przegląd konkurencji, makiety i spotkanie rozpoznawcze anulowane; etapy „Prototyp modułów” i „MVP” zastąpione etapem „Aplikacja Parafii Konopnice” z terminem 2026-12-18; otwarte pozostają platforma oraz M6, M7, M8 i M10 (pytania w KARTA.md); propozycja „PWA na start, aplikacje w sklepach po pilotażu” wycofana, bo nie zgadza się z ustaleniami właściciela.
+- Kto: właściciel
+
+## 2026-12-04: Fakty o parafii tylko od właściciela (wycofane 2026-12-06)
+- Kontekst: poza opisem właściciela nie ma materiałów o parafii ani o księdzu.
+- Decyzja: nazwa parafii, godziny mszy, osoby i liczby wchodzą do projektu tylko z ustaleń właściciela; makiety i prototyp używają danych oznaczonych jako przykład.
+- Skutki: pierwsze spotkanie z księdzem jest warunkiem decyzji o modułach (zadanie „Spotkaj się z księdzem”).
+- Kto: agent
+
+## 2026-12-04: Repozytorium lokalne na serwerze (wycofane 2026-12-06)
+- Kontekst: hosting, klient i nazwa nie są jeszcze ustalone.
+- Decyzja: git w folderze `~/projekty/aplikacja-parafialna`, bez GitHuba; repozytorium na GitHubie po decyzji o hostingu i kliencie.
+- Skutki: odwracalne; przeniesienie na GitHub to jedno zadanie.
+- Kto: agent
+
+## 2026-12-04: Projekt modułowy z decyzją w każdym module (wycofane 2026-12-06)
+- Kontekst: właściciel: projekt związany z księdzem i aplikacją dla użytkowników; budowa modułowa, decyzja w każdej strukturze; część rzeczy tworzona od razu (panel, księga).
+- Decyzja: projekt w panelu w fazie „księga”, priorytet 2; dziesięć modułów M1–M10 i siedem spraw przekrojowych, każda z pytaniem w karcie i rekomendacją; agenci od razu robią prace bez decyzji (przegląd konkurencji, ochrona danych, architektura, makiety, pytania do księdza).
+- Skutki: moduł wchodzi do budowy dopiero po odpowiedzi na swoje pytanie; etap MVP dostaje termin po pytaniu 7.
+- Kto: właściciel
