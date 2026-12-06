@@ -1,0 +1,81 @@
+{
+  "rodzaj": "Oferta",
+  "napisy": [
+    "Zapytałeś o jedną rzecz.",
+    "Dostałeś ofertę na cały system.",
+    "To, o co pytałeś, jest na stronie 14."
+  ],
+  "pasek": "Ulepsz system pod siebie · oprogramowani.com",
+  "zegar": "10:43",
+  "poczta": {
+    "okno": "Odebrane - Poczta",
+    "nadawca": "Dział wdrożeń",
+    "do": "biuro",
+    "temat": "Oferta: wdrożenie systemu",
+    "godz": "10:42",
+    "zalacznik": "Oferta_wdrozenie.pdf",
+    "linie": [
+      "Dzień dobry,",
+      "w załączniku przesyłamy ofertę.",
+      "",
+      "Pozdrawiamy,",
+      "Dział wdrożeń"
+    ],
+    "cytatNaglowek": "Wiadomość oryginalna",
+    "cytat": [
+      "Dzień dobry,",
+      "czy zamówienia z platformy sprzedażowej mogą",
+      "same trafiać do naszego programu sprzedaży?",
+      "Chodzi nam tylko o to."
+    ],
+    "inne": [
+      {"od": "Kurier", "temat": "Odbiór paczek jutro", "godz": "09:15"},
+      {"od": "Księgowość", "temat": "Dokumenty za listopad", "godz": "wczoraj"},
+      {"od": "Dostawca", "temat": "Terminy dostaw w grudniu", "godz": "wczoraj"}
+    ]
+  },
+  "pdf": {
+    "okno": "Oferta_wdrozenie.pdf - Przeglądarka PDF",
+    "naglowek": "Oferta wdrożenia systemu",
+    "tytul": ["Oferta", "Wdrożenie systemu w całej firmie"],
+    "spis": "Spis treści",
+    "rozdzialy": [
+      "Licencje na cały system",
+      "Wdrożenie w całej firmie",
+      "Migracja danych",
+      "Szkolenia dla wszystkich działów",
+      "Konsultacje",
+      "Opieka powdrożeniowa",
+      "Moduł produkcji",
+      "Moduł kadr i płac",
+      "Moduł serwisu",
+      "Moduł floty",
+      "Harmonogram wdrożenia",
+      "Warunki współpracy",
+      "Pozostałe prace"
+    ],
+    "zdania": [
+      "Zakres obejmuje wszystkie działy firmy.",
+      "Wdrożenie prowadzi zespół konsultantów.",
+      "Dane zostaną przeniesione do nowego systemu.",
+      "Szkolenia odbywają się w siedzibie klienta.",
+      "Każdy użytkownik otrzyma osobne konto.",
+      "Prace podzielono na etapy.",
+      "Odbiór etapu potwierdza protokół.",
+      "Konfiguracja obejmuje uprawnienia i słowniki.",
+      "Po stronie klienta wymagany jest kierownik projektu.",
+      "Dokumentacja zostanie przekazana po odbiorze."
+    ],
+    "podrozdzial": "13.2 Prace dodatkowe",
+    "lista": [
+      "Przegląd uprawnień użytkowników",
+      "Archiwizacja starych dokumentów",
+      "Integracja zamówień z platformy sprzedażowej z programem sprzedaży",
+      "Aktualizacja dokumentacji"
+    ],
+    "cel": 2,
+    "strona": "Strona",
+    "z": "z"
+  },
+  "okladkaKlatka": 360
+}

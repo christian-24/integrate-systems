@@ -9,7 +9,11 @@ z hasłem. Źródłem jest `<folder>/animacja.json`, więc film zawsze można po
   kursor klika sprzeczne komórki.
 - `mail-erp/`: zamówienie przychodzi mailem i ktoś przepisuje je ręcznie do starego programu sprzedaży (wygląd
   programów z lat 2000, bez nazw i logo); zegar idzie, a na końcu przychodzi następny mail.
-  Te dwie animacje używają Tahomy i Arial z macOS: renderuj na Macu, nie na serwerze.
+- `oferta-caly-system/`: mail z ofertą wdrożenia całego systemu, PDF na 14 stron, a to, o co firma pytała, jest jednym
+  wierszem na ostatniej stronie.
+- `zestawienie-piatek/`: piątek 15:40, zestawienie na poniedziałek sklejane ręcznie z eksportu i pliku z zamówieniami
+  (kopiuj, wklej, cofnij, #N/D), zegar do 17:15.
+  Animacje z oknami programów używają Tahomy i Arial z macOS: renderuj na Macu, nie na serwerze.
 - `nagranie/scenariusz.md`: kartka na nagranie właściciela zza pleców (30% treści).
 
 Render (Node w `~/.local/node/bin`; node_modules to dowiązanie do wzoru Shield & Silent, te same wersje Remotion):

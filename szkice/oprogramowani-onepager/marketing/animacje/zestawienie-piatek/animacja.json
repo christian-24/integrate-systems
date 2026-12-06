@@ -1,0 +1,159 @@
+{
+  "rodzaj": "Zestawienie",
+  "napisy": [
+    "Piątek, 15:40.",
+    "Zestawienie na poniedziałek.",
+    "Znowu ręcznie."
+  ],
+  "pasek": "Ulepsz system pod siebie · oprogramowani.com",
+  "dzien": "pt",
+  "zegar": [
+    "15:40",
+    "15:52",
+    "16:20",
+    "16:47",
+    "17:15"
+  ],
+  "eksport": {
+    "plik": "eksport_sprzedaz.csv",
+    "kolumny": [
+      "Kontrahent",
+      "Ost. dokument",
+      "Data",
+      "Wysłane",
+      "Do wysłania"
+    ],
+    "szer": [
+      300,
+      196,
+      120,
+      140,
+      180
+    ],
+    "wiersze": [
+      [
+        "KOWALCZYK",
+        "WZ 1288/12",
+        "04.12",
+        "3",
+        "0"
+      ],
+      [
+        "MEBLE DĄB",
+        "WZ 1291/12",
+        "04.12",
+        "5",
+        "2"
+      ],
+      [
+        "MEBLE NOWAK S.C.",
+        "WZ 1279/12",
+        "03.12",
+        "3",
+        "2"
+      ],
+      [
+        "STOLARNIA LIS",
+        "WZ 1293/12",
+        "04.12",
+        "4",
+        "2"
+      ],
+      [
+        "WIŚNIEWSKI",
+        "WZ 1270/12",
+        "01.12",
+        "1",
+        "1"
+      ],
+      [
+        "ZAJĄC",
+        "ZK 0418/12",
+        "04.12",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "zamowienia": {
+    "plik": "Zamówienia tydzień 49.xlsx",
+    "kolumny": [
+      "Klient",
+      "Zamówienia",
+      "Szt.",
+      "Uwagi"
+    ],
+    "szer": [
+      290,
+      170,
+      100,
+      400
+    ],
+    "wiersze": [
+      [
+        "Kowalczyk",
+        "3",
+        "3",
+        ""
+      ],
+      [
+        "Meble Dąb",
+        "7",
+        "14",
+        ""
+      ],
+      [
+        "Meble Nowak",
+        "5",
+        "9",
+        "dzwonić przed dostawą"
+      ],
+      [
+        "Stolarnia Lis",
+        "6",
+        "11",
+        ""
+      ],
+      [
+        "Wiśniewski",
+        "2",
+        "2",
+        ""
+      ],
+      [
+        "Zając",
+        "1",
+        "1",
+        "odbiór osobisty"
+      ]
+    ]
+  },
+  "zestawienie": {
+    "plik": "Zestawienie tygodniowe.xlsx",
+    "kolumny": [
+      "Klient",
+      "Zamówienia",
+      "Wysłane",
+      "Do wysłania"
+    ],
+    "szer": [
+      270,
+      180,
+      160,
+      190
+    ]
+  },
+  "formula": "=WYSZUKAJ.PIONOWO(A2;eksport_sprzedaz!A:E;5;0)",
+  "doWyslania": [
+    "0",
+    "2",
+    "#N/D",
+    "2",
+    "1",
+    "1"
+  ],
+  "poprawka": "2",
+  "gotowy": "Gotowy",
+  "zapisano": "Zapisano",
+  "okladkaKlatka": 456
+}
