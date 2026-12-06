@@ -43,6 +43,9 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   Odcinek 1/6 · uczący.
 - [ ] Opublikuj film Wygłuszanie: „Ile kosztuje cisza w tych drzwiach? 590 / 1 590 / 3 000 zł?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-07 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
+- [ ] Opublikuj film Wygłuszanie: „Głośno w kabinie?” (garaż w stylu starej gry) | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-07 | czas: 10
+  materiał: posty/2026-12-07-film-garaz-wygluszenie-retro/post.md
+  Film 3D, 29 s, zaakceptowany przez właściciela 6.12. Muzyka wybrana przez właściciela, bez licencji Meta/TikTok (ryzyko wyciszenia).
 - [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-09 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [ ] Opublikuj film Luźno o wygłuszaniu i audio: „Cisza absolutna w trzech kliknięciach” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-11 | czas: 15
