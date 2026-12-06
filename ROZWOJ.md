@@ -86,6 +86,21 @@ katalog. Pusta wartość wyłącza odczyt. Na Macu i PC katalog trzeba wskazać 
 - Panel musi mieć prawo odczytu tych plików i dostępu do katalogu. Odczytuje ostatnie 2 MiB logu.
   Jeśli w logu brakuje daty startu, karta podaje czas od pierwszej obserwacji logu.
 
+## Sprzątanie kopii roboczych
+
+Zlecenia pracują w kopiach `/home/agent/rozwoj/wt-*` (`git worktree add`). Usuwa je `dashboard/kopie_robocze.py`
+w panelu testowym (jedyny panel z prawem zapisu w kopii roboczej agenta): minutę po starcie i co 15 minut.
+
+- Kopia znika przez `git worktree remove` bez `--force`, potem `git worktree prune`; gałąź zostaje.
+- Warunki: brak niezatwierdzonych zmian i plików nieśledzonych, HEAD jest przodkiem `rozwoj`, w kopii nic nie działa
+  (proces z katalogiem bieżącym w kopii albo `claude -p`, `codex exec`, `dashboard/przebieg.py` ze ścieżką kopii),
+  kopia nie jest zablokowana (`git worktree lock`).
+- Gałąź z commitami po utworzeniu kopii, już scalona: kopia znika od razu. Kopia bez własnej pracy: po 1 dniu.
+- Kopia zakończonego zlecenia (jest `ZLECENIE-<nazwa>.wynik.md` albo wynik zlecenia, które wymienia kopię), która
+  zostaje przez zmiany albo brak scalenia: jeden dopisek „Kopia robocza wt-… zostaje: …” w tym wyniku (widok Agenci).
+- Skrypt zlecenia po swoim `git merge` może usunąć kopię od razu: `python3 dashboard/kopie_robocze.py <ścieżka kopii>`
+  (bez ścieżki: przegląd wszystkich kopii jak w panelu).
+
 ## Zmiany wyglądu: obowiązkowo na dużym zestawie
 
 Dane przykładowe (`dashboard/przyklad`, 3 projekty) są za małe, żeby ocenić wygląd. Każdą zmianę wyglądu sprawdzasz
