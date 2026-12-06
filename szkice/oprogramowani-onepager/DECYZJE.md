@@ -1,5 +1,12 @@
 # Decyzje: Oprogramowani – strona WWW
 
+## 2026-12-06: Marketing: animacje ze scenkami z programów zamiast kart z hasłem
+
+- Kontekst: 3.12 właściciel odrzucił karty z hasłem („nic nie mówią”) i poprosił o animacje oraz własne nagrania (70% bez niego, 30% on). 6.12 obejrzał trzy animacje (platforma → program sprzedaży, cztery arkusze, mail → stary program): „W takie coś powinniśmy pójść. Jest to idealne. Próbować różne rzeczy. I czasami zwykłe posty, zwykłe zdjęcia, czasami sam tekst.”
+- Decyzja: główna forma to animacje-scenki z programów, które sprawiają kłopot, 2–3 w tygodniu jako wiersze „Opublikuj film”; rytm zwykłych postów „produkt 2” (tekst, zdjęcie, wyjątkowo mem ≥7/10). Przekaz bez zmian („Ulepsz system pod siebie”). Opis w STYL.md (Formy) i kampanie/staly-rytm.md; wzory w marketing/animacje/.
+- Skutki: pierwsze filmy 7.12 (cztery arkusze) i 9.12 (mail → stary program). Już przygotowane karty na 8.12 i 10.12 zostają, dopóki właściciel nie zdecyduje inaczej.
+- Kto: agent
+
 ## 2026-12-03: Przekaz marketingu „Ulepsz system pod siebie”
 
 - Kontekst: analiza z 3.12 zaleca sprzedawać rozwiązanie konkretnego procesu. Właściciel 3.12: „Zostaw tak, jak jest. Ja będę sam robił moduły, spersonalizowane per osoba. […] spersonalizujemy do Twojego systemu albo ulepszymy Twój system, nie wstawimy nowego.”

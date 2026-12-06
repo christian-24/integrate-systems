@@ -2,14 +2,28 @@
 
 Zadanie „Przygotować post na RRRR-MM-DD: …” wykonujesz według tego pliku. Ścieżki są względem folderu karty (tu leży KARTA.md).
 
-## Co powstaje
+## Formy (właściciel 6.12.2026)
+- **Animacja** (główna forma, 2–3 w tygodniu): krótka scenka z programu, którego klient używa i który sprawia kłopot:
+  cztery arkusze z tym samym zamówieniem i innymi danymi, mail przepisywany ręcznie do starego programu, zamówienie
+  przechodzące samo z platformy do programu sprzedaży. Ma wyglądać jak nagranie prawdziwego ekranu, nie jak
+  prezentacja: zwykłe okna, kursor, zegar, krótkie napisy u góry, na końcu mały pasek „Ulepsz system pod siebie ·
+  oprogramowani.com”. Wzory i render: marketing/animacje/README.md (render na Macu). W folderze posta: film.mp4
+  (1080×1920), film-4x5.mp4 (1080×1350), grafika.png (klatka z filmu), scenariusz.md (stan: nagrane, sposób: panel),
+  post.md. Bez cudzych nazw i logo na ekranie, bez kopii zrzutów prawdziwych programów, bez cen.
+- **Zwykły post** (2 w tygodniu): sam tekst albo tekst ze zdjęciem z pracy (biurko, ekran, kartka z zamówieniami).
+  Post z samym tekstem nie potrzebuje grafiki ani kontroli grafiki.
+- **Nagranie właściciela** (czasem): zza pleców, scenariusz w marketing/animacje/nagranie/scenariusz.md.
+- Nie robimy już kart z samym hasłem w stylu strony (właściciel 3.12: „nic nie mówią”). Wzór kart z
+  marketing/wyglad-grafik.md zostaje tylko do okładek i przeróbek, gdy właściciel o nie poprosi.
+
+## Co powstaje (post z grafiką)
 1. Folder `posty/RRRR-MM-DD-krotka-nazwa/` (data z tytułu zadania, nazwa małymi literami bez polskich znaków).
 2. `post.md` z sekcjami `## Facebook` (2–4 zdania, na końcu oprogramowani.com), `## LinkedIn` (3–6 krótkich akapitów,
    na końcu pytanie albo zaproszenie do kontaktu) i `## Alt` (jedno zdanie: co widać na grafice).
 3. `grafika.png` (1080×1350) i `grafika-story.png` (1080×1920) w wyglądzie strony: skład z HTML według
    `marketing/wyglad-grafik.md` (`python3 marketing/uklad/renderuj.py posty/<folder>`). Do tego `wariant-N.png`
    i `wariant-N-story.png` z sekcją `## Warianty` w `post.md` (wariant 1 = grafika.png). Bez zdjęć ze stocku,
-   fotorealistycznych obrazów AI i grafik w innym stylu. Post bez grafiki nie jest gotowy.
+   fotorealistycznych obrazów AI i grafik w innym stylu. Post bez grafiki nie jest gotowy, chyba że to zwykły post z samym tekstem.
 4. Na koniec `python3 <panel>/dashboard/kontrola.py posty/<folder> "<kanał>" --warianty`; każdy wariant musi przejść.
 
 ## Przekaz (właściciel 3.12.2026)
