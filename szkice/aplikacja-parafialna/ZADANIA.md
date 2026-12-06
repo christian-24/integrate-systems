@@ -48,10 +48,14 @@ termin: 2026-12-06
 
 - [x] Zrób logowanie od początku do końca: imię i zgoda, wylogowanie, /me (B2) | kto: agent | kiedy: 2026-12-03
 - [x] Dodaj role i szkielet panelu /admin (B3) | kto: agent | kiedy: 2026-12-03
-- [~] Zastąp EnsureCreated migracjami EF Core (B1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 10 | po: Połącz projekt w panelu
+- [!] Zastąp EnsureCreated migracjami EF Core (B1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 10 | po: Połącz projekt w panelu | blokada: agent nie miał zgody na polecenia w terminalu, więc dotnet build i start API na pustej bazie nie zostały uruchomione
   poprawka: projekt połączony z repozytorium (karta ma github: christian-24/parafia-app); panel klonuje repozytorium przed startem, pracujesz w klonie na własnej gałęzi
   gotowe gdy: baza powstaje z migracji EF Core, EnsureCreated nie występuje w kodzie, dotnet build bez błędów
   materiał: docs/05-plan.md
+  wynik: migracja początkowa backend/Parafia.Api/Migrations/20261206120000_InitialCreate.cs i snapshot backend/Parafia.Api/Migrations/AppDbModelSnapshot.cs (napisane ręcznie według modelu); backend/Parafia.Api/Program.cs uruchamia migracje przy starcie zamiast EnsureCreated; opis w docs/03-baza-danych.md (sekcja Migracje), status w docs/05-plan.md
+  zostało: nie sprawdzono, czy kod się kompiluje i czy API startuje na pustej bazie (brak zgody na terminal); sprawdzi to kolejne zadanie agenta
+  zmiany: praca w klonie repozytorium na gałęzi agenta: zrobione; EnsureCreated usunięte z kodu: zrobione
+  następne: Sprawdź build i start API na pustej bazie z migracją B1 | kto: agent | kiedy: 2026-12-07
 - [ ] Zrób layout według Figmy i ekran instalacji na Androidzie i iPhonie (F1) | kto: agent | kiedy: 2026-12-07 | czas: 20 | po: Połącz projekt w panelu, Zaprojektuj ekrany
   gotowe gdy: ekrany odpowiadają Figmie, ekran instalacji prowadzi przez Android i iPhone, npm run build bez błędów
   materiał: docs/04-design-brief.md

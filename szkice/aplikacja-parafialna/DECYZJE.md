@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
 
+## 2026-12-06: Migracje bazy uruchamiane przy starcie API (B1)
+- Kontekst: zadanie B1 zastępuje EnsureCreated migracjami EF Core; trzeba wybrać, kiedy migracje trafiają do bazy, i co z lokalnymi bazami założonymi wcześniej.
+- Decyzja: API przy starcie wywołuje `Database.MigrateAsync()` (jeden kontener, jedna instancja, więc bez osobnego kroku wdrożenia); pierwsza migracja `InitialCreate` odtwarza obecny model 1:1; lokalne bazy z EnsureCreated kasujemy (są w nich tylko dane startowe), bez kodu przejściowego. Na produkcji bazy jeszcze nie ma.
+- Skutki: każda zmiana modelu wymaga nowej migracji w tym samym commicie; opis w `docs/03-baza-danych.md`, sekcja Migracje.
+- Kto: agent
+
 ## 2026-12-06: Projekt w panelu połączony z repozytorium parafia-app
 - Kontekst: zadania agentów z panelu muszą trafiać do kodu w `christian-24/parafia-app`, a nie do osobnego folderu na serwerze.
 - Decyzja: karta, zadania i decyzje są w `szkice/aplikacja-parafialna/` w IntegrateSystems; karta ma pole `github: christian-24/parafia-app`; folder projektu na serwerze ma tylko dowiązania karty, a panel klonuje repozytorium przed pierwszym zadaniem agenta. Poprzedni folder z dokumentami z 4–6.12 jest w `/home/panel/projekty/.kosz/aplikacja-parafialna-2026-12-06`.
