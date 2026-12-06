@@ -5,6 +5,11 @@ z hasłem. Źródłem jest `<folder>/animacja.json`, więc film zawsze można po
 
 - `przeplyw-zamowien/`: zamówienie wpada na platformie sprzedażowej i samo przechodzi do programu sprzedaży,
   potem rezerwacja, dokument i kolejne zamówienia; licznik „Przepisane ręcznie: 0”; plansza z hasłem.
+- `cztery-excele/`: to samo zamówienie w czterech arkuszach (zamówienia, magazyn, wysyłki, faktury), w każdym inne dane;
+  kursor klika sprzeczne komórki.
+- `mail-erp/`: zamówienie przychodzi mailem i ktoś przepisuje je ręcznie do starego programu sprzedaży (wygląd
+  programów z lat 2000, bez nazw i logo); zegar idzie, a na końcu przychodzi następny mail.
+  Te dwie animacje używają Tahomy i Arial z macOS: renderuj na Macu, nie na serwerze.
 - `nagranie/scenariusz.md`: kartka na nagranie właściciela zza pleców (30% treści).
 
 Render (Node w `~/.local/node/bin`; node_modules to dowiązanie do wzoru Shield & Silent, te same wersje Remotion):

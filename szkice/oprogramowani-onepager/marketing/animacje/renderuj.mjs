@@ -1,4 +1,4 @@
-// Użycie: node renderuj.mjs przeplyw-zamowien      (folder z animacja.json)
+// Użycie: node renderuj.mjs przeplyw-zamowien      (folder z animacja.json; pole "rodzaj" = id kompozycji, domyślnie Przeplyw)
 //         node renderuj.mjs przeplyw-zamowien --klatka 120   (tylko jedna klatka do podglądu, oba formaty)
 // Wynik: <folder>/wynik/animacja.mp4 (1080×1350), animacja-story.mp4 (1080×1920), okladka.jpg
 import {bundle} from '@remotion/bundler';
@@ -19,7 +19,7 @@ const serveUrl = await bundle({entryPoint: path.join(tu, 'src/index.tsx'), publi
 
 for (const format of ['post', 'story']) {
 	const inputProps = {...ustawienia, format};
-	const composition = await selectComposition({serveUrl, id: 'Przeplyw', inputProps});
+	const composition = await selectComposition({serveUrl, id: ustawienia.rodzaj ?? 'Przeplyw', inputProps});
 	const nazwa = format === 'post' ? 'animacja' : 'animacja-story';
 	if (klatka !== null) {
 		const plik = path.join(wynik, `${nazwa}-klatka-${klatka}.png`);

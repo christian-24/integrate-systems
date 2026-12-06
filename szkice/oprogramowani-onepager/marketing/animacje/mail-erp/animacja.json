@@ -1,0 +1,62 @@
+{
+  "rodzaj": "MailErp",
+  "napisy": [
+    "Zamówienie przyszło mailem.",
+    "Teraz trzeba je przepisać.",
+    "A za chwilę przyjdzie następne."
+  ],
+  "pasek": "Ulepsz system pod siebie · oprogramowani.com",
+  "zegar": ["14:02", "14:09"],
+  "pasekZadan": ["Poczta", "Program sprzedaży"],
+  "poczta": {
+    "okno": "Odebrane - Poczta",
+    "od": "Anna Nowak (Meble Nowak)",
+    "nadawca": "Meble Nowak",
+    "temat": "Zamówienie",
+    "godz": "14:01",
+    "linie": [
+      "Dzień dobry,",
+      "",
+      "proszę o 3 szt. frontów szafy 60 cm, biały mat,",
+      "i 2 szt. blatu dębowego.",
+      "Dostawa: ul. Legnicka 21, Wrocław.",
+      "",
+      "Pozdrawiam,",
+      "Anna Nowak"
+    ],
+    "adres": "ul. Legnicka 21, Wrocław",
+    "inne": [
+      {"od": "Księgowość", "temat": "Dokumenty za listopad", "godz": "13:40"},
+      {"od": "Kurier", "temat": "Odbiór paczek jutro", "godz": "12:15"},
+      {"od": "Dostawca płyt", "temat": "Nowy cennik", "godz": "11:02"},
+      {"od": "Meble Nowak", "temat": "Re: termin dostawy", "godz": "wczoraj"}
+    ]
+  },
+  "program": {
+    "okno": "Dokument: Zamówienie od klienta [nowy]",
+    "zakladki": ["Ogólne", "Pozycje", "Płatność", "Dodatkowe"],
+    "klawisze": "F2 Wybierz     F3 Popraw     F8 Usuń     Esc Anuluj",
+    "szukaj": "Nowak",
+    "pytanie": ["Nie znaleziono kontrahenta.", "Czy dodać nowego?"],
+    "nowyKontrahent": {"nazwa": "Meble Nowak", "miasto": "Wrocław"},
+    "pozycje": [
+      {
+        "literowka": "frnot",
+        "wpisz": "front",
+        "opcje": ["Front szafy 40 cm biały mat", "Front szafy 60 cm biały mat", "Front szafy 60 cm dąb"],
+        "wybor": 1,
+        "ilosc": "3",
+        "jm": "szt."
+      },
+      {
+        "wpisz": "blat",
+        "opcje": ["Blat dębowy", "Blat laminowany biały", "Blat laminowany szary"],
+        "wybor": 0,
+        "ilosc": "2",
+        "jm": "szt."
+      }
+    ],
+    "zapisano": "Dokument zapisany"
+  },
+  "okladkaKlatka": 215
+}

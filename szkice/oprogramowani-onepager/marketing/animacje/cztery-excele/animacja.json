@@ -1,0 +1,307 @@
+{
+  "rodzaj": "Excele",
+  "arkusze": [
+    {
+      "plik": "Zamówienia grudzień.xlsx",
+      "kolumny": [
+        "Nr",
+        "Klient",
+        "Ilość"
+      ],
+      "szer": [
+        110,
+        230,
+        100
+      ],
+      "wiersze": [
+        [
+          "1181",
+          "Kowalczyk",
+          "1"
+        ],
+        [
+          "1182",
+          "Stolarnia Lis",
+          "4"
+        ],
+        [
+          "1183",
+          "Nowak",
+          "2"
+        ],
+        [
+          "1184",
+          "Wiśniewski",
+          "2"
+        ],
+        [
+          "1185",
+          "Zając",
+          "1"
+        ],
+        [
+          "1186",
+          "Mazur",
+          "3"
+        ],
+        [
+          "1187",
+          "Kamińska",
+          "2"
+        ],
+        [
+          "1188",
+          "Meble Dąb",
+          "6"
+        ],
+        [
+          "1189",
+          "Lewandowski",
+          "1"
+        ],
+        [
+          "1190",
+          "Wójcik",
+          "2"
+        ]
+      ]
+    },
+    {
+      "plik": "Magazyn.xlsx",
+      "kolumny": [
+        "Nr",
+        "Ilość",
+        "Stan"
+      ],
+      "szer": [
+        110,
+        100,
+        230
+      ],
+      "wiersze": [
+        [
+          "1181",
+          "1",
+          "wydane"
+        ],
+        [
+          "1182",
+          "4",
+          "wydane"
+        ],
+        [
+          "1183",
+          "2",
+          "zarezerwowane"
+        ],
+        [
+          "1184",
+          "3",
+          "zarezerwowane"
+        ],
+        [
+          "1185",
+          "1",
+          "brak"
+        ],
+        [
+          "1186",
+          "3",
+          "zarezerwowane"
+        ],
+        [
+          "1187",
+          "2",
+          "wydane"
+        ],
+        [
+          "1188",
+          "6",
+          "zarezerwowane"
+        ],
+        [
+          "1189",
+          "1",
+          "brak"
+        ],
+        [
+          "1190",
+          "2",
+          "wydane"
+        ]
+      ]
+    },
+    {
+      "plik": "Wysyłki.xlsx",
+      "kolumny": [
+        "Nr",
+        "Adres",
+        "Status"
+      ],
+      "szer": [
+        110,
+        210,
+        120
+      ],
+      "wiersze": [
+        [
+          "1181",
+          "Opolska 3",
+          "wysłane"
+        ],
+        [
+          "1182",
+          "Kolejowa 8",
+          "wysłane"
+        ],
+        [
+          "1183",
+          "Długa 15",
+          "czeka"
+        ],
+        [
+          "1184",
+          "Legnicka 21",
+          "wysłane"
+        ],
+        [
+          "1185",
+          "Polna 2",
+          "czeka"
+        ],
+        [
+          "1186",
+          "Krótka 4",
+          "czeka"
+        ],
+        [
+          "1187",
+          "Słoneczna 9",
+          "wysłane"
+        ],
+        [
+          "1188",
+          "Fabryczna 1",
+          "czeka"
+        ],
+        [
+          "1189",
+          "Leśna 6",
+          "czeka"
+        ],
+        [
+          "1190",
+          "Ogrodowa 11",
+          "wysłane"
+        ]
+      ]
+    },
+    {
+      "plik": "Faktury do wystawienia.xlsx",
+      "kolumny": [
+        "Nr",
+        "Adres",
+        "Faktura"
+      ],
+      "szer": [
+        110,
+        210,
+        120
+      ],
+      "wiersze": [
+        [
+          "1181",
+          "Opolska 3",
+          "jest"
+        ],
+        [
+          "1182",
+          "Kolejowa 8",
+          "jest"
+        ],
+        [
+          "1183",
+          "Długa 15",
+          "brak"
+        ],
+        [
+          "1184",
+          "Legnicka 12",
+          "brak"
+        ],
+        [
+          "1185",
+          "Polna 2",
+          "brak"
+        ],
+        [
+          "1186",
+          "Krótka 4",
+          "brak"
+        ],
+        [
+          "1187",
+          "Słoneczna 9",
+          "jest"
+        ],
+        [
+          "1188",
+          "Fabryczna 1",
+          "brak"
+        ],
+        [
+          "1189",
+          "Leśna 6",
+          "brak"
+        ],
+        [
+          "1190",
+          "Ogrodowa 11",
+          "jest"
+        ]
+      ]
+    }
+  ],
+  "wiersz": 3,
+  "pary": [
+    [
+      {
+        "okno": 0,
+        "kol": 2
+      },
+      {
+        "okno": 1,
+        "kol": 1
+      }
+    ],
+    [
+      {
+        "okno": 2,
+        "kol": 1
+      },
+      {
+        "okno": 3,
+        "kol": 1
+      }
+    ],
+    [
+      {
+        "okno": 2,
+        "kol": 2
+      },
+      {
+        "okno": 1,
+        "kol": 2
+      }
+    ]
+  ],
+  "napisy": [
+    "Jedno zamówienie. Cztery pliki.",
+    "Ilość: 2 czy 3?",
+    "Adres: Legnicka 21 czy 12?",
+    "Wysłane, a w magazynie dalej zarezerwowane.",
+    "Która wersja jest prawdziwa?"
+  ],
+  "godzina": "14:02",
+  "pasek": "Ulepsz system pod siebie · oprogramowani.com"
+}
