@@ -205,7 +205,13 @@ Playwright kończy skrypt kodem 3 z czytelnym komunikatem. Skrypt leży w repozy
 wskazówkę w poleceniu (ma własną piaskownicę).
 
 Panel nigdy nie używa `--dangerously-skip-permissions`, `bypassPermissions` ani odpowiedników w Codex.
-Polecenia powłoki, na które agent ma zgodę, ustala `.claude/settings.json` projektu; odmowy widać w rekordzie (`denials`).
+Odmowy poleceń powłoki widać w rekordzie (`denials`).
+
+Polecenia projektu: `dashboard/polecenia-projektow.json` (`{"<id projektu>": ["npm ci", …]}`) to polecenia budowania
+i sprawdzania, na które właściciel dał zgodę w danym projekcie. Zadanie Claude dostaje je w `--allowedTools` i w prompcie.
+Przechodzą tylko `dotnet build`, `npm ci` i `npm run <skrypt>`. Zgód z `.claude/settings.json` repozytorium Claude Code
+w uruchomieniu z panelu nie stosuje (2026-12-06), a lista w panelu jest poza zasięgiem agenta projektu. Nowy wpis
+wymaga zgody właściciela.
 
 Środowisko procesu: usunięte `ANTHROPIC_*`, `OPENAI_API_KEY`, `PANEL_TOKEN`, `PANEL_NTFY_URL` oraz `CLAUDE*`
 poza `CLAUDE_CODE_OAUTH_TOKEN` i `CLAUDE_CONFIG_DIR`. Dzięki temu praca idzie na logowanie subskrypcji.

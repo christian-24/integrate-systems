@@ -1,0 +1,9 @@
+{
+  "aplikacja-parafialna": [
+    "dotnet build",
+    "npm ci",
+    "npm run build",
+    "npm run lint",
+    "npm run zrzuty"
+  ]
+}

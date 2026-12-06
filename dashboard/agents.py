@@ -63,6 +63,10 @@ TASK_TOOLS = ",".join([
     "Bash(git add:*)", "Bash(git commit:*)", "Bash(python3 -m pytest:*)", "Bash(pytest:*)",
     "Bash(python3 -m unittest:*)", "Read", "Edit", "Write", "Glob", "Grep",
     "TodoWrite", "TaskCreate", "TaskUpdate", "TaskList", "TaskGet"])
+# Polecenia budowania i sprawdzania, na które właściciel dał zgodę w danym projekcie (AGENCI.md, „Polecenia projektu”).
+# Lista leży w panelu, a nie w repozytorium projektu: agent projektu nie może jej sam rozszerzyć.
+PROJECT_COMMANDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "polecenia-projektow.json")
+PROJECT_COMMAND_RE = re.compile(r"^(dotnet build|npm ci|npm run [a-z][a-z0-9:-]*)\Z")
 CHECK_PROMPT = "Odpowiedz jednym słowem: ok"
 # Kamienie milowe: panel pokazuje „Kamień 2 z 5” i zawęża szacunek czasu z tempa ukończonych kamieni (agent_progress).
 MILESTONES_RULE = {
@@ -473,6 +477,28 @@ MARKETING_STATE_RULE = (
     "- Stan zmień w %s wyłącznie w wierszu tego zadania: gotowe to `[x]`, bez `wymaga: odbiór` (to marketing: wynik "
     "widać na Osi czasu i w oknie publikacji jako propozycję, którą właściciel zmienia sam). Gdy warunek „gotowe "
     "gdy” nie jest spełniony, zakończ stanem `[!]` z polem `blokada: powód`.")
+
+
+def project_commands(pid, path=None):
+    """Polecenia z polecenia-projektow.json dla projektu; inne niż dotnet build, npm ci i npm run <skrypt> pomija."""
+    try:
+        with open(path or PROJECT_COMMANDS, encoding="utf-8") as f:
+            items = json.load(f).get(str(pid or "")) or []
+    except (OSError, ValueError, AttributeError):
+        return []
+    return [c for c in items if isinstance(c, str) and PROJECT_COMMAND_RE.match(c)]
+
+
+def project_command_tools(commands):
+    return [rule for c in commands for rule in ("Bash(%s)" % c, "Bash(%s:*)" % c)]
+
+
+def project_command_rules(commands):
+    if not commands:
+        return []
+    return ["- W tym projekcie masz zgodę właściciela na polecenia: %s (z dalszymi argumentami, np. `--prefix folder`). "
+            "Sprawdź nimi swoją pracę przed zakończeniem. Uruchamiaj je pojedynczo, bez potoków i przekierowań."
+            % ", ".join("`%s`" % c for c in commands)]
 
 
 def log(text):
@@ -1939,9 +1965,11 @@ class Manager:
             extra = extra + ["--add-dir", x["worktree"]]
         mcp = (self.site.mcp_args(priv, cwd) if t["tool"] == "claude" else self.site.mcp_codex_args(priv, cwd)) \
             if site else []
+        commands = project_commands(t.get("project")) if t["tool"] == "claude" else []
         prompt = self.task_prompt(t["tool"], t["name"], t["file"], t["line"], t["title"], t["stage"], t["detail"],
-                                  git=info, site_rules=(self.site.rules(site, cwd, t["tool"]) + self.site.mcp_rules(priv))
-                                  if site else (), drive=mnt, parts=parts)
+                                  git=info, site_rules=project_command_rules(commands) + list(
+                                      (self.site.rules(site, cwd, t["tool"]) + self.site.mcp_rules(priv))
+                                      if site else ()), drive=mnt, parts=parts)
         if t["tool"] == "codex":
             # Codex czyta cały dysk; --add-dir to katalog do zapisu, a na Drive (montowanie tylko do odczytu) bwrap nie
             # utworzy osłony .git i każde polecenie agenta pada (1.12: posty dnia 3.12–7.12 bez plików)
@@ -1953,7 +1981,8 @@ class Manager:
         else:
             render = self.render_command()
             merge = ["Bash(git merge:*)"] if t["title"].startswith(scalanie.CONFLICT_TASK) else []
-            tools = ",".join([TASK_TOOLS] + merge + (["Bash(%s:*)" % render] if render else []) +
+            tools = ",".join([TASK_TOOLS] + merge + project_command_tools(commands) +
+                             (["Bash(%s:*)" % render] if render else []) +
                              (self.site.tools(site) + self.site.mcp_tools(priv) if site else []))
             # wejście stream-json: stdin zostaje otwarty do zdarzenia result, więc właściciel może pisać do agenta
             # w trakcie pracy (live_order); po result panel zamyka stdin i CLI kończy pracę
