@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
 
+## 2026-12-06: Zasady intencji w aplikacji (M2)
+- Kontekst: `docs/01-produkt.md` nie mówi, od kiedy termin jest zajęty, kto widzi treść intencji i jakie dane osoby widzi ksiądz.
+- Decyzja: jedna intencja na mszę, termin zajęty od zgłoszenia; zaakceptowaną treść widzi w kalendarzu każdy (formularz o tym uprzedza); ksiądz widzi imię bez telefonu, bo logowanie obiecuje, że numer służy tylko do logowania; odrzucenie bez powodu, możliwe także po akceptacji; usunięcie konta usuwa intencje tej osoby.
+- Skutki: odrzucenie zwalnia termin od razu; drugie możliwości i miejsca zmiany są w `docs/07-do-potwierdzenia.md` repozytorium.
+- Kto: agent
+
 ## 2026-12-06: Ekran instalacji jako osobna strona /instalacja (F1)
 - Kontekst: kopia repozytorium na serwerze nie ma commita 993b5b1 z nowym układem ani skryptu `npm run zrzuty`; brief w tej kopii opisuje starszy układ.
 - Decyzja: instrukcja jest osobną stroną `/instalacja` z wejściem z ekranu Więcej, zbudowaną z istniejących kart i przycisków; bez własnego zamiennika skryptu zrzutów, żeby nie dublować tego z nowego układu.
