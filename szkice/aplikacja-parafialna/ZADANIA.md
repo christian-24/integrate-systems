@@ -25,14 +25,15 @@ termin: 2026-12-04
 - [ ] Zaprojektuj ekrany 1–7 i 9–11 w Figmie według design briefu (S2) | kto: ty | kiedy: 2026-12-06 | czas: 240
   gotowe gdy: ekrany 1–7 i 9–11 są w Figmie i link jest w wyniku
   materiał: docs/04-design-brief.md
+  pyta: Link do pliku Figma z ekranami 1–7 i 9–11 [link]
 - [ ] Załóż konto SMSAPI, wygeneruj token i zgłoś nadawcę „Parafia” (S4) | kto: ty | kiedy: 2026-12-06 | czas: 30
   gotowe gdy: konto SMSAPI ma token, a nazwa nadawcy „Parafia” jest zgłoszona
   cel: Akceptacja nazwy nadawcy trwa, więc konto ma być założone od razu.
   - [ ] Konto i token w SMSAPI.pl
   - [ ] Zgłoszenie nazwy nadawcy „Parafia”
 - [ ] Zbierz od księdza dane parafii i dostęp do DNS strony (S3) | kto: ty | kiedy: 2026-12-07 | czas: 15
-  - [ ] Rozmowa albo e-mail do księdza z listą danych
-  - [ ] Wpisanie danych w formularz zadania
+  - [x] Rozmowa albo e-mail do księdza z listą danych
+  - [x] Wpisanie danych w formularz zadania
   cel: Wygląd, kontakt, faktura i subdomena mają prawdziwe dane parafii.
   gotowe gdy: pola formularza są wypełnione
   pyta: Pełna nazwa parafii [tekst, np. Parafia Rzymskokatolicka pw. … w Konopnicy]; NIP parafii [tekst]; Telefon do kancelarii [tekst]; Godziny kancelarii [tekst]; Kolor główny [tekst, np. #7a1f2b]; Logo [link]; Dostęp do DNS strony parafii [tak/nie]
@@ -47,7 +48,8 @@ termin: 2026-12-06
 
 - [x] Zrób logowanie od początku do końca: imię i zgoda, wylogowanie, /me (B2) | kto: agent | kiedy: 2026-12-03
 - [x] Dodaj role i szkielet panelu /admin (B3) | kto: agent | kiedy: 2026-12-03
-- [ ] Zastąp EnsureCreated migracjami EF Core (B1) | kto: agent | kiedy: 2026-12-06 | czas: 10 | po: Połącz projekt w panelu
+- [~] Zastąp EnsureCreated migracjami EF Core (B1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 10 | po: Połącz projekt w panelu
+  poprawka: projekt połączony z repozytorium (karta ma github: christian-24/parafia-app); panel klonuje repozytorium przed startem, pracujesz w klonie na własnej gałęzi
   gotowe gdy: baza powstaje z migracji EF Core, EnsureCreated nie występuje w kodzie, dotnet build bez błędów
   materiał: docs/05-plan.md
 - [ ] Zrób layout według Figmy i ekran instalacji na Androidzie i iPhonie (F1) | kto: agent | kiedy: 2026-12-07 | czas: 20 | po: Połącz projekt w panelu, Zaprojektuj ekrany
