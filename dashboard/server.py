@@ -92,6 +92,7 @@ import html
 import io
 import json
 import os
+import posixpath
 import re
 import shutil
 import signal
@@ -101,7 +102,7 @@ import threading
 import time
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, quote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for _stream in ("stdout", "stderr"):            # pythonw na Windows: brak konsoli, strumienie to None
@@ -800,12 +801,90 @@ def info_files(query):
     return 200, {"ok": True, "id": fid, "path": hit[1], "title": hit[2], "text": text}
 
 
+# ---------- materiał jako adres pliku na GitHubie: materiał: https://github.com/<repo>/blob/<gałąź>/<ścieżka> ----------
+GITHUB_FILE = re.compile(r"^https?://(?:www\.)?github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/(?:blob|raw)/([^/?#\s]+)/([^?#\s]+)$",
+                         re.I)
+GITHUB_REF = re.compile(r"^[A-Za-z0-9_.-]+$")
+
+
+def github_file_url(rel):
+    """Adres pliku na GitHubie → (repozytorium, gałąź, ścieżka, link) albo None. Link składany od nowa ze składników."""
+    m = GITHUB_FILE.match(str(rel or "").strip())
+    if not m:
+        return None
+    repo, ref, path = m.group(1), unquote(m.group(2)), unquote(m.group(3)).strip("/")
+    repo = repo[:-4] if repo.lower().endswith(".git") else repo
+    if (not path or "\x00" in path or posixpath.normpath(path) != path or path.split("/")[0] == ".."
+            or not GITHUB_REF.match(ref) or ".." in ref):
+        return None
+    return repo, ref, path, "https://github.com/%s/blob/%s/%s" % (repo, ref, quote(path, safe="/"))
+
+
+def github_copy(pid, repo):
+    """Katalog główny kopii repozytorium repo (origin) w folderze projektu albo ''."""
+    _, index = load_projects(resolve=False)
+    folder = index.get(pid)
+    if not folder:
+        return ""
+    code, out, _ = agents.git_run(folder, ["rev-parse", "--show-toplevel"], timeout=15)
+    top = os.path.realpath(out.strip()) if code == 0 and out.strip() else ""
+    if not top or top == os.path.realpath(os.path.dirname(HERE)):
+        return ""
+    code, origin, _ = agents.git_run(top, ["remote", "get-url", "origin"], timeout=15)
+    return top if code == 0 and kopie.origin_matches(origin.strip(), repo) else ""
+
+
+def read_github_file(pid, rel):
+    """Treść pliku z adresu GitHuba z kopii repozytorium w folderze projektu (gałąź z adresu: plik na dysku, gdy to
+    wybrana gałąź, inaczej git show) → (tekst, None) albo (None, odpowiedź 404 z polem "github": link do pliku)."""
+    repo, ref, path, link = github_file_url(rel)
+
+    def fail(msg, **extra):
+        return None, dict({"ok": False, "error": msg, "github": link}, **extra)
+
+    if not path.lower().endswith(FILE_TYPES):
+        return fail("Panel pokazuje tylko pliki .md, .txt i .csv. Ten plik otworzysz na GitHubie.")
+    top = github_copy(pid, repo)
+    if not top:
+        return fail("Panel nie ma kopii repozytorium %s. Plik otworzysz na GitHubie." % repo)
+    code, cur, _ = agents.git_run(top, ["symbolic-ref", "--short", "-q", "HEAD"], timeout=15)
+    full = os.path.realpath(os.path.join(top, path))
+    if code == 0 and cur.strip() == ref and _inside(os.path.realpath(top), full) and os.path.isfile(full):
+        if os.path.getsize(full) > FILE_MAX:
+            return fail("Plik jest większy niż 200 KB.")
+        return projekt.read(full), None
+    refs = ["refs/heads/" + ref, "refs/remotes/origin/" + ref, "refs/tags/" + ref]
+    if re.match(r"^[0-9a-f]{7,40}$", ref):
+        refs.append(ref)
+    found = next((r for r in refs if agents.git_run(top, ["rev-parse", "--verify", "-q", r + "^{commit}"], timeout=15)[0] == 0), "")
+    if not found:
+        return fail("Kopia repozytorium %s w panelu nie ma gałęzi %s. Plik otworzysz na GitHubie." % (repo, ref))
+    spec = found + ":" + path
+    code, kind, _ = agents.git_run(top, ["cat-file", "-t", spec], timeout=15)
+    if code != 0 or kind.strip() != "blob":
+        return fail("Pliku %s nie ma w repozytorium %s na gałęzi %s." % (path, repo, ref), missing=True)
+    code, size, _ = agents.git_run(top, ["cat-file", "-s", spec], timeout=15)
+    if code != 0 or not size.strip().isdigit() or int(size.strip()) > FILE_MAX:
+        return fail("Plik jest większy niż 200 KB.")
+    code, text, _ = agents.git_run(top, ["show", "--no-textconv", spec], timeout=30)
+    if code != 0:
+        return fail("Nie udało się odczytać pliku z repozytorium %s." % repo)
+    return text, None
+
+
 def read_project_file(query):
     """GET /api/plik: (kod, odpowiedź)."""
     q = parse_qs(query)
     pid, rel, anchor, branch = ((q.get(k) or [""])[0] for k in ("project", "path", "anchor", "branch"))
     path, error = project_file(pid, rel)
-    if path:
+    if not path and github_file_url(rel):
+        # materiał podany adresem pliku na GitHubie; kotwica wiersza (#L10) nie jest sekcją
+        text, fail = read_github_file(pid, rel)
+        if text is None:
+            return 404, fail
+        path = github_file_url(rel)[2]
+        anchor = "" if re.match(r"^L\d+(-L\d+)?$", anchor.strip()) else anchor
+    elif path:
         text = projekt.read(path)
     elif branch and error == "Nie ma takiego pliku.":
         # plik dopisany na gałęzi agenta, jeszcze nie scalony: treść z gałęzi (git show)
@@ -817,7 +896,7 @@ def read_project_file(query):
     if text is None:
         return 404, {"ok": False, "error": "Nie udało się odczytać pliku."}
     h1 = next((m.group(2) for m in map(HEADING.match, text.split("\n")) if m and len(m.group(1)) == 1), "")
-    title = h1 or os.path.basename(path)
+    title = h1 or os.path.basename(path or rel)
     if anchor.strip():
         found = file_section(text, anchor)
         if not found:

@@ -501,6 +501,11 @@ dowiązaniem do `szkice/`). Z `anchor` tylko sekcja: nagłówek `##` z numerem (
 plik poza tymi folderami, dowiązanie wychodzące na zewnątrz, inny typ pliku, brak pliku albo sekcji → 404
 `{"ok": false, "error"}`. Wymaga zalogowania jak inne `/api/`.
 
+`path` może być adresem pliku na GitHubie (`https://github.com/<repo>/blob/<gałąź>/<ścieżka>`, np. z `materiał:`).
+Panel czyta go wtedy z kopii repozytorium w folderze projektu (origin to `<repo>`): z dysku, gdy wybrana jest ta gałąź,
+inaczej z gałęzi lokalnej albo `origin/<gałąź>`. Bez kopii, bez gałęzi albo bez pliku → 404 z polem `github` (link do
+pliku) i, gdy pliku nie ma na gałęzi, `missing: true`; szuflada pokazuje komunikat i „Otwórz na GitHubie”.
+
 Z `pobierz=1` ten sam plik do pobrania (`Content-Disposition: attachment`). `GET /api/plik/surowy` podaje obraz
 (PNG, JPG, WEBP), PDF albo film (MP4, MOV, z obsługą Range) z tych samych folderów.
 
