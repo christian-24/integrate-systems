@@ -96,10 +96,12 @@ termin: 2026-12-10
   zostało: zapis w prawdziwej bazie nie był sprawdzony (na serwerze jej nie ma, zrzuty działają na przykładowych danych); dni i ulice są przykładowe, prawdziwe wpisze ksiądz w panelu
   gotowe gdy: ksiądz wpisuje dni i ulice kolędy w panelu, parafianin widzi plan bez logowania; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
-- [~] Dodaj przypomnienie push o kolędzie dla ulicy o 18:00 dzień wcześniej (K2) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+- [x] Dodaj przypomnienie push o kolędzie dla ulicy o 18:00 dzień wcześniej (K2) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   wykonawca: tylko claude
+  wynik: parafianin wybiera ulicę na ekranie Kolęda i włącza, zmienia albo wyłącza przypomnienie, bez logowania: frontend/src/components/KolendaReminder.tsx, frontend/src/pages/Kolenda.tsx. Dzień wcześniej o 18:00 serwer wysyła powiadomienie tylko do telefonów z ulicą z tego dnia: backend/Parafia.Api/Services/KolendaReminderWorker.cs, backend/Parafia.Api/Endpoints/PushEndpoints.cs. Ogłoszenia i kolędę włącza się osobno. Budowanie i zrzuty bez błędów, zrzuty kolędy obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
+  zostało: żadne przypomnienie nie zostało jeszcze naprawdę wysłane ani odebrane, a zapis ulicy w prawdziwej bazie nie był sprawdzony (na serwerze nie ma bazy, kluczy do powiadomień i telefonu); do sprawdzenia w zadaniu D2
   gotowe gdy: przypomnienie wysyła się tylko do subskrypcji z wybraną ulicą, bez logowania (próba na prawdziwym telefonie jest w zadaniu D2); dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
-- [ ] Dodaj nekrolog w panelu (N1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+- [~] Dodaj nekrolog w panelu (N1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   wykonawca: tylko claude
   gotowe gdy: ksiądz dodaje nekrolog (imię i nazwisko, data śmierci, data i godzina pogrzebu, notatka), parafianin go widzi; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
 - [ ] Dodaj kontakt i godziny kancelarii z panelu (C1) | kto: agent | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
