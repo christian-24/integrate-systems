@@ -57,9 +57,10 @@ termin: 2026-12-06
   zmiany: praca w klonie repozytorium na gałęzi agenta: zrobione; EnsureCreated usunięte z kodu: zrobione
 - [ ] Zrób ekran instalacji na Androidzie i iPhonie (F1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 20 | po: Połącz projekt w panelu
   wykonawca: tylko claude
-  poprawka: praca jest scalona z nowym układem (kafle); masz już zgodę na dotnet build, npm ci, npm run build, npm run lint i npm run zrzuty. Zbuduj aplikację, dopasuj ekran instalacji do docs/04-design-brief.md (belka w lib/sections.ts, wejście ze Startu albo Konta), dopisz go do scripts/zrzuty.mjs, obejrzyj zrzuty i popraw.
-  wynik: ekran instalacji napisany, jeszcze niesprawdzony w działającej aplikacji: frontend/src/pages/Instalacja.tsx (adres /instalacja, wybór Android albo iPhone, po 3 kroki, przycisk „Zainstaluj aplikację”, gdy Chrome na to pozwala), frontend/src/lib/install.ts (rozpoznanie telefonu i instalacji), wejście z ekranu Więcej
-  zostało: aplikacja nie była zbudowana ani obejrzana na zrzutach, obejrzana tylko uproszczona makieta ekranu; wygląd trzyma się starszego briefu i wymaga dopasowania do nowego układu z kaflami; nazwy pozycji w menu telefonów są wpisane z pamięci, do sprawdzenia na prawdziwym Androidzie i iPhonie
+  poprawka: panel od 22:50 przepuszcza dotnet build, npm ci, npm run build, npm run lint i npm run zrzuty (Chromium działa na tym serwerze). Kod z poprzedniego uruchomienia jest napisany: zbuduj go, zrób i obejrzyj zrzuty, popraw błędy i wygląd, zakończ stanem [x].
+  wynik: ekran instalacji dopasowany w kodzie do układu z kaflami, niesprawdzony w działającej aplikacji: frontend/src/pages/Instalacja.tsx (wybór Android albo iPhone, po 3 kroki, przycisk „Zainstaluj aplikację”, gdy Chrome na to pozwala), belka „Dodaj do telefonu” w frontend/src/lib/sections.ts, wejście ze Startu w frontend/src/pages/Start.tsx, ekran na liście w frontend/scripts/zrzuty.mjs
+  zostało: aplikacja nie była zbudowana ani obejrzana na zrzutach; nazwy pozycji w menu telefonów są wpisane z pamięci, do sprawdzenia na prawdziwym Androidzie i iPhonie; stary ekran „Więcej” wrócił przy scalaniu, nic do niego nie prowadzi i jest do usunięcia
+  zmiany: belka w lib/sections.ts: zrobione; wejście ze Startu: zrobione; ekran dopisany do scripts/zrzuty.mjs: zrobione; budowanie, zrzuty i poprawki po nich: niezrobione, bo polecenia zostały zablokowane w tej sesji
   gotowe gdy: ekran instalacji prowadzi przez Android i iPhone w układzie z docs/04-design-brief.md; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/04-design-brief.md
 
@@ -67,15 +68,18 @@ termin: 2026-12-06
 termin: 2026-12-10
 
 - [x] Zrób ogłoszenia w panelu: dodawanie, edycja, publikacja z datą (O1) | kto: agent | kiedy: 2026-12-03
-- [!] Dodaj Web Push: VAPID, zapis subskrypcji, wysyłka przy publikacji (P1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 15 | po: Połącz projekt w panelu | blokada: środowisko blokuje uruchomienie zrzutów w Chromium
+- [ ] Dodaj Web Push: VAPID, zapis subskrypcji, wysyłka przy publikacji (P1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 15 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  poprawka: panel od 22:50 przepuszcza dotnet build, npm ci, npm run build, npm run lint i npm run zrzuty (Chromium działa na tym serwerze). Kod z poprzedniego uruchomienia jest napisany: zbuduj go, zrób i obejrzyj zrzuty, popraw błędy i wygląd, zakończ stanem [x]. Przywróć plik .env.example dokładnie do wersji z gałęzi main (git diff main -- .env.example ma być pusty), bo panel nie scala zmian w plikach .env*; nazwy nowych zmiennych (VAPID) opisz bez wartości w docs/02-architektura.md.
   gotowe gdy: publikacja ogłoszenia wysyła powiadomienie do zapisanych subskrypcji, parafianin włącza je jednym przyciskiem (próba na prawdziwym telefonie jest w zadaniu D2); dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
   wynik: VAPID, zapis subskrypcji i wysyłka po publikacji w backend/Parafia.Api/Endpoints/PushEndpoints.cs i backend/Parafia.Api/Services/AnnouncementPushWorker.cs. Przycisk dla parafian w frontend/src/components/AnnouncementNotifications.tsx, opcja wysyłki w frontend/src/pages/admin/AdminOgloszenia.tsx.
   zostało: wykonać i obejrzeć zrzuty, ponieważ środowisko blokuje lokalny serwer i start Chromium. Odbiór push na telefonie pozostaje w D2.
-- [ ] Zrób porządek mszy: szablon tygodniowy i wyjątki w panelu (M1) | kto: agent | kiedy: 2026-12-06 | czas: 15 | po: Połącz projekt w panelu
+- [~] Zrób porządek mszy: szablon tygodniowy i wyjątki w panelu (M1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 15 | po: Połącz projekt w panelu
   wykonawca: tylko claude
   gotowe gdy: ksiądz ustawia szablon tygodnia i wyjątek w panelu, parafianin widzi porządek mszy bez logowania; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
+  poprawka: Poprzednie uruchomienie przerwał restart panelu (2026-12-06 22:50). Twoja dotychczasowa praca jest na gałęzi agent/2026-12-06-zrob-porzadek-mszy-szablon-tygodniowy-i: sprawdź ją (git log, git diff) i dokończ zadanie.
 - [ ] Zrób intencje: zgłoszenie, akceptacja i odrzucenie, „Moje intencje” (M2) | kto: agent | kiedy: 2026-12-06 | czas: 20 | po: Połącz projekt w panelu
   wykonawca: tylko claude
   gotowe gdy: dwie osoby nie zajmą tego samego terminu ponad limit, odrzucenie zwalnia termin, ksiądz widzi listę do akceptacji na starcie panelu; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
