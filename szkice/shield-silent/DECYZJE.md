@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-06: Tekst reklamy B1 pod bony od 400 zł
+
+- Kontekst: B1 „Bon na ciszę” i post z 29.11 mówiły „bon na wygłuszenie albo dowolną kwotę”, a bony są od 400 zł (decyzja z 2026-12-05).
+- Decyzja: właściciel zgadza się na zmianę (6.12). Tekst główny: „Bon na wyciszenie auta albo na naszą usługę od 400 zł. Prezent, który słychać od pierwszego kilometra. Napisz BON, przygotujemy go na wybrany dzień.” Nagłówek „Bon podarunkowy na wygłuszenie” bez zmian, jeśli pasuje. Bez długich myślników.
+- Skutki: poprawa w plikach posta i kampanii; jeśli B1 jest wgrana w Menedżerze reklam, zadanie dla właściciela „Podmień tekst B1 w Menedżerze reklam”. Agent niczego w Meta nie zmienia.
+- Kto: właściciel
+
 ## 2026-12-05: Bony od 400 zł
 
 - Kontekst: seria „Bon dnia” miała bony od 250 zł (Czyste) i „na dowolną kwotę”.

@@ -9,7 +9,7 @@
 
 ## Tekst główny
 
-Bon na wyciszenie auta albo na dowolną kwotę. Prezent, który słychać od pierwszego kilometra. Napisz BON, a przygotujemy go na wybrany dzień.
+Bon na wyciszenie auta albo na naszą usługę od 400 zł. Prezent, który słychać od pierwszego kilometra. Napisz BON, przygotujemy go na wybrany dzień.
 
 ## Nagłówek
 
@@ -28,7 +28,7 @@ Wyślij wiadomość
 - mały napis nad nagłówkiem: PREZENT
 - nagłówek, linia 1: Prezent, który
 - nagłówek, linia 2 (kursywa, jasna czerwień): słychać.
-- tekst pomocniczy: Bon na wygłuszenie albo dowolną kwotę
+- tekst pomocniczy: Bon na wygłuszenie albo usługę od 400 zł
 
 Pliki grafik: `grafika.png` (1080×1350, feed) i `grafika-story.png` (1080×1920, Stories i Reels) z zadania „Przygotuj reklamę B1: Bon na ciszę”. Zdjęcie: koperta z bonem przy drzwiach auta w studiu. Bez tego zdjęcia grafiki nie ma i reklamy nie da się wgrać.
 
@@ -53,6 +53,7 @@ B1 · Bon na ciszę · 2026-11-29
 
 - [ ] Grafika B1 jest zatwierdzona: prawdziwe zdjęcie, tablica nieczytelna, napisy zgodne z listą wyżej, czytelne na telefonie w 2 s.
 - [ ] Bon da się sprzedać przez wiadomość: wiesz, jak przyjmujesz płatność, jaka jest ważność bonu i w jakiej formie go wydajesz (strony bonu jeszcze nie ma).
+- [ ] Bon ma wartość co najmniej 400 zł i obejmuje tylko nasze usługi (DECYZJE.md, 2026-12-05).
 - [ ] Zdanie „przygotujemy go na wybrany dzień” jest prawdą także w tygodniu przed świętami.
 - [ ] Bez rabatów, gratisów i adresu studia (tekst wyżej ich nie ma).
 

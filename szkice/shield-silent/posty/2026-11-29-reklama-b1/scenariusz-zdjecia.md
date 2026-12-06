@@ -11,7 +11,7 @@ Jedno spokojne, prawdziwe zdjęcie: koperta z bonem przy drzwiach auta w studiu.
 
 - `PREZENT` (mały, czerwony)
 - „Prezent, który” / *„słychać.”*
-- „Bon na wygłuszenie albo dowolną kwotę”
+- „Bon na wygłuszenie albo usługę od 400 zł”
 
 Napisy idą na dolną część kadru (ciemny gradient na dolnych 45%). Dlatego **dolna połowa zdjęcia ma być spokojna i ciemna**, a koperta wyżej.
 
@@ -86,4 +86,4 @@ Jeśli drzwi są w trakcie wygłuszania i widać matę: **na macie nie może by�
 
 ## Co dalej (dla Codexa, zadanie „Przygotuj reklamę B1: Bon na ciszę”)
 
-Polecenie z sekcji 4 meta-ads/Styl-reklam-i-zasady.md z wartościami: KOD `B1`, opis „Bon na ciszę”, NAPIS `PREZENT`, LINIA 1 „Prezent, który”, LINIA 2 „słychać.”, POMOCNICZY „Bon na wygłuszenie albo dowolną kwotę”. Sprawdzić reguły z sekcji 5: story wypełnia cały kadr 9:16, nagłówek w środkowym kwadracie 1080×1080 wersji 4:5, bez długich myślników.
+Polecenie z sekcji 4 meta-ads/Styl-reklam-i-zasady.md z wartościami: KOD `B1`, opis „Bon na ciszę”, NAPIS `PREZENT`, LINIA 1 „Prezent, który”, LINIA 2 „słychać.”, POMOCNICZY „Bon na wygłuszenie albo usługę od 400 zł”. Sprawdzić reguły z sekcji 5: story wypełnia cały kadr 9:16, nagłówek w środkowym kwadracie 1080×1080 wersji 4:5, bez długich myślników.
