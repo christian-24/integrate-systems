@@ -55,6 +55,7 @@ Cena na wierzchu i prawdziwe zdjęcia z wnętrza drzwi: „Wygłuszanie drzwi od
   materiał: meta-ads/Reklamy-statyczne-Meta.md#2
   materiał: meta-ads/Styl-reklam-i-zasady.md
   materiał: posty/2026-11-29-publikacja/post.md
+  link: https://adsmanager.facebook.com/adsmanager/manage/ads?act=1384744111805763&selected_ad_ids=120252456943760040
 - [-] Wgraj B1 do kampanii „Wiadomości – Bon” (koniec 21.12 23:59) | kto: ty | kanał: meta ads | kiedy: 2026-11-29 | czas: 10 | po: Przygotuj reklamę B1 | anulowano: 2026-11-30 | powód: zaległy marketing zamknięty na polecenie właściciela 30.11
 - [ ] Sprawdź, czy reklamy S1, S4, S5 się wyświetlają | kto: ty | kiedy: 2026-11-30 | czas: 5
   cel: żadna nie jest „Odrzucona” ani „Ograniczone wyświetlanie”

@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
 
+## 2026-12-07: Zasady planu kolędy (K1)
+- Kontekst: `docs/01-produkt.md` mówi tylko o dniach i ulicach, bez szczegółów wpisywania i publikacji.
+- Decyzja: zapisany dzień od razu widzą wszyscy (bez wersji roboczej); jeden dzień jest w planie raz, z listą ulic i nieobowiązkowym dopiskiem; ulice wpisuje się z ręki, kilka naraz po przecinku.
+- Skutki: miniony dzień znika z planu sam; drugie możliwości i miejsca zmiany są w `docs/07-do-potwierdzenia.md` repozytorium.
+- Kto: agent
+
 ## 2026-12-06: Zasady intencji w aplikacji (M2)
 - Kontekst: `docs/01-produkt.md` nie mówi, od kiedy termin jest zajęty, kto widzi treść intencji i jakie dane osoby widzi ksiądz.
 - Decyzja: jedna intencja na mszę, termin zajęty od zgłoszenia; zaakceptowaną treść widzi w kalendarzu każdy (formularz o tym uprzedza); ksiądz widzi imię bez telefonu, bo logowanie obiecuje, że numer służy tylko do logowania; odrzucenie bez powodu, możliwe także po akceptacji; usunięcie konta usuwa intencje tej osoby.

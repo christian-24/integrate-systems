@@ -4,6 +4,12 @@ Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-M
 
 > Uzupełnione danymi z PC (audyt 2026-11-14). Daty z plików, commitów i dokumentów.
 
+## 2026-12-07: Seria „Gdzie ginie zamówienie”: wpisy 4–6 na przypadkach, bez surowca z rozmów
+- Kontekst: zadanie „Przygotuj 3 wpisy serii „Gdzie ginie zamówienie” (10–17.12) z surowca po rozmowach”. posty/SUROWIEC.md jest pusty, a pod zadaniem „Przeprowadź rozmowy z firmami, które odpisały” nie ma notatek. Forma C (marketing/formy-grudzien.md) przewiduje wtedy pisanie z biblioteki wiedzy, a strategia z 2.12 każe otwierać te wpisy przypadkiem z liczbą.
+- Decyzja: (1) wpisy powstają bez czekania na rozmowy i niczego z rozmów nie udają; (2) każdy łączy jeden przypadek z jednym przystankiem zamówienia: 10.12 przypadek 1 i przepisywanie w biurze, 15.12 przypadek 2 i stany, 17.12 przypadek 3 i faktura; kolejność tak, żeby przypadek nie powtarzał się dzień po dniu (poza 16.12, gdzie są wszystkie trzy); (3) na grafikach nazwa przystanku zamiast numeru „4/6”, bo wpisy 2 i 3 wyszły z serii 2.12; (4) liczby tylko z przypadków, 5 tys. zł w tych wpisach nie pada.
+- Skutki: posty/2026-12-10-gdzie-ginie-zamowienie-4/, posty/2026-12-15-gdzie-ginie-zamowienie-5/, posty/2026-12-17-gdzie-ginie-zamowienie-6/; źródła grafik w repozytorium w posty/gdzie-ginie-zamowienie/. Gdy pojawią się obserwacje z rozmów, można nimi zastąpić przykłady we wpisach. Nic nie opublikowane.
+- Kto: agent
+
 ## 2026-12-02: Scalenie wizytówek (gałąź -5): obowiązuje wersja po 4. poprawce
 - Kontekst: zadanie „Rozwiąż konflikt scalania agent/2026-11-23-przygotuj-projekt-wizytowek-oprogramowan-5”. Gałąź ma wizytówkę po 4. poprawce (hasło „Samo się nie zrobi.” ze skreślonym „nie”, rola „Łączę programy, żeby nic nie wpisywać dwa razy.”), główna linia wersję po 3. poprawce („Automatyzujemy i integrujemy.”, „8 lat doświadczenia” jako atut). Obie wersje miały zostać.
 - Decyzja: działa wersja po 4. poprawce; wersja z głównej linii zostaje jako komentarze w wizytowka.js, wizytowka.css i w plikach HTML (tytuły, opis podglądu). wizytowka-krystian-89x59.pdf i wizytowka-krystian-90x50.pdf złożone ponownie ze scalonych źródeł.

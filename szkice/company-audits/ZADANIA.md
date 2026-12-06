@@ -164,8 +164,10 @@ termin: 2026-12-18
   następne: Dopisz do posty/SUROWIEC.md obserwacje z pierwszych rozmów przed wpisami 4–6 | kto: ty | kiedy: 2026-12-06
 - [x] Przyjmij film i opis pokazu integracji | kto: ty | kiedy: 2026-12-02 | czas: 45
   z pytania 6, 2026-11-21
-- [ ] Przygotuj 3 wpisy serii „Gdzie ginie zamówienie” (10–17.12) z surowca po rozmowach | kto: claude | gdzie: chmura | kiedy: 2026-12-07
+- [x] Przygotuj 3 wpisy serii „Gdzie ginie zamówienie” (10–17.12) z surowca po rozmowach | kto: claude | gdzie: chmura | kiedy: 2026-12-07
   z pytania 6, 2026-11-21
+  wynik: 3 wpisy z grafiką, każdy z tekstem na LinkedIn i Facebook: 10.12 „300 tys. zł za ERP, a zamówienie dalej przepisywane” (posty/2026-12-10-gdzie-ginie-zamowienie-4/), 15.12 „1000 portali w ofercie, a na regale pusto” (posty/2026-12-15-gdzie-ginie-zamowienie-5/), 17.12 „30 tys. zł za integrację. A co z fakturą?” (posty/2026-12-17-gdzie-ginie-zamowienie-6/). Każdy zaczyna się od przypadku ze strategii i pokazuje jedno miejsce, w którym ginie zamówienie: biuro, stany, faktura. Źródła grafik w posty/gdzie-ginie-zamowienie/. Nic nie opublikowane.
+  zostało: wpisy nie są z rozmów z firmami, bo notatek z rozmów jeszcze nie ma (posty/SUROWIEC.md jest pusty); oparłem je na Twoich trzech przypadkach i bibliotece wiedzy, a sytuacje w środku (przepisywanie zamówienia, ostatnia sztuka na Allegro, czekająca faktura) to typowe przykłady, nie opisy tamtych firm. Z postami kampanii wychodzi publikacja codziennie 7–11.12 i 14–17.12, a strategia zakłada 2–3 w tygodniu.
 - [x] Przygotuj arkusz i wzór notatki bezpłatnego przeglądu drogi zamówienia | kto: claude | kiedy: 2026-11-24
   wynik: zamknięte przy porządkach 2026-11-21 (duplikat: to samo zadanie jest wyżej, z pytania 6, z polem gdzie: chmura)
 - [x] Porządki spraw właściciela: pytania w karcie i Twoje zadania | kto: claude | gdzie: chmura | kiedy: 2026-11-21

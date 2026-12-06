@@ -90,11 +90,13 @@ termin: 2026-12-10
   zostało: zapis w prawdziwej bazie i dwa zgłoszenia na ten sam termin w tej samej chwili nie były sprawdzone na żywo (na serwerze nie ma bazy, zrzuty działają na przykładowych danych); parafianin nie dostaje powiadomienia o decyzji księdza, widzi ją w aplikacji
   gotowe gdy: dwie osoby nie zajmą tego samego terminu ponad limit, odrzucenie zwalnia termin, ksiądz widzi listę do akceptacji na starcie panelu; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
-- [ ] Zrób kolędę: dni i ulice w panelu (K1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+- [x] Zrób kolędę: dni i ulice w panelu (K1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   wykonawca: tylko claude
+  wynik: ksiądz dodaje, zmienia i usuwa w panelu dni kolędy z listą ulic i dopiskiem (np. godzina): frontend/src/pages/admin/AdminKolenda.tsx, backend/Parafia.Api/Endpoints/AdminKolendaEndpoints.cs. Parafianin widzi plan bez logowania na ekranie Kolęda i w kalendarzu: frontend/src/pages/Kolenda.tsx, frontend/src/components/DaySheet.tsx. Budowanie i zrzuty bez błędów, zrzuty kolędy obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
+  zostało: zapis w prawdziwej bazie nie był sprawdzony (na serwerze jej nie ma, zrzuty działają na przykładowych danych); dni i ulice są przykładowe, prawdziwe wpisze ksiądz w panelu
   gotowe gdy: ksiądz wpisuje dni i ulice kolędy w panelu, parafianin widzi plan bez logowania; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
-- [ ] Dodaj przypomnienie push o kolędzie dla ulicy o 18:00 dzień wcześniej (K2) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+- [~] Dodaj przypomnienie push o kolędzie dla ulicy o 18:00 dzień wcześniej (K2) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   wykonawca: tylko claude
   gotowe gdy: przypomnienie wysyła się tylko do subskrypcji z wybraną ulicą, bez logowania (próba na prawdziwym telefonie jest w zadaniu D2); dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
 - [ ] Dodaj nekrolog w panelu (N1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu

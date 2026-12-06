@@ -33,7 +33,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   cel: przed i po: zamówienie przepisywane ręcznie ze sklepu do Excela i do programu sprzedaży, a obok to samo zamówienie przechodzące samo między systemami
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Przeróbka na jednej grafice: po lewej „przed” (trzy okna, kopiuj-wklej), po prawej „po” (jedna strzałka). Bez nazw i logotypów cudzych programów na grafice; w tekście nazwy systemów wolno.
-- [ ] Opublikuj post „Zamówienie z Allegro bez przepisywania do Subiekta” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-04 | czas: 10
+- [-] Opublikuj post „Zamówienie z Allegro bez przepisywania do Subiekta” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-04 | czas: 10 | anulowano: 2026-12-07 | powód: termin minął, nieopublikowane
   cel: produkt: połączenie dopisane do programu sprzedaży, który firma już ma, dzięki któremu zamówienie ze sklepu albo Allegro trafia tam bez ręcznego przepisywania; korzyść: mniej pomyłek i czasu w biurze
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Bez cen, terminów i nazw klientów. Opis integracji Allegro–Subiekt jest w nowej wersji strony (DECYZJE.md 30.11); stara strona może go nie mieć, więc post nie odsyła do konkretnej podstrony.

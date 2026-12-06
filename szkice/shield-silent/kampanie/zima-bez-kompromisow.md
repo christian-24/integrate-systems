@@ -38,7 +38,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   wyświetlenia: 776
   link: https://www.instagram.com/reel/Dgei5IdTAxo/
   wynik: opublikowane 03.12 08:02: instagram https://www.instagram.com/reel/Dgei5IdTAxo/, reels https://www.facebook.com/reel/1414470517425731
-- [ ] Opublikuj film Luźno o wygłuszaniu i audio: „Mata i pianka mają różne zadania” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-04 | czas: 15
+- [-] Opublikuj film Luźno o wygłuszaniu i audio: „Mata i pianka mają różne zadania” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-04 | czas: 15 | anulowano: 2026-12-07 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-04-film-mata-i-pianka/scenariusz.md
   Odcinek 1/6 · uczący.
 - [ ] Opublikuj film Wygłuszanie: „Ile kosztuje cisza w tych drzwiach? 590 / 1 590 / 3 000 zł?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-07 | czas: 15
@@ -114,7 +114,7 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
 
 - [-] Opublikuj post dnia 3.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-03 | czas: 10 | anulowano: 2026-12-06 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-03-post-dnia/post.md
-- [ ] Opublikuj post dnia 4.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-04 | czas: 10
+- [-] Opublikuj post dnia 4.12 (wybierz 1 z 3) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-04 | czas: 10 | anulowano: 2026-12-07 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-04-post-dnia/post.md
 - [x] Opublikuj post i story „Rusza promocja -10% na wygłuszenia” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-04 | czas: 10
   materiał: posty/2026-12-04-promocja-10/post.md
