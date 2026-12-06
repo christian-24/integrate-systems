@@ -5,16 +5,16 @@
    "kind": "reels",
    "id": "18019348880967770",
    "reels": true,
-   "at": "2026-12-05T20:08:14",
+   "at": "2026-12-06T02:08:41",
    "liczby": {
-    "zasieg": 526,
-    "wyswietlenia": 765,
+    "zasieg": 527,
+    "wyswietlenia": 766,
     "reakcje": 18,
     "komentarze": 0,
     "udostepnienia": 7,
     "zapisania": 0,
     "interakcje": 28,
-    "czasOgladania": 4966
+    "czasOgladania": 4983
    },
    "error": "",
    "stop": false,
@@ -139,6 +139,17 @@
      "interakcje": 28,
      "czasOgladania": 4966,
      "at": "2026-12-05T20:08:14"
+    },
+    {
+     "zasieg": 527,
+     "wyswietlenia": 766,
+     "reakcje": 18,
+     "komentarze": 0,
+     "udostepnienia": 7,
+     "zapisania": 0,
+     "interakcje": 28,
+     "czasOgladania": 4983,
+     "at": "2026-12-06T02:08:41"
     }
    ]
   },
