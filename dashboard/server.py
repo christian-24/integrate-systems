@@ -139,6 +139,7 @@ sys.path.insert(0, HERE)
 import projekt  # noqa: E402  (standard projektu: odczyt, kontrola zgodności, zapis stanu zadań)
 import historia  # noqa: E402  (dzienny stan zadań projektów, PULPIT.md sekcja 3)
 import agents  # noqa: E402  (uruchamianie Claude Code i Codex, kontrakt w AGENCI.md)
+import kopie_robocze  # noqa: E402  (sprzątanie kopii roboczych wt-* zleceń rozwoju, ROZWOJ.md)
 import koszty  # noqa: E402  (koszty Hetznera z API Hetzner Cloud)
 import publikacja  # noqa: E402  (publikacja postów: Facebook, LinkedIn)
 import wyniki  # noqa: E402  (wyniki marketingu: klienci, posty, reklamy; wyniki.py)
@@ -5728,6 +5729,7 @@ if __name__ == "__main__":
     threading.Thread(target=migrate_sent, daemon=True).start()   # wysłane posty: warianty do stare/ (wyslane.py)
     get_wyniki().start()
     get_versions().start()                      # numer wersji i zmiany z historii git, w tle
+    kopie_robocze.start(DEV_REPO)               # kopie wt-* po scaleniu i co 15 min; tylko proces z prawem zapisu w repozytorium
     try:
         mark_interrupted_films(load_projects(resolve=False)[1])
     except Exception:  # noqa: BLE001  (stan filmów nie może zatrzymać startu panelu)
