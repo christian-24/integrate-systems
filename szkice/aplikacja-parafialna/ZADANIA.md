@@ -101,13 +101,17 @@ termin: 2026-12-10
   wynik: parafianin wybiera ulicę na ekranie Kolęda i włącza, zmienia albo wyłącza przypomnienie, bez logowania: frontend/src/components/KolendaReminder.tsx, frontend/src/pages/Kolenda.tsx. Dzień wcześniej o 18:00 serwer wysyła powiadomienie tylko do telefonów z ulicą z tego dnia: backend/Parafia.Api/Services/KolendaReminderWorker.cs, backend/Parafia.Api/Endpoints/PushEndpoints.cs. Ogłoszenia i kolędę włącza się osobno. Budowanie i zrzuty bez błędów, zrzuty kolędy obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
   zostało: żadne przypomnienie nie zostało jeszcze naprawdę wysłane ani odebrane, a zapis ulicy w prawdziwej bazie nie był sprawdzony (na serwerze nie ma bazy, kluczy do powiadomień i telefonu); do sprawdzenia w zadaniu D2
   gotowe gdy: przypomnienie wysyła się tylko do subskrypcji z wybraną ulicą, bez logowania (próba na prawdziwym telefonie jest w zadaniu D2); dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
-- [~] Dodaj nekrolog w panelu (N1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+- [x] Dodaj nekrolog w panelu (N1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   wykonawca: tylko claude
+  wynik: ksiądz dodaje, zmienia i usuwa w panelu nekrolog (imię i nazwisko, data śmierci, dzień i godzina pogrzebu, notatka): frontend/src/pages/admin/AdminNekrolog.tsx, backend/Parafia.Api/Endpoints/AdminObituaryEndpoints.cs. Parafianin widzi go od razu bez logowania na ekranie Nekrolog, a pogrzeb także w kalendarzu: frontend/src/pages/Nekrolog.tsx. Budowanie i zrzuty bez błędów, zrzuty nekrologu obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
+  zostało: zapis w prawdziwej bazie nie był sprawdzony (na serwerze jej nie ma, zrzuty działają na przykładowych danych)
   gotowe gdy: ksiądz dodaje nekrolog (imię i nazwisko, data śmierci, data i godzina pogrzebu, notatka), parafianin go widzi; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
-- [ ] Dodaj kontakt i godziny kancelarii z panelu (C1) | kto: agent | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
+- [x] Dodaj kontakt i godziny kancelarii z panelu (C1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
   wykonawca: tylko claude
+  wynik: ksiądz wpisuje w panelu telefon i godziny kancelarii (kafel „Kontakt i kancelaria”): frontend/src/pages/admin/AdminKontakt.tsx, backend/Parafia.Api/Endpoints/AdminContactEndpoints.cs. Parafianin widzi je od razu bez logowania na ekranie Kontakt, a przycisk „Zadzwoń” ma numer z panelu: frontend/src/pages/Kontakt.tsx. Budowanie i zrzuty bez błędów, zrzuty kontaktu obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
+  zostało: zapis w prawdziwej bazie i połączenie z prawdziwego telefonu nie były sprawdzone (na serwerze ich nie ma, zrzuty działają na przykładowych danych); godziny są przykładowe, a prawdziwy numer i godziny wpisze ksiądz w panelu
   gotowe gdy: przycisk „Zadzwoń” działa, godziny kancelarii pochodzą z panelu; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
-- [ ] Sprawdź ekrany parafianina w Chromium i popraw wygląd (UI1) | kto: agent | kiedy: 2026-12-07 | czas: 10
+- [~] Sprawdź ekrany parafianina w Chromium i popraw wygląd (UI1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10
   wykonawca: tylko claude
   cel: Ekrany parafianina są czytelne dla osoby 65+, każda sekcja odróżnia się od innych, nic nie skacze.
   gotowe gdy: wszystkie ekrany parafianina obejrzane na zrzutach z npm run zrzuty (także po kliknięciach, bez logowania i z pustymi danymi), poprawione w 2–3 rundach według docs/04-design-brief.md; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
