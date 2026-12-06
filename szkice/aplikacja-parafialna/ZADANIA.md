@@ -22,7 +22,7 @@ termin: 2026-12-04
   - [x] Zgoda w rozmowie z Claude na połączenie
   - [x] Claude przenosi kartę i zadania do IntegrateSystems i ustawia pole github: w karcie
   wynik: karta, zadania i decyzje w szkice/aplikacja-parafialna; folder projektu z dowiązaniami; klon robi panel przed pierwszym zadaniem agenta
-- [ ] Zaprojektuj ekrany 1–7 i 9–11 w Figmie według design briefu (S2) | kto: ty | kiedy: 2026-12-06 | czas: 240
+- [-] Zaprojektuj ekrany 1–7 i 9–11 w Figmie według design briefu (S2) | kto: ty | anulowano: 2026-12-06 | powód: układ wybrany z trzech wariantów i wdrożony w kodzie, zasady w docs/04-design-brief.md
   gotowe gdy: ekrany 1–7 i 9–11 są w Figmie i link jest w wyniku
   materiał: docs/04-design-brief.md
   pyta: Link do pliku Figma z ekranami 1–7 i 9–11 [link]
@@ -55,48 +55,73 @@ termin: 2026-12-06
   wynik: migracja początkowa backend/Parafia.Api/Migrations/20261206120000_InitialCreate.cs i snapshot backend/Parafia.Api/Migrations/AppDbModelSnapshot.cs (napisane ręcznie według modelu); backend/Parafia.Api/Program.cs uruchamia migracje przy starcie zamiast EnsureCreated; opis w docs/03-baza-danych.md (sekcja Migracje), status w docs/05-plan.md; sprawdzone 2026-12-06 na Macu: dotnet build bez błędów i ostrzeżeń, SQL z migracji identyczny z modelem (12 tabel, 8 indeksów)
   zostało: start API na działającej bazie PostgreSQL nie był jeszcze uruchomiony
   zmiany: praca w klonie repozytorium na gałęzi agenta: zrobione; EnsureCreated usunięte z kodu: zrobione
-- [ ] Zrób layout według Figmy i ekran instalacji na Androidzie i iPhonie (F1) | kto: agent | kiedy: 2026-12-07 | czas: 20 | po: Połącz projekt w panelu, Zaprojektuj ekrany
-  gotowe gdy: ekrany odpowiadają Figmie, ekran instalacji prowadzi przez Android i iPhone, npm run build bez błędów
+- [ ] Zrób ekran instalacji na Androidzie i iPhonie (F1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 20 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  poprawka: praca jest scalona z nowym układem (kafle); masz już zgodę na dotnet build, npm ci, npm run build, npm run lint i npm run zrzuty. Zbuduj aplikację, dopasuj ekran instalacji do docs/04-design-brief.md (belka w lib/sections.ts, wejście ze Startu albo Konta), dopisz go do scripts/zrzuty.mjs, obejrzyj zrzuty i popraw.
+  wynik: ekran instalacji napisany, jeszcze niesprawdzony w działającej aplikacji: frontend/src/pages/Instalacja.tsx (adres /instalacja, wybór Android albo iPhone, po 3 kroki, przycisk „Zainstaluj aplikację”, gdy Chrome na to pozwala), frontend/src/lib/install.ts (rozpoznanie telefonu i instalacji), wejście z ekranu Więcej
+  zostało: aplikacja nie była zbudowana ani obejrzana na zrzutach, obejrzana tylko uproszczona makieta ekranu; wygląd trzyma się starszego briefu i wymaga dopasowania do nowego układu z kaflami; nazwy pozycji w menu telefonów są wpisane z pamięci, do sprawdzenia na prawdziwym Androidzie i iPhonie
+  gotowe gdy: ekran instalacji prowadzi przez Android i iPhone w układzie z docs/04-design-brief.md; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/04-design-brief.md
 
 ## Etap: Moduły główne
 termin: 2026-12-10
 
 - [x] Zrób ogłoszenia w panelu: dodawanie, edycja, publikacja z datą (O1) | kto: agent | kiedy: 2026-12-03
-- [ ] Dodaj Web Push: VAPID, zapis subskrypcji, wysyłka przy publikacji (P1) | kto: agent | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
-  gotowe gdy: ksiądz publikuje ogłoszenie, a telefon z subskrypcją dostaje powiadomienie
+- [!] Dodaj Web Push: VAPID, zapis subskrypcji, wysyłka przy publikacji (P1) | kto: agent | gdzie: chmura | kiedy: 2026-12-06 | czas: 15 | po: Połącz projekt w panelu | blokada: środowisko blokuje uruchomienie zrzutów w Chromium
+  gotowe gdy: publikacja ogłoszenia wysyła powiadomienie do zapisanych subskrypcji, parafianin włącza je jednym przyciskiem (próba na prawdziwym telefonie jest w zadaniu D2); dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
-- [ ] Zrób porządek mszy: szablon tygodniowy i wyjątki w panelu (M1) | kto: agent | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
-  gotowe gdy: ksiądz ustawia szablon tygodnia i wyjątek w panelu, parafianin widzi porządek mszy bez logowania
+  wynik: VAPID, zapis subskrypcji i wysyłka po publikacji w backend/Parafia.Api/Endpoints/PushEndpoints.cs i backend/Parafia.Api/Services/AnnouncementPushWorker.cs. Przycisk dla parafian w frontend/src/components/AnnouncementNotifications.tsx, opcja wysyłki w frontend/src/pages/admin/AdminOgloszenia.tsx.
+  zostało: wykonać i obejrzeć zrzuty, ponieważ środowisko blokuje lokalny serwer i start Chromium. Odbiór push na telefonie pozostaje w D2.
+- [ ] Zrób porządek mszy: szablon tygodniowy i wyjątki w panelu (M1) | kto: agent | kiedy: 2026-12-06 | czas: 15 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  gotowe gdy: ksiądz ustawia szablon tygodnia i wyjątek w panelu, parafianin widzi porządek mszy bez logowania; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
-- [ ] Zrób intencje: zgłoszenie, akceptacja i odrzucenie, „Moje intencje” (M2) | kto: agent | kiedy: 2026-12-07 | czas: 20 | po: Zrób porządek mszy
-  gotowe gdy: dwie osoby nie zajmą tego samego terminu ponad limit, odrzucenie zwalnia termin, ksiądz widzi listę do akceptacji na starcie panelu
+- [ ] Zrób intencje: zgłoszenie, akceptacja i odrzucenie, „Moje intencje” (M2) | kto: agent | kiedy: 2026-12-06 | czas: 20 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  gotowe gdy: dwie osoby nie zajmą tego samego terminu ponad limit, odrzucenie zwalnia termin, ksiądz widzi listę do akceptacji na starcie panelu; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
 - [ ] Zrób kolędę: dni i ulice w panelu (K1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
-  gotowe gdy: ksiądz wpisuje dni i ulice kolędy w panelu, parafianin widzi plan bez logowania
+  wykonawca: tylko claude
+  gotowe gdy: ksiądz wpisuje dni i ulice kolędy w panelu, parafianin widzi plan bez logowania; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/01-produkt.md
-- [ ] Dodaj przypomnienie push o kolędzie dla ulicy o 18:00 dzień wcześniej (K2) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Zrób kolędę, Dodaj Web Push
-  gotowe gdy: przypomnienie przychodzi tylko dla wybranej ulicy, bez logowania
+- [ ] Dodaj przypomnienie push o kolędzie dla ulicy o 18:00 dzień wcześniej (K2) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  gotowe gdy: przypomnienie wysyła się tylko do subskrypcji z wybraną ulicą, bez logowania (próba na prawdziwym telefonie jest w zadaniu D2); dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
 - [ ] Dodaj nekrolog w panelu (N1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
-  gotowe gdy: ksiądz dodaje nekrolog (imię i nazwisko, data śmierci, data i godzina pogrzebu, notatka), parafianin go widzi
+  wykonawca: tylko claude
+  gotowe gdy: ksiądz dodaje nekrolog (imię i nazwisko, data śmierci, data i godzina pogrzebu, notatka), parafianin go widzi; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
 - [ ] Dodaj kontakt i godziny kancelarii z panelu (C1) | kto: agent | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
-  gotowe gdy: przycisk „Zadzwoń” działa, godziny kancelarii pochodzą z panelu
+  wykonawca: tylko claude
+  gotowe gdy: przycisk „Zadzwoń” działa, godziny kancelarii pochodzą z panelu; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
+- [ ] Sprawdź ekrany parafianina w Chromium i popraw wygląd (UI1) | kto: agent | kiedy: 2026-12-07 | czas: 10
+  wykonawca: tylko claude
+  cel: Ekrany parafianina są czytelne dla osoby 65+, każda sekcja odróżnia się od innych, nic nie skacze.
+  gotowe gdy: wszystkie ekrany parafianina obejrzane na zrzutach z npm run zrzuty (także po kliknięciach, bez logowania i z pustymi danymi), poprawione w 2–3 rundach według docs/04-design-brief.md; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
+  materiał: docs/04-design-brief.md
 
 ## Etap: Reszta modułów
 termin: 2026-12-16
 
-- [ ] Zrób grupy: tworzenie, członkowie po numerze, opiekun (G1) | kto: agent | kiedy: 2026-12-08 | czas: 15 | po: Połącz projekt w panelu
-  gotowe gdy: ksiądz tworzy grupę, dodaje osobę po numerze telefonu i nadaje jej rolę opiekuna
-- [ ] Dodaj ogłoszenia dla grupy i osoby z push (O2) | kto: agent | kiedy: 2026-12-08 | czas: 10 | po: Zrób grupy, Dodaj Web Push
-  gotowe gdy: ogłoszenie grupowe jest niewidoczne poza grupą
-- [ ] Dodaj motto dnia: wpisy na tydzień (T1) | kto: agent | kiedy: 2026-12-08 | czas: 5 | po: Połącz projekt w panelu
-  gotowe gdy: ksiądz wpisuje motta na tydzień, a dzień bez wpisu nie pokazuje sekcji
-- [ ] Dodaj wygląd parafii: logo, kolor, ikona z panelu (W1) | kto: agent | kiedy: 2026-12-15 | czas: 10 | po: Połącz projekt w panelu, Zbierz od księdza dane parafii
-  gotowe gdy: nazwa, logo, kolor i ikona aplikacji zmieniają się z panelu
-  - [ ] Rozmowa albo e-mail do księdza z listą danych
-  - [ ] Wpisanie danych w formularz zadania
-- [ ] Dodaj RODO: klauzula, polityka prywatności, eksport danych, AuditLog (R1) | kto: agent | kiedy: 2026-12-08 | czas: 15 | po: Połącz projekt w panelu
-  gotowe gdy: jest klauzula informacyjna, polityka prywatności, eksport danych i usunięcie konta, a dostęp do danych trafia do AuditLog
+- [ ] Zrób grupy: tworzenie, członkowie po numerze, opiekun (G1) | kto: agent | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  gotowe gdy: ksiądz tworzy grupę, dodaje osobę po numerze telefonu i nadaje jej rolę opiekuna; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
+- [ ] Dodaj ogłoszenia dla grupy i osoby z push (O2) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  gotowe gdy: ogłoszenie grupowe jest niewidoczne poza grupą; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
+- [ ] Dodaj motto dnia: wpisy na tydzień (T1) | kto: agent | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  gotowe gdy: ksiądz wpisuje motta na tydzień, a dzień bez wpisu nie pokazuje sekcji; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
+- [ ] Dodaj wygląd parafii: logo, kolor, ikona z panelu (W1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  gotowe gdy: nazwa, logo, kolor i ikona aplikacji zmieniają się z panelu; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
+- [ ] Dodaj RODO: klauzula, polityka prywatności, eksport danych, AuditLog (R1) | kto: agent | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
+  wykonawca: tylko claude
+  gotowe gdy: jest klauzula informacyjna, polityka prywatności, eksport danych i usunięcie konta, a dostęp do danych trafia do AuditLog; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
+- [ ] Sprawdź panel księdza i całą aplikację w Chromium, popraw i zbierz listę do potwierdzenia (UI2) | kto: agent | kiedy: 2026-12-07 | czas: 15
+  wykonawca: tylko claude
+  cel: Właściciel dostaje działającą całość i jedną krótką listę spraw do potwierdzenia.
+  gotowe gdy: panel księdza i ekrany parafianina obejrzane na zrzutach z npm run zrzuty (także formularze i błędy), poprawione w 2–3 rundach; docs/07-do-potwierdzenia.md uporządkowane od najważniejszej sprawy; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
+  materiał: docs/04-design-brief.md, docs/01-produkt.md
 - [ ] Przejrzyj interfejs i zleć poprawki agentowi ui-review (U1) | kto: ty | kiedy: 2026-12-16 | czas: 180 | po: Zrób grupy, Dodaj wygląd parafii
   gotowe gdy: poprawki z przeglądu są zrobione albo mają powód w wyniku
   materiał: docs/04-design-brief.md
@@ -145,3 +170,9 @@ termin: 2026-12-06
 - [-] Zbuduj moduły M1–M5, M9, aplikację parafian i wersję testową według planu z 2026-12-05 | kto: claude | anulowano: 2026-12-06 | powód: zastąpione zadaniami z docs/05-plan.md
 
 ## Do rozplanowania
+- [x] Rozwiąż konflikt scalania agent/2026-12-06-zrob-ekran-instalacji-na-androidzie-i-ip | kto: claude | gdzie: chmura | kiedy: 2026-12-06
+  cel: Gałąź agent/2026-12-06-zrob-ekran-instalacji-na-androidzie-i-ip nie scala się automatycznie z main (konflikt w: frontend/src/App.tsx, frontend/src/components/Icon.tsx, HEAD and modified in agent/2026-12-06-zrob-ekran-instalacji-na-androidzie-i-ip. Version agent/2026-12-06-zrob-ekran-instalacji-na-androidzie-i-ip of frontend/src/pages/Wiecej.tsx left in tree.). Panel zaczął już scalanie w Twoim katalogu roboczym: w tych plikach są znaczniki konfliktu (<<<<<<<, =======, >>>>>>>). Popraw pliki tak, żeby zostały obie strony (nic nie usuwaj; przy sprzecznych wersjach zostaw obie, jedna pod drugą) i usuń znaczniki. Nie uruchamiaj git: panel zatwierdzi scalenie i scali gałąź sam.
+  gotowe gdy: pliki bez znaczników konfliktu, obie wersje treści zachowane
+  gałąź: agent/2026-12-06-zrob-ekran-instalacji-na-androidzie-i-ip
+  wynik: Zachowano obie wersje tras i ikon w frontend/src/App.tsx i frontend/src/components/Icon.tsx oraz ekran frontend/src/pages/Wiecej.tsx.
+  zostało: Weryfikacja wizualna ekranów Więcej i Instalacja. Środowisko blokuje uruchomienie lokalnego serwera do zrzutów.

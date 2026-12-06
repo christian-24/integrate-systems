@@ -59,6 +59,7 @@ Kolejność cięcia przy obsunięciu: motto dnia, grupy i ogłoszenia grupowe, o
 - Wymagają zgody właściciela: wdrożenie, wysyłka wiadomości, kontakt z parafią, migracja danych, `git push --force`, usuwanie danych, wydatki, zakładanie kont (SMSAPI, DNS).
 - Nie zmyślasz danych parafii; brakujące (logo, kolor, telefon, godziny kancelarii, NIP, pełna nazwa) przychodzą od księdza.
 - Stan pracy agent zapisuje w ZADANIA.md, decyzje w DECYZJE.md.
+- Potwierdzenie właściciela nie zatrzymuje pracy (ustalenie z 2026-12-06): zadanie z kodem, który się buduje i przeszedł `npm run zrzuty`, kończy się stanem `[x]` bez `wymaga: odbiór`. Sprawy do potwierdzenia i rzeczy do sprawdzenia na żywo trafiają do `docs/07-do-potwierdzenia.md` w repozytorium. Zgody z punktu wyżej (wdrożenie, wiadomości, konta, wydatki, usuwanie danych) obowiązują dalej.
 
 ## Zasoby i ograniczenia
 - Czas właściciela: dni robocze ok. 3 h po etacie, weekend 5–6.12 ok. 8 h dziennie; 11–13.12 Sewilla, bez pracy. Zapasu nie ma.

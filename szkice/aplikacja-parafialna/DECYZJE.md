@@ -3,6 +3,18 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
 
+## 2026-12-06: Ekran instalacji jako osobna strona /instalacja (F1)
+- Kontekst: kopia repozytorium na serwerze nie ma commita 993b5b1 z nowym układem ani skryptu `npm run zrzuty`; brief w tej kopii opisuje starszy układ.
+- Decyzja: instrukcja jest osobną stroną `/instalacja` z wejściem z ekranu Więcej, zbudowaną z istniejących kart i przycisków; bez własnego zamiennika skryptu zrzutów, żeby nie dublować tego z nowego układu.
+- Skutki: po pobraniu nowego układu trzeba dopasować wygląd strony i wejście do niej, potem uruchomić buildy i zrzuty; adres `/instalacja` można dać na plakat z kodem QR.
+- Kto: agent
+
+## 2026-12-06: Agenci pracują bez czekania na potwierdzenie
+- Kontekst: właściciel wyłącza laptop; agenci mają budować aplikację przez noc i sami oglądać ją w Chromium.
+- Decyzja: potwierdzenie właściciela nie blokuje kolejnych zadań; zadania agentów nie czekają na siebie ani na zadania właściciela. Zadanie Figma (S2) anulowane, bo układ jest wybrany i wdrożony. Dodane dwa przeglądy wyglądu (UI1, UI2). Próby na telefonie zostają w D2.
+- Skutki: F1 i W1 nie czekają na S2 i S3; F1, P1, M1, M2 ruszają 2026-12-06, pozostałe 2026-12-07; lista do potwierdzenia w docs/07-do-potwierdzenia.md repozytorium.
+- Kto: właściciel
+
 ## 2026-12-06: Układ aplikacji i szybsze moduły
 - Kontekst: właściciel obejrzał trzy warianty wyglądu; poprzedni układ był zbity, a „dzisiaj” i „jutro” nieczytelne.
 - Decyzja: start z kaflami sekcji, każda sekcja na osobnym ekranie w swoim kolorze, zwykły kalendarz miesięczny z panelem dnia; najpierw telefon, potem komputer. Zadania P1, M1, M2, K1, K2, N1, C1 przesunięte na 2026-12-07, a G1, O2, T1, R1 na 2026-12-08.
