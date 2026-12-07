@@ -111,8 +111,10 @@ termin: 2026-12-10
   wynik: ksiądz wpisuje w panelu telefon i godziny kancelarii (kafel „Kontakt i kancelaria”): frontend/src/pages/admin/AdminKontakt.tsx, backend/Parafia.Api/Endpoints/AdminContactEndpoints.cs. Parafianin widzi je od razu bez logowania na ekranie Kontakt, a przycisk „Zadzwoń” ma numer z panelu: frontend/src/pages/Kontakt.tsx. Budowanie i zrzuty bez błędów, zrzuty kontaktu obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
   zostało: zapis w prawdziwej bazie i połączenie z prawdziwego telefonu nie były sprawdzone (na serwerze ich nie ma, zrzuty działają na przykładowych danych); godziny są przykładowe, a prawdziwy numer i godziny wpisze ksiądz w panelu
   gotowe gdy: przycisk „Zadzwoń” działa, godziny kancelarii pochodzą z panelu; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
-- [~] Sprawdź ekrany parafianina w Chromium i popraw wygląd (UI1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10
+- [x] Sprawdź ekrany parafianina w Chromium i popraw wygląd (UI1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10
   wykonawca: tylko claude
+  wynik: ekrany parafianina obejrzane i poprawione w 3 rundach (po zalogowaniu, bez logowania, z pustymi danymi, po kliknięciach). Większe teksty, przyciski w kolorze sekcji, konto i logowanie na fioletowo, strzałki przy ogłoszeniach, dzień tygodnia w kolędzie, „Usuń konto” z dala od „Wyloguj”, stałe miejsce na wczytywane treści: frontend/src/index.css, frontend/src/pages/. Zrzuty wykrywają teraz skakanie treści i mają tryb pustych danych: frontend/scripts/zrzuty.mjs. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
+  zostało: wygląd nie był sprawdzony na prawdziwym telefonie ani z osobą 65+; na Androidzie przycisk „Zainstaluj aplikację” może pojawić się z opóźnieniem i przesunąć instrukcję instalacji
   cel: Ekrany parafianina są czytelne dla osoby 65+, każda sekcja odróżnia się od innych, nic nie skacze.
   gotowe gdy: wszystkie ekrany parafianina obejrzane na zrzutach z npm run zrzuty (także po kliknięciach, bez logowania i z pustymi danymi), poprawione w 2–3 rundach według docs/04-design-brief.md; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
   materiał: docs/04-design-brief.md
@@ -120,7 +122,7 @@ termin: 2026-12-10
 ## Etap: Reszta modułów
 termin: 2026-12-16
 
-- [ ] Zrób grupy: tworzenie, członkowie po numerze, opiekun (G1) | kto: agent | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
+- [~] Zrób grupy: tworzenie, członkowie po numerze, opiekun (G1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
   wykonawca: tylko claude
   gotowe gdy: ksiądz tworzy grupę, dodaje osobę po numerze telefonu i nadaje jej rolę opiekuna; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
 - [ ] Dodaj ogłoszenia dla grupy i osoby z push (O2) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
