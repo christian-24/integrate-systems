@@ -122,10 +122,12 @@ termin: 2026-12-10
 ## Etap: Reszta modułów
 termin: 2026-12-16
 
-- [~] Zrób grupy: tworzenie, członkowie po numerze, opiekun (G1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
+- [x] Zrób grupy: tworzenie, członkowie po numerze, opiekun (G1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
   wykonawca: tylko claude
+  wynik: ksiądz tworzy w panelu grupę, dodaje osoby po numerze telefonu (także bez konta), wybiera opiekunów, zmienia nazwę i usuwa: frontend/src/pages/admin/AdminGrupy.tsx, frontend/src/pages/admin/AdminGrupa.tsx, backend/Parafia.Api/Endpoints/AdminGroupEndpoints.cs. Parafianin widzi swoje grupy w „Moje konto”: frontend/src/pages/Konto.tsx. Zgoda zapisuje się teraz dopiero po jej zaznaczeniu, a nie przy samym kodzie SMS: backend/Parafia.Api/Endpoints/AuthEndpoints.cs. Budowanie i zrzuty bez błędów, zrzuty grup obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
+  zostało: zapis w prawdziwej bazie i pierwsze logowanie osoby dodanej przez księdza nie były sprawdzone (na serwerze nie ma bazy ani SMS, zrzuty działają na przykładowych danych); opiekun jest na razie tylko oznaczony, pisanie ogłoszeń do grupy należy do zadania O2
   gotowe gdy: ksiądz tworzy grupę, dodaje osobę po numerze telefonu i nadaje jej rolę opiekuna; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
-- [ ] Dodaj ogłoszenia dla grupy i osoby z push (O2) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+- [~] Dodaj ogłoszenia dla grupy i osoby z push (O2) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   wykonawca: tylko claude
   gotowe gdy: ogłoszenie grupowe jest niewidoczne poza grupą; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
 - [ ] Dodaj motto dnia: wpisy na tydzień (T1) | kto: agent | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
@@ -145,6 +147,7 @@ termin: 2026-12-16
 - [ ] Przejrzyj interfejs i zleć poprawki agentowi ui-review (U1) | kto: ty | kiedy: 2026-12-16 | czas: 180 | po: Zrób grupy, Dodaj wygląd parafii
   gotowe gdy: poprawki z przeglądu są zrobione albo mają powód w wyniku
   materiał: docs/04-design-brief.md
+  materiał: docs/07-do-potwierdzenia.md
 
 ## Etap: Wdrożenie
 termin: 2026-12-17

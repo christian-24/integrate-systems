@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
 
+## 2026-12-07: Zasady grup parafialnych (G1)
+- Kontekst: `docs/01-produkt.md` mówi, że ksiądz dodaje osoby po numerze telefonu, ale nie mówi, co z numerem bez konta i czy ksiądz widzi numery.
+- Decyzja: ksiądz może dodać także numer bez konta (z imieniem, nazwisko nieobowiązkowe), zgodę ta osoba zaznacza przy pierwszym logowaniu; w grupie ksiądz widzi numery, a ekran logowania mówi, że po numerze można zostać dodanym do grupy; opiekun dotyczy jednej grupy i może ich być kilku.
+- Skutki: aplikacja nie wysyła SMS-a do dodanej osoby; numer bez konta znika po usunięciu z ostatniej grupy; klauzula w zadaniu R1 powinna opisać osoby dodane przez księdza; drugie możliwości i miejsca zmiany są w `docs/07-do-potwierdzenia.md` repozytorium.
+- Kto: agent
+
 ## 2026-12-07: Zasady planu kolędy (K1)
 - Kontekst: `docs/01-produkt.md` mówi tylko o dniach i ulicach, bez szczegółów wpisywania i publikacji.
 - Decyzja: zapisany dzień od razu widzą wszyscy (bez wersji roboczej); jeden dzień jest w planie raz, z listą ulic i nieobowiązkowym dopiskiem; ulice wpisuje się z ręki, kilka naraz po przecinku.
