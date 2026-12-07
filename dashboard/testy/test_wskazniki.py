@@ -1,9 +1,9 @@
 """Wskaźniki pracy agentów (grupa „wskazniki”, 2026-11-25).
 
 Duży zestaw (dashboard/przyklad-duzy) z częścią ze stroną (Portal klienta · Strona WWW) i atrapą pracujących agentów
-podstawioną w odpowiedzi /api/data (route w Playwright). Sprawdza w Chromium: kropkę i „pracuje” / „2 agentów” przy
-projekcie w menu (także w arkuszu „Więcej” na telefonie), licznik pracujących przy Agentach, wiersz „… pracuje: zadanie ·
-krok · Pokaż” pod nazwą projektu, kropkę na właściwej zakładce (Strona / Marketing / Zadania), brak wskaźników bez pracy
+podstawioną w odpowiedzi /api/data (route w Playwright). Sprawdza w Chromium: kropkę i rolę agenta / „2 agentów” przy
+projekcie w menu (także w arkuszu „Więcej” na telefonie), licznik pracujących przy Agentach, wiersz „Agent kodu (Claude)
+pracuje: zadanie · krok · Pokaż” pod nazwą projektu (role od bdad5fd), kropkę na właściwej zakładce (Strona / Marketing / Zadania), brak wskaźników bez pracy
 i po jej końcu (odświeżanie na żywo), brak pulsowania przy prefers-reduced-motion, brak poziomego przewijania 393–1440 px
 i brak błędów JS.
 """
@@ -125,15 +125,15 @@ class Wskazniki(Duzy):
             self.assertEqual(o["tabs-www"], ["#p-portal-strona"], w)
             self.assertEqual((o["tabs-mobilna"], o["row-mobilna"]), ([], ""), w)          # bez pracy: nic
             # wiersz pod nazwą: kto, zadanie, kamień milowy albo ostatnia czynność, Pokaż; reszta „i jeszcze n”
-            self.assertIn("Claude pracuje:", o["row-shield"], w)
+            self.assertIn("Agent kodu (Claude) pracuje:", o["row-shield"], w)
             self.assertIn("krok 2 z 3: Opisać wyniki w raporcie", o["row-shield"], w)
             self.assertIn("Pokaż", o["row-shield"], w)
             self.assertIn("i jeszcze 1", o["row-shield"], w)
             self.assertIn("Pisze tekst posta", o["row-jesien"], w)
             self.assertIn("Strona: popraw nagłówek", o["row-www"], w)
         big = res["out"]["w"]["1440"]
-        self.assertEqual(big["side"], {"#p-shield": "2 agentów", "#p-portal": "pracuje", "#p-jesien": "pracuje"})
-        self.assertIn("Codex pracuje: Napraw testy formularza", big["sideTitle"])        # podpowiedź: kto i nad czym
+        self.assertEqual(big["side"], {"#p-shield": "2 agentów", "#p-portal": "strony", "#p-jesien": "marketingu"})
+        self.assertIn("Agent kodu (Codex) pracuje: Napraw testy formularza", big["sideTitle"])  # podpowiedź: kto i nad czym
         self.assertEqual(big["ag"][0], "4")                                               # pracujący, bez kolejki
         self.assertIn("ws-live", big["ag"][1])
         self.assertEqual(big["ag"][2], "Pracuje: 4, w kolejce: 1")

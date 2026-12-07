@@ -2,8 +2,9 @@
 
 Rodzaje wierszy kampanii (pole „rodzaj:” i rozpoznanie, zgodność wstecz), stan reklam w przeglądzie, „Brak …” i „Zleć”
 tylko przy reklamach i publikacjach (dane i /api/post/zlec), brak automatu dla kroków właściciela, nowa kampania
-(szkic + zadanie agenta, „grafiki: tylko zdjęcia”), miniatura reklamy oraz w Chromium: przegląd kampanii, zwinięty
-harmonogram, widok Marketing z kampaniami, formularz nowej kampanii, brak poziomego przewijania i błędów JS.
+(szkic + zadanie agenta, „grafiki: tylko zdjęcia”), miniatura reklamy oraz w Chromium: rodzaje wierszy kampanii na osi
+publikacji w projekcie i w widoku Marketing (od 66803cb zamiast przeglądu kampanii, harmonogramu i formularza nowej
+kampanii), brak poziomego przewijania i błędów JS.
 """
 import datetime
 import glob
@@ -270,29 +271,13 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={"width": w, "height": 900}, color_scheme="dark", is_mobile=w < 500, has_touch=w < 500)
         pg = ctx.new_page(); pg.on("pageerror", lambda e: errs.append("%d: %s" % (w, e)))
         r = out[w] = {}
-        pg.goto(U + "#p-firmowa-marketing"); pg.wait_for_timeout(900)
-        card = pg.locator("section.mk-cc", has_text="Meta – reklamy")
-        r["ads"] = card.locator(".mk-ads li:not(.mk-adh) .mk-code").all_inner_texts()
-        r["states"] = card.locator(".mk-ads li:not(.mk-adh) .lz").all_inner_texts()
-        r["facts"] = card.locator(".mk-facts dt").all_inner_texts()
-        r["films"] = card.locator(".mk-fl li").count()
-        r["harmOpen"] = card.locator("details.mk-harm").evaluate("e => e.open")
-        r["sw1"] = pg.evaluate("document.documentElement.scrollWidth")
-        card.locator("details.mk-harm > summary").click(); pg.wait_for_timeout(200)
-        lis = card.locator("details.mk-harm > ul.mk-prow > li")
-        r["rows"] = [[li.locator(".lk.t").inner_text(), li.locator("[data-mkassign]").count(),
-                      li.locator("[data-act=done]").count(), li.locator("form.mk-rev").count()] for li in lis.all()]
-        r["sw2"] = pg.evaluate("document.documentElement.scrollWidth")
-        pg.locator("[data-mknew]").first.click(); pg.wait_for_timeout(200)
-        r["form"] = pg.locator("form.mk-new [data-mknch]").count()
-        r["sw3"] = pg.evaluate("document.documentElement.scrollWidth")
-        pg.goto(U + "#marketing"); pg.wait_for_timeout(900)
-        r["cards"] = pg.locator("#mk-camp .mk-card .t").all_inner_texts()
-        r["campFirst"] = pg.evaluate("[...document.querySelectorAll('#view section.panel')].findIndex(s => s.id === 'mk-camp') < [...document.querySelectorAll('#view section.panel')].findIndex(s => s.querySelector('#mk-wkh'))")
-        r["weekSteps"] = pg.locator("#view .tl-card", has_text="Wgraj").count()
-        pg.locator("#mk-camp [data-mknew]").click(); pg.wait_for_timeout(200)
-        r["formV"] = pg.locator("#mk-camp form.mk-new select").count()
-        r["sw4"] = pg.evaluate("document.documentElement.scrollWidth")
+        for k, h in (("projekt", "#p-firmowa-marketing"), ("widok", "#marketing")):
+            pg.goto(U + h); pg.wait_for_timeout(900)
+            r[k] = pg.locator("#view .os-tl .os-r").evaluate_all('''L => L.map(e => [
+                e.querySelector('.os-tt b').textContent, e.querySelector('.os-b').textContent, e.querySelector('.lz').textContent,
+                e.querySelector('[data-osadpick]') ? 1 : 0])''')
+            r["sub-" + k] = pg.locator("#view .mk-sub .seg").all_inner_texts()
+            r["sw-" + k] = pg.evaluate("document.documentElement.scrollWidth")
         ctx.close()
     b.close()
 print(json.dumps({"out": out, "errs": errs}, ensure_ascii=False))
@@ -317,24 +302,20 @@ class Widok(Duzy):
         self.assertEqual(res["errs"], [])
         for w, o in res["out"].items():
             w = int(w)
-            for k in ("sw1", "sw2", "sw3", "sw4"):
-                self.assertLessEqual(o[k], w, (w, k))
-            self.assertEqual(o["ads"], ["S1", "S4", "S5", "S2", "F1", "—"], w)        # „Spot”: rodzaj: reklama film, bez kodu
-            self.assertEqual(o["states"][:3], ["w reklamie", "zatwierdzona", "do zrobienia"], w)
-            self.assertEqual(o["facts"][:3], ["Okres", "Budżet", "Kanały"], w)
-            self.assertGreaterEqual(o["films"], 1, w)
-            self.assertFalse(o["harmOpen"], w)                                    # harmonogram zwinięty
-            R = {t: (zl, done, form) for t, zl, done, form in o["rows"]}
-            self.assertEqual(R["Wgraj B1 do kampanii „Wiadomości – Bon”"], (0, 1, 0), w)   # krok: Zrobione, bez Zleć
-            self.assertEqual(R["Dopisz ceny wygłuszania na stronie"], (0, 1, 0), w)
-            self.assertEqual(R["Przegląd Meta za tydzień"], (0, 0, 1), w)              # przegląd: formularz z liczbą
-            self.assertEqual(R["Przygotuj reklamę S4: Lepsze audio"][0], 1, w)         # reklama: Zleć
-            self.assertEqual(sum(v[0] for k, v in R.items() if k.startswith(("Wgraj", "Dopisz", "Przegląd", "Wyślij"))), 0, w)
-            self.assertEqual(o["form"], 7, w)
-            self.assertIn("Meta – reklamy statyczne", o["cards"], w)
-            self.assertTrue(o["campFirst"], w)                                    # kampanie nad tygodniem publikacji
-            self.assertEqual(o["weekSteps"], 0, w)                                # kroki właściciela poza osią publikacji
-            self.assertEqual(o["formV"], 1, w)                                    # w widoku Marketing: wybór projektu
+            for k in ("projekt", "widok"):
+                self.assertLessEqual(o["sw-" + k], w, (w, k))
+                self.assertEqual(o["sub-" + k], ["Oś czasu", "Statystyki", "Strategia", "Odbiorcy"], (w, k))
+                R = {t: (typ, st, pick) for t, typ, st, pick in o[k]}
+                # reklamy: zrobiona do wgrania, otwarta w przygotowaniu; z datą najpóźniej dziś „Połącz z reklamą”
+                self.assertEqual(R["S1: Drzwi od 1 590 zł"], ("Reklama Meta", "gotowa do wgrania", 1), (w, k))
+                self.assertEqual(R["S4: Lepsze audio"], ("Reklama Meta", "w przygotowaniu", 1), (w, k))
+                self.assertEqual(R["S5: Cennik"], ("Reklama Meta", "w przygotowaniu", 1), (w, k))
+                self.assertEqual(R["Spot o ciszy w aucie"], ("Reklama Meta", "w przygotowaniu", 0), (w, k))   # pole rodzaj:
+                self.assertEqual(R["„Drzwi od środka”"], ("Post", "zaplanowane", 0), (w, k))
+                self.assertEqual(R["Notatka dla zespołu"], ("Post", "zaplanowane", 0), (w, k))                # pole rodzaj:
+                # kroki właściciela, przeglądy i anulowana reklama S2 poza osią publikacji
+                self.assertEqual([t for t in R if t.startswith(("Wgraj", "Dopisz", "Przegląd", "Wyślij", "Zatwierdź", "S2"))],
+                                 [], (w, k))
 
 
 if __name__ == "__main__":
