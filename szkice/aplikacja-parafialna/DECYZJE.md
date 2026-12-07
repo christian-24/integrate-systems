@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
 
+## 2026-12-07: Zasady ochrony danych w aplikacji (R1)
+- Kontekst: `docs/01-produkt.md` wymaga klauzuli, usunięcia konta i eksportu danych, ale nie podaje treści, okresów przechowywania ani tego, co zapisuje historia dostępu.
+- Decyzja: klauzula opiera się na zgodzie i Dekrecie ogólnym KEP, bez numerów artykułów; pełną nazwę i adres parafii wpisuje ksiądz w panelu; historia dostępu trwa 12 miesięcy i nie zawiera imion, numerów ani treści; numer bez zaznaczonej zgody znika po 30 dniach (osoby dodane do grupy zostają); kopie zapasowe najwyżej 30 dni.
+- Skutki: treść powinien przed startem przeczytać prawnik albo inspektor z kurii; kopia poza serwerem (D3) musi usuwać pliki starsze niż 30 dni; drugie możliwości i miejsca zmiany są w `docs/07-do-potwierdzenia.md` repozytorium.
+- Kto: agent
+
 ## 2026-12-07: Zasady grup parafialnych (G1)
 - Kontekst: `docs/01-produkt.md` mówi, że ksiądz dodaje osoby po numerze telefonu, ale nie mówi, co z numerem bez konta i czy ksiądz widzi numery.
 - Decyzja: ksiądz może dodać także numer bez konta (z imieniem, nazwisko nieobowiązkowe), zgodę ta osoba zaznacza przy pierwszym logowaniu; w grupie ksiądz widzi numery, a ekran logowania mówi, że po numerze można zostać dodanym do grupy; opiekun dotyczy jednej grupy i może ich być kilku.
