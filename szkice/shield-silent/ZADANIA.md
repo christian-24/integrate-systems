@@ -602,3 +602,13 @@ termin: 2027-01-28
   materiał: Plan-filmow-iteracje.md
   wynik: posty/2026-12-12-reel-przesluchanie-skrobaczki/scenariusz.md: 3 ujęcia według filmu 5 z serii luźnej (casting, solo po szronie, skrobaczka jako mikrofon), 2 ujęcia zapasowe i plansza z logo; nagranie rano 11.12 przy szronie, a bez szronu ruch nad szybą i dograny szur kartonu; napisy, opis pod filmem zgodny ze STYL.md i wezwanie „Napisz model auta 👇”; post.md i zadania nagrania bez zmian
   zostało: nie wiadomo, czy 11.12 rano będzie szron; scenariusz ma na to wersję zapasową
+- [x] Przygotuj posty dnia na 15.12 (po 3 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-08
+  cel: posty dnia na 15.12: po 3 warianty na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem (Automat pilnuje, żeby posty dnia były gotowe 7 dni do przodu, pole karty „posty dnia”); grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela
+  gotowe gdy: na każdy z tych dni jest folder (posty/2026-12-15-post-dnia/) z wariant-1…3.png (1080×1350), wariant-N-story.png (1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 3” (jeśli go nie ma); nic nie opublikowano; obraz wariantu według zasady trzech propozycji z polecenia, rodzaj w nagłówku („### Wariant 2 · Zimowa porada · Zdjęcie z Drive (Cupra)”); kontrola z --warianty bez „UWAGA”
+  materiał: KARTA.md
+  materiał: DECYZJE.md
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: marketing/wyglad-grafik.md
+  materiał: STYL.md
+  materiał: marketing/recenzje.md
+  wynik: posty/2026-12-15-post-dnia/ (post.md, 3 warianty PNG i ich story oraz kopie wariantu 1); kampanie/zima-bez-kompromisow.md (15.12: wybierz 1 z 3). Tematy: test uszczelki kartką, stuk w bagażniku, sól na progach. Dostępne materiały z Drive i media/ nie pokazywały tych tematów, więc użyto trzech rysunków technicznych. Kontrola --warianty bez UWAGA. Nic nie opublikowano.

@@ -122,7 +122,7 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
   kliknięcia: 1
   link: https://www.instagram.com/p/DgimU7uCsBg/
   wynik: opublikowane 04.12 21:48: instagram https://www.instagram.com/p/DgimU7uCsBg/, facebook https://www.facebook.com/1370101546190686_122129781489502924
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10 | anulowano: 2026-12-08 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-05-post-dnia/post.md
   Piach z butów na podłodze (zdjęcie z Drive), druga blacha w drzwiach (zdjęcie z warsztatu), „oznacz kogoś” z radiem (rysunek).
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10
@@ -157,8 +157,9 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-14 | czas: 10
   materiał: posty/2026-12-14-post-dnia/post.md
   Zakresy wygłuszenia i przypomnienie: tydzień do końca sprzedaży bonów.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 10
-  FAQ o bonie na wygłuszenie. CTA „Napisz BON”; dostępność do 21.12.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 10
+  materiał: posty/2026-12-15-post-dnia/post.md
+  Test uszczelki kartką, stuk spod podłogi bagażnika albo zimowe mycie progów.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-16 | czas: 10
   Co sprawdzić, kiedy szum rośnie na chropowatym asfalcie?
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-17 | czas: 10
@@ -183,7 +184,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 
 - [-] Opublikuj animację „Hałas przez nadkola i drzwi” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-03 | czas: 10 | anulowano: 2026-12-06 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-03-animacja-fale/post.md
-- [ ] Opublikuj animację „Drzwi warstwa po warstwie” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-05 | czas: 10
+- [-] Opublikuj animację „Drzwi warstwa po warstwie” | kto: ty | kanał: reels, instagram story | kiedy: 2026-12-05 | czas: 10 | anulowano: 2026-12-08 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-05-animacja-warstwy-drzwi/post.md
 
 ### Story, posty i krótkie filmy · luźna seria grudniowa
@@ -203,7 +204,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [-] Opublikuj story „Prognoza hałasu” | kto: ty | kanał: instagram story | kiedy: 2026-12-03 | czas: 10 | anulowano: 2026-12-06 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   scenariusze.md – film 1.
-- [ ] Opublikuj reel „Radio kontra szum” | kto: ty | kanał: reels | kiedy: 2026-12-05 | czas: 10
+- [-] Opublikuj reel „Radio kontra szum” | kto: ty | kanał: reels | kiedy: 2026-12-05 | czas: 10 | anulowano: 2026-12-08 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   scenariusze.md – film 2.
 - [ ] Opublikuj post „Grand Silent Auto V / VI” (karuzela 3 grafik) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10

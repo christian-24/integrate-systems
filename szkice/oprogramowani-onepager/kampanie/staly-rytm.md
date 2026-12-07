@@ -37,7 +37,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   cel: produkt: połączenie dopisane do programu sprzedaży, który firma już ma, dzięki któremu zamówienie ze sklepu albo Allegro trafia tam bez ręcznego przepisywania; korzyść: mniej pomyłek i czasu w biurze
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Bez cen, terminów i nazw klientów. Opis integracji Allegro–Subiekt jest w nowej wersji strony (DECYZJE.md 30.11); stara strona może go nie mieć, więc post nie odsyła do konkretnej podstrony.
-- [ ] Opublikuj mem „Integracja znowu nie działa” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-05 | czas: 10
+- [-] Opublikuj mem „Integracja znowu nie działa” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-05 | czas: 10 | anulowano: 2026-12-08 | powód: termin minął, nieopublikowane
   cel: lekki mem o piątkowym telefonie „znowu się nie zsynchronizowało” dla firm, które mają już integrację i mają jej dość
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Mem bez prawdziwych osób i cudzych znaków towarowych. Grafika: okno „Synchronizacja zamówień” w stylu strony i podpis „Zintegrowane. Teoretycznie.” (ocena drugiego modelu 8/10, 1.12).
@@ -66,5 +66,11 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Pierwotnie przeróbka na jednej grafice: „przed” (kilka okien Excela, kopiuj-wklej, piątek 15:40), „po” (jedno okno zestawienia w programie firmy). Bez liczb oszczędzonego czasu, cen i nazw cudzych programów na grafice. Temat nowy w kampanii: dotąd były zamówienia, integracja i cena modułu, nie zestawienia (Grupa docelowa: „połączenia, modułu, zestawienia”). Do 6.12 przeróbka z kartą; właściciel 6.12 kazał zamienić na animację (marketing/animacje/zestawienie-piatek), stara wersja w posty/2026-12-10-zestawienie-w-piatek/stare/2026-12-06/.
   materiał: posty/2026-12-10-zestawienie-w-piatek/post.md
+- [ ] Opublikuj post „Stan magazynu aktualny po sprzedaży” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-11 | czas: 10
+  cel: post tekstowy o połączeniu programu magazynowego ze sklepem internetowym. Gdy ostatnia sztuka schodzi z magazynu, sklep aktualizuje dostępność, co pomaga uniknąć przyjęcia zamówienia na towar, którego już nie ma.
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
+- [ ] Opublikuj post „Numer przesyłki trafia do zamówienia” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-14 | czas: 10
+  cel: post tekstowy o połączeniu narzędzia do nadawania paczek z programem sprzedaży firmy. Po utworzeniu etykiety numer przesyłki trafia do właściwego zamówienia, więc obsługa może go znaleźć bez szukania w panelu przewoźnika.
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
 
 ## Wyniki i wnioski
