@@ -132,10 +132,12 @@ termin: 2026-12-16
   wynik: ksiądz wybiera w ogłoszeniu, do kogo ono jest: wszyscy, grupa albo jedna osoba po numerze telefonu: frontend/src/components/AnnouncementEditor.tsx, frontend/src/components/RecipientField.tsx. Opiekun pisze do swojej grupy z ekranu Ogłoszenia: frontend/src/pages/GrupaOgloszenia.tsx. Ogłoszenie grupowe widzą tylko zalogowane osoby z grupy, osobiste tylko adresat, i tylko do nich idzie powiadomienie: backend/Parafia.Api/Endpoints/AnnouncementEndpoints.cs, backend/Parafia.Api/Services/AnnouncementPushWorker.cs. Budowanie i zrzuty bez błędów, zrzuty ogłoszeń obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
   zostało: widoczność ogłoszeń sprawdzona na zrzutach z przykładowymi danymi, a nie w prawdziwej bazie; żadne powiadomienie grupowe ani osobiste nie zostało jeszcze naprawdę wysłane (na serwerze nie ma bazy, kluczy do powiadomień i telefonu); do sprawdzenia w zadaniu D2
   gotowe gdy: ogłoszenie grupowe jest niewidoczne poza grupą; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
-- [~] Dodaj motto dnia: wpisy na tydzień (T1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
+- [x] Dodaj motto dnia: wpisy na tydzień (T1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 5 | po: Połącz projekt w panelu
   wykonawca: tylko claude
+  wynik: ksiądz wpisuje w panelu (kafel „Myśl na dziś”) myśli na 7 dni naraz, do 8 tygodni naprzód, z nieobowiązkowym źródłem: frontend/src/pages/admin/AdminMotto.tsx, backend/Parafia.Api/Endpoints/AdminMottoEndpoints.cs. Parafianin widzi na Starcie myśl na dany dzień bez logowania, a w dniu bez wpisu sekcji nie ma: frontend/src/pages/Start.tsx. Budowanie i zrzuty bez błędów, zrzuty motta obejrzane. Wybory do przejrzenia: docs/07-do-potwierdzenia.md
+  zostało: zapis w prawdziwej bazie nie był sprawdzony (na serwerze jej nie ma, zrzuty działają na przykładowych danych)
   gotowe gdy: ksiądz wpisuje motta na tydzień, a dzień bez wpisu nie pokazuje sekcji; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
-- [ ] Dodaj wygląd parafii: logo, kolor, ikona z panelu (W1) | kto: agent | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
+- [~] Dodaj wygląd parafii: logo, kolor, ikona z panelu (W1) | kto: agent | gdzie: chmura | kiedy: 2026-12-07 | czas: 10 | po: Połącz projekt w panelu
   wykonawca: tylko claude
   gotowe gdy: nazwa, logo, kolor i ikona aplikacji zmieniają się z panelu; dotnet build, npm run build i npm run zrzuty bez błędów, zrzuty obejrzane; kończy się stanem [x] bez odbioru (CLAUDE.md, „Praca bez czekania na właściciela”)
 - [ ] Dodaj RODO: klauzula, polityka prywatności, eksport danych, AuditLog (R1) | kto: agent | kiedy: 2026-12-07 | czas: 15 | po: Połącz projekt w panelu
