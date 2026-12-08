@@ -63,6 +63,8 @@ termin: 2026-12-18
 - [ ] Napisz do 10 wybranych firm z nowej listy leadów | kto: ty | kiedy: 2026-11-25 | czas: 30 | po: Wybierz 10 firm z nowej listy leadów
   cel: pierwsza wiadomość do 10 firm wysłana nowym kanałem właściciela
   gotowe gdy: 10 firm dostało pierwszą wiadomość bez ceny; data i kanał zapisane w notatce pod tym zadaniem
+  materiał: leady/dzwon-dzis.md
+  materiał: demo/zamowienie-z-maila.html
   materiał: KARTA.md#Zasady pracy agentów
   materiał: kampanie/pozyskanie-klientow.md
   materiał: leady/leady-2026-12-03.md

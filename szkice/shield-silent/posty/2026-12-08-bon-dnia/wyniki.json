@@ -1,0 +1,63 @@
+{
+ "kanaly": {
+  "instagram": {
+   "link": "https://www.instagram.com/p/Dgsb-afCjsw/",
+   "kind": "post",
+   "id": "18081112451777000",
+   "reels": false,
+   "at": "2026-12-08T17:30:58",
+   "liczby": {
+    "zasieg": 0,
+    "wyswietlenia": 0,
+    "reakcje": 0,
+    "komentarze": 0,
+    "udostepnienia": 0,
+    "zapisania": 0,
+    "interakcje": 0
+   },
+   "error": "",
+   "stop": false,
+   "odczyty": [
+    {
+     "zasieg": 0,
+     "wyswietlenia": 0,
+     "reakcje": 0,
+     "komentarze": 0,
+     "udostepnienia": 0,
+     "zapisania": 0,
+     "interakcje": 0,
+     "at": "2026-12-08T17:30:58"
+    }
+   ]
+  },
+  "facebook": {
+   "link": "https://www.facebook.com/1370101546190686_122131000317502924",
+   "kind": "post",
+   "id": "1370101546190686_122131000317502924",
+   "at": "2026-12-08T17:30:58",
+   "liczby": {
+    "wyswietlenia": 0,
+    "zasieg": 0,
+    "klikniecia": 0,
+    "reakcje": 0,
+    "komentarze": 0,
+    "udostepnienia": 0,
+    "interakcje": 0
+   },
+   "error": "",
+   "stop": false,
+   "odczyty": [
+    {
+     "wyswietlenia": 0,
+     "zasieg": 0,
+     "klikniecia": 0,
+     "reakcje": 0,
+     "komentarze": 0,
+     "udostepnienia": 0,
+     "interakcje": 0,
+     "at": "2026-12-08T17:30:58"
+    }
+   ]
+  }
+ }
+}
