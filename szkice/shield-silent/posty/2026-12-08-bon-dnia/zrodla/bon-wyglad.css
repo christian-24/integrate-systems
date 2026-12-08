@@ -1,0 +1,56 @@
+/* Wygląd bonu podarunkowego Shield & Silent (DL 210 × 99 mm). Używają: /bon (podgląd) i /bon-gotowy (bon po płatności, druk).
+   Wszystkie wymiary w cqw, więc bon skaluje się jak wydruk. Kolory stałe: to papier i folia, nie interfejs. */
+.sv{--v-paper:#f7f4ee;--v-ink:#171513;--v-gold1:#8a6a3c;--v-gold2:#d9bf8a;--v-gold3:#a8854f;--v-red:#8f0d1a;--v-red2:#b3172a;--v-muted:#6f6a61;
+  position:relative;width:100%;aspect-ratio:210/99;container-type:inline-size;border-radius:1.2cqw;overflow:hidden;
+  background:var(--v-paper);color:var(--v-ink);box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 48px -26px rgba(40,28,10,.5);isolation:isolate;
+  font-family:Inter,system-ui,sans-serif;text-align:left}
+.sv::before{content:"";position:absolute;inset:2.2cqw;border:.18cqw solid var(--v-gold3);border-radius:.6cqw;pointer-events:none;z-index:3;opacity:.75}
+.sv::after{content:"";position:absolute;inset:2.7cqw;border:.08cqw solid var(--v-gold3);border-radius:.4cqw;pointer-events:none;z-index:3;opacity:.45}
+.sv-grain{position:absolute;inset:0;z-index:0;background:radial-gradient(120% 90% at 85% 10%,rgba(217,191,138,.16),transparent 60%),radial-gradient(90% 80% at 10% 100%,rgba(143,13,26,.05),transparent 60%)}
+.sv-ribbon{position:absolute;top:0;bottom:0;left:33%;width:4.6cqw;z-index:2;background:linear-gradient(90deg,#6d0914 0%,var(--v-red) 18%,var(--v-red2) 48%,var(--v-red) 78%,#6d0914 100%)}
+.sv-ribbon::before,.sv-ribbon::after{content:"";position:absolute;top:0;bottom:0;width:.25cqw;background:rgba(217,191,138,.65)}
+.sv-ribbon::before{left:.55cqw}.sv-ribbon::after{right:.55cqw}
+.sv-bow{position:absolute;left:calc(33% + 2.3cqw);top:4.2cqw;width:15cqw;transform:translateX(-50%);z-index:4;filter:drop-shadow(0 .5cqw .6cqw rgba(60,5,10,.35))}
+.sv-brand{position:absolute;left:0;top:0;bottom:0;width:33%;display:grid;place-content:center;justify-items:center;gap:1.4cqw;z-index:2;text-align:center}
+.sv-logo{width:12.5cqw;height:auto;display:block}
+.sv-bname{font:600 2.05cqw/1 "Playfair Display",Georgia,serif;letter-spacing:.02em;color:var(--v-ink)}
+.sv-bstudio{font:500 1.05cqw/1 Inter,sans-serif;letter-spacing:.5em;color:var(--v-muted);margin-top:-.4cqw;padding-left:.5em}
+.sv-body{position:absolute;left:calc(33% + 4.6cqw);right:0;top:0;bottom:0;z-index:2;padding:6.2cqw 6.4cqw 5.4cqw 5.4cqw;display:flex;flex-direction:column}
+.sv-eyebrow{font:600 1.25cqw/1 Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--v-gold1)}
+.sv-title{font:500 5.1cqw/1.02 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin-top:1.8cqw}
+.sv-title em{display:block;font-style:italic;color:var(--v-gold1)}
+.sv-what{font:400 1.6cqw/1.35 Inter,sans-serif;color:var(--v-muted);margin-top:1.6cqw;max-width:46cqw}
+.sv-what b{display:block;font-weight:600;color:var(--v-ink)}
+.sv-for{font:500 1.5cqw/1.3 Inter,sans-serif;color:var(--v-ink);margin-top:1.2cqw}
+.sv-for b{font:italic 500 1.9cqw/1 "Playfair Display",Georgia,serif;color:var(--v-gold1)}
+.sv-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:2cqw}
+.sv-value{font:500 4.3cqw/1 "Playfair Display",Georgia,serif;letter-spacing:-.01em;white-space:nowrap}
+.sv-value small{display:block;font:600 1.05cqw/1 Inter,sans-serif;letter-spacing:.3em;color:var(--v-gold1);margin-bottom:1cqw}
+.sv-meta{display:flex;gap:1.6cqw;align-items:flex-end}
+.sv-meta dl{margin:0;display:grid;gap:.7cqw;text-align:right}
+.sv-meta dt{font:600 .95cqw/1 Inter,sans-serif;letter-spacing:.26em;color:var(--v-gold1);text-transform:uppercase}
+.sv-meta dd{margin:0;font:500 1.3cqw/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--v-ink)}
+.sv-qr{width:8.2cqw;height:8.2cqw;padding:.6cqw;background:#fff;border:.12cqw solid var(--v-gold3);border-radius:.5cqw}
+.sv-qr img,.sv-qr canvas{width:100%!important;height:100%!important;display:block}
+.sv-motif{position:absolute;right:5.2cqw;top:5.2cqw;width:10cqw;z-index:1;opacity:.9}
+.sv-motif svg{display:block;width:100%;height:auto}
+/* tył */
+.sv-back .sv-body{left:0;padding:6.2cqw 7cqw 5.6cqw}
+.sv-back .sv-ribbon{left:auto;right:12%}
+.sv-back-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:4cqw;height:100%}
+.sv-back h4{font:500 2.6cqw/1.1 "Playfair Display",Georgia,serif;margin:0 0 1.6cqw}
+.sv-back ol{margin:0;padding-left:2.2cqw;font:400 1.45cqw/1.5 Inter,sans-serif;color:var(--v-ink);display:grid;gap:.5cqw}
+.sv-terms{font:400 1.15cqw/1.5 Inter,sans-serif;color:var(--v-muted);display:grid;gap:.6cqw;align-content:start;padding-right:13cqw}
+.sv-sig{margin-top:auto;font:500 1.2cqw/1.4 Inter,sans-serif;color:var(--v-ink)}
+.sv-sig b{font-weight:600}
+/* znak „podgląd” na bonie nieopłaconym */
+.sv-stamp{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none}
+.sv-stamp span{font:600 3cqw/1 Inter,sans-serif;letter-spacing:.4em;color:rgba(143,13,26,.22);border:.3cqw solid rgba(143,13,26,.2);padding:1.4cqw 3cqw;transform:rotate(-12deg)}
+/* animacja tylko w wersji cyfrowej */
+.sv-snow{position:absolute;inset:0;z-index:5;pointer-events:none;display:none}
+.sv.is-live .sv-snow{display:block}
+.sv-snow i{position:absolute;top:-4%;border-radius:50%;background:radial-gradient(circle,#fff 0 35%,rgba(255,255,255,0) 70%);opacity:.9;animation:sv-fall linear infinite}
+@keyframes sv-fall{to{transform:translate3d(var(--dx,2cqw),105cqw,0)}}
+.sv.is-live .sv-bow{animation:sv-bob 5s ease-in-out infinite}
+@keyframes sv-bob{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.sv-snow{display:none!important}.sv.is-live .sv-bow{animation:none}}

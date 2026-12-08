@@ -1,0 +1,51 @@
+<!doctype html><html lang="pl"><meta charset="utf-8">
+<link rel="stylesheet" href="uklad/marka.css"><link rel="stylesheet" href="src/bon-wyglad.css">
+<style>
+body{width:1080px;overflow:hidden}
+.k{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter;color:#1C1C1C;background:#F5F3EF}
+.s .k{height:1920px}
+.abs{position:absolute}
+.bon{position:absolute;filter:drop-shadow(0 26px 34px rgba(0,0,0,.38))}
+.h{font-family:"Playfair Display";font-weight:600;letter-spacing:-.022em;line-height:1.02}
+.h em{font-weight:400;font-style:italic}
+.marka{display:flex;align-items:center;gap:16px;font-family:"Playfair Display";font-weight:600;font-size:30px;white-space:nowrap}
+.marka img{height:62px}
+.url{font-weight:600;font-size:42px;letter-spacing:-.01em;white-space:nowrap}
+.pod{font-weight:500;font-size:31px;line-height:1.35}
+.tag{position:absolute;font-weight:600;font-size:28px;letter-spacing:.14em;padding:13px 24px;border-radius:40px}
+/* 1 */
+.v1 .foto{left:0;right:0;background:url(src/08_uchwyty_na_kubki_przed.jpg);background-size:1080px 1920px}
+/* 2 */
+.v2 .k{background:#151413;color:#F7F4EE}
+.v2 .pol{top:0;bottom:0;width:537px;background-size:auto 100%}
+/* 3 */
+.v3 .k{background:radial-gradient(120% 80% at 50% 45%,#1c4a3a,#0f2c23 75%);color:#F7F0DF}
+/* 4 */
+.v4 .b{position:absolute;font-size:42px;font-weight:500;line-height:1.25;padding:24px 36px;border-radius:40px;white-space:nowrap}
+.v4 .l{left:64px;background:#fff;border:2px solid #E3DED4;border-bottom-left-radius:10px}
+.v4 .r{right:64px;background:#1C1C1C;color:#F7F4EE;border-bottom-right-radius:10px}
+</style><body><script src="src/qrcode.min.js"></script><script src="src/bon-wyglad.js"></script><script>
+
+const q=new URLSearchParams(location.search),v=q.get('v'),s=q.get('m')==='story',o=s?250:0;
+const C={eyebrow:'Bon podarunkowy · wygłuszanie',motyw:'cisza',tytul:['Cisza','w prezencie'],usluga:'2 przednie drzwi',opis:'Mata na blasze i druga warstwa od kabiny w obu przednich drzwiach.',wartosc:'1 590 zł'};
+const KW={eyebrow:'Bon podarunkowy · dowolna usługa',motyw:'kwota',tytul:['Prezent,','który słychać'],usluga:'',opis:'Do wykorzystania na dowolną usługę studia: wygłuszanie, detailing, ceramikę albo folię PPF.',wartosc:'1 000 zł',etykieta:'KWOTA'};
+const D={
+ 10:{b:C,w:'10.12.2027',foto:['2026-11-22-wygluszenie-od-srodka-3.jpg',1080,-560,-620],t:'Drzwi grają solo?<br><em style="color:#8f0d1a">Podaruj ciszę.</em>'},
+ 12:{b:{eyebrow:'Bon podarunkowy · pakiety detailingowe',motyw:'blask',tytul:['Blask','na Nowy Rok'],usluga:'DETAIL',opis:'Mycie detailingowe, felgi i opony, korekta lakieru ONE STEP, wnętrze BASIC, niewidzialna wycieraczka, dressing. Ok. 7-10 h.',wartosc:'1 290 zł'},w:'12.12.2027',foto:['2026-11-18-wizytowka-mycie-felgi.jpg',1080,-690,-690],t:'Nowy rok,<br><em style="color:#8f0d1a">auto jak nowe.</em>'},
+ 14:{b:KW,w:'14.12.2027',bg:'#1c4a3a,#0f2c23',t:'10 dni<br>do Wigilii.',p:'Kwotę wybierasz Ty.',f:'Bon od 400 zł, usługę wybierze obdarowana osoba'},
+ 16:{b:{eyebrow:'Bon podarunkowy · korekta i ceramika',motyw:'blask',tytul:['Blask','na Nowy Rok'],usluga:'Powłoka ceramiczna 3 lata (Małe auto)',opis:'Ochrona lakieru na 3 lata.',wartosc:'1 590 zł'},w:'16.12.2027',foto:['2026-11-18-wizytowka-odbicie-w-lakierze.jpg',1180,-440,-440],t:'Sól na drodze?<br><em style="color:#8f0d1a">Lakier w ochronie.</em>'},
+ 18:{b:{eyebrow:'Bon podarunkowy · folie ochronne PPF',motyw:'blask',tytul:['Ochrona','na lata'],usluga:'Oklejenie reflektorów przednich',opis:'Ochrona reflektorów przed odpryskami.',wartosc:'500 zł'},w:'18.12.2027',bg:'#34312d,#171513',t:'Świeci<br>przykładem.',p:'Bon na folię na reflektory.'},
+ 20:{b:C,w:'20.12.2027',bg:'#8f0d1a,#560710',t:'Papierowy?<br>Do jutra.',p:'Ostatnia wysyłka: 21.12.',f:'List polecony albo Paczkomat'},
+ 22:{b:KW,w:'22.12.2027',bg:'#1c4a3a,#0f2c23',t:'Zostały<br>dwa dni.',p:'Bon w PDF masz od razu.',f:'BLIK albo karta. Wydrukuj i włóż do koperty'}}[v];
+const d=Object.assign({etykieta:'WARTOŚĆ',numer:'SNS-XXXX-XXXX',wazny:D.w},D.b);
+const bon=(x,y,w,r)=>`<div class="bon" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">${SVBon.front(d)}</div>`;
+const marka=`<div class="abs marka" style="left:64px;top:${o+44}px"><img src="src/bon-logo-zloto.png">SHIELD &amp; SILENT</div>`;
+const a=(x,y,c,h,st='')=>`<div class="abs ${c}" style="left:${x}px;top:${y}px;${st}">${h}</div>`;
+const stopka=(y,c)=>a(64,y,'url','Kup bon: shieldnsilent.pl/bon')+a(64,y+58,'pod',D.f||'BLIK albo karta, PDF od razu po płatności',`color:${c};font-size:29px`);
+let h;
+if(D.foto){const f=D.foto;h=marka+a(64,o+132,'h',D.t,'font-size:100px')+`<div class="abs" style="left:0;right:0;top:${o+372}px;height:590px;background:url(f/${f[0]}) 0 ${s?f[3]:f[2]}px/${f[1]}px auto"></div>`+bon(120,o+(s?760:786),840,-3)+stopka(s?1460:1226,'#6D6A64');}
+else{const st=(x,y,k)=>`<path transform="translate(${x},${y}) scale(${k})" d="M0 -20Q3 -3 20 0Q3 3 0 20Q-3 3 -20 0Q-3 -3 0 -20Z"/>`;
+ h=`<svg class="abs" width="1080" height="${s?1920:1350}" fill="#d9bf8a" opacity=".75">${s?st(930,200,1.6)+st(120,1660,1.4)+st(960,1620,2):st(960,90,1.7)+(v=='20'?'':st(890,160,.8))}</svg>`+marka+a(60,o+146,'h',D.t,'font-size:168px;line-height:.97')+a(64,o+506,'h',`<em style="color:#d9bf8a">${D.p}</em>`,'font-size:78px')+bon(70,o+(s?690:660),940,-4)+stopka(s?1468:1212,'rgba(255,255,255,.72)');}
+document.body.className=(s?'s ':'');
+document.body.insertAdjacentHTML('beforeend',`<div class="k" style="${D.bg?`background:radial-gradient(120% 80% at 50% 45%,${D.bg.replace(',',',')} 75%);color:#F7F0DF`:''}">${h}</div>`);SVBon.qr(document,400);
+</script></body></html>

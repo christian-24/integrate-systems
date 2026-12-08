@@ -1,68 +1,68 @@
-# Bon dnia · 10.12 · Czyste święta: Wnętrze PREMIUM 450 zł
+# Bon dnia · 10.12 · Cisza w prezencie: wygłuszenie przednich drzwi 1 590 zł
 
 Publikacja: 10.12, 8:00, Instagram i Facebook oraz story.
 
 ## Post
 
-Nie wiesz, co kupić na święta? Kup bon 🎁
+Drzwi grają solo? Podaruj ciszę 🤫
 
-Czyste święta: bon na Wnętrze PREMIUM, 450 zł.
+Bon na wygłuszenie przednich drzwi: 1 590 zł. Kupujesz online, PDF masz od razu.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
-#bonpodarunkowy #prezentnaświęta #detailing #wrocław
+#bonpodarunkowy #prezentnaświęta #wygłuszanie #wrocław
 
 ## Story
 
-Nie wiesz, co kupić na święta? Kup bon 🎁 Czyste święta. Napisz BON 👇
+Drzwi grają solo? Podaruj ciszę 🤫 Kup bon 👉 shieldnsilent.pl/bon
 
-(dodaj naklejkę „Wyślij wiadomość”)
+(naklejka z linkiem: https://www.shieldnsilent.pl/bon?usluga=w-drzwi)
 
 ## Warianty
 
-### Wariant 1 · Bon „Czyste” w kopercie
+### Wariant 1 · Zdjęcie z warsztatu (głośnik i mata w drzwiach)
+
+Drzwi grają solo? Podaruj ciszę 🤫
+
+Bon na wygłuszenie przednich drzwi: 1 590 zł. Kupujesz online, PDF masz od razu.
+
+Kup bon 👉 shieldnsilent.pl/bon
+
+#bonpodarunkowy #prezentnaświęta #wygłuszanie #wrocław
+
+### Wariant 2 · Rysunek: Bon „Cisza” w kopercie
+
+Nie wiesz, co kupić na święta? Kup bon 🤫
+
+Cisza w prezencie: bon na wygłuszenie przednich drzwi, 1 590 zł.
+
+Kup bon 👉 shieldnsilent.pl/bon
+
+#bonpodarunkowy #prezentnaświęta #wygłuszanie #wrocław
+
+### Wariant 3 · Rysunek: Bon „Cisza” w ręce
 
 Nie wiesz, co kupić na święta? Kup bon 🎁
 
-Czyste święta: bon na Wnętrze PREMIUM, 450 zł.
+Prezent, który słychać. A właściwie nie słychać, bo drzwi przestają brzęczeć przy basie.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
-#bonpodarunkowy #prezentnaświęta #detailing #wrocław
+#bonpodarunkowy #prezentnaświęta #wygłuszanie #wrocław
 
-### Wariant 2 · Bon „Czyste” w ręce
+### Wariant 4 · Rysunek: Bon w kopercie dla tych, co mają dość szumu
 
-Nie wiesz, co kupić na święta? Kup bon ✨
+Nie wiesz, co kupić na święta? Kup bon 🔇
 
-Czyste auto pod choinkę. Bon na Wnętrze PREMIUM to 450 zł.
+Masz w rodzinie kogoś, kto narzeka na szum w aucie? Bon na wygłuszenie przednich drzwi to 1 590 zł.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
-#bonpodarunkowy #prezentnaświęta #detailing #wrocław
-
-### Wariant 3 · Bon w kopercie: na Wigilię w czystym aucie
-
-Nie wiesz, co kupić na święta? Kup bon 🎄
-
-Na Wigilię w czystym aucie, a nie w okruszkach po całym roku.
-
-Napisz BON 👇
-
-#bonpodarunkowy #prezentnaświęta #detailing #wrocław
-
-### Wariant 4 · Bon w ręce: bez okruszków i błota w środku
-
-Nie wiesz, co kupić na święta? Kup bon 🎁
-
-Bez okruszków i błota w środku. Wnętrze PREMIUM w prezencie, 450 zł.
-
-Napisz BON 👇
-
-#bonpodarunkowy #prezentnaświęta #detailing #wrocław
+#bonpodarunkowy #prezentnaświęta #wygłuszanie #wrocław
 
 ## Uwagi
 
-- Cena 450 zł (Wnętrze PREMIUM) z decyzji właściciela z 5.12; bon bez rabatu.
-- Bez linku do sklepu: link /bon?usluga=m-premium wchodzi dopiero po potwierdzeniu startu sprzedaży online.
-- Bon na grafikach jest rysunkiem ogólnym. Po wgraniu wzoru media/bony/bon-czyste.png (450 zł) warianty można złożyć
-  od nowa (źródła w zrodla/, wspólny skład w marketing/uklad/bon.js).
+- Cena 1 590 zł z bon-uslugi.json. Bon bez rabatu i bez kodu ŚWIĘTA.
+- Sprzedaż online działa od 6.12.2026, dlatego zamiast „Napisz BON” jest link.
+- grafika.png = wariant 1, z prawdziwym wzorem bonu ze strony (numer SNS-XXXX-XXXX). Podpis wybranego wariantu idzie na Instagram i Facebook.
+- Poprzednie pliki: stare/2026-12-08/.

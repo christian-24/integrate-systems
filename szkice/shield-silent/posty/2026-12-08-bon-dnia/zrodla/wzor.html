@@ -1,0 +1,61 @@
+<!doctype html><html lang="pl"><meta charset="utf-8">
+<link rel="stylesheet" href="uklad/marka.css"><link rel="stylesheet" href="src/bon-wyglad.css">
+<style>
+body{width:1080px;overflow:hidden}
+.k{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter;color:#1C1C1C;background:#F5F3EF}
+.s .k{height:1920px}
+.abs{position:absolute}
+.bon{position:absolute;filter:drop-shadow(0 26px 34px rgba(0,0,0,.38))}
+.h{font-family:"Playfair Display";font-weight:600;letter-spacing:-.022em;line-height:1.02}
+.h em{font-weight:400;font-style:italic}
+.marka{display:flex;align-items:center;gap:16px;font-family:"Playfair Display";font-weight:600;font-size:30px;white-space:nowrap}
+.marka img{height:62px}
+.url{font-weight:600;font-size:42px;letter-spacing:-.01em;white-space:nowrap}
+.pod{font-weight:500;font-size:31px;line-height:1.35}
+.tag{position:absolute;font-weight:600;font-size:28px;letter-spacing:.14em;padding:13px 24px;border-radius:40px}
+/* 1 */
+.v1 .foto{left:0;right:0;background:url(src/08_uchwyty_na_kubki_przed.jpg);background-size:1080px 1920px}
+/* 2 */
+.v2 .k{background:#151413;color:#F7F4EE}
+.v2 .pol{top:0;bottom:0;width:537px;background-size:auto 100%}
+/* 3 */
+.v3 .k{background:radial-gradient(120% 80% at 50% 45%,#1c4a3a,#0f2c23 75%);color:#F7F0DF}
+/* 4 */
+.v4 .b{position:absolute;font-size:42px;font-weight:500;line-height:1.25;padding:24px 36px;border-radius:40px;white-space:nowrap}
+.v4 .l{left:64px;background:#fff;border:2px solid #E3DED4;border-bottom-left-radius:10px}
+.v4 .r{right:64px;background:#1C1C1C;color:#F7F4EE;border-bottom-right-radius:10px}
+</style><body><script src="src/qrcode.min.js"></script><script src="src/bon-wyglad.js"></script><script>
+const q=new URLSearchParams(location.search),v=+q.get('v'),s=q.get('m')==='story';
+const d={motyw:'czyste',tytul:['Czyste','święta'],eyebrow:'Bon podarunkowy · wnętrze',usluga:'Wnętrze PREMIUM',opis:'Pełne czyszczenie wnętrza.',wartosc:'450 zł',etykieta:'WARTOŚĆ',numer:'SNS-XXXX-XXXX',wazny:'08.12.2027'};
+const bon=(x,y,w,r)=>`<div class="bon" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">${SVBon.front(d)}</div>`;
+const marka=(st)=>`<div class="abs marka" style="${st}"><img src="src/bon-logo-zloto.png">SHIELD &amp; SILENT</div>`;
+const a=(x,y,c,h,st='')=>`<div class="abs ${c}" style="left:${x}px;top:${y}px;${st}">${h}</div>`;
+let h='';
+const stopka=(y,c,k)=>a(64,y,'url','Kup bon: shieldnsilent.pl/bon')+a(64,y+58,'pod',k||'BLIK albo karta, PDF od razu po płatności',`color:${c};font-size:29px`);
+if(v===1){const o=s?250:0;
+ h=marka(`left:64px;top:${o+44}px`)+a(64,o+132,'h','Znasz kogoś,<br>kto <em style="color:#8f0d1a">tak</em> ma w aucie?','font-size:100px')+
+ `<div class="abs foto" style="top:${o+372}px;height:590px;background-position:0 -1190px"></div>`+
+ bon(120,o+(s?760:786),840,-3)+stopka(s?1460:1226,'#6D6A64');
+}
+if(v===2){const o=s?250:0,H=520,T=o+378;
+ h=`<div class="abs" style="left:0;top:${T}px;width:536px;height:${H}px;background:url(src/03_fotel_kierowcy_przed.jpg) -112px -790px/810px auto"></div><div class="abs" style="right:0;top:${T}px;width:536px;height:${H}px;background:url(src/03_fotel_kierowcy_po.jpg) 0 -750px/810px auto"></div>`+
+ marka(`left:64px;top:${o+44}px`)+a(64,o+132,'h','Prezent, który<br><em style="color:#d9bf8a">widać od razu.</em>','font-size:108px')+
+ `<div class="tag" style="left:40px;top:${T+30}px;background:#151413;color:#fff">PRZED</div><div class="tag" style="right:40px;top:${T+30}px;background:#d9bf8a;color:#151413">PO</div>`+
+ bon(120,T+H-(s?120:100),840,0)+stopka(s?1464:1226,'#cfc8ba');
+}
+if(v===3){const o=s?250:0;
+ const st=(x,y,k)=>`<path transform="translate(${x},${y}) scale(${k})" d="M0 -20Q3 -3 20 0Q3 3 0 20Q-3 3 -20 0Q-3 -3 0 -20Z"/>`;
+ h=`<svg class="abs" width="1080" height="${s?1920:1350}" fill="#d9bf8a" opacity=".75">${s?st(930,200,1.6)+st(120,1660,1.4)+st(960,1620,2):st(960,90,1.7)+st(890,160,.8)+st(1010,640,1)}</svg>`+
+ marka(`left:64px;top:${o+44}px`)+a(60,o+146,'h','Skarpety<br>już były.','font-size:176px;line-height:.95')+a(64,o+506,'h','<em style="color:#d9bf8a">W tym roku kup bon.</em>','font-size:82px')+
+ bon(70,o+(s?690:660),940,-4)+a(64,s?1468:1212,'url','shieldnsilent.pl/bon')+a(64,s?1526:1268,'pod','BLIK albo karta, PDF od razu po płatności','color:#c9d3c8;font-size:29px');
+}
+if(v===4){const o=s?270:40,g=s?14:0;
+ h=marka(`left:64px;top:${o}px`)+
+ `<div class="b r" style="top:${o+100}px">Co chcesz na święta?</div><div class="b l" style="top:${o+222+g}px">Nic nie chcę</div><div class="b r" style="top:${o+344+g*2}px">Ok 😏</div>`+
+ `<div class="abs" style="right:64px;top:${o+466+g*3}px;width:860px;padding:14px;background:#1C1C1C;border-radius:40px 40px 10px 40px"><div style="border-radius:26px;overflow:hidden">${SVBon.front(d)}</div></div>`+
+ `<div class="b l" style="top:${o+924+g*4}px">Dobra, to jednak chcę 😂</div>`+
+ a(64,s?1420:1150,'h','Bony na święta <em style="color:#8D7757">już są.</em>','font-size:74px')+a(64,s?1514:1244,'url','shieldnsilent.pl/bon<span style="font-weight:400;color:#6D6A64;font-size:30px"> &nbsp;·&nbsp; BLIK albo karta, PDF od razu</span>','font-size:38px');
+}
+document.body.className=(s?'s ':'')+'v'+v;
+document.body.insertAdjacentHTML('beforeend',`<div class="k">${h}</div>`);SVBon.qr(document,400);
+</script></body></html>

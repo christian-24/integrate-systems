@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-08: Bon dnia: 8.12 detailing, 10.12 wygłuszenie, link zamiast „Napisz BON”
+
+- Kontekst: właściciel 8.12 chce dziś post, że bony można kupować, z bonem na detailing, i poprawioną oś czasu serii. Foldery serii miały same warianty bez grafika.png, dlatego panel pokazywał brak grafiki.
+- Decyzja: tematy 8.12 i 10.12 zamienione: dziś Wnętrze PREMIUM 450 zł, w czwartek 10.12 wygłuszenie przednich drzwi 1 590 zł. Sprzedaż online działa od 6.12, więc w podpisach jest link shieldnsilent.pl/bon zamiast „Napisz BON”. Zastępuje kolejność i CTA z wpisu z 2026-12-04.
+- Skutki: posty 8–22.12 mają grafika.png i grafika-story.png z prawdziwym wzorem bonu; poprzednie pliki w stare/2026-12-08/. Wpis z 6.12 bez zmian.
+- Kto: właściciel (temat na dziś), agent (zamiana i pliki)
+
 ## 2026-12-06: Tekst reklamy B1 pod bony od 400 zł
 
 - Kontekst: B1 „Bon na ciszę” i post z 29.11 mówiły „bon na wygłuszenie albo dowolną kwotę”, a bony są od 400 zł (decyzja z 2026-12-05).

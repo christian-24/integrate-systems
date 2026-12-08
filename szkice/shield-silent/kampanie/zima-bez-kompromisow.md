@@ -240,35 +240,35 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 
 ### Bony świąteczne
 
-Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Instagram i Facebook oraz story z bonem podarunkowym, hasło „Nie wiesz, co kupić na święta? Kup bon”. Format wierszy nie ma pola godziny, więc godzina 8:00 jest w opisie wpisu. Do uruchomienia sprzedaży online CTA to „Napisz BON”; linki shieldnsilent.pl/bon wchodzą do podpisów dopiero po potwierdzeniu startu sklepu przez właściciela. Ceny tylko z cennika, bez rabatu na bony.
+Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Instagram i Facebook oraz story z bonem podarunkowym, hasło „Nie wiesz, co kupić na święta? Kup bon”. Format wierszy nie ma pola godziny, więc godzina 8:00 jest w opisie wpisu. Sprzedaż online działa od 6.12, więc CTA to link shieldnsilent.pl/bon zamiast „Napisz BON”. Ceny tylko z cennika, bez rabatu na bony.
 
 - [ ] Opublikuj post „Bon dnia”: Mikołajki, karuzela z 4 bonami | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-06 | czas: 10
   materiał: posty/2026-12-06-bon-dnia/post.md
   Publikacja o 8:00. Temat: 6.12 Mikołajki, karuzela z 4 bonami. Po starcie sklepu link /bon.
-- [ ] Opublikuj post „Bon dnia”: Cisza w prezencie, wygłuszenie przednich drzwi 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-08 | czas: 10
+- [ ] Opublikuj post „Bon dnia”: Czyste święta, Wnętrze PREMIUM 450 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-08 | czas: 10
   materiał: posty/2026-12-08-bon-dnia/post.md
-  Publikacja o 8:00. Po starcie sklepu link /bon?usluga=w-drzwi.
-- [ ] Opublikuj post „Bon dnia”: Czyste święta, Wnętrze PREMIUM 450 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-10 | czas: 10
+  Publikacja 8.12 wieczorem. Link shieldnsilent.pl/bon?usluga=m-premium.
+- [ ] Opublikuj post „Bon dnia”: Cisza w prezencie, wygłuszenie przednich drzwi 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-10 | czas: 10
   materiał: posty/2026-12-10-bon-dnia/post.md
-  Publikacja o 8:00. Po starcie sklepu link /bon?usluga=m-premium.
+  Publikacja o 8:00. Link shieldnsilent.pl/bon?usluga=w-drzwi.
 - [ ] Opublikuj post „Bon dnia”: Blask na Nowy Rok, DETAIL 1 290 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-12 | czas: 10
   materiał: posty/2026-12-12-bon-dnia/post.md
-  Publikacja o 8:00. Po starcie sklepu link /bon?usluga=d-detail.
+  Publikacja o 8:00. Link shieldnsilent.pl/bon?usluga=d-detail.
 - [ ] Opublikuj post „Bon dnia”: 10 dni do Wigilii, bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł) | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-14 | czas: 10
   materiał: posty/2026-12-14-bon-dnia/post.md
-  Publikacja o 8:00. Po starcie sklepu link /bon?kategoria=kwota.
+  Publikacja o 8:00. Link shieldnsilent.pl/bon?kategoria=kwota.
 - [ ] Opublikuj post „Bon dnia”: ceramika na zimę, 3 lata od 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-16 | czas: 10
   materiał: posty/2026-12-16-bon-dnia/post.md
-  Publikacja o 8:00. Po starcie sklepu link /bon?usluga=l-cer3.
+  Publikacja o 8:00. Link shieldnsilent.pl/bon?usluga=l-cer3.
 - [ ] Opublikuj post „Bon dnia”: mały prezent, folia na reflektory 500 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-18 | czas: 10
   materiał: posty/2026-12-18-bon-dnia/post.md
-  Publikacja o 8:00. Po starcie sklepu link /bon?usluga=p-reflektory.
+  Publikacja o 8:00. Link shieldnsilent.pl/bon?usluga=p-reflektory.
 - [ ] Opublikuj post „Bon dnia”: ostatnia wysyłka papierowa jutro (21.12), Cisza w prezencie | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-20 | czas: 10
   materiał: posty/2026-12-20-bon-dnia/post.md
-  Publikacja o 8:00. Temat: Cisza w prezencie, ostatnie zamówienia bonu papierowego do 21.12.
+  Publikacja o 8:00. Temat: ostatnia wysyłka bonu papierowego 21.12. Link shieldnsilent.pl/bon?usluga=w-drzwi.
 - [ ] Opublikuj post „Bon dnia”: prezent na ostatnią chwilę, bon PDF od razu po płatności | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-22 | czas: 10
   materiał: posty/2026-12-22-bon-dnia/post.md
-  Publikacja o 8:00. Po starcie sklepu link /bon.
+  Publikacja o 8:00. Link shieldnsilent.pl/bon.
 
 ## Wyniki i wnioski
 _Do uzupełnienia po kontroli 1 (2026-12-06)._

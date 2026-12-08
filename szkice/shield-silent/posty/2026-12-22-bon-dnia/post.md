@@ -4,67 +4,65 @@ Publikacja: 22.12, 8:00, Instagram i Facebook oraz story.
 
 ## Post
 
-Nie wiesz, co kupić na święta? Kup bon ⏰
+Zostały dwa dni, a prezentu brak? ⏰
 
-Prezent na ostatnią chwilę: bon w PDF dostajesz od razu po płatności. Wydrukuj i włóż do koperty.
+Bon w PDF masz od razu po płatności. Wydrukuj i włóż do koperty.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
 #bonpodarunkowy #prezentnaświęta #wrocław
 
 ## Story
 
-Nie wiesz, co kupić na święta? Kup bon ⏰ Bon w PDF od razu po płatności. Napisz BON 👇
+Zostały dwa dni ⏰ Bon w PDF masz od razu. Kup bon 👉 shieldnsilent.pl/bon
 
-(dodaj naklejkę „Wyślij wiadomość”)
+(naklejka z linkiem: https://www.shieldnsilent.pl/bon)
 
 ## Warianty
 
-### Wariant 1 · Bon kwotowy w kopercie
+### Wariant 1 · Plakat z bonem
+
+Zostały dwa dni, a prezentu brak? ⏰
+
+Bon w PDF masz od razu po płatności. Wydrukuj i włóż do koperty.
+
+Kup bon 👉 shieldnsilent.pl/bon
+
+#bonpodarunkowy #prezentnaświęta #wrocław
+
+### Wariant 2 · Rysunek: Bon kwotowy w kopercie
 
 Nie wiesz, co kupić na święta? Kup bon ⏰
 
 Bon kwotowy od 400 zł w PDF, od razu po płatności.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
 #bonpodarunkowy #prezentnaświęta #wrocław
 
-### Wariant 2 · Bon „Cisza” w ręce
+### Wariant 3 · Rysunek: Bon „Cisza” w ręce
 
 Nie wiesz, co kupić na święta? Kup bon 🤫
 
 Zdążysz. Bon na wygłuszenie przednich drzwi (1 590 zł) przyjdzie w PDF.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
-#bonpodarunkowy #prezentnaświęta #wygłuszanie #wrocław
+#bonpodarunkowy #prezentnaświęta #wrocław
 
-### Wariant 3 · Bon „Czyste” w kopercie
+### Wariant 4 · Rysunek: Bon „Czyste” w kopercie
 
 Nie wiesz, co kupić na święta? Kup bon 🎁
 
 Wydrukuj i włóż do koperty. Bon na Wnętrze PREMIUM (450 zł) w PDF od razu po płatności.
 
-Napisz BON 👇
-
-#bonpodarunkowy #prezentnaświęta #detailing #wrocław
-
-### Wariant 4 · Bon kwotowy w ręce: dwa dni do Wigilii
-
-Nie wiesz, co kupić na święta? Kup bon 🎄
-
-Dwa dni do Wigilii? Bon od 400 zł załatwisz jedną wiadomością.
-
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
 #bonpodarunkowy #prezentnaświęta #wrocław
 
 ## Uwagi
 
-- „Bon PDF od razu po płatności” według decyzji właściciela z 4.12. Do startu sklepu bon sprzedajesz przez wiadomość,
-  więc „od razu” znaczy: PDF wysyłasz zaraz po zaksięgowaniu płatności.
-- Ceny: bon kwotowy od 400 zł, Cisza 1 590 zł, Wnętrze PREMIUM 450 zł (decyzje z 4.12 i 5.12); bez rabatu.
-- Bez linku do sklepu: link /bon wchodzi dopiero po potwierdzeniu startu sprzedaży online.
-- Bon na grafikach jest rysunkiem ogólnym. Po wgraniu wzorów z media/bony/ warianty można złożyć od nowa
-  (źródła w zrodla/, wspólny skład w marketing/uklad/bon.js).
+- Bon kwotowy od 400 zł; na grafice przykład 1 000 zł. Bon bez rabatu i bez kodu ŚWIĘTA.
+- Sprzedaż online działa od 6.12.2026, dlatego zamiast „Napisz BON” jest link.
+- grafika.png = wariant 1, z prawdziwym wzorem bonu ze strony (numer SNS-XXXX-XXXX). Podpis wybranego wariantu idzie na Instagram i Facebook.
+- Poprzednie pliki: stare/2026-12-08/.

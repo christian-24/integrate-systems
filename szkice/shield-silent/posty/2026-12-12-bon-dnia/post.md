@@ -1,69 +1,68 @@
-# Bon dnia · 12.12 · Blask na Nowy Rok: pakiet 01 DETAIL 1 290 zł
+# Bon dnia · 12.12 · Blask na Nowy Rok: DETAIL 1 290 zł
 
 Publikacja: 12.12, 8:00, Instagram i Facebook oraz story.
 
 ## Post
 
-Nie wiesz, co kupić na święta? Kup bon ✨
+Nowy rok, auto jak nowe ✨
 
-Blask na Nowy Rok: bon na pakiet 01 DETAIL, 1 290 zł.
+Bon na pakiet DETAIL: 1 290 zł. Kupujesz online, PDF masz od razu.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
 #bonpodarunkowy #prezentnaświęta #detailing #wrocław
 
 ## Story
 
-Nie wiesz, co kupić na święta? Kup bon ✨ Blask na Nowy Rok. Napisz BON 👇
+Nowy rok, auto jak nowe ✨ Kup bon 👉 shieldnsilent.pl/bon
 
-(dodaj naklejkę „Wyślij wiadomość”)
+(naklejka z linkiem: https://www.shieldnsilent.pl/bon?usluga=d-detail)
 
 ## Warianty
 
-### Wariant 1 · Bon „Blask” w kopercie
+### Wariant 1 · Zdjęcie ze studia (mycie felgi)
+
+Nowy rok, auto jak nowe ✨
+
+Bon na pakiet DETAIL: 1 290 zł. Kupujesz online, PDF masz od razu.
+
+Kup bon 👉 shieldnsilent.pl/bon
+
+#bonpodarunkowy #prezentnaświęta #detailing #wrocław
+
+### Wariant 2 · Rysunek: Bon „Blask” w kopercie
 
 Nie wiesz, co kupić na święta? Kup bon ✨
 
 Blask na Nowy Rok: bon na pakiet 01 DETAIL, 1 290 zł.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
 #bonpodarunkowy #prezentnaświęta #detailing #wrocław
 
-### Wariant 2 · Bon „Blask” w ręce
+### Wariant 3 · Rysunek: Bon „Blask” w ręce
 
 Nie wiesz, co kupić na święta? Kup bon 🎁
 
 Auto wjedzie w Nowy Rok z blaskiem. Bon na pakiet 01 DETAIL to 1 290 zł.
 
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
 #bonpodarunkowy #prezentnaświęta #detailing #wrocław
 
-### Wariant 3 · Bon w kopercie: nowy rok, auto jak nowe
+### Wariant 4 · Rysunek: Bon w kopercie: nowy rok, auto jak nowe
 
 Nie wiesz, co kupić na święta? Kup bon 🥂
 
 Nowy rok, auto jak nowe. Detailing w prezencie dla kogoś, kto dba o swoje auto.
 
-Napisz BON 👇
-
-#bonpodarunkowy #prezentnaświęta #detailing #wrocław
-
-### Wariant 4 · Bon w ręce: prezent, który błyszczy
-
-Nie wiesz, co kupić na święta? Kup bon ✨
-
-Prezent, który błyszczy dłużej niż bombki. Pakiet 01 DETAIL, 1 290 zł.
-
-Napisz BON 👇
+Kup bon 👉 shieldnsilent.pl/bon
 
 #bonpodarunkowy #prezentnaświęta #detailing #wrocław
 
 ## Uwagi
 
-- Cena 1 290 zł (pakiet 01 DETAIL) z decyzji właściciela z 4.12; bon bez rabatu. W starszych materiałach (audyt,
-  Strategia-zysku.md) 1 290 zł to cena promocyjna, a cennikowa 1 990 zł; przed publikacją sprawdź cenę na stronie.
-- Bez linku do sklepu: link /bon?usluga=d-detail wchodzi dopiero po potwierdzeniu startu sprzedaży online.
-- Bon na grafikach jest rysunkiem ogólnym. Po wgraniu wzoru media/bony/bon-blask.png warianty można złożyć od nowa
-  (źródła w zrodla/, wspólny skład w marketing/uklad/bon.js).
+- Cena 1 290 zł z bon-uslugi.json. Bon bez rabatu i bez kodu ŚWIĘTA.
+- Sprzedaż online działa od 6.12.2026, dlatego zamiast „Napisz BON” jest link.
+- grafika.png = wariant 1, z prawdziwym wzorem bonu ze strony (numer SNS-XXXX-XXXX). Podpis wybranego wariantu idzie na Instagram i Facebook.
+- Poprzednie pliki: stare/2026-12-08/.
