@@ -248,7 +248,7 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
 - [x] Opublikuj post „Bon dnia”: Czyste święta, Wnętrze PREMIUM 450 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-08 | czas: 10
   materiał: posty/2026-12-08-bon-dnia/post.md
   Publikacja 8.12 wieczorem. Link shieldnsilent.pl/bon?usluga=m-premium.
-  wyświetlenia: 0
+  wyświetlenia: 174
   kliknięcia: 0
   link: https://www.instagram.com/p/Dgsb-afCjsw/
   wynik: opublikowane 08.12 17:30: instagram https://www.instagram.com/p/Dgsb-afCjsw/, facebook https://www.facebook.com/1370101546190686_122131000317502924, story https://www.instagram.com/stories/shieldnsilent/4047733408481817644
@@ -274,9 +274,9 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
   materiał: posty/2026-12-22-bon-dnia/post.md
   Publikacja o 8:00. Link shieldnsilent.pl/bon.
 
-### REVIVIfy · nowa powłoka
-- [ ] Opublikuj post „REVIVIfy”: nowość, elastomerowa powłoka na lakier | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-09 | czas: 10
-  materiał: posty/2026-12-09-revivify/post.md
+### Powłoka elastomerowa
+- [ ] Opublikuj post „Powłoka elastomerowa”: nowość u nas | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-09 | czas: 10
+  materiał: posty/2026-12-09-powloka-elastomerowa/post.md
   Publikacja o 8:00.
 
 ## Wyniki i wnioski
