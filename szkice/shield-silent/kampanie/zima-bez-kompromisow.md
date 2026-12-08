@@ -274,5 +274,10 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
   materiał: posty/2026-12-22-bon-dnia/post.md
   Publikacja o 8:00. Link shieldnsilent.pl/bon.
 
+### REVIVIfy · nowa powłoka
+- [ ] Opublikuj post „REVIVIfy”: nowość, elastomerowa powłoka na lakier | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-09 | czas: 10
+  materiał: posty/2026-12-09-revivify/post.md
+  Publikacja o 8:00.
+
 ## Wyniki i wnioski
 _Do uzupełnienia po kontroli 1 (2026-12-06)._
