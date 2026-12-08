@@ -41,7 +41,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   cel: lekki mem o piątkowym telefonie „znowu się nie zsynchronizowało” dla firm, które mają już integrację i mają jej dość
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Mem bez prawdziwych osób i cudzych znaków towarowych. Grafika: okno „Synchronizacja zamówień” w stylu strony i podpis „Zintegrowane. Teoretycznie.” (ocena drugiego modelu 8/10, 1.12).
-- [ ] Opublikuj post „Moduł do systemu, który już masz” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-06 | czas: 10
+- [-] Opublikuj post „Moduł do systemu, który już masz” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-06 | czas: 10 | anulowano: 2026-12-09 | powód: termin minął, nieopublikowane
   cel: produkt: firma nie musi zmieniać systemu; jeden moduł dopisany do tego, co już ma, pod jej sposób pracy (np. tablica zleceń produkcji obok programu do faktur)
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   materiał: posty/2026-12-06-prosty-modul/post.md

@@ -125,7 +125,7 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
 - [-] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-05 | czas: 10 | anulowano: 2026-12-08 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-05-post-dnia/post.md
   Piach z butów na podłodze (zdjęcie z Drive), druga blacha w drzwiach (zdjęcie z warsztatu), „oznacz kogoś” z radiem (rysunek).
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10 | anulowano: 2026-12-09 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-06-post-dnia/post.md
   Mikołajki: bon do koperty (rysunek), okruszki w uchwytach na kubki (zdjęcie z Drive), quiz A/B/C o szumie (rysunek).
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-07 | czas: 10
@@ -160,8 +160,9 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 10
   materiał: posty/2026-12-15-post-dnia/post.md
   Test uszczelki kartką, stuk spod podłogi bagażnika albo zimowe mycie progów.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-16 | czas: 10
-  Co sprawdzić, kiedy szum rośnie na chropowatym asfalcie?
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-16 | czas: 10
+  materiał: posty/2026-12-16-post-dnia/post.md
+  Deszcz na dachu, woda na dywaniku albo rozmowa w trasie.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-17 | czas: 10
   Gdzie szukać źródła brzęczenia przy basie? CTA „Napisz model auta”.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-18 | czas: 10
@@ -207,7 +208,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [-] Opublikuj reel „Radio kontra szum” | kto: ty | kanał: reels | kiedy: 2026-12-05 | czas: 10 | anulowano: 2026-12-08 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   scenariusze.md – film 2.
-- [ ] Opublikuj post „Grand Silent Auto V / VI” (karuzela 3 grafik) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10
+- [-] Opublikuj post „Grand Silent Auto V / VI” (karuzela 3 grafik) | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10 | anulowano: 2026-12-09 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-06-grand-silent-auto/post.md
   materiał: posty/2026-11-25-grand-silent-auto/wariant-1.png
   materiał: posty/2026-11-25-grand-silent-auto/wariant-2.png
@@ -242,7 +243,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 
 Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Instagram i Facebook oraz story z bonem podarunkowym, hasło „Nie wiesz, co kupić na święta? Kup bon”. Format wierszy nie ma pola godziny, więc godzina 8:00 jest w opisie wpisu. Sprzedaż online działa od 6.12, więc CTA to link shieldnsilent.pl/bon zamiast „Napisz BON”. Ceny tylko z cennika, bez rabatu na bony.
 
-- [ ] Opublikuj post „Bon dnia”: Mikołajki, karuzela z 4 bonami | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-06 | czas: 10
+- [-] Opublikuj post „Bon dnia”: Mikołajki, karuzela z 4 bonami | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-06 | czas: 10 | anulowano: 2026-12-09 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-06-bon-dnia/post.md
   Publikacja o 8:00. Temat: 6.12 Mikołajki, karuzela z 4 bonami. Po starcie sklepu link /bon.
 - [x] Opublikuj post „Bon dnia”: Czyste święta, Wnętrze PREMIUM 450 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-08 | czas: 10
