@@ -247,6 +247,7 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
   Publikacja o 8:00. Temat: 6.12 Mikołajki, karuzela z 4 bonami. Po starcie sklepu link /bon.
 - [ ] Opublikuj post „Bon dnia”: Czyste święta, Wnętrze PREMIUM 450 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-08 | czas: 10
   materiał: posty/2026-12-08-bon-dnia/post.md
+  zaplanowane: 2026-12-08 17:30; instagram, facebook, story
   Publikacja 8.12 wieczorem. Link shieldnsilent.pl/bon?usluga=m-premium.
 - [ ] Opublikuj post „Bon dnia”: Cisza w prezencie, wygłuszenie przednich drzwi 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-10 | czas: 10
   materiał: posty/2026-12-10-bon-dnia/post.md
