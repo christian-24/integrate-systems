@@ -2,11 +2,11 @@
 
 ## Post
 
-Po co dociskać matę wałkiem?
+Fabryczne wyciszenie? Kilka łatek i tyle.
 
-Ma siedzieć na blasze bez pustych miejsc, wtedy blacha mniej drga. Na zdjęciu nasze prace. Chcesz mieć cicho?
+W wielu autach reszta blachy w drzwiach jest goła. Ile dokładnie, zależy od modelu.
 
-Cennik na stronie 👉 shieldnsilent.pl/cennik
+Napisz model auta 👇
 
 #wygłuszanie #wrocław
 

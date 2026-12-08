@@ -70,6 +70,7 @@ termin: 2026-12-18
   materiał: leady/telefony-2026-12-03.md
   materiał: leady/poszlaki-2026-12-03.md
   materiał: leady/leady-olx-2026-12-03.md
+  materiał: leady/leady-2026-12-08.md
   pyta: Data wysłania [data]; Kanał wysyłki [tekst, np. nazwa kanału]
   Szkice: wynik zadania „Wybierz 10 firm z listy LeadyV2 i przygotuj szkice wiadomości” (panel dopisze plik jako materiał). Oferta z ceną wymaga osobnej zgody.
   Termin 25.11: 4 dni po wyborze firm (21.11), zapas na wgranie listy i przegląd szkiców.
