@@ -115,7 +115,7 @@ with sync_playwright() as p:
         r["decAfterReload"] = pg.evaluate("document.querySelector('#pdec').open")
         pg.locator("#pdec > summary").click(); pg.wait_for_timeout(200)
         pg.goto(U + "#p-portal-polaczenia"); pg.wait_for_timeout(600)
-        r["cards"] = pg.locator(".pjx-card h2").count()
+        r["cards"] = pg.locator(".pjx-card h2").evaluate_all("L => L.map(h => h.firstChild.textContent.trim())")
         # szczegóły zadania: bez poziomego przewijania, pływający przycisk Rozmowy nie zasłania „Zamknij”
         pg.goto(U + "#p-shield-tablica?z=" + TASK); pg.wait_for_timeout(800)
         r["drawer"] = pg.locator("#drawer .dttl").count()
@@ -172,7 +172,8 @@ class Przebudowa(Duzy):
             self.assertEqual(o["first"], "pjx-dec", w)                                    # Decyzje na górze Zadań
             self.assertTrue(o["dec0"], w)
             self.assertFalse(o["decAfterReload"], w)                                      # stan zwinięcia zapamiętany
-            self.assertEqual(o["cards"], 2, w)                                            # Portal: bez kanałów, bez karty Meta
+            # karty logowania w każdym projekcie, także bez kanałów (017aea4; TikTok: d837b35)
+            self.assertEqual(o["cards"], ["GitHub", "Google Drive", "Meta Business", "Google Ads", "LinkedIn", "TikTok"], w)
         for pid, v in res["out"]["late"].items():
             self.assertEqual(v[0], v[1], pid)                                             # licznik Decyzji = wiersze
 

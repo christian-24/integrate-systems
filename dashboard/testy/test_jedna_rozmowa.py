@@ -178,7 +178,9 @@ with sync_playwright() as p:
     pg.locator("#drawer [data-close]").first.click(); pg.wait_for_timeout(300)
     out["zamknij"] = pg.evaluate("(()=>{scrollTo(0,300);const y=scrollY;scrollTo(0,0);return {lock:document.body.classList.contains('sl'),y:y}})()")
     go("#p-firmowa-strona?cz=firmowa-onepager"); pg.wait_for_timeout(600)
-    pg.locator("[data-wwnote]").first.click(); pg.wait_for_timeout(500)
+    # „Wskaż” i element w podglądzie otwierają Rozmowę z załącznikiem (przycisk „Napisz uwagę” usunięty w 84a2f32)
+    pg.locator("[data-wwpick]").click()
+    pg.frame_locator("[title='Podgląd strony']").get_by_role("heading", name="Nowa strona").click(); pg.wait_for_timeout(500)
     r = out["strona"] = pg.evaluate(M, "#pjdock button,#pjdock .btn")
     r["att"] = pg.locator("#pjdock .pjd-chip").inner_text()
     go("#odbior?z=erp%7CZADANIA.md%7C20"); pg.wait_for_timeout(800)
@@ -270,7 +272,9 @@ with sync_playwright() as p:
     assert sent.value.ok, sent.value.text()
     body = sent.value.request.post_data_json
     assert body["spoken"] and body["attach"]["elementText"]=="Nowa strona", body
-    expect(page.locator("[data-wwnotes]")).to_contain_text("Zmień nagłówek na zielony.")
+    # bez karty Uwagi (84a2f32): uwaga i założone zadanie są w Rozmowie projektu
+    expect(dock.locator(".cm.me")).to_contain_text("Zmień nagłówek na zielony.")
+    expect(dock).to_contain_text("Uwaga do strony: zadanie „Strona: Zmień nagłówek na zielony.”")
     page.reload()
     opener = dock.get_by_role("button", name="Rozmowa", exact=True)
     if opener.is_visible():
