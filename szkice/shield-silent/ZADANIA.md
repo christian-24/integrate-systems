@@ -622,7 +622,7 @@ termin: 2027-01-28
   materiał: STYL.md
   materiał: marketing/recenzje.md
   wynik: posty/2026-12-16-post-dnia/post.md, wariant-1…3.png, wariant-1…3-story.png, grafika.png i grafika-story.png w tym samym folderze oraz kampanie/zima-bez-kompromisow.md (16.12: wybierz 1 z 3). Dostępne materiały z Drive i media/ nie pokazywały tych tematów, więc powstały trzy rysunki: deszcz na dachu, woda na dywaniku i rozmowa w trasie. Kontrola --warianty bez UWAGA. Nic nie opublikowano.
-- [~] Przygotuj posty dnia na 17.12 (po 3 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-10
+- [!] Przygotuj posty dnia na 17.12 (po 3 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-10
   cel: posty dnia na 17.12: po 3 warianty na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem (Automat pilnuje, żeby posty dnia były gotowe 7 dni do przodu, pole karty „posty dnia”); grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela
   gotowe gdy: na każdy z tych dni jest folder (posty/2026-12-17-post-dnia/) z wariant-1…3.png (1080×1350), wariant-N-story.png (1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 3” (jeśli go nie ma); nic nie opublikowano; obraz wariantu według zasady trzech propozycji z polecenia, rodzaj w nagłówku („### Wariant 2 · Zimowa porada · Zdjęcie z Drive (Cupra)”); kontrola z --warianty bez „UWAGA”
   materiał: KARTA.md
@@ -631,3 +631,6 @@ termin: 2027-01-28
   materiał: marketing/wyglad-grafik.md
   materiał: STYL.md
   materiał: marketing/recenzje.md
+  blokada: kontrola jakości z --warianty nie została uruchomiona (agent nie miał uprawnień do tego polecenia), więc warunek „bez UWAGA” jest niesprawdzony
+  wynik: posty/2026-12-17-post-dnia/post.md, wariant-1…3.png, wariant-1…3-story.png, grafika.png i grafika-story.png (= wariant 1); kampanie/zima-bez-kompromisow.md (17.12: wybierz 1 z 3, z materiałem). Tematy: 1) grzechot w schowku, zdjęcie z Drive (Mercedes A220: schowek z kluczami i drobnymi, inny kadr niż 6.12, tylko rozjaśniony); 2) silnik słychać przez podszybie, rysunek; 3) „Muza na full, bo szumią opony?” do wysłania kumplowi, rysunek. Do tematów 2 i 3 żadne zdjęcie z Drive ani media/ nie pasowało. Wymiary i układ sprawdzone na podglądzie. Nic nie opublikowano.
+  zostało: kontrola jakości (ostrość, wymiary, kadr 4:5) do uruchomienia; najbardziej ryzykowne jest zdjęcie w wariancie 1 (ciemne zdjęcie z telefonu, rozjaśnione)

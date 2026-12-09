@@ -36,7 +36,7 @@ Cennik na stronie 👉 shieldnsilent.pl/cennik
 
 Podkręcasz muzę, bo szumią opony?
 
-Znamy ten trik. Tylko że po godzinie takiej jazdy głowa i tak bolí.
+Znamy ten trik. Tylko że po godzinie takiej jazdy głowa i tak boli.
 
 Wyślij to kumplowi, który jeździ na full 🔊
 
