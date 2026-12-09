@@ -5,10 +5,10 @@
    "kind": "post",
    "id": "18653309491039202",
    "reels": false,
-   "at": "2026-12-08T08:24:28",
+   "at": "2026-12-09T08:28:30",
    "liczby": {
-    "zasieg": 362,
-    "wyswietlenia": 705,
+    "zasieg": 363,
+    "wyswietlenia": 709,
     "reakcje": 10,
     "komentarze": 0,
     "udostepnienia": 5,
@@ -187,6 +187,16 @@
      "zapisania": 0,
      "interakcje": 18,
      "at": "2026-12-08T08:24:28"
+    },
+    {
+     "zasieg": 363,
+     "wyswietlenia": 709,
+     "reakcje": 10,
+     "komentarze": 0,
+     "udostepnienia": 5,
+     "zapisania": 0,
+     "interakcje": 18,
+     "at": "2026-12-09T08:28:30"
     }
    ]
   },
