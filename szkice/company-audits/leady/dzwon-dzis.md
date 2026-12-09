@@ -1,14 +1,11 @@
-# Dzwoń: środa 9.12.2026
+# Dzwoń: czwartek 10.12.2026
 
 | Godz. | Firma | Telefon | Czynne | O kogo pytać |
 |---|---|---|---|---|
-| 15:30 | Libra SOFA, Wrocław | 71 395 83 68 | 8–16 | właściciel, kontakt przez biuro |
-| 15:40 | Piekarnia Gwóźdź, Grodzisk Wielkopolski | 61 444 69 19 | nie podają | kierownik biura obsługi klienta |
-| 15:50 | Manufaktura w Bolesławcu, Bolesławiec | 75 732 20 62 | nie podają | kierownik działu sprzedaży |
-| 16:00 | Astor-Food, Gorzów Wielkopolski | 95 720 80 70 | 8–17 | właściciel albo kierownik biura |
-| 16:10 | eM-PLAST, Polanów | 94 314 68 69 | 7–17 | właściciel |
-| 16:20 | Cukiernia Oleńka, Wałbrzych | 74 662 71 11 | nie podają | właściciel |
-| 16:30 | Fastryga, Poznań | 61 86 55 122 | nie podają | właściciel |
+| 15:30 | Mactronic, Wrocław | 71 351 86 53 | 8–16 | kierownik sprzedaży |
+| 15:40 | ZBROJA International Trade, Wrocław | 71 733 07 68 | 8–16 | właściciel |
+| 15:50 | Grupa PPM, Wrocław | 71 330 43 53 | nie podają | kierownik realizacji zamówień |
+| 16:00 | Luminare, Radom | 605 500 664 | nie podają | właściciel |
 
 ## Propozycja dla każdej firmy
 
@@ -16,43 +13,27 @@
 
 Ceny nie podawaj. Gdy pytają: „Stała kwota za opisany zakres, po demie”.
 
-## 15:30 Libra SOFA, 71 395 83 68
+## 15:30 Mactronic, 71 351 86 53
 
-- **Powód:** 1.12 szukali osoby do wprowadzania zamówień do Subiekta. [źródło](https://www.olx.pl/oferta/praca/pracownik-biura-obslugi-klienta-CID4-ID1dvNnF.html)
-- **Zapytaj:** „Skąd przychodzi najwięcej zamówień i kto je wpisuje do Subiekta?”
-- **Uwaga:** 3.12 rozmowa z biurem, mail do właściciela bez odpowiedzi; meble: najpierw sprawdzić zakaz konkurencji w umowie właściciela.
+- **Powód:** 30.11 szukali osoby do zamówień, dokumentów i awizacji; enova365. [źródło](https://www.olx.pl/oferta/praca/koordynator-koordynatorka-biura-i-administracji-sprzedazy-CID4-ID1dwSdc.html)
+- **Zapytaj:** „W jakiej formie przychodzą zamówienia od dystrybutorów?”
 
-## 15:40 Piekarnia Gwóźdź, 61 444 69 19
+## 15:40 ZBROJA International Trade, 71 733 07 68
 
-- **Powód:** 7.12 szukają osoby do wprowadzania zamówień; 59 sklepów, Subiekt GT. [źródło](https://www.olx.pl/oferta/praca/pracownik-biura-obslugi-klienta-CID4-ID1dCcqk.html)
-- **Zapytaj:** „Które zamówienia wpisujecie ręcznie: ze sklepów czy od kontrahentów?”
+- **Powód:** zamówienia telefonem i mailem, sklep w trybie podglądu. [źródło](https://www.hurtownia.zbroja.pl/kontakt)
+- **Zapytaj:** „Jak dziś zapisujecie zamówienia z telefonu i maila?”
 
-## 15:50 Manufaktura w Bolesławcu, 75 732 20 62
+## 15:50 Grupa PPM, 71 330 43 53
 
-- **Powód:** 30.11 szukali osoby do przekazywania zamówień hurtowych do produkcji i faktur w Subiekcie GT. [źródło](https://www.olx.pl/oferta/praca/specjalista-ds-sprzedazy-CID4-ID1dwYuw.html)
-- **Zapytaj:** „Jak zamówienie od dystrybutora trafia na produkcję i do faktury?”
-- **Uwaga:** ok. 200 osób; mają własne programy wewnętrzne.
+- **Powód:** osobne działy: sklep z Allegro i zamówienia firm; wyceny przez ogólny formularz. [źródło](https://grupappmsa.pl/pl/i/Kontakt/33)
+- **Zapytaj:** „Kto przenosi zamówienia ze sklepu i Allegro do programu magazynowego?”
+- **Uwaga:** ponad 100 osób.
 
-## 16:00 Astor-Food, 95 720 80 70
+## 16:00 Luminare, 605 500 664
 
-- **Powód:** 1.12 szukali osoby do zamówień telefonicznych i Subiekta GT; ponad 10 tys. artykułów. [źródło](https://www.olx.pl/oferta/praca/pracownik-biurowy-CID4-ID1dvGbn.html)
-- **Zapytaj:** „Jak wygląda zamówienie od stałego sklepu, od telefonu do dokumentu w Subiekcie?”
-
-## 16:10 eM-PLAST, 94 314 68 69
-
-- **Powód:** 7.12 szukają osoby do kalkulacji i wprowadzania zamówień; klient opisuje karton w jednym polu. [źródło](https://www.olx.pl/oferta/praca/pracownik-biurowo-handlowy-k-m-x-CID4-ID1dBXst.html)
-- **Zapytaj:** „W czym liczycie cenę kartonu na wymiar i ile razy przepisujecie te dane?”
-
-## 16:20 Cukiernia Oleńka, 74 662 71 11
-
-- **Powód:** 25.11 szukali osoby do zamówień ze sklepu, maili i od firm; 10 sklepów. [źródło](https://www.olx.pl/oferta/praca/pracownik-biurowy-cukiernia-olenka-CID4-ID1dqKIH.html)
-- **Zapytaj:** „Jak zamówienie tortu trafia do produkcji i na fakturę?”
-- **Uwaga:** 8.12 nie udało się odczytać, czy ogłoszenie jest aktywne.
-
-## 16:30 Fastryga, 61 86 55 122
-
-- **Powód:** zamówienia hurtowe tylko mailem. [źródło](https://fastryga.pl/webpage/hurtownia.html)
-- **Zapytaj:** „Co się dzieje z mailem z zamówieniem do wystawienia faktury?”
+- **Powód:** 3.12 szukali osoby do ofert, zamówień, WZ i tras. [źródło](https://www.olx.pl/oferta/praca/asystent-asystentka-dzialu-sprzedazy-i-administracji-CID4-ID1dyWn4.html)
+- **Zapytaj:** „Ile razy przepisujecie te same pozycje, zanim powstaną WZ i trasa?”
+- **Uwaga:** młoda spółka, 26 produktów.
 
 ## Po rozmowach
 
