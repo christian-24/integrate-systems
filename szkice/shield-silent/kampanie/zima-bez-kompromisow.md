@@ -249,7 +249,7 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
 - [x] Opublikuj post „Bon dnia”: Czyste święta, Wnętrze PREMIUM 450 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-08 | czas: 10
   materiał: posty/2026-12-08-bon-dnia/post.md
   Publikacja 8.12 wieczorem. Link shieldnsilent.pl/bon?usluga=m-premium.
-  wyświetlenia: 202
+  wyświetlenia: 222
   kliknięcia: 0
   link: https://www.instagram.com/p/Dgsb-afCjsw/
   wynik: opublikowane 08.12 17:30: instagram https://www.instagram.com/p/Dgsb-afCjsw/, facebook https://www.facebook.com/1370101546190686_122131000317502924, story https://www.instagram.com/stories/shieldnsilent/4047733408481817644
