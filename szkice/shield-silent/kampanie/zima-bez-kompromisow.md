@@ -41,9 +41,9 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
 - [-] Opublikuj film Luźno o wygłuszaniu i audio: „Mata i pianka mają różne zadania” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-04 | czas: 15 | anulowano: 2026-12-07 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-04-film-mata-i-pianka/scenariusz.md
   Odcinek 1/6 · uczący.
-- [ ] Opublikuj film Wygłuszanie: „Ile kosztuje cisza w tych drzwiach? 590 / 1 590 / 3 000 zł?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-07 | czas: 15
+- [-] Opublikuj film Wygłuszanie: „Ile kosztuje cisza w tych drzwiach? 590 / 1 590 / 3 000 zł?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-07 | czas: 15 | anulowano: 2026-12-10 | powód: termin minął, nieopublikowane
   materiał: Plan-filmow-do-28-stycznia.md#6
-- [ ] Opublikuj film Wygłuszanie: „Głośno w kabinie?” (garaż w stylu starej gry) | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-07 | czas: 10
+- [-] Opublikuj film Wygłuszanie: „Głośno w kabinie?” (garaż w stylu starej gry) | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-07 | czas: 10 | anulowano: 2026-12-10 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-07-film-garaz-wygluszenie-retro/post.md
   Film 3D, 29 s, zaakceptowany przez właściciela 6.12. Muzyka wybrana przez właściciela, bez licencji Meta/TikTok (ryzyko wyciszenia).
 - [ ] Opublikuj film Ceramika: „Matowy po zimie?” (garaż w stylu starej gry) | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-10 | czas: 10
@@ -128,7 +128,7 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
 - [-] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-06 | czas: 10 | anulowano: 2026-12-09 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-06-post-dnia/post.md
   Mikołajki: bon do koperty (rysunek), okruszki w uchwytach na kubki (zdjęcie z Drive), quiz A/B/C o szumie (rysunek).
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-07 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-07 | czas: 10 | anulowano: 2026-12-10 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-07-post-dnia/post.md
   Lakier w świetle lamp (zdjęcie z Drive), same drzwi przód: czy to ma sens (rysunek), 14 dni na bon (rysunek).
 

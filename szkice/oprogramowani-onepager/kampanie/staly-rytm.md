@@ -46,7 +46,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   materiał: posty/2026-12-06-prosty-modul/post.md
   Bez liczb z badania, których klient nie zrozumie bez kontekstu, i bez cen. Do 3.12 tytuł brzmiał „Prosty moduł zamiast wielkiego ERP-a”; zmieniony pod przekaz „Ulepsz system pod siebie”, folder posta bez zmian.
-- [ ] Opublikuj film „Jedno zamówienie, cztery pliki” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-07 | czas: 10
+- [-] Opublikuj film „Jedno zamówienie, cztery pliki” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-07 | czas: 10 | anulowano: 2026-12-10 | powód: termin minął, nieopublikowane
   cel: animacja: to samo zamówienie w czterech arkuszach (zamówienia, magazyn, wysyłki, faktury), w każdym inne dane; problem, który zna każde biuro; odpowiedź: zamówienie wpisane raz, w programie, który firma już ma
   gotowe gdy: film opublikowany w kanałach z wiersza (feed: film-4x5.mp4), w podpisie adres oprogramowani.com
   materiał: posty/2026-12-07-cztery-arkusze/post.md

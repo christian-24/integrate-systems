@@ -39,7 +39,7 @@ Filmy na grudzień (dopisane 2026-11-24): 6 publikacji, podział z karty „nagr
 - [-] Opublikuj post „Plan produkcji ułożony rano, nieaktualny przed południem” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-02 | czas: 10 | anulowano: 2026-12-05 | powód: termin minął, nieopublikowane
   cel: właściciel firmy meblarskiej rozpoznaje u siebie poranny plan, który sypie się po kilku telefonach, i widzi, że zamówienia mogą trafiać do kolejki produkcji bez przepisywania
   Temat: problem 1 z branza-meblarska/05-co-bola.md. Post statyczny: grafika z hasłem i krótki tekst, przygotowuje agent; bez nagrywania. Grafika umowna (hala i biuro bez prawdziwych ludzi, bez udawania konkretnej firmy). Bez cen, „system” zamiast „AI”.
-- [ ] Opublikuj post „Integracja sklepu: 30 tys. u dostawcy, 5 tys. u nas” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-07 | czas: 10
+- [-] Opublikuj post „Integracja sklepu: 30 tys. u dostawcy, 5 tys. u nas” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-07 | czas: 10 | anulowano: 2026-12-10 | powód: termin minął, nieopublikowane
   cel: firma z własnym sklepem, która dostała wysoką wycenę integracji od dostawcy programu, widzi przypadek 30 tys. zł wobec 5 tys. zł i wie, że u nas najpierw jest demo, potem płaci
   Temat: przypadek 3 z marketing/STRATEGIA.md (zastępuje post „Jak wygląda 30-minutowy przegląd drogi zamówienia”, 2.12). Post statyczny: posty/2026-12-07-przypadek-3-integracja-sklepu/ (post.md i grafika.png). Bez nazw firm i programów; 5 tys. zł tylko jako cena z tamtego przypadku.
 - [ ] Opublikuj post „Płacisz za 1000 portali, sprzedajesz na jednym” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-09 | czas: 10

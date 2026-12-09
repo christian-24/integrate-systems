@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 110 1000 560" width="1000" height="560">
+  <!-- Rysunek: gałka głośności na maksimum kontra szum opony. Kreska grafit, akcent złoto. -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1080" height="880" fill="#F7F5F1"/>
+  <rect x="40" y="40" width="1000" height="800" fill="url(#grid)"/>
+
+  <!-- gałka głośności -->
+  <g fill="none" stroke="#2A2A2A" stroke-linecap="round">
+    <circle cx="300" cy="370" r="150" stroke-width="2.4"/>
+    <circle cx="300" cy="370" r="112" stroke-width="2"/>
+    <circle cx="300" cy="370" r="6" stroke-width="2"/>
+    <g stroke-width="2" stroke="#6E6A63">
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(-135 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(-108 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(-81 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(-54 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(-27 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(0 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(27 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(54 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(81 300 370)"/>
+      <line x1="300" y1="190" x2="300" y2="208" transform="rotate(108 300 370)"/>
+      <line x1="300" y1="186" x2="300" y2="212" transform="rotate(135 300 370)" stroke="#9A7B4F" stroke-width="3"/>
+    </g>
+    <!-- radełko na brzegu gałki -->
+    <g stroke-width="1.4" stroke="#8C877E">
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(0 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(20 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(40 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(60 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(80 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(100 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(120 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(140 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(160 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(180 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(200 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(220 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(240 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(260 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(280 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(300 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(320 300 370)"/>
+      <line x1="300" y1="222" x2="300" y2="238" transform="rotate(340 300 370)"/>
+    </g>
+    <!-- wskaźnik na maksimum -->
+    <line x1="300" y1="370" x2="300" y2="272" transform="rotate(135 300 370)" stroke="#9A7B4F" stroke-width="5"/>
+    <!-- złoty łuk skali od MIN do MAX -->
+    <path d="M162.1 507.9 A195 195 0 1 1 437.9 507.9" stroke="#9A7B4F" stroke-width="2.4" stroke-dasharray="3 7"/>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="22" fill="#6D6A64" letter-spacing="2">
+    <text x="150" y="560">MIN</text>
+    <text x="408" y="560" fill="#9A7B4F" font-weight="600">MAX</text>
+  </g>
+
+  <!-- fale muzyki z gałki -->
+  <g fill="none" stroke="#9A7B4F" stroke-width="3.2" stroke-linecap="round">
+    <path d="M499.2 255 A230 230 0 0 1 499.2 485"/>
+    <path d="M533.8 235 A270 270 0 0 1 533.8 505" opacity=".75"/>
+    <path d="M568.5 215 A310 310 0 0 1 568.5 525" opacity=".5"/>
+  </g>
+  <!-- nuta -->
+  <g fill="none" stroke="#9A7B4F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="468" cy="214" rx="13" ry="9" transform="rotate(-20 468 214)" fill="#9A7B4F"/>
+    <path d="M480 208 V152 L506 162"/>
+  </g>
+
+  <!-- opona -->
+  <g fill="none" stroke="#2A2A2A" stroke-linecap="round">
+    <line x1="600" y1="570" x2="1000" y2="570" stroke="#8C877E" stroke-width="1.6" stroke-dasharray="10 8"/>
+    <circle cx="800" cy="420" r="150" stroke-width="2.4"/>
+    <circle cx="800" cy="420" r="118" stroke-width="2"/>
+    <circle cx="800" cy="420" r="78" stroke-width="2"/>
+    <circle cx="800" cy="420" r="18" stroke-width="2"/>
+    <g stroke-width="1.6" stroke="#6E6A63">
+      <path d="M800 420 L800 342 M800 420 L874 396 M800 420 L846 483 M800 420 L754 483 M800 420 L726 396"/>
+    </g>
+    <g stroke-width="1.6" stroke="#6E6A63">
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(0 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(18 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(36 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(54 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(72 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(90 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(108 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(126 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(144 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(162 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(180 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(198 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(216 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(234 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(252 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(270 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(288 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(306 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(324 800 420)"/>
+      <line x1="800" y1="272" x2="800" y2="300" transform="rotate(342 800 420)"/>
+    </g>
+  </g>
+  <!-- szum opony: poszarpane linie od miejsca styku z drogą -->
+  <g fill="none" stroke="#6E6A63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 0)">
+    <path d="M610 548 l12 -16 l12 24 l12 -24 l12 24 l12 -24 l12 16"/>
+    <path d="M598 480 l12 -16 l12 24 l12 -24 l12 24 l12 -24 l12 16" opacity=".8"/>
+    <path d="M606 412 l12 -16 l12 24 l12 -24 l12 24 l12 -24 l12 16" opacity=".6"/>
+    <path d="M622 344 l12 -16 l12 24 l12 -24 l12 24 l12 -24 l12 16" opacity=".4"/>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="22" fill="#6D6A64" letter-spacing="2">
+    <text x="720" y="610">SZUM OPON</text>
+  </g>
+</svg>

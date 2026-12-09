@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 250 1000 560" width="1000" height="560">
+  <!-- Rysunek techniczny: którędy dźwięk silnika wchodzi do kabiny (podszybie i ściana grodziowa). Kreska grafit, akcent złoto. -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9A7B4F" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="880" fill="#F7F5F1"/>
+  <rect x="40" y="40" width="1000" height="800" fill="url(#grid)"/>
+
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ziemia -->
+    <line x1="60" y1="770" x2="1020" y2="770" stroke="#8C877E" stroke-width="1.6" stroke-dasharray="10 8"/>
+    <!-- nadwozie: przód, maska, szyba, dach -->
+    <path d="M150 735 L120 735 Q96 735 94 712 L92 640 Q92 600 130 588 L250 560 Q340 540 470 520 L520 512"/>
+    <path d="M520 512 L700 330 Q716 314 740 312 L1010 300"/>
+    <!-- dolna linia: nadkole przednie i próg -->
+    <path d="M150 735 Q160 610 270 606 Q380 610 392 735 L1010 735"/>
+    <!-- koło przednie -->
+    <circle cx="270" cy="700" r="70" stroke="#6E6A63"/>
+    <circle cx="270" cy="700" r="40" stroke="#6E6A63"/>
+    <circle cx="270" cy="700" r="8" stroke="#6E6A63"/>
+    <!-- słupek A i drzwi -->
+    <path d="M720 520 L720 735" stroke="#8C877E" stroke-width="1.6"/>
+  </g>
+
+  <!-- silnik -->
+  <g fill="#F7F5F1" stroke="#2A2A2A" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="200" y="586" width="200" height="96" rx="10"/>
+    <rect x="214" y="570" width="172" height="22" rx="6"/>
+  </g>
+  <g fill="none" stroke="#2A2A2A" stroke-width="1.6">
+    <circle cx="246" cy="634" r="14"/><circle cx="286" cy="634" r="14"/><circle cx="326" cy="634" r="14"/><circle cx="366" cy="634" r="14"/>
+    <path d="M400 600 h22 v40 h-22"/>
+  </g>
+
+  <!-- podszybie i ściana grodziowa (złoty szraf) -->
+  <path d="M440 524 L540 506 L548 540 L470 552 Z" fill="url(#hatch)" stroke="#9A7B4F" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M470 552 L486 640 L566 730 L590 730 L510 636 L496 548 Z" fill="url(#hatch)" stroke="#9A7B4F" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- wnętrze: deska, kierownica, fotel, głowa (sam kontur) -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M548 540 Q600 520 660 540 L668 580 Q620 590 590 600"/>
+    <ellipse cx="672" cy="560" rx="16" ry="56" transform="rotate(-24 672 560)"/>
+    <path d="M690 590 L740 620"/>
+    <path d="M860 380 Q900 380 902 420 L890 600 Q886 640 846 650 L760 660 Q730 662 730 690 L734 735"/>
+    <path d="M760 660 L900 640"/>
+    <circle cx="834" cy="420" r="36"/>
+    <path d="M826 456 L812 520 Q806 560 760 600"/>
+  </g>
+
+  <!-- fale dźwięku: z silnika przez podszybie do kabiny -->
+  <g fill="none" stroke="#9A7B4F" stroke-width="3.2" stroke-linecap="round">
+    <path d="M430 590 A70 70 0 0 1 430 690" opacity=".95"/>
+    <path d="M470 560 A110 110 0 0 1 470 720" opacity=".85"/>
+    <path d="M590 540 A120 120 0 0 1 600 690" opacity=".75"/>
+    <path d="M660 470 A150 150 0 0 1 680 660" opacity=".6"/>
+    <path d="M740 430 A150 150 0 0 1 760 600" opacity=".45"/>
+  </g>
+  <g fill="none" stroke="#9A7B4F" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round">
+    <path d="M400 610 Q520 520 790 430"/>
+  </g>
+
+  <!-- podpisy -->
+  <g font-family="Inter, sans-serif" font-size="24" fill="#6D6A64" letter-spacing="2">
+    <text x="400" y="470">PODSZYBIE</text>
+    <line x1="470" y1="478" x2="490" y2="520" stroke="#6D6A64" stroke-width="1.4"/>
+    <text x="210" y="540">SILNIK</text>
+  </g>
+</svg>

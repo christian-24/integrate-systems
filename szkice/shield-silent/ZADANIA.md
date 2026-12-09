@@ -622,3 +622,12 @@ termin: 2027-01-28
   materiał: STYL.md
   materiał: marketing/recenzje.md
   wynik: posty/2026-12-16-post-dnia/post.md, wariant-1…3.png, wariant-1…3-story.png, grafika.png i grafika-story.png w tym samym folderze oraz kampanie/zima-bez-kompromisow.md (16.12: wybierz 1 z 3). Dostępne materiały z Drive i media/ nie pokazywały tych tematów, więc powstały trzy rysunki: deszcz na dachu, woda na dywaniku i rozmowa w trasie. Kontrola --warianty bez UWAGA. Nic nie opublikowano.
+- [~] Przygotuj posty dnia na 17.12 (po 3 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-10
+  cel: posty dnia na 17.12: po 3 warianty na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem (Automat pilnuje, żeby posty dnia były gotowe 7 dni do przodu, pole karty „posty dnia”); grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela
+  gotowe gdy: na każdy z tych dni jest folder (posty/2026-12-17-post-dnia/) z wariant-1…3.png (1080×1350), wariant-N-story.png (1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 3” (jeśli go nie ma); nic nie opublikowano; obraz wariantu według zasady trzech propozycji z polecenia, rodzaj w nagłówku („### Wariant 2 · Zimowa porada · Zdjęcie z Drive (Cupra)”); kontrola z --warianty bez „UWAGA”
+  materiał: KARTA.md
+  materiał: DECYZJE.md
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: marketing/wyglad-grafik.md
+  materiał: STYL.md
+  materiał: marketing/recenzje.md
