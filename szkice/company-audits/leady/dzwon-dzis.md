@@ -1,11 +1,11 @@
-# Dzwoń: czwartek 10.12.2026
+# Dzwoń: piątek 11.12.2026
 
 | Godz. | Firma | Telefon | Czynne | O kogo pytać |
 |---|---|---|---|---|
-| 15:30 | Mactronic, Wrocław | 71 351 86 53 | 8–16 | kierownik sprzedaży |
-| 15:40 | ZBROJA International Trade, Wrocław | 71 733 07 68 | 8–16 | właściciel |
-| 15:50 | Grupa PPM, Wrocław | 71 330 43 53 | nie podają | kierownik realizacji zamówień |
-| 16:00 | Luminare, Radom | 605 500 664 | nie podają | właściciel |
+| 15:30 | Alfa i Omega, Głogów | 76 744 17 55 | 8–16 | kierownik sklepu internetowego |
+| 15:40 | INNPRO, Rybnik | 533 234 303 | 8–16 | kierownik działu handlowego |
+| 15:50 | VOLTA (Jasny Gwint), Gostyń | 887 506 485 | nie podają | kierownik sprzedaży internetowej |
+| 16:00 | Orto-Medico (Medico24), Kielce | 505 151 515 | nie podają | osoba odpowiedzialna za sklep internetowy |
 
 ## Propozycja dla każdej firmy
 
@@ -13,27 +13,29 @@
 
 Ceny nie podawaj. Gdy pytają: „Stała kwota za opisany zakres, po demie”.
 
-## 15:30 Mactronic, 71 351 86 53
+## 15:30 Alfa i Omega, 76 744 17 55
 
-- **Powód:** 30.11 szukali osoby do zamówień, dokumentów i awizacji; enova365. [źródło](https://www.olx.pl/oferta/praca/koordynator-koordynatorka-biura-i-administracji-sprzedazy-CID4-ID1dwSdc.html)
-- **Zapytaj:** „W jakiej formie przychodzą zamówienia od dystrybutorów?”
+- **Powód:** 3.12 szukali osoby do zamówień ze sklepu, faktur i dokumentów magazynowych. [źródło](https://www.olx.pl/oferta/praca/specjalista-specjalistka-ds-sprzedazy-internetowej-CID4-ID1drUp8.html)
+- **Zapytaj:** „Jak zamówienie ze sklepu trafia do ERP?”
+- **Uwaga:** numer sprawdzony na sklep.aio.com.pl.
 
-## 15:40 ZBROJA International Trade, 71 733 07 68
+## 15:40 INNPRO, 533 234 303
 
-- **Powód:** zamówienia telefonem i mailem, sklep w trybie podglądu. [źródło](https://www.hurtownia.zbroja.pl/kontakt)
-- **Zapytaj:** „Jak dziś zapisujecie zamówienia z telefonu i maila?”
+- **Powód:** 24.11 szukali osoby do wprowadzania danych i zamówień do systemu. [źródło](https://www.olx.pl/oferta/praca/pracownik-pracowniczka-biurowy-a-w-dziale-handlowym-CID4-ID1dpT4c.html)
+- **Zapytaj:** „W jakiej formie przychodzą zamówienia, które ktoś wprowadza do systemu?”
+- **Uwaga:** numer sprzedaży hurtowej z innpro.pl; większa firma.
 
-## 15:50 Grupa PPM, 71 330 43 53
+## 15:50 VOLTA (Jasny Gwint), 887 506 485
 
-- **Powód:** osobne działy: sklep z Allegro i zamówienia firm; wyceny przez ogólny formularz. [źródło](https://grupappmsa.pl/pl/i/Kontakt/33)
-- **Zapytaj:** „Kto przenosi zamówienia ze sklepu i Allegro do programu magazynowego?”
-- **Uwaga:** ponad 100 osób.
+- **Powód:** 30.11 szukali osoby do Allegro, sklepu i kontroli przepływu zamówień do ERP. [źródło](https://www.olx.pl/oferta/praca/specjalista-specjalistka-ds-sprzedazy-internetowej-i-obslugi-klienta-CID4-ID1dwY9T.html)
+- **Zapytaj:** „Które zamówienia nadal trzeba poprawiać albo wpisywać do programu ręcznie?”
+- **Uwaga:** w ogłoszeniu Navireo i Subiekt; sami automatyzują powtarzalne czynności.
 
-## 16:00 Luminare, 605 500 664
+## 16:00 Orto-Medico (Medico24), 505 151 515
 
-- **Powód:** 3.12 szukali osoby do ofert, zamówień, WZ i tras. [źródło](https://www.olx.pl/oferta/praca/asystent-asystentka-dzialu-sprzedazy-i-administracji-CID4-ID1dyWn4.html)
-- **Zapytaj:** „Ile razy przepisujecie te same pozycje, zanim powstaną WZ i trasa?”
-- **Uwaga:** młoda spółka, 26 produktów.
+- **Powód:** 8.12 szukają osoby do sklepu internetowego, Allegro i Subiekta. [źródło](https://www.olx.pl/oferta/praca/osoba-ds-obslugi-sklepu-internetowego-i-allegro-CID4-ID1dDz51.html)
+- **Zapytaj:** „Jak zamówienie ze sklepu albo Allegro trafia dziś do Subiekta?”
+- **Uwaga:** numer sklepu internetowego z medico24.pl.
 
 ## Po rozmowach
 
