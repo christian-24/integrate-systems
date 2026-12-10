@@ -1,0 +1,33 @@
+html,body{margin:0;padding:0}
+body{width:1080px;overflow:hidden;background:#F5F3EF}
+.k{position:relative;width:1080px;overflow:hidden;background-size:1080px auto;background-repeat:no-repeat}
+.cien{position:absolute;pointer-events:none;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.szkic{position:absolute;box-sizing:border-box;transform-origin:50% 50%}
+.szkic svg{display:block;width:100%;height:auto;position:relative}
+.szkic .faktura{position:absolute;inset:0;opacity:.09;mix-blend-mode:multiply;border-radius:inherit}
+/* karteczka z notesu przyklejona taśmą */
+.karteczka{background:#FFFDF6;padding:22px 16px 12px;border-radius:3px;
+ background-image:repeating-linear-gradient(transparent 0 31px,rgba(154,123,79,.16) 31px 32px);
+ box-shadow:0 1px 1px rgba(0,0,0,.14),0 6px 10px -3px rgba(30,20,10,.26),0 20px 30px -14px rgba(30,20,10,.34)}
+.karteczka.kratka{background-image:linear-gradient(rgba(154,123,79,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(154,123,79,.13) 1px,transparent 1px);background-size:22px 22px}
+.tasma{position:absolute;left:50%;top:-16px;width:118px;height:34px;margin-left:-59px;transform:rotate(-4deg);
+ background:rgba(226,214,186,.78);box-shadow:0 1px 2px rgba(0,0,0,.10);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4px,#000 calc(100% - 4px),transparent 100%)}
+/* naklejka: biała, zaokrąglona, z lekko odklejonym rogiem */
+.naklejka{background:#FFFEFB;padding:18px 18px 14px;border-radius:26px;
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.05),0 3px 4px rgba(0,0,0,.20),0 14px 24px -8px rgba(0,0,0,.42)}
+.naklejka::after{content:"";position:absolute;inset:9px;border:1.5px solid rgba(154,123,79,.55);border-radius:19px;pointer-events:none}
+.zagiecie{position:absolute;right:0;bottom:0;width:46px;height:46px;border-bottom-right-radius:26px;
+ background:linear-gradient(135deg,#FFFEFB 0 49%,#E7E1D4 50%,#D6CEBF 100%);
+ box-shadow:-3px -3px 6px rgba(0,0,0,.18);clip-path:polygon(0 100%,100% 0,100% 100%);transform:none}
+/* okrągła naklejka */
+.okragla{background:#FFFEFB;border-radius:50%;aspect-ratio:1;padding:26px 16px;display:flex;align-items:center;
+ box-shadow:0 3px 4px rgba(0,0,0,.22),0 16px 26px -8px rgba(0,0,0,.45)}
+.okragla::after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(154,123,79,.6);border-radius:50%}
+
+/* nagłówek o E36 na tle podkładu (zakrywa stary tytuł) */
+@font-face{font-family:"PF";src:url(../../../marketing/uklad/fonts/Playfair-SemiBold.ttf)}
+@font-face{font-family:"PFI";src:url(../../../marketing/uklad/fonts/Playfair-Italic.ttf)}
+.naglowek{position:absolute;left:0;right:0;height:252px;background:#F5F3EF;padding:0 60px 0 67px;box-sizing:border-box}
+.naglowek .n1{font:600 70px/1.02 "PF",Georgia,serif;color:#141414;letter-spacing:-.01em}
+.naglowek .n2{font:400 50px/1.15 "PFI",Georgia,serif;font-style:italic;color:#8F0D1A;margin-top:10px}

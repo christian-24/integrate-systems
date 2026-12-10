@@ -3,14 +3,14 @@
    Kreska „tuszem”: każda linia dwa razy, z drżeniem (feTurbulence + feDisplacementMap). */
 (function () {
 	const INK = '#1C1C1C', ZLOTO = '#9A7B4F';
-	const filtr = (id, seed, skala) => `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="${skala}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+	const filtr = (id, seed, skala) => `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="${skala}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 	const tusz = (id, d, w) =>
 		`<g fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round">` +
 		`<g filter="url(#${id}a)" stroke-width="${w}">${d}</g>` +
 		`<g filter="url(#${id}b)" stroke-width="${(w * 0.42).toFixed(2)}" opacity=".6" transform="translate(1.2,0.8)">${d}</g></g>`;
-	const sruba = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r})"><path d="M-6,0 L6,0 M-4,-3 L4,-3 M0,0 L0,14 M-2.5,4 L2.5,5.5 M-2.5,8 L2.5,9.5 M-2.5,12 L2.5,13"/></g>`;
-	const ped = (x, y) => `<path d="M${x - 4},${y - 26} l0,9 M${x + 3},${y - 30} l0,13"/>`;
-	const nakretka = (x, y) => `<path d="M${x - 5},${y} l2.5,-4.5 l5,0 l2.5,4.5 l-2.5,4.5 l-5,0 z M${x},${y} m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0"/>`;
+	const sruba = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r}) scale(1.5)"><path d="M-6,0 L6,0 M-4,-3 L4,-3 M0,0 L0,14 M-2.5,4 L2.5,5.5 M-2.5,8 L2.5,9.5 M-2.5,12 L2.5,13"/></g>`;
+	const ped = (x, y) => `<path d="M${x - 6},${y - 30} l0,10 M${x + 4},${y - 36} l0,15"/>`;
+	const nakretka = (x, y) => `<g transform="translate(${x},${y}) scale(1.5)"><path d="M-5,0 l2.5,-4.5 l5,0 l2.5,4.5 l-2.5,4.5 l-5,0 z M-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0"/></g>`;
 	const kolo = (cx, cy, kolpak) => `<circle cx="${cx}" cy="${cy}" r="24"/><circle cx="${cx}" cy="${cy}" r="${kolpak ? 14 : 9}"/>` +
 		(kolpak ? [0, 72, 144, 216, 288].map(a => { const r = a * Math.PI / 180; return `<path d="M${cx + Math.cos(r) * 5},${cy + Math.sin(r) * 5} L${cx + Math.cos(r) * 13},${cy + Math.sin(r) * 13}"/>`; }).join('') : `<circle cx="${cx}" cy="${cy}" r="3"/>`);
 
@@ -41,8 +41,8 @@
 			'<path d="M84,178 q14,6 28,0 M294,178 q14,6 28,0"/></g>';
 		const duch = `<g opacity=".28" fill="none" stroke="${INK}" stroke-width="1.4" transform="translate(-5,-4)" filter="url(#${id}b)"><path d="${nadwozie}"/></g>`;
 		const t = (o.lustro ? 'translate(430,0) scale(-1,1) ' : '') + (o.przechyl ? `rotate(${o.przechyl} 210 110)` : '');
-		return `<svg viewBox="-10 20 440 180" xmlns="http://www.w3.org/2000/svg"><defs>${filtr(id + 'a', 3, 3.2)}${filtr(id + 'b', 11, 2.4)}</defs>` +
-			`<g transform="${t}">${duch}${tusz(id, linie, 2.8)}${drgania}</g></svg>`;
+		return `<svg viewBox="-10 20 440 180" xmlns="http://www.w3.org/2000/svg"><defs>${filtr(id + 'a', 3, 4.2)}${filtr(id + 'b', 11, 3.4)}</defs>` +
+			`<g transform="${t}">${duch}${tusz(id, linie, 3.4)}${drgania}</g></svg>`;
 	}
 
 	function przod(id) {
@@ -66,7 +66,7 @@
 			'<path d="M14,120 q-9,12 0,26 M2,112 q-12,20 0,42 M306,120 q9,12 0,26 M318,112 q12,20 0,42"/>' +
 			'<path d="M140,42 q8,-8 16,0 q8,-8 16,0"/></g>';
 		const duch = `<g opacity=".28" fill="none" stroke="${INK}" stroke-width="1.4" transform="translate(5,-4)" filter="url(#${id}b)"><path d="M30,178 L30,132 Q32,120 46,116 L274,116 Q288,120 290,132 L290,178 M70,116 L96,60 Q100,54 108,54 L212,54 Q220,54 224,60 L250,116"/></g>`;
-		return `<svg viewBox="-10 30 340 200" xmlns="http://www.w3.org/2000/svg"><defs>${filtr(id + 'a', 5, 3)}${filtr(id + 'b', 17, 2.2)}</defs>${duch}${tusz(id, linie, 2.6)}${drgania}</svg>`;
+		return `<svg viewBox="-10 30 340 200" xmlns="http://www.w3.org/2000/svg"><defs>${filtr(id + 'a', 5, 4)}${filtr(id + 'b', 17, 3.2)}</defs>${duch}${tusz(id, linie, 3.2)}${drgania}</svg>`;
 	}
 
 	window.SzkicE36 = { profil, przod };
