@@ -1983,6 +1983,8 @@ class Manager:
             merge = ["Bash(git merge:*)"] if t["title"].startswith(scalanie.CONFLICT_TASK) else []
             tools = ",".join([TASK_TOOLS] + merge + project_command_tools(commands) +
                              (["Bash(%s:*)" % render] if render else []) +
+                             # kontrola grafik posta (graphic_check); bez niej zadania grafik stawały na [!] (10.12)
+                             ["Bash(python3 %s:*)" % KONTROLA_PY] +
                              (self.site.tools(site) + self.site.mcp_tools(priv) if site else []))
             # wejście stream-json: stdin zostaje otwarty do zdarzenia result, więc właściciel może pisać do agenta
             # w trakcie pracy (live_order); po result panel zamyka stdin i CLI kończy pracę

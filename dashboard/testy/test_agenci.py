@@ -62,7 +62,7 @@ class Zadanie(Baza):
         call = self.calls()[-1]
         self.assertEqual(call["argv"], ["-p", "--output-format", "stream-json", "--verbose",
                                         "--permission-mode", "acceptEdits", "--input-format", "stream-json",
-                                        "--allowedTools", agents.TASK_TOOLS,
+                                        "--allowedTools", agents.TASK_TOOLS + ",Bash(python3 %s:*)" % agents.KONTROLA_PY,
                                         "--disallowedTools", agents.RUN_DENY, "--strict-mcp-config"])
         tools = agents.TASK_TOOLS.split(",")                             # bez push i bez sieci
         self.assertIn("Bash(git commit:*)", tools)
