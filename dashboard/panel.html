@@ -7619,7 +7619,7 @@ function osModal(){
   const rv=Q&&Q.ok&&Q.recenzje||[],lr=rv[rv.length-1],R=OKP.rev[t.id]||'';
   const rb=(k,n)=>'<button type="button" class="btn '+(k==='tak'?'':'sec ')+'sm" data-okprev="'+k+'" data-id="'+esc(t.id)+'">'+n+'</button>';
   const revh=(lr?'<p>Ostatnia: <span class="lz '+OKP_OC[lr.ocena][0]+'">'+esc(lr.ocena)+'</span> <small class="muted">'+esc(dd(lr.data))+'</small>'+(lr.dlaczego?' · '+esc(lr.dlaczego):'')+'</p>':'<p class="muted">Brak recenzji.</p>')+
-    (LIVE?'<label class="fl"><span>Dlaczego (jedno zdanie; wymagane przy poprawie i odrzuceniu)</span><input class="fi" maxlength="300" data-okpwhy="'+esc(t.id)+'" data-k="okpwhy" value="'+esc(R)+'"></label>'+
+    (LIVE?'<label class="fl"><span>Uwagi (wymagane przy poprawie i odrzuceniu; przy „Tak” agent też je wprowadzi)</span><input class="fi" maxlength="300" data-okpwhy="'+esc(t.id)+'" data-k="okpwhy" value="'+esc(R)+'"></label>'+
     '<div class="okp-btns">'+rb('tak','Tak, w tę stronę')+rb('popraw','Do poprawy')+rb('odrzuc','Odrzucam')+'</div>':'');
   const grp=(id,h,b)=>'<section class="okp-g" aria-labelledby="okp-'+id+'"><h3 id="okp-'+id+'">'+h+'</h3>'+b+'</section>';
   return '<div class="os-ov" data-osclose="1"><div class="os-dlg okp-dlg" role="dialog" aria-modal="true" aria-label="Podgląd publikacji">'+
@@ -7820,7 +7820,7 @@ document.addEventListener('click',ev=>{
   if(k!=='tak'&&why.length<3){say('Napisz jednym zdaniem, dlaczego.');const i=document.querySelector('[data-okpwhy]');if(i)i.focus();return}
   b.disabled=true;
   enqueue(async()=>{const r=await post('/api/post/recenzja',{project:t.project,id:t.id,ocena:k,dlaczego:why});
-    if(r.ok){delete OKP.rev[t.id];delete OS.q[t.id];say(k==='popraw'?'Zapisano. Agent poprawi post'+(r.data.started?' (już pracuje).':' (uruchomi go Automat).'):k==='odrzuc'?'Zapisano recenzję i decyzję w DECYZJE.md.':'Zapisano recenzję.');osLoad(t.project,true)}
+    if(r.ok){delete OKP.rev[t.id];delete OS.q[t.id];say(k==='popraw'||r.data.title?'Zapisano. Agent wprowadzi uwagi'+(r.data.started?' (już pracuje).':' (uruchomi go Automat).'):k==='odrzuc'?'Zapisano recenzję i decyzję w DECYZJE.md.':'Zapisano recenzję.');osLoad(t.project,true)}
     else if(r.status!==401)say(r.error||'Nie zapisano recenzji.');render(true)});
 });
 document.addEventListener('toggle',ev=>{const d=ev.target;if(d.dataset&&d.dataset.okpedd)OKP.edOpen=d.open?d.dataset.okpedd:''},true);

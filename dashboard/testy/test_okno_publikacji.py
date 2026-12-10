@@ -508,6 +508,16 @@ class Recenzja(Baza):
         self.assertTrue(self.task(extra["title"]))
         self.assertIn("do poprawy", self.read("marketing", "recenzje.md"))
 
+    def test_tak_z_uwagami_zaklada_zadanie(self):
+        """10.12: uwaga wpisana przy „Tak, w tę stronę” nie trafiła do agenta."""
+        code, err, extra = self.review("tak", "Zmień haczyk na E36 i dodaj szkic auta.")
+        self.assertEqual(code, 200, err)
+        self.assertTrue(extra["title"].startswith("Popraw post na %s: Kierunek dobry" % TODAY))
+        self.assertTrue(self.task(extra["title"]))
+        self.assertIn("tak, w tę stronę", self.read("marketing", "recenzje.md"))
+        code, err, extra = self.review("tak", "Super.")                     # krótka pochwała: bez zadania
+        self.assertEqual((code, extra.get("title")), (200, None))
+
     def test_sprawdz_post_zadanie_agenta(self):
         code, err, extra = server.post_check({"project": self.pid, "date": TODAY, "id": self.pub["id"]})
         self.assertEqual(code, 200, err)

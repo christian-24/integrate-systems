@@ -2760,6 +2760,9 @@ def _read_results_now(t):
     threading.Thread(target=run, daemon=True).start()
 
 
+REVIEW_NOTE_MIN = 15     # znaków uwagi przy „Tak”, od których agent ją wprowadza
+
+
 def post_review(body):
     """POST /api/post/recenzja {project, id, ocena: tak|popraw|odrzuc, dlaczego}: wiersz w marketing/recenzje.md,
     przy „odrzuc” wpis w DECYZJE.md, przy „popraw” zadanie agenta „Popraw post na …” (fix_post)."""
@@ -2778,8 +2781,11 @@ def post_review(body):
     day = str(t.get("date") or "")[:10]
     today = datetime.date.today().isoformat()
     extra = {}
-    if ocena == "popraw":
-        res = fix_post({"project": pid, "date": day, "id": tid, "uwaga": why})
+    # „Tak, w tę stronę” z uwagami (właściciel 10.12: uwaga przy „Tak” nie trafiła do agenta): też zadanie poprawki
+    note = why if ocena == "popraw" else ("Kierunek dobry, zachowaj styl. Uwagi właściciela: " + why
+                                           if ocena == "tak" and len(why) >= REVIEW_NOTE_MIN else "")
+    if note:
+        res = fix_post({"project": pid, "date": day, "id": tid, "uwaga": note})
         if res[0] != 200:
             return res[0], res[1]
         extra = res[2] if len(res) > 2 else {}
