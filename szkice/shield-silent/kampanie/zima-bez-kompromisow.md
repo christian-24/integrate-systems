@@ -138,7 +138,7 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
 
 Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy 15–23.12 mają tematy do późniejszego przygotowania. Pozycje reklamowe opisują przerwę potwierdzoną w KARTA.md (pytanie 1).
 
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-08 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-08 | czas: 10 | anulowano: 2026-12-11 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-08-post-dnia/post.md
   Test pukania, fabryczne maty, proces montażu i bon na wygłuszenie.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-09 | czas: 10
@@ -217,7 +217,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   materiał: posty/2026-11-25-grand-silent-auto/wariant-2.png
   materiał: posty/2026-11-25-grand-silent-auto/wariant-3.png
   materiał: posty/2026-11-25-grand-silent-auto/opis.md
-- [ ] Opublikuj story „Podgłoś radio” | kto: ty | kanał: instagram story | kiedy: 2026-12-08 | czas: 5
+- [-] Opublikuj story „Podgłoś radio” | kto: ty | kanał: instagram story | kiedy: 2026-12-08 | czas: 5 | anulowano: 2026-12-11 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-08-mem-podglos-radio/post.md
   materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
   materiał: posty/2026-12-01-luzne-memy-i-story/wariant-2.png

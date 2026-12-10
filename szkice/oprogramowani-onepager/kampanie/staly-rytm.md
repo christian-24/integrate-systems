@@ -51,7 +51,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   gotowe gdy: film opublikowany w kanałach z wiersza (feed: film-4x5.mp4), w podpisie adres oprogramowani.com
   materiał: posty/2026-12-07-cztery-arkusze/post.md
   Animacja z marketing/animacje/cztery-excele (6.12, właściciel: „idealne”). Bez dźwięku; muzykę można dodać przy publikacji.
-- [ ] Opublikuj film „Cena jak za cały system, a chodzi o jeden moduł” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-08 | czas: 10
+- [-] Opublikuj film „Cena jak za cały system, a chodzi o jeden moduł” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-08 | czas: 10 | anulowano: 2026-12-11 | powód: termin minął, nieopublikowane
   cel: animacja: mail z ofertą i PDF na 14 stron, a to, o co firma pytała, jest jednym wierszem na ostatniej stronie; za jedną funkcję (np. zamówienia z Allegro w Subiekcie) firma dostaje ofertę jak za wdrożenie całego systemu; zamiast tego moduł dopisany do programów, które już ma, pod tę firmę
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Bez cen i kwot, także przykładowych. Do 6.12 przeróbka z kartą; właściciel 6.12 kazał zamienić na animację (marketing/animacje/oferta-caly-system), stara wersja w posty/2026-12-08-jeden-modul/stare/2026-12-06/.
