@@ -1,0 +1,53 @@
+{
+ "kanaly": {
+  "instagram": {
+   "link": "https://www.instagram.com/reel/DgxpD44hLJ0/",
+   "kind": "reels",
+   "id": "17981952681169755",
+   "reels": true,
+   "at": "2026-12-10T18:01:40",
+   "liczby": {
+    "zasieg": 0,
+    "wyswietlenia": 0,
+    "reakcje": 0,
+    "komentarze": 0,
+    "udostepnienia": 0,
+    "zapisania": 0,
+    "interakcje": 0,
+    "czasOgladania": 0
+   },
+   "error": "",
+   "stop": false,
+   "odczyty": [
+    {
+     "zasieg": 0,
+     "wyswietlenia": 0,
+     "reakcje": 0,
+     "komentarze": 0,
+     "udostepnienia": 0,
+     "zapisania": 0,
+     "interakcje": 0,
+     "czasOgladania": 0,
+     "at": "2026-12-10T18:01:40"
+    }
+   ]
+  },
+  "facebook": {
+   "link": "https://www.facebook.com/reel/1606986377865859",
+   "kind": "video",
+   "id": "1606986377865859",
+   "at": "2026-12-10T18:01:40",
+   "liczby": {
+    "wyswietlenia": 0
+   },
+   "error": "",
+   "stop": false,
+   "odczyty": [
+    {
+     "wyswietlenia": 0,
+     "at": "2026-12-10T18:01:40"
+    }
+   ]
+  }
+ }
+}

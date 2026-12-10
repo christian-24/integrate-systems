@@ -1,6 +1,6 @@
 {
- "stan": "zaplanowane",
- "czas": "2026-12-10 18:00",
+ "stan": "opublikowane",
+ "czas": "2026-12-10 18:01",
  "kanaly": [
   "instagram",
   "reels"
@@ -13,7 +13,10 @@
   "instagram": "Matowy po zimie? 🌧️\nCiężarówka chlapie, a z ceramiki wszystko spływa ✨\nCennik na stronie 👉 shieldnsilent.pl/cennik\n\n#ceramika #detailing #wrocław",
   "reels": "Matowy po zimie? 🌧️\nCiężarówka chlapie, a z ceramiki wszystko spływa ✨\nCennik na stronie 👉 shieldnsilent.pl/cennik\n\n#ceramika #detailing #wrocław"
  },
- "linki": {},
+ "linki": {
+  "instagram": "https://www.instagram.com/reel/DgxpD44hLJ0/",
+  "reels": "https://www.facebook.com/reel/1606986377865859"
+ },
  "archiwum": "",
- "zapisano": "2026-12-06T15:01:36"
+ "zapisano": "2026-12-10T18:01:40"
 }

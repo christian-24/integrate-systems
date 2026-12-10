@@ -46,10 +46,12 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
 - [-] Opublikuj film Wygłuszanie: „Głośno w kabinie?” (garaż w stylu starej gry) | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-07 | czas: 10 | anulowano: 2026-12-10 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-07-film-garaz-wygluszenie-retro/post.md
   Film 3D, 29 s, zaakceptowany przez właściciela 6.12. Muzyka wybrana przez właściciela, bez licencji Meta/TikTok (ryzyko wyciszenia).
-- [ ] Opublikuj film Ceramika: „Matowy po zimie?” (garaż w stylu starej gry) | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-10 | czas: 10
+- [x] Opublikuj film Ceramika: „Matowy po zimie?” (garaż w stylu starej gry) | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-10 | czas: 10
   materiał: posty/2026-12-10-film-garaz-ceramika-retro/post.md
-  zaplanowane: 2026-12-10 18:00; instagram, reels
   Odcinek 2 serii „Garaż”, zaakceptowany przez właściciela 6.12. Muzyka Mixkit (licencja na reklamy).
+  wyświetlenia: 0
+  link: https://www.instagram.com/reel/DgxpD44hLJ0/
+  wynik: opublikowane 10.12 18:01: instagram https://www.instagram.com/reel/DgxpD44hLJ0/, reels https://www.facebook.com/reel/1606986377865859
 - [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-09 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [ ] Opublikuj film Luźno o wygłuszaniu i audio: „Cisza absolutna w trzech kliknięciach” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-11 | czas: 15
