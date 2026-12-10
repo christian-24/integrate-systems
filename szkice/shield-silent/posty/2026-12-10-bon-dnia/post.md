@@ -6,7 +6,7 @@ Publikacja: 10.12, 8:00, Instagram i Facebook oraz story.
 
 Auto dudni jak rozklekotana E36? Nie rób wstydu, kup kumplowi bon.
 
-Bas wali, a blacha brzęczy jak puszka po energetyku. Daj ziomkowi bon na wygłuszenie drzwi i koniec tego cyrku.
+Daj coś, co robi robotę: bon na wygłuszenie drzwi. Muza na full, blacha cicho.
 
 Bon w PDF od ręki 👉 shieldnsilent.pl/bon
 

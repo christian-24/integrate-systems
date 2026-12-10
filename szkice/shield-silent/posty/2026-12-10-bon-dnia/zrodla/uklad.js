@@ -26,6 +26,7 @@
 		`<div class="cien" style="left:978px;right:0;top:${FB}px;height:16px;background:linear-gradient(rgba(40,30,20,.16),rgba(40,30,20,0))"></div>` +
 		/* nagłówek o E36 (właściciel 10.12) zamiast „Drzwi grają solo? Podaruj ciszę.” z podkładu */
 		`<div class="naglowek" style="top:${o + 118}px"><div class="n1">Auto dudni jak<br>rozklekotana E36?</div><div class="n2">Nie rób wstydu, kup kumplowi bon.</div></div>` +
-		`<div class="szkic ${P.k}" style="left:${P.x}px;top:${y}px;width:${P.w}px;transform:rotate(${P.r}deg)">${papier}${tasma}${zagiecie}${P.svg()}</div>` +
+		/* szkic E36 usunięty na prośbę właściciela (10.12) */
+		(window.BEZ_SZKICU ? '' : `<div class="szkic ${P.k}" style="left:${P.x}px;top:${y}px;width:${P.w}px;transform:rotate(${P.r}deg)">${papier}${tasma}${zagiecie}${P.svg()}</div>`) +
 		'</div>';
 })();
