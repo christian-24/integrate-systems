@@ -634,3 +634,5 @@ termin: 2027-01-28
   blokada: kontrola jakości z --warianty nie została uruchomiona (agent nie miał uprawnień do tego polecenia), więc warunek „bez UWAGA” jest niesprawdzony
   wynik: posty/2026-12-17-post-dnia/post.md, wariant-1…3.png, wariant-1…3-story.png, grafika.png i grafika-story.png (= wariant 1); kampanie/zima-bez-kompromisow.md (17.12: wybierz 1 z 3, z materiałem). Tematy: 1) grzechot w schowku, zdjęcie z Drive (Mercedes A220: schowek z kluczami i drobnymi, inny kadr niż 6.12, tylko rozjaśniony); 2) silnik słychać przez podszybie, rysunek; 3) „Muza na full, bo szumią opony?” do wysłania kumplowi, rysunek. Do tematów 2 i 3 żadne zdjęcie z Drive ani media/ nie pasowało. Wymiary i układ sprawdzone na podglądzie. Nic nie opublikowano.
   zostało: kontrola jakości (ostrość, wymiary, kadr 4:5) do uruchomienia; najbardziej ryzykowne jest zdjęcie w wariancie 1 (ciemne zdjęcie z telefonu, rozjaśnione)
+- [ ] Wyłącz reklamę S1: 0 rozmów za 60 zł | kto: ty | kiedy: 2026-12-10 | czas: 5 | kampania: kampanie/zima-bez-kompromisow.md
+  cel: reklama S1 wydała 60,52 zł i nie dała rozmowy; wyłącz ją w Menedżerze reklam
