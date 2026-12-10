@@ -4,3 +4,4 @@ Ocena właściciela w oknie publikacji (Marketing → Oś czasu): kierunek dla a
 
 - 2026-11-30 | 2026-11-30 | Opublikuj film Wygłuszanie: „Zdjąłem boczek z drzwi Cupry. Tyle izolacji dała fabryka.” | odrzucam | Nie zdazym
 - 2026-12-10 | 2026-12-10 | Opublikuj post „Bon dnia”: Cisza w prezencie, wygłuszenie przednich drzwi 1 590 zł | do poprawy | Bardziej agresywnie, i młodzieżowo
+- 2026-12-10 | 2026-12-10 | Opublikuj post „Bon dnia”: Cisza w prezencie, wygłuszenie przednich drzwi 1 590 zł | tak, w tę stronę | Zmień opis na zdj zamiast drzwi i podaruj ciszę to: Auto dudni jak rozklekotana e36 ? Nie rób wstydu, kup kumplowi bon
