@@ -3,3 +3,4 @@
 Ocena właściciela w oknie publikacji (Marketing → Oś czasu): kierunek dla agentów, którzy przygotowują posty i plan publikacji. Wiersz: `- data recenzji | dzień publikacji | publikacja | ocena | dlaczego`, najnowsze na dole. Ocena: tak, w tę stronę / do poprawy / odrzucam.
 
 - 2026-11-30 | 2026-11-30 | Opublikuj film Wygłuszanie: „Zdjąłem boczek z drzwi Cupry. Tyle izolacji dała fabryka.” | odrzucam | Nie zdazym
+- 2026-12-10 | 2026-12-10 | Opublikuj post „Bon dnia”: Cisza w prezencie, wygłuszenie przednich drzwi 1 590 zł | do poprawy | Bardziej agresywnie, i młodzieżowo

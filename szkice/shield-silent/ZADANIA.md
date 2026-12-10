@@ -636,3 +636,10 @@ termin: 2027-01-28
   zostało: kontrola jakości (ostrość, wymiary, kadr 4:5) do uruchomienia; najbardziej ryzykowne jest zdjęcie w wariancie 1 (ciemne zdjęcie z telefonu, rozjaśnione)
 - [ ] Wyłącz reklamę S1: 0 rozmów za 60 zł | kto: ty | kiedy: 2026-12-10 | czas: 5 | kampania: kampanie/zima-bez-kompromisow.md
   cel: reklama S1 wydała 60,52 zł i nie dała rozmowy; wyłącz ją w Menedżerze reklam
+- [x] Popraw post na 2026-12-10: Bardziej agresywnie, i młodzieżowo | kto: claude | gdzie: chmura | kiedy: 2026-12-10
+  cel: post posty/2026-12-10-bon-dnia poprawiony według uwagi właściciela
+  gotowe gdy: w posty/2026-12-10-bon-dnia/post.md (i scenariusz.json przy filmie) uwzględniona uwaga z wiersza poprawka:
+  materiał: posty/2026-12-10-bon-dnia/post.md
+  poprawka: Bardziej agresywnie, i młodzieżowo
+  wynik: posty/2026-12-10-bon-dnia/post.md: nowe teksty w Post, Story i wariantach 1–4 (np. „Drzwi grają solo? Zamknij im mordkę 🤫”, „Znowu skarpety pod choinkę? Serio?”); poprzednie teksty w posty/2026-12-10-bon-dnia/stare/2026-12-10/post.md. Grafiki bez zmian, filmu w tym poście nie ma. Nic nie opublikowano.
+  zmiany: ostrzejsze haki i slang (ziomek, ekipa, „koniec tego cyrku”, „muza na full”), bez wulgaryzmów zgodnie ze STYL.md; cena 1 590 zł usunięta z podpisów (STYL.md), zostaje na bonie na grafice; uwaga „bardziej agresywnie, i młodzieżowo”: zrobione
