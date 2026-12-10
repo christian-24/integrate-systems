@@ -5,7 +5,7 @@
    "kind": "reels",
    "id": "17981952681169755",
    "reels": true,
-   "at": "2026-12-10T18:01:40",
+   "at": "2026-12-11T00:04:16",
    "liczby": {
     "zasieg": 0,
     "wyswietlenia": 0,
@@ -16,8 +16,8 @@
     "interakcje": 0,
     "czasOgladania": 0
    },
-   "error": "",
-   "stop": false,
+   "error": "brak uprawnienia: Unsupported get request. Object with ID '17981952681169755' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at ",
+   "stop": true,
    "odczyty": [
     {
      "zasieg": 0,
@@ -30,24 +30,26 @@
      "czasOgladania": 0,
      "at": "2026-12-10T18:01:40"
     }
-   ]
+   ],
+   "conn": "2026-11-26T21:59:31"
   },
   "facebook": {
    "link": "https://www.facebook.com/reel/1606986377865859",
    "kind": "video",
    "id": "1606986377865859",
-   "at": "2026-12-10T18:01:40",
+   "at": "2026-12-11T00:04:16",
    "liczby": {
     "wyswietlenia": 0
    },
-   "error": "",
-   "stop": false,
+   "error": "post nie istnieje (usunięty?)",
+   "stop": true,
    "odczyty": [
     {
      "wyswietlenia": 0,
      "at": "2026-12-10T18:01:40"
     }
-   ]
+   ],
+   "conn": "2026-11-26T21:59:31"
   }
  }
 }

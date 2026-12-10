@@ -168,8 +168,9 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-17 | czas: 10
   materiał: posty/2026-12-17-post-dnia/post.md
   Grzechot w schowku (zdjęcie z Drive), silnik słychać przez podszybie albo muza na full zamiast ciszy.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-18 | czas: 10
-  Prezent dla kierowcy, który podgłaśnia radio na trasie. CTA „Napisz BON”; dostępność do 21.12.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-18 | czas: 10
+  materiał: posty/2026-12-18-post-dnia/post.md
+  Piasek na dywaniku przed Wigilią (zdjęcie z Drive), 300 km szumu w trasie do rodziny albo test trzaśnięcia drzwiami „puszka czy sejf”.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-19 | czas: 10
   Quiz do komentarzy: opony, wiatr czy boczek drzwi?
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-20 | czas: 10

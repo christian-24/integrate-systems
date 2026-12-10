@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 250 1000 560" width="1000" height="560">
+  <!-- Rysunek techniczny: trzask drzwi „puszka” (goła blacha, drgania) kontra „sejf” (mata w drzwiach, jeden głuchy dźwięk). Kreska grafit, akcent złoto. -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9A7B4F" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="880" fill="#F7F5F1"/>
+  <rect x="40" y="40" width="1000" height="800" fill="url(#grid)"/>
+
+  <!-- dwa takie same drzwi od środka (bez boczka) -->
+  <g id="d" fill="none" stroke="#2A2A2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 740 L110 470 L180 340 Q190 324 210 324 L420 324 Q440 324 440 344 L440 740 Q440 760 420 760 L130 760 Q110 760 110 740 Z"/>
+    <path d="M130 466 L190 352 L420 352 L420 466 Z" stroke="#8C877E" stroke-width="1.6"/>
+    <path d="M130 486 L420 486" />
+    <!-- otwory serwisowe w blasze -->
+    <rect x="160" y="520" width="110" height="80" rx="22"/>
+    <rect x="300" y="520" width="96" height="80" rx="22"/>
+    <circle cx="210" cy="670" r="44"/>
+    <circle cx="210" cy="670" r="18"/>
+    <rect x="330" y="640" width="60" height="70" rx="12"/>
+  </g>
+  <use href="#d" x="500"/>
+
+  <!-- PUSZKA: drgania blachy (złote zygzaki) -->
+  <g fill="none" stroke="#9A7B4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 620 l14 -12 l14 12 l14 -12 l14 12"/>
+    <path d="M280 640 l12 -10 l12 10 l12 -10 l12 10"/>
+    <path d="M150 730 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12"/>
+    <path d="M460 420 A40 40 0 0 1 460 500"/>
+    <path d="M478 400 A64 64 0 0 1 478 520"/>
+    <path d="M60 420 A40 40 0 0 0 60 500" opacity=".0"/>
+  </g>
+  <g fill="none" stroke="#6E6A63" stroke-width="1.6" stroke-linecap="round">
+    <path d="M96 520 l-12 -6 M96 560 l-14 0 M96 600 l-12 6"/>
+    <path d="M454 560 l14 0 M454 600 l12 6 M454 640 l14 0"/>
+  </g>
+
+  <!-- SEJF: mata na blasze (złoty szraf) i jeden spokojny łuk -->
+  <path d="M630 486 L920 486 L920 740 L630 740 Z" fill="url(#hatch)" opacity=".55"/>
+  <g fill="#F7F5F1" stroke="#2A2A2A" stroke-width="2.4">
+    <rect x="660" y="520" width="110" height="80" rx="22"/>
+    <rect x="800" y="520" width="96" height="80" rx="22"/>
+    <circle cx="710" cy="670" r="44"/>
+    <rect x="830" y="640" width="60" height="70" rx="12"/>
+  </g>
+  <circle cx="710" cy="670" r="18" fill="none" stroke="#2A2A2A" stroke-width="2.4"/>
+  <path d="M960 430 A50 50 0 0 1 960 530" fill="none" stroke="#9A7B4F" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+
+  <!-- podpisy -->
+  <g font-family="Inter, sans-serif" font-weight="600" font-size="28" fill="#9A7B4F" letter-spacing="4">
+    <text x="205" y="300">PUSZKA</text>
+    <text x="725" y="300">SEJF</text>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="22" fill="#6D6A64" letter-spacing="2">
+    <text x="190" y="796">GOŁA BLACHA</text>
+    <text x="718" y="796">MATA</text>
+  </g>
+</svg>

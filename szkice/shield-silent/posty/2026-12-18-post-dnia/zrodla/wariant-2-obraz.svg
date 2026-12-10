@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 250 1000 560" width="1000" height="560">
+  <!-- Rysunek techniczny: trasa 300 km do rodziny na święta; szum opon wchodzi przez nadkola i drzwi. Kreska grafit, akcent złoto. Bez marki auta. -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9A7B4F" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="880" fill="#F7F5F1"/>
+  <rect x="40" y="40" width="1000" height="800" fill="url(#grid)"/>
+
+  <!-- mapa: trasa z miasta do domu rodziny -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- pinezka start -->
+    <path d="M150 330 C150 300 196 300 196 330 C196 352 173 372 173 392 C173 372 150 352 150 330 Z"/>
+    <circle cx="173" cy="330" r="8"/>
+    <!-- domek rodziny -->
+    <path d="M880 392 L880 340 L920 308 L960 340 L960 392 Z"/>
+    <path d="M908 392 L908 362 L932 362 L932 392"/>
+    <path d="M946 322 L946 300 L956 300 L956 330"/>
+  </g>
+  <path d="M182 392 C290 300 380 420 500 360 S700 300 870 372" fill="none" stroke="#9A7B4F" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>
+  <g font-family="Inter, sans-serif" font-size="24" fill="#6D6A64" letter-spacing="2">
+    <text x="118" y="290">START</text>
+    <text x="862" y="282">RODZINA</text>
+  </g>
+  <g font-family="Inter, sans-serif" font-weight="600" font-size="30" fill="#9A7B4F" letter-spacing="3">
+    <text x="452" y="318">300 KM</text>
+  </g>
+
+  <!-- auto z boku (zaparkowane), bez znaczków -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="120" y1="780" x2="960" y2="780" stroke="#8C877E" stroke-width="1.6" stroke-dasharray="10 8"/>
+    <path d="M200 740 L170 740 Q150 740 150 718 L152 668 Q156 642 190 636 L320 618 L420 540 Q440 526 470 526 L660 526 Q690 526 712 544 L800 618 L880 632 Q920 640 924 672 L926 718 Q926 740 904 740 L880 740"/>
+    <path d="M340 740 L740 740"/>
+    <!-- nadkola -->
+    <path d="M200 740 Q206 664 270 662 Q334 664 340 740"/>
+    <path d="M740 740 Q746 664 810 662 Q874 664 880 740"/>
+    <!-- szyby i drzwi -->
+    <path d="M440 548 L560 548 L560 616 L360 616 Z"/>
+    <path d="M580 548 L668 548 Q684 548 696 560 L748 616 L580 616 Z"/>
+    <path d="M570 540 L570 736" stroke="#8C877E" stroke-width="1.6"/>
+    <path d="M372 620 L372 736" stroke="#8C877E" stroke-width="1.6"/>
+    <path d="M760 622 L760 736" stroke="#8C877E" stroke-width="1.6"/>
+  </g>
+  <!-- koła -->
+  <g fill="none" stroke="#6E6A63" stroke-width="2.4">
+    <circle cx="270" cy="732" r="48"/><circle cx="270" cy="732" r="26"/>
+    <circle cx="810" cy="732" r="48"/><circle cx="810" cy="732" r="26"/>
+  </g>
+  <!-- miejsca, którędy wchodzi szum: nadkola i drzwi (złoty szraf) -->
+  <path d="M212 728 Q218 676 270 674 Q322 676 328 728 L316 728 Q310 688 270 686 Q230 688 224 728 Z" fill="url(#hatch)" stroke="#9A7B4F" stroke-width="2"/>
+  <path d="M752 728 Q758 676 810 674 Q862 676 868 728 L856 728 Q850 688 810 686 Q770 688 764 728 Z" fill="url(#hatch)" stroke="#9A7B4F" stroke-width="2"/>
+  <rect x="384" y="640" width="168" height="80" rx="6" fill="url(#hatch)" stroke="#9A7B4F" stroke-width="2"/>
+  <rect x="584" y="640" width="160" height="80" rx="6" fill="url(#hatch)" stroke="#9A7B4F" stroke-width="2"/>
+  <!-- fale szumu od kół do kabiny -->
+  <g fill="none" stroke="#9A7B4F" stroke-width="3" stroke-linecap="round">
+    <path d="M300 640 A60 60 0 0 1 350 600" opacity=".9"/>
+    <path d="M300 612 A90 90 0 0 1 376 560" opacity=".7"/>
+    <path d="M300 584 A120 120 0 0 1 402 522" opacity=".5"/>
+    <path d="M780 640 A60 60 0 0 0 730 600" opacity=".9"/>
+    <path d="M780 612 A90 90 0 0 0 704 560" opacity=".7"/>
+    <path d="M780 584 A120 120 0 0 0 678 522" opacity=".5"/>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="22" fill="#6D6A64" letter-spacing="2">
+    <text x="222" y="808">NADKOLE</text>
+    <text x="530" y="808">DRZWI</text>
+    <text x="762" y="808">NADKOLE</text>
+  </g>
+</svg>
