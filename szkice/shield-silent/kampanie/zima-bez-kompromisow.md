@@ -287,7 +287,7 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
 - [x] Opublikuj post „Powłoka elastomerowa”: nowość u nas | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-09 | czas: 10
   materiał: posty/2026-12-09-powloka-elastomerowa/post.md
   Publikacja o 8:00.
-  wyświetlenia: 212
+  wyświetlenia: 214
   kliknięcia: 0
   link: https://www.instagram.com/p/DguLlHIivkw/
   wynik: opublikowane 09.12 09:46: instagram https://www.instagram.com/p/DguLlHIivkw/, facebook https://www.facebook.com/1370101546190686_122131147857502924, story https://www.instagram.com/stories/shieldnsilent/4048224240775358016
