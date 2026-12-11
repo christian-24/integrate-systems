@@ -52,7 +52,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   wyświetlenia: 0
   link: https://www.instagram.com/reel/DgxpD44hLJ0/
   wynik: opublikowane 10.12 18:01: instagram https://www.instagram.com/reel/DgxpD44hLJ0/, reels https://www.facebook.com/reel/1606986377865859
-- [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-09 | czas: 15
+- [-] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-09 | czas: 15 | anulowano: 2026-12-12 | powód: termin minął, nieopublikowane
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [ ] Opublikuj film Luźno o wygłuszaniu i audio: „Cisza absolutna w trzech kliknięciach” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-11 | czas: 15
   materiał: posty/2026-12-11-film-cisza-absolutna/scenariusz.md
@@ -141,7 +141,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-08 | czas: 10 | anulowano: 2026-12-11 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-08-post-dnia/post.md
   Test pukania, fabryczne maty, proces montażu i bon na wygłuszenie.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-09 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-09 | czas: 10 | anulowano: 2026-12-12 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-09-post-dnia/post.md
   Źródła szumu opon i przednie nadkola. Wariant prezentowy z bonem.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-10 | czas: 10
@@ -171,8 +171,9 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-18 | czas: 10
   materiał: posty/2026-12-18-post-dnia/post.md
   Piasek na dywaniku przed Wigilią (zdjęcie z Drive), 300 km szumu w trasie do rodziny albo test trzaśnięcia drzwiami „puszka czy sejf”.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-19 | czas: 10
-  Quiz do komentarzy: opony, wiatr czy boczek drzwi?
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-19 | czas: 10
+  materiał: posty/2026-12-19-post-dnia/post.md
+  Brudne szwy jasnej skóry przed świętami (prawdziwe zdjęcie), quiz do komentarzy: opony, wiatr czy boczek drzwi? albo jazda próbna używki ze ściszonym radiem.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-20 | czas: 10
   Jutro ostatni dzień na zakup bonu na wygłuszenie. CTA „Napisz BON”.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-21 | czas: 10

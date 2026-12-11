@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" width="1080" height="660">
+  <!-- Rysunek techniczny: jazda próbna używanego auta: radio ściszone do zera i lista, czego posłuchać. Kreska grafit, akcent złoto. Bez marki auta. -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="660" fill="#F7F5F1"/>
+  <rect x="20" y="20" width="1040" height="620" fill="url(#grid)"/>
+
+  <!-- podkładka z listą -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="110" y="70" width="420" height="540" rx="16" fill="#F7F5F1"/>
+    <path d="M250 70 L250 52 Q250 40 262 40 L378 40 Q390 40 390 52 L390 70"/>
+    <rect x="230" y="62" width="180" height="40" rx="8" fill="#F7F5F1"/>
+  </g>
+  <g font-family="Inter, sans-serif" font-weight="600" font-size="26" fill="#9A7B4F" letter-spacing="4">
+    <text x="150" y="160">JAZDA PRÓBNA</text>
+  </g>
+  <line x1="150" y1="180" x2="490" y2="180" stroke="#D6D2CA" stroke-width="2"/>
+  <g font-family="Inter, sans-serif" font-size="26" fill="#2A2A2A" letter-spacing="2">
+    <text x="210" y="252">RADIO NA ZERO</text>
+    <text x="210" y="332">SZUM OPON</text>
+    <text x="210" y="412">SZUM WIATRU</text>
+    <text x="210" y="492">BRZĘK W DRZWIACH</text>
+  </g>
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.2">
+    <rect x="150" y="226" width="34" height="34" rx="4"/>
+    <rect x="150" y="306" width="34" height="34" rx="4"/>
+    <rect x="150" y="386" width="34" height="34" rx="4"/>
+    <rect x="150" y="466" width="34" height="34" rx="4"/>
+  </g>
+  <!-- ptaszki złotem, jak odręcznie -->
+  <g fill="none" stroke="#9A7B4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M155 243 L166 254 L190 222"/>
+    <path d="M155 323 L166 334 L190 302"/>
+    <path d="M155 403 L166 414 L190 382"/>
+    <path d="M155 483 L166 494 L190 462"/>
+  </g>
+  <g fill="none" stroke="#8C877E" stroke-width="1.6" stroke-dasharray="6 6">
+    <line x1="150" y1="556" x2="490" y2="556"/>
+  </g>
+
+  <!-- pokrętło głośności ustawione na 0 -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.4" stroke-linecap="round">
+    <circle cx="790" cy="300" r="150"/>
+    <circle cx="790" cy="300" r="112" stroke="#8C877E" stroke-width="1.6"/>
+    <circle cx="790" cy="300" r="96"/>
+  </g>
+  <!-- skala -->
+  <g stroke="#2A2A2A" stroke-width="2.4" stroke-linecap="round">
+    <line x1="684" y1="406" x2="670" y2="420"/>
+    <line x1="650" y1="352" x2="632" y2="358"/>
+    <line x1="644" y1="290" x2="626" y2="288"/>
+    <line x1="664" y1="230" x2="648" y2="220"/>
+    <line x1="710" y1="182" x2="700" y2="166"/>
+    <line x1="770" y1="160" x2="768" y2="142"/>
+    <line x1="834" y1="166" x2="840" y2="148"/>
+    <line x1="886" y1="196" x2="898" y2="182"/>
+    <line x1="922" y1="246" x2="938" y2="238"/>
+    <line x1="938" y1="306" x2="956" y2="308"/>
+    <line x1="926" y1="364" x2="942" y2="372"/>
+    <line x1="896" y1="406" x2="910" y2="420"/>
+  </g>
+  <!-- wskaźnik na 0 -->
+  <line x1="790" y1="300" x2="726" y2="364" stroke="#9A7B4F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="790" cy="300" r="10" fill="#9A7B4F"/>
+  <g font-family="Inter, sans-serif" font-weight="600" font-size="30" fill="#9A7B4F" letter-spacing="2">
+    <text x="636" y="466">0</text>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="24" fill="#6D6A64" letter-spacing="3">
+    <text x="900" y="466">MAX</text>
+    <text x="700" y="540">GŁOŚNOŚĆ</text>
+  </g>
+  <!-- ucho: słuchaj -->
+  <g fill="none" stroke="#9A7B4F" stroke-width="3" stroke-linecap="round">
+    <path d="M980 150 A40 40 0 0 1 1010 190" opacity=".9"/>
+    <path d="M992 122 A70 70 0 0 1 1036 190" opacity=".6"/>
+  </g>
+</svg>

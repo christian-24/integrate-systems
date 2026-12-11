@@ -56,7 +56,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Bez cen i kwot, także przykładowych. Do 6.12 przeróbka z kartą; właściciel 6.12 kazał zamienić na animację (marketing/animacje/oferta-caly-system), stara wersja w posty/2026-12-08-jeden-modul/stare/2026-12-06/.
   materiał: posty/2026-12-08-jeden-modul/post.md
-- [ ] Opublikuj film „Zamówienie przyszło mailem” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-09 | czas: 10
+- [-] Opublikuj film „Zamówienie przyszło mailem” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-09 | czas: 10 | anulowano: 2026-12-12 | powód: termin minął, nieopublikowane
   cel: animacja: zamówienie z maila przepisywane ręcznie do starego programu sprzedaży (nowy kontrahent, literówka, zapis), a w tym czasie przychodzi następny mail; odpowiedź: zamówienie z maila samo w programie, który firma już ma
   gotowe gdy: film opublikowany w kanałach z wiersza (feed: film-4x5.mp4), w podpisie adres oprogramowani.com
   materiał: posty/2026-12-09-zamowienie-z-maila/post.md
@@ -71,6 +71,9 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
 - [ ] Opublikuj post „Numer przesyłki trafia do zamówienia” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-14 | czas: 10
   cel: post tekstowy o połączeniu narzędzia do nadawania paczek z programem sprzedaży firmy. Po utworzeniu etykiety numer przesyłki trafia do właściwego zamówienia, więc obsługa może go znaleźć bez szukania w panelu przewoźnika.
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
+- [ ] Opublikuj post „Faktura gotowa, gdy klient zapłaci” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-17 | czas: 10
+  cel: produkt: post tekstowy o połączeniu sklepu albo Allegro z programem do faktur, który firma już ma (Subiekt, Optima). Gdy zamówienie zostaje opłacone, dokument sprzedaży powstaje sam w programie, z danymi kupującego z zamówienia, więc nikt nie przepisuje NIP-u i adresu ani nie sprawdza, czy za to zamówienie faktura już była; korzyść: mniej pomyłek w dokumentach i mniej pracy w biurze. Bez cen, terminów, liczb i nazw klientów; nie powtarza tematu przekazania samego zamówienia (wiersz z 4.12) ani stanu magazynu i numeru przesyłki.
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
 
 ## Wyniki i wnioski
