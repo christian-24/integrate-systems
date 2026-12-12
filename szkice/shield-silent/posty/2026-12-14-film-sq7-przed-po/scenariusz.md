@@ -25,4 +25,12 @@ jako zapas.
 
 ## Stan
 
-Do zmontowania, gdy dysk Google jest podłączony do serwera (12.12 był odłączony).
+Zmontowane 12.12, pliki w tym folderze.
+
+## Zmontowano (12.12.2026)
+
+- film.mp4: 14,1 s, 1080×1920, muzyka „Thunder” (Mixkit, licencja Mixkit na użycie w filmach), wejście basu na przejściu z „przed” do „po” (3,7 s).
+- film-bez-muzyki.mp4: ten sam montaż bez dźwięku, pod popularny dźwięk dodany w TikToku albo na Instagramie.
+- Kolejność: bagażnik, podłoga, fotele, kokpit, tylna kanapa (przed, cięcia co uderzenie), potem te same miejsca po (zwolnione 50%, co 2 uderzenia), karta końcowa marki 3 s.
+- Napisy: „SQ7. Tak do nas przyjechał.” i „Tak od nas wyjechał.”
+- HDR z iPhone'a przeliczony na zwykłe kolory (SDR), żeby nie był wyblakły na telefonach.

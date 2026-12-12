@@ -91,3 +91,23 @@ Drgania od głośnika idą w cały plastik nad nim. Przesuń balans w lewo, pote
 Napisz model auta 👇
 
 #wygłuszanie #caraudio #wrocław
+
+### Wariant 9 · Brzęczenie przy basie · Nowe zdjęcie z Drive (Cupra/Drzwi)
+
+Bas brzęczy w drzwiach, a głośnik gra czysto? 🔊
+
+Często drży nie głośnik, tylko plastik obok: podłokietnik, kieszeń albo krawędź boczka. Przy basie wystarczy jeden luźny zaczep.
+
+Napisz model auta 👇
+
+#wygłuszanie #caraudio #wrocław
+
+### Wariant 10 · Brzęczenie przy basie · Nowe zdjęcie z Drive (Cupra/Drzwi)
+
+Coś brzęczy w drzwiach, gdy wchodzi bas? 🔊
+
+Puść ten sam fragment i dociśnij dłonią kieszeń albo podłokietnik. Ucichło? To drży plastik boczka, nie głośnik.
+
+Napisz model auta 👇
+
+#wygłuszanie #caraudio #wrocław
