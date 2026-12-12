@@ -144,7 +144,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-09 | czas: 10 | anulowano: 2026-12-12 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-09-post-dnia/post.md
   Źródła szumu opon i przednie nadkola. Wariant prezentowy z bonem.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-10 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-10 | czas: 10 | anulowano: 2026-12-13 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-10-post-dnia/post.md
   Test audio na tych samych ustawieniach i brzęczenie boczka. Wariant prezentowy z bonem.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-11 | czas: 10
@@ -174,8 +174,9 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-19 | czas: 10
   materiał: posty/2026-12-19-post-dnia/post.md
   Brudne szwy jasnej skóry przed świętami (prawdziwe zdjęcie), quiz do komentarzy: opony, wiatr czy boczek drzwi? albo jazda próbna używki ze ściszonym radiem.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-20 | czas: 10
-  Jutro ostatni dzień na zakup bonu na wygłuszenie. CTA „Napisz BON”.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-20 | czas: 10
+  materiał: posty/2026-12-20-post-dnia/post.md
+  Białe auto w grudniu i zacieki nad nadkolem (zdjęcie z Drive), mętne reflektory po zmroku (prawdziwe zdjęcie) albo „dudni jak rozklekotana e36?” do oznaczania kumpla. Bon na ten dzień jest osobno w „Bon dnia”.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-21 | czas: 10
   Ostatni dzień sprzedaży bonów. CTA „Napisz BON”.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-22 | czas: 10
@@ -224,7 +225,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   materiał: posty/2026-12-01-luzne-memy-i-story/opis.md
   materiał: posty/2026-12-01-luzne-memy-i-story/wariant-2.png
   opis.md – wariant 2.
-- [ ] Opublikuj story „Konferencja prasowa nawiewu” | kto: ty | kanał: instagram story | kiedy: 2026-12-10 | czas: 10
+- [-] Opublikuj story „Konferencja prasowa nawiewu” | kto: ty | kanał: instagram story | kiedy: 2026-12-10 | czas: 10 | anulowano: 2026-12-13 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   scenariusze.md – film 3.
 - [ ] Opublikuj reel „Przesłuchanie skrobaczki” | kto: ty | kanał: reels | kiedy: 2026-12-12 | czas: 15

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" width="1080" height="660">
+  <!-- Rysunek techniczny: zaparkowany sedan bez marki z boku; złote łuki drgań wychodzą z drzwi, nadkoli i bagażnika
+       (auto „dudni jak stary grat”). Kreska grafit, akcent złoto, papier z siatką. Bez logo, tablic i ludzi. -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="660" fill="#F7F5F1"/>
+  <rect x="20" y="20" width="1040" height="620" fill="url(#grid)"/>
+
+  <!-- podłoże parkingu i linia miejsca -->
+  <g stroke="#8C877E" stroke-width="1.6" fill="none">
+    <line x1="60" y1="520" x2="1020" y2="520"/>
+  </g>
+  <g stroke="#8C877E" stroke-width="1.6" stroke-dasharray="10 10">
+    <line x1="80" y1="560" x2="1000" y2="560"/>
+  </g>
+
+  <!-- nadwozie: kanciasty sedan z lat 90., bez marki -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- obrys dolny i progi z wycięciami nadkoli -->
+    <path d="M150 470 L150 410 Q152 392 172 388 L330 372 L420 290 Q432 280 452 278 L640 276 Q662 276 676 290 L760 368 L900 380 Q928 384 932 404 L934 470
+             L872 470 A72 72 0 0 0 728 470 L372 470 A72 72 0 0 0 228 470 Z"/>
+    <!-- okna -->
+    <path d="M352 372 L432 300 Q440 293 452 293 L536 292 L536 372 Z"/>
+    <path d="M556 372 L556 292 L636 292 Q650 292 660 302 L730 372 Z"/>
+    <!-- słupek -->
+    <line x1="546" y1="292" x2="546" y2="470"/>
+    <!-- linia drzwi -->
+    <path d="M346 380 L346 466"/>
+    <path d="M748 380 L748 466"/>
+    <!-- klamki -->
+    <line x1="470" y1="398" x2="508" y2="398"/>
+    <line x1="670" y1="398" x2="708" y2="398"/>
+    <!-- listwa boczna -->
+    <line x1="160" y1="430" x2="924" y2="432" stroke="#8C877E" stroke-width="1.6"/>
+    <!-- lusterko -->
+    <path d="M362 368 L344 356 L360 350 L376 362"/>
+    <!-- reflektor i lampa -->
+    <path d="M152 404 L196 400 L196 420 L152 422"/>
+    <path d="M932 404 L906 402 L906 424 L933 426"/>
+  </g>
+
+  <!-- koła -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.6">
+    <circle cx="300" cy="474" r="60"/>
+    <circle cx="300" cy="474" r="34" stroke-width="2"/>
+    <circle cx="800" cy="474" r="60"/>
+    <circle cx="800" cy="474" r="34" stroke-width="2"/>
+  </g>
+  <g fill="#2A2A2A">
+    <circle cx="300" cy="474" r="5"/>
+    <circle cx="800" cy="474" r="5"/>
+  </g>
+
+  <!-- drgania: krótkie kreski przy krawędziach, jakby auto się trzęsło -->
+  <g stroke="#9A7B4F" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M120 400 L132 396"/><path d="M116 430 L130 430"/><path d="M120 460 L132 464"/>
+    <path d="M960 400 L948 396"/><path d="M964 430 L950 430"/><path d="M960 460 L948 464"/>
+  </g>
+
+  <!-- fale dźwięku: drzwi przednie, nadkole przednie, nadkole tylne, bagażnik -->
+  <g fill="none" stroke="#9A7B4F" stroke-linecap="round">
+    <!-- drzwi -->
+    <path d="M430 250 A60 60 0 0 1 500 240" stroke-width="3.4"/>
+    <path d="M412 222 A96 96 0 0 1 520 206" stroke-width="2.6" opacity=".7"/>
+    <path d="M396 194 A132 132 0 0 1 540 172" stroke-width="2" opacity=".45"/>
+    <!-- nadkole przód -->
+    <path d="M222 380 A86 86 0 0 1 252 330" stroke-width="3.4"/>
+    <path d="M190 372 A120 120 0 0 1 232 300" stroke-width="2.6" opacity=".7"/>
+    <path d="M158 364 A154 154 0 0 1 212 270" stroke-width="2" opacity=".45"/>
+    <!-- nadkole tył -->
+    <path d="M848 336 A86 86 0 0 1 878 386" stroke-width="3.4"/>
+    <path d="M868 306 A120 120 0 0 1 910 378" stroke-width="2.6" opacity=".7"/>
+    <path d="M888 276 A154 154 0 0 1 942 370" stroke-width="2" opacity=".45"/>
+  </g>
+
+  <!-- etykiety -->
+  <g font-family="Inter, sans-serif" font-weight="600" font-size="24" fill="#9A7B4F" letter-spacing="4">
+    <text x="420" y="104">BRZĘK</text>
+    <text x="60" y="196">DUDNI</text>
+    <text x="880" y="196">SZUMI</text>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="20" fill="#6D6A64" letter-spacing="3">
+    <text x="420" y="130">DRZWI</text>
+    <text x="60" y="222">NADKOLE</text>
+    <text x="880" y="222">NADKOLE</text>
+  </g>
+  <g stroke="#8C877E" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+    <line x1="460" y1="140" x2="466" y2="164"/>
+    <line x1="110" y1="234" x2="150" y2="272"/>
+    <line x1="950" y1="234" x2="936" y2="262"/>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="18" fill="#8C877E" letter-spacing="3">
+    <text x="80" y="600">PARKING · WIDOK Z BOKU</text>
+  </g>
+</svg>

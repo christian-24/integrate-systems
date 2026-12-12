@@ -61,7 +61,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   gotowe gdy: film opublikowany w kanałach z wiersza (feed: film-4x5.mp4), w podpisie adres oprogramowani.com
   materiał: posty/2026-12-09-zamowienie-z-maila/post.md
   Animacja z marketing/animacje/mail-erp (6.12). Wygląd starego programu bez nazwy i logo. Bez dźwięku.
-- [ ] Opublikuj film „Zestawienie na poniedziałek, sklejane w piątek po południu” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-10 | czas: 10
+- [-] Opublikuj film „Zestawienie na poniedziałek, sklejane w piątek po południu” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-10 | czas: 10 | anulowano: 2026-12-13 | powód: termin minął, nieopublikowane
   cel: animacja: piątek 15:40, kopiuj-wklej z eksportu i pliku z zamówieniami do zestawienia, cofanie, #N/D, zegar do 17:15; zestawienie sprzedaży albo zamówień ręcznie składane w Excelu z kilku plików i wydruków z programu; zamiast tego zestawienie dopisane do programu, który firma już ma (Subiekt, Optima, Excel), gotowe od ręki w jej układzie
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Pierwotnie przeróbka na jednej grafice: „przed” (kilka okien Excela, kopiuj-wklej, piątek 15:40), „po” (jedno okno zestawienia w programie firmy). Bez liczb oszczędzonego czasu, cen i nazw cudzych programów na grafice. Temat nowy w kampanii: dotąd były zamówienia, integracja i cena modułu, nie zestawienia (Grupa docelowa: „połączenia, modułu, zestawienia”). Do 6.12 przeróbka z kartą; właściciel 6.12 kazał zamienić na animację (marketing/animacje/zestawienie-piatek), stara wersja w posty/2026-12-10-zestawienie-w-piatek/stare/2026-12-06/.
