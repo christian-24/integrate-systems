@@ -683,3 +683,85 @@ termin: 2027-01-28
   materiał: marketing/recenzje.md
   wynik: posty/2026-12-19-post-dnia/post.md, wariant-1…3.png, wariant-1…3-story.png, grafika.png i grafika-story.png (= wariant 1), źródła w posty/2026-12-19-post-dnia/zrodla/; kampanie/zima-bez-kompromisow.md: wpis 19.12 zmieniony z „wybierz 1 z 4” na „wybierz 1 z 3” z materiałem. Tematy w tonie z recenzji („Nie rób wstydu”): 1) „Jasne fotele, a w szwach brud z całego roku?”, prawdziwe zdjęcie fotela przed czyszczeniem skóry (Mercedes A220, połowa „przed” z media/2026-11-18-wizytowka-przed-po-fotel.jpg, bez napisów z wizytówki i bez znaczka, tylko kadr); 2) quiz do komentarzy „opony, wiatr czy boczek drzwi?” (zaplanowany w kampanii), rysunek A/B/C; 3) jazda próbna przy kupnie używanego auta „Najpierw ścisz radio”, rysunek z listą i pokrętłem głośności, do oznaczania znajomych. Do tematów 2 i 3 żadne zdjęcie z Drive ani media/ nie pasowało. Kontrola --warianty: 6× OK, bez UWAGA. Nic nie opublikowano.
   zostało: zdjęcie w wariancie 1 pochodzi z grafiki wizytówki (mniejsza rozdzielczość niż oryginał, kontrola ostrości przeszła), bo oryginału z Drive nie dało się tu pobrać
+- [x] Nowe zdjęcie z Drive: 20261202_195313.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195313.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+  wynik: posty/2026-12-13-post-dnia/wariant-4.png (1080×1350), wariant-4-story.png (1080×1920), w post.md „### Wariant 4 · Brzęczenie przy basie · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem; źródła w posty/2026-12-13-post-dnia/zrodla/ (wariant-4-kadr.html, wariant-4-obraz.png, wariant-4.html, wariant-4-story.html). Zdjęcie (zamknięty boczek drzwi przód z kratką głośnika) pasuje do tematu brzęczenia drzwi przy basie, nie do nadkola ani maty. Tylko przycięcie kadru: bez napisu marki na progu i bez kartonu z logo za szybą, treść zdjęcia bez zmian. Warianty 1–3 bez zmian. Kontrola --warianty: 8× OK, bez UWAGA. Nic nie opublikowano.
+- [x] Nowe zdjęcie z Drive: 20261202_195317.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195317.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+  wynik: Dodano zdjęcie boczka i kratki głośnika do wariantu o brzęczeniu przy basie. Pliki: posty/2026-12-13-post-dnia/post.md, posty/2026-12-13-post-dnia/wariant-5.png, posty/2026-12-13-post-dnia/wariant-5-story.png. Źródła: posty/2026-12-13-post-dnia/zrodla/wariant-5-kadr.html, wariant-5-obraz.png, wariant-5.html i wariant-5-story.html w tym samym folderze. Oryginał tylko wykadrowano. Kontrola --warianty: 10 OK, bez UWAGA. Nic nie opublikowano.
+- [~] Nowe zdjęcie z Drive: 20261202_195321.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195321.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195324.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195324.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195331.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195331.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195339.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195339.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195346.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195346.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195350.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195350.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195358.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195358.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195404.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195404.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195408.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195408.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195414.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195414.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195420.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195420.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_195423.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_195423.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_203806.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_203806.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: 20261202_203807.jpg → post 2026-12-13 | kto: codex | gdzie: chmura | kiedy: 2026-12-12
+  cel: nowe zdjęcie z Drive media/drive/Cupra /Drzwi/20261202_203807.jpg: dołóż do posta 2026-12-13 (posty/2026-12-13-post-dnia) wariant „Nowe zdjęcie z Drive (Cupra/Drzwi)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-13-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Cupra/Drzwi)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-13-post-dnia/post.md
