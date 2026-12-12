@@ -111,3 +111,25 @@ Puść ten sam fragment i dociśnij dłonią kieszeń albo podłokietnik. Ucich�
 Napisz model auta 👇
 
 #wygłuszanie #caraudio #wrocław
+
+### Wariant 11 · Brzęczenie przy basie · Nowe zdjęcie z Drive (Cupra/Drzwi)
+
+Bas gra, a przy kratce głośnika coś cicho brzęczy? 🔊
+
+Głośnik siedzi tuż za tą kratką, w cienkim plastiku boczka.
+
+Puść utwór z basem i połóż dłoń płasko obok kratki. Jeśli brzęk słabnie, drży plastik, a nie głośnik.
+
+Napisz model auta 👇
+
+#wygłuszanie #caraudio #wrocław
+
+### Wariant 12 · Brzęczenie przy basie · Nowe zdjęcie z Drive (Cupra/Drzwi)
+
+Zapukaj w boczek drzwi: brzmi pusto? 🔊
+
+Za tym plastikiem gra głośnik. Przy basie każdy luźny zaczep boczka, kieszeni albo podłokietnika zaczyna brzęczeć.
+
+Napisz model auta 👇
+
+#wygłuszanie #caraudio #wrocław
