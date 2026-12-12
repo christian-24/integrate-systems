@@ -61,3 +61,33 @@ Puść ten sam fragment utworu i przesuń balans najpierw w lewo, potem w prawo.
 Napisz, w jakim aucie to słyszysz 👇
 
 #wygłuszanie #caraudio #wrocław
+
+### Wariant 6 · Brzęczenie przy basie · Nowe zdjęcie z Drive (Cupra/Drzwi)
+
+Cały boczek drży, gdy wchodzi bas? 🔊
+
+Boczek to duży plastik tuż przy głośniku. Przesuń balans w lewo, potem w prawo i posłuchaj, po której stronie brzęczy.
+
+Napisz model auta 👇
+
+#wygłuszanie #caraudio #wrocław
+
+### Wariant 7 · Brzęczenie przy basie · Nowe zdjęcie z Drive (Cupra/Drzwi)
+
+Głośnik gra w drzwiach, a drzwi grają razem z nim? 🔊
+
+Głośnik siedzi na dole drzwi, pod tym całym boczkiem. Puść utwór z basem i przesuń balans w lewo, potem w prawo. Usłyszysz, które drzwi brzęczą.
+
+Napisz model auta 👇
+
+#wygłuszanie #caraudio #wrocław
+
+### Wariant 8 · Brzęczenie przy basie · Nowe zdjęcie z Drive (Cupra/Drzwi)
+
+Głośnik siedzi na dole drzwi, a brzęczy cały boczek? 🔊
+
+Drgania od głośnika idą w cały plastik nad nim. Przesuń balans w lewo, potem w prawo i posłuchaj, po której stronie brzęczy.
+
+Napisz model auta 👇
+
+#wygłuszanie #caraudio #wrocław
