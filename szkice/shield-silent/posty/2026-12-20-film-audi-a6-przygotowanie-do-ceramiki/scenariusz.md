@@ -28,3 +28,33 @@ Ceramika nakładana na niepoprawiony lakier tylko zamknie rysy pod spodem na lat
 Chcesz tak przygotować swoje auto? Napisz model, odpiszemy z terminem.
 
 #detailing #ceramika #korektalakieru #audia6 #shieldandsilent
+
+## Wersja „skos” (13.12, główna: film.mp4)
+
+Ułożona 1:1 na rytmie wzorca (reel automoor z BMW M4, „Loser” Tame Impala, 129,5 BPM, drop na 6,33 s).
+W Instagramie: otwórz wzorcowy reel, stuknij nazwę dźwięku → „Użyj dźwięku” i podłóż film-bez-muzyki.mp4,
+wtedy piosenka trafia w cięcia. Przed dropem jeden język przejść: stopklatka i skośne nachodzenie kolejnego ujęcia
+ze złotą linią, napis jedzie po skosie i zmienia się na bicie (AUDI A6, BRUD, PIANA, MYCIE, FELGI, DEKONTAMINACJA).
+Po dropie ciemno, twarde cięcia na bicie, lekki przechył kamery (RYSY, KOREKTA, GOTOWE NA CERAMIKĘ).
+Poprzednia wersja dynamiczna: wersja-zywa.mp4.
+
+## Nagranie 1:1 według wzoru (do następnego auta)
+
+Ustawienia: telefon pionowo, 4K 60 kl./s, HDR wyłączony, blokada ostrości i ekspozycji (przytrzymaj palec na ekranie),
+każde ujęcie 3–5 s. Tablicę na czas nagrania zdjąć albo zasłonić tablicą z logo.
+
+Część 1, jasno, z ręki (0–6,3 s):
+1. Idziesz w stronę brudnego auta, kamera nisko na próg i felgę, w kadrze Twoja ręka z kluczykiem.
+2. Ręka celuje kluczykiem w auto, auto stoi, krótki szybki obrót kamery w bok.
+3. Ręka z kluczykiem przed autem z przodu, 3 s bez ruchu.
+4. Szybkie szarpnięcie kamerą w bok (z tego ujęcia robi się wejście w drop).
+
+Część 2, ciemno: ogólne światło zgaszone, świecą tylko heksy (od 6,33 s, cięcie co 0,5–0,9 s):
+5. Przód na wprost, kamera 30 cm nad ziemią, ktoś odblokowuje auto i zapalają się światła.
+6. Przód pod kątem, telefon przechylony ok. 20° i powoli wraca do poziomu.
+7. Tylne lampy z bliska, przesuw w bok.
+8. Przednia felga z bliska, telefon nieruchomo, nisko. To samo z tylną felgą.
+9. Tylna lampa po skosie, telefon nachylony.
+10. Cały tył z daleka, na środku kadru, bez ruchu.
+11. Bok wzdłuż drzwi, w lakierze odbijają się heksy.
+12. Na koniec cały tył na wprost z daleka, 5 s bez ruchu.
