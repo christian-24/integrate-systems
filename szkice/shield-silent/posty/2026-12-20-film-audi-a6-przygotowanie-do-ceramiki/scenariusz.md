@@ -7,7 +7,8 @@ Tablica rejestracyjna rozmyta przy wjeździe do studia. Ujęcia ze śmieciami i 
 
 | Plik | Długość | Układ |
 |---|---|---|
-| film.mp4 / film-bez-muzyki.mp4 (wersja 1) | 31 s | Cały proces: brud, MYCIE, DEKONTAMINACJA, wjazd pod heksy, rysy, KOREKTA, lustro, GOTOWE na ceramikę. Litery spadają z góry. |
+| film.mp4 / film-bez-muzyki.mp4 (wersja „żywa”, główna) | 26 s | Montaż klatka po klatce: rampy prędkości z rozmyciem ruchu, uderzenia zoomem i drgania na bitach, błysk i złote światło na wjeździe do studia (drop muzyki), poświata heksów, ziarno. Napisy Inter Black: ZANIM CERAMIKA, MYCIE (litery spadają ze smugą), DEKONTAMINACJA, RYSY (glitch), KOREKTA (złoty pasek), GOTOWE na ceramikę. Cięcia pod 129,5 BPM. |
+| wersja-1.mp4 / wersja-1-bez-muzyki.mp4 | 31 s | Cały proces: brud, MYCIE, DEKONTAMINACJA, wjazd pod heksy, rysy, KOREKTA, lustro, GOTOWE na ceramikę. Litery spadają z góry. |
 | wersja-2.mp4 / wersja-2-bez-muzyki.mp4 | 16 s | Krótka: RYSY? → KOREKTA → GOTOWE. Litery wyskakują od dołu, szybkie cięcia. |
 | wersja-3.mp4 / wersja-3-bez-muzyki.mp4 | 25 s | Spokojniejsza, inne ujęcia (spłukiwanie, studio, polerka). Litery pojawiają się po kolei. |
 
