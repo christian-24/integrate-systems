@@ -1,0 +1,10 @@
+{
+  "szablon": "lista-kontrolna",
+  "parametry": {
+    "hak": "Gdzie jest opis z zeszłego *tygodnia*?",
+    "lista": "Szukaj po nazwie mebla; Filtr PL albo DE; Kopiuj bez generowania; 90 dni, potem znika",
+    "podpis_lista": "Centrum opisów, w menu pod nazwą „Opisy”",
+    "liczba": "*90 dni* historii opisów PL i DE",
+    "podpis_liczba": "Potem usuwa się sama, zgodnie z RODO"
+  }
+}
