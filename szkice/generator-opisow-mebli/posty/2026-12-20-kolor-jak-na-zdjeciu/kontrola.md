@@ -1,0 +1,14 @@
+ocena: ok
+- literówki: brak (post.md, napisy na grafice i plansze filmu przeczytane w całości)
+- kierunek z recenzji: marketing/recenzje.md nie istnieje (ani obok karty, ani w repozytorium), więc nie było z czym porównać; trzymam się STYL.md i zasad grafik z 1–2.12: rysunek zamiast udawanego zdjęcia, bez osób i cudzych znaków (bez logo Allegro i nazw producentów płyt), bez wykrzykników, bez „buduję”/„wkrótce”
+- typ i temat: mem 2 z 2 w planie 14–21.12, cel z wiersza w kampanie/staly-rytm.md (opis z „jak na zdjęciu” zamiast koloru i wykończenia; podpis kieruje do koloru i materiału z formularza); kolor i materiał to rzeczywiste pola formularza Opisarni
+- grafika: płaski rysunek w kolorach marki (szafka nocna miodowa na ekranie telefonu ≠ szarobrązowa w domu, karta „kolor: dąb naturalny, mat”, „materiał: płyta laminowana”); nic nie udaje zdjęcia; szafka nocna to inny mebel niż w poprzednich postach (komoda, szafa, stół, biurko, krzesło, szafka RTV, łóżko, stolik kawowy)
+- tekst na grafice: tytuł 4 słowa + „Na ekranie / W domu” + hasło 6 słów; karta to przykład danych, nie hasło
+- warianty: tylko wariant 1 · Rysunek; zdjęcia z Drive pominięte: różnicy odcienia ekran–dom nie pokaże uczciwie jedno prawdziwe zdjęcie, a z tej sesji nie ma dostępu do Drive projektu
+- czytelność na telefonie: tytuł 88 px, etykiety 30 px, karta 38 px, hasło 48 px przy szerokości 1080 px
+- ostrość: wektor (SVG) wyrenderowany w skali 1; kontrola.py: 1512,9 (post) i 1061,3 (story), próg 400
+- kadr 4:5: treść w marginesach 60–110 px, nic nie jest ucięte; story 9:16: cała treść w pasie 250–1580 px
+- dane: „10 opisów miesięcznie za darmo” z kampanii (Przekaz) i STYL.md; szafka z dębu, płyta laminowana to przykład własny; bez cen, kwot i odsetków zwrotów (świadomie pominięty odsetek zwrotów z CLAUDE.md, bo wiersz kampanii zabrania liczb spoza materiałów), bez opinii
+- teksty: Post/Facebook ok. 340 znaków bez hasztagów, haczyk w pierwszej linii, wezwanie w osobnym akapicie, 2 hasztagi; LinkedIn 6 krótkich akapitów, ton osobisty bez rodzaju gramatycznego autora, na końcu pytanie i zaproszenie do testu; Reels ok. 150 znaków
+- film: kanał reels, więc scenariusz.json z szablonu objasnienie-bledy (19.12 był pokaz-problem-de, więc teraz objaśnienie; ten szablon nie był użyty w poprzednich postach); hak 43 znaki z gwiazdkami (41 bez), limit 43; trzy błędy i rozwiązanie napisane pod ten post, podpisy do 70 znaków; bez powtórki planszy końcowej; film.py sprawdz wymagał uprawnień, których ta sesja nie ma, więc scenariusz sprawdzony ręcznie
+- kontrola automatyczna: kontrola.py "facebook, instagram, instagram story" --warianty bez „UWAGA”

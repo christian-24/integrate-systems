@@ -10,6 +10,16 @@ Opisarnia pisze opis tylko z tego, co wpiszesz w formularz. Czego tam nie ma, te
 
 Sprawdź na swoim meblu, 10 opisów miesięcznie za darmo: opisarnia.pl
 
+## Reels
+
+„Łatwe w czyszczeniu”. Kto to sprawdził?
+
+Dopisana obietnica wraca jako reklamacja. Opisarnia pisze opis tylko z danych, które wpiszesz, także po niemiecku.
+
+Sprawdź na swoim meblu na opisarnia.pl.
+
+#meble #opisproduktu
+
 ## Facebook
 
 „Łatwe w czyszczeniu” w opisie biurka. A kto to sprawdził?

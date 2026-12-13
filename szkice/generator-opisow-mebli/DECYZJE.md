@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Szkic z kopii na Macu; źródła: decyzje/decyzje.json i docs/adr/ (ADR 0001–0030). Uzupełnione danymi z PC (audyt 2026-11-14).
 
+## 2026-12-14: Plan publikacji 14–21.12: gotowy mem z 19.12 w harmonogramie, dni i tematy
+- Kontekst: rytm kampanii to memy 2, przeróbki 1, produkt 2 w tygodniu; w zakresie 14–21.12 były tylko filmy z 15 i 17.12 (nie liczą się do rytmu). Mem na 19.12 („Łatwe w czyszczeniu”) był już przygotowany w posty/, ale bez wiersza w harmonogramie. Plik marketing/recenzje.md (recenzje właściciela) nie istnieje.
+- Decyzja: 16.12 post o edycji wyniku, 18.12 przeróbka łóżka 160 × 200, 19.12 gotowy mem „Łatwe w czyszczeniu”, 20.12 mem „Kolor: jak na zdjęciu”, 21.12 post o Centrum opisów. 14.12 pominięty (brak czasu na przygotowanie posta w dniu publikacji). Tematy bez powtórek względem wcześniejszych postów; kierunek z brakującego pliku recenzji zastępują reguły STYL.md (tylko to, co daje konto Free, bez wymyślonych liczb).
+- Skutki: tydzień ma 5 publikacji według rytmu i 2 filmy. Odwracalne: wiersze można przesunąć albo usunąć przed przygotowaniem posta; właściciel zmienia propozycję w oknie publikacji.
+- Kto: agent
+
 ## 2026-12-04: Projekt wstrzymany do 14.12.2026
 - Kontekst: właściciel skupia pracę na Oprogramowani, Shield & Silent i aplikacji parafialnej.
 - Decyzja: Projekt wstrzymany do 14.12.2026 — decyzja właściciela.

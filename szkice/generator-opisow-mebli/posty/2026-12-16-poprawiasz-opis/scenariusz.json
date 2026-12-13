@@ -1,0 +1,25 @@
+{
+  "typ": "objasnienie",
+  "plansza_startowa": false,
+  "plansze": [
+    {
+      "tekst": "Opis gotowy. Kopiujesz *od razu*?"
+    },
+    {
+      "tekst": "Dopisz nazwę *kolekcji*, którą znają Twoi klienci",
+      "podpis": "Generator nie zna Twoich nazw handlowych"
+    },
+    {
+      "tekst": "Skróć zdanie, które jest za *długie*",
+      "podpis": "Poprawiasz wprost w polu wyniku"
+    },
+    {
+      "tekst": "Opis po niemiecku poprawiasz *tak samo*",
+      "podpis": "Każda zakładka to pole do edycji"
+    },
+    {
+      "tekst": "Dopiero potem *Kopiuj*",
+      "podpis": "Do oferty trafia Twoja wersja opisu"
+    }
+  ]
+}

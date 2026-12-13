@@ -1,0 +1,17 @@
+{
+  "szablon": "pokaz-problem-de",
+  "parametry": {
+    "problem": "„Łatwe w czyszczeniu”. Kto to *sprawdził*?",
+    "podpis_problem": "Dopisana obietnica wraca jako *reklamacja*",
+    "obietnica": "Opis tylko z tego, co *wpiszesz*",
+    "typ_mebla": "Stolik kawowy, dąb olejowany",
+    "kategoria": "stół",
+    "szerokosc": "100",
+    "wysokosc": "45",
+    "glebokosc": "60",
+    "material": "lite drewno dębowe, olej",
+    "napis_typ": "Tylko dane z karty mebla",
+    "napis_generuj": "Allegro i „Generuj opis”",
+    "napis_de": "Po niemiecku też bez dopisków"
+  }
+}

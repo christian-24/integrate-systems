@@ -9,5 +9,6 @@ ocena: ok
 - kadr 4:5: treść w marginesach 60–110 px, nic nie jest ucięte; story 9:16: cała treść w pasie 250–1580 px, poza górnymi 250 i dolnymi 340 px
 - dane: „10 opisów miesięcznie za darmo” z kampanii (Przekaz) i STYL.md; biurko z dębu litego, blat olejowany, jedna szuflada to przykład własny, nie oferta klienta; bez cen, bez kwot zwrotów, bez liczby klientów i bez opinii
 - teksty: Post/Facebook ok. 330 znaków bez hasztagów, haczyk w pierwszej linii, wezwanie w osobnym akapicie, 2 hasztagi w ostatniej linii; LinkedIn 6 krótkich akapitów, na końcu pytanie i zaproszenie do testu
-- film: brak; post bez kanału reels, a plan na 19.12 filmu nie przewiduje (STYL.md, „Filmy”)
-- kontrola automatyczna: kontrola.py "facebook, instagram" i "facebook, instagram, instagram story" --warianty bez „UWAGA”
+- film: post ma kanał reels, więc jest scenariusz.json z szablonu pokaz-problem-de (STYL.md, „Filmy”): 15.12 był pokaz-generatora, 16.12 i 17.12 objaśnienia, więc teraz pokaz innym szablonem; mebel w pokazie to stolik kawowy (w pokazach były już komoda, szafa, biurko, krzesło); hak „„Łatwe w czyszczeniu”. Kto to sprawdził?” ma 40 znaków (limit 43), plansze bez wymyślonych danych, bez powtórki planszy końcowej; film.py sprawdz wymagał uprawnień, których ta sesja nie ma, więc scenariusz sprawdziłem tylko ręcznie (limity szablonu, kategoria „stół” z listy opcji, wymiary cyframi)
+- sekcja Reels w post.md: haczyk, 1 akapit, wezwanie, hasztagi; ok. 190 znaków
+- kontrola automatyczna: kontrola.py "facebook, instagram, instagram story" --warianty bez „UWAGA” (ponownie 14.12: wariant-1 ostrość 1338, story 1072)

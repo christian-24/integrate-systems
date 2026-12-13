@@ -1,0 +1,14 @@
+{
+  "szablon": "objasnienie-bledy",
+  "parametry": {
+    "hak": "„Kolor: jak na zdjęciu”. Na czyim *ekranie*?",
+    "blad_1": "„Kolor: jak na zdjęciu” zamiast *nazwy* koloru",
+    "podpis_1": "Każdy telefon pokazuje odcień inaczej",
+    "blad_2": "Sam kolor, bez *wykończenia*: mat czy połysk",
+    "podpis_2": "Ten sam dąb w macie i w połysku wygląda inaczej",
+    "blad_3": "Kolor jest w opisie PL, w opisie *DE* go brak",
+    "podpis_3": "Niemiecki kupujący zostaje z samym zdjęciem",
+    "rozwiazanie": "Kolor i materiał z *formularza* w każdym opisie",
+    "podpis_rozwiazanie": "Opisarnia podaje je słowami, np. „dąb naturalny, mat”"
+  }
+}

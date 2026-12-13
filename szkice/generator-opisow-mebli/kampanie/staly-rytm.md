@@ -147,6 +147,34 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   materiał: posty/2026-12-11-przerobke-stol-rozkladany-opis-przed-i-p/scenariusz.md
   Plan 5–12.12 według pola „rytm:” (przeróbka 1 z 1); 11.12 to jedyny dzień w zakresie bez publikacji. Przykład własny, nie cudza oferta; inny mebel niż komoda z 4.12 i szafa z 7.12. Opis „po” z Opisarni dla tych samych atrybutów, bez dopisanych cech. Kanał reels: zgodnie ze STYL.md post potrzebuje krótkiego filmu (przejście grafiki „przed” w „po”).
+- [ ] Opublikuj post „Poprawiasz opis, zanim go skopiujesz” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-16 | czas: 10
+  cel: produkt: pokazać edycję wyniku: opis PL i DE z Opisarni poprawiasz w polu wyniku (np. dopisujesz nazwę kolekcji albo skracasz zdanie) i dopiero wtedy kopiujesz do oferty; konto Free: 10 opisów miesięcznie, bez karty
+  gotowe gdy: post opublikowany w kanałach z wiersza, na LinkedInie link opisarnia.pl w pierwszym komentarzu
+  materiał: KARTA.md#Zakres
+  materiał: STYL.md
+  Plan 14–21.12 według pola „rytm:” (produkt 1 z 2); 16.12 to dzień bez publikacji między filmami z 15 i 17.12. Kanał reels: krótki film panelu (szablon pokaz-generatora, inny mebel niż komoda, krzesło i szafka RTV z wcześniejszych filmów), na którym widać zmianę jednego zdania w polu wyniku i kopiowanie.
+- [ ] Opublikuj przeróbkę „Łóżko 160 × 200: opis przed i po (PL i DE)” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-18 | czas: 10
+  cel: przed i po: słaby opis łóżka („Łóżko 160x200, stelaż w zestawie, polecam”) przerobiony na opis po polsku i po niemiecku z wymiarami zewnętrznymi, wysokością, materiałem i pierwszym zdaniem dla kupującego; podpis: opis mebla PL i DE w 10 sekund, 10 opisów miesięcznie za darmo, opisarnia.pl
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
+  materiał: posty/2026-12-11-przerobke-stol-rozkladany-opis-przed-i-p/scenariusz.md
+  materiał: marketing/linkedin/drafts/2026-06-29-wymiary-mebel-nie-wjedzie.md
+  materiał: posty/2026-12-18-przerobke-lozko-160-200-opis-przed-i-po/scenariusz.md
+  Plan 14–21.12 (przeróbka 1 z 1). Przykład własny, nie cudza oferta; inny mebel niż komoda (4.12), stół (11.12), szafa, biurko i krzesło. Opis „po” z Opisarni dla tych samych atrybutów, bez dopisanych cech. Kanał reels: krótki film z przejściem grafiki „przed” w „po”.
+- [ ] Opublikuj mem „„Łatwe w czyszczeniu”. A kto to sprawdził?” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-19 | czas: 10
+  cel: lekki mem o zwrotach dopisanych do opisu bez pokrycia w danych („łatwe w czyszczeniu”); podpis: Opisarnia pisze opis tylko z tego, co wpiszesz w formularz, 10 opisów miesięcznie za darmo, opisarnia.pl
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
+  materiał: posty/2026-12-19-latwe-w-czyszczeniu/post.md
+  Plan 14–21.12 (mem 1 z 2). Post i grafika są już gotowe (zadanie „Przygotować post na 2026-12-19 (stały rytm)” z 14.12), brakowało tylko wiersza w harmonogramie. Mem bez prawdziwych osób i cudzych znaków towarowych. Grafika była robiona bez filmu; na reels wystarczy grafika-story.png jako krótki film panelu albo publikacja tylko na facebook i linkedin.
+- [ ] Opublikuj mem „Kolor: jak na zdjęciu” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-20 | czas: 10
+  cel: lekki mem o opisie, w którym zamiast koloru i wykończenia jest „jak na zdjęciu”, a kupujący dostaje inny odcień, niż widział na ekranie; podpis kieruje do opisu z kolorem i materiałem z formularza Opisarni
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
+  Plan 14–21.12 (mem 2 z 2). Mem bez prawdziwych osób i cudzych znaków towarowych (bez logo Allegro i nazw producentów płyt). Bez liczb zwrotów i odsetków, których nie ma w materiałach. Do ok. 12 słów na grafice.
+- [ ] Opublikuj post „Wszystkie Twoje opisy w jednym miejscu: Centrum opisów” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-21 | czas: 10
+  cel: produkt: pokazać historię opisów (Centrum opisów): wcześniejsze opisy PL i DE wracają do skopiowania albo poprawy bez ponownego generowania; historia trzymana 90 dni, z opcją usunięcia
+  gotowe gdy: post opublikowany w kanałach z wiersza, na LinkedInie link opisarnia.pl w pierwszym komentarzu
+  materiał: KARTA.md#Zakres
+  materiał: posty/2026-12-21-post-wszystkie-twoje-opisy-w-jednym-miej/scenariusz.md
+  Plan 14–21.12 (produkt 2 z 2). Agent przy przygotowaniu sprawdza na koncie Free, czy Centrum opisów jest dostępne w tym planie i jak się nazywa w menu; gdy nie jest, post pokazuje kopiowanie i eksport CSV zamiast historii. Kanał reels: film panelu (szablon objaśnienie albo krótki pokaz listy opisów, bez danych prawdziwych użytkowników). Ostatni post przed decyzją go/no-go 23.12.
 
 ## Wyniki i wnioski
 Liczniki z zadań w ZADANIA.md (zaproszenia, przyjęte, rozmowy, linki, konta) dopisuje panel przy zamknięciu zadania.
