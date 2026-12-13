@@ -65,3 +65,7 @@ Według wzoru z nagrania ekranu właściciela (promocyjny reel innego studia det
 czarno-białe kolory, start z 5 pionowych pasków z różnymi ujęciami, napis CERAMIKA odszyfrowany z losowych znaków
 (krój Bebas Neue), krótkie zdania trwają ponad cięciami, zamknięcie paskami do czerni i „Umów termin”.
 Cięcia co 2 bity na 129,5 BPM. Bez rabatu: kod ŚWIĘTA dotyczy wygłuszeń.
+
+## Wersja „kino 2” (13.12, główna: film.mp4)
+
+Jak „kino”, z opisem kroków: 01 mycie dwoma wiadrami, 02 dekontaminacja, RYSY (widać je dopiero pod światłem), 03 korekta, 04 lustro gotowe na ceramikę; pasy kinowe, poświata świateł. Wersja „skos” przeniesiona do wersja-skos.mp4.
