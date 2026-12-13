@@ -5,10 +5,10 @@
    "kind": "post",
    "id": "18138349918789380",
    "reels": false,
-   "at": "2026-12-12T03:46:01",
+   "at": "2026-12-13T03:47:40",
    "liczby": {
-    "zasieg": 126,
-    "wyswietlenia": 217,
+    "zasieg": 129,
+    "wyswietlenia": 224,
     "reakcje": 10,
     "komentarze": 0,
     "udostepnienia": 1,
@@ -137,6 +137,16 @@
      "zapisania": 0,
      "interakcje": 14,
      "at": "2026-12-12T03:46:01"
+    },
+    {
+     "zasieg": 129,
+     "wyswietlenia": 224,
+     "reakcje": 10,
+     "komentarze": 0,
+     "udostepnienia": 1,
+     "zapisania": 0,
+     "interakcje": 14,
+     "at": "2026-12-13T03:47:40"
     }
    ]
   },
@@ -144,7 +154,7 @@
    "link": "https://www.facebook.com/1370101546190686_122131147857502924",
    "kind": "post",
    "id": "1370101546190686_122131147857502924",
-   "at": "2026-12-12T03:46:01",
+   "at": "2026-12-13T03:47:40",
    "liczby": {
     "wyswietlenia": 0,
     "zasieg": 0,
@@ -276,6 +286,16 @@
      "udostepnienia": 0,
      "interakcje": 0,
      "at": "2026-12-12T03:46:01"
+    },
+    {
+     "wyswietlenia": 0,
+     "zasieg": 0,
+     "klikniecia": 0,
+     "reakcje": 0,
+     "komentarze": 0,
+     "udostepnienia": 0,
+     "interakcje": 0,
+     "at": "2026-12-13T03:47:40"
     }
    ]
   }
