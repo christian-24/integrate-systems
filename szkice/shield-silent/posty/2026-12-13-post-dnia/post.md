@@ -2,13 +2,13 @@
 
 ## Post
 
-Co siedzi za nadkolem?
+Ile ciszy dała Ci fabryka?
 
-Opona kręci się kilka centymetrów od niego. Tędy część szumu wbija się do kabiny.
+Zdejmij boczek i zobacz sam. W każdym aucie wygląda to inaczej.
 
-Cennik na stronie 👉 shieldnsilent.pl/cennik
+Napisz model auta 👇
 
-#wygłuszanie #szumopon #wrocław
+#wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 

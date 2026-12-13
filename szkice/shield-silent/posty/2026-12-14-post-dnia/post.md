@@ -2,13 +2,13 @@
 
 ## Post
 
-Ile kosztują ciche przednie drzwi? 🔇
+Zostało 7 dni na bon pod choinkę.
 
-Bez zgadywania i bez pisania po ceny. Wszystko masz na stronie.
+Bon na wygłuszenie kupisz do 21.12.
 
-Cennik na stronie 👉 shieldnsilent.pl/cennik
+Napisz BON 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #bonnaprezent #pomysłnaprezent
 
 ## Warianty
 

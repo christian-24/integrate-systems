@@ -4,9 +4,9 @@ Publikacja: 12.12, 8:00, Instagram i Facebook oraz story.
 
 ## Post
 
-Nowy rok, auto jak nowe ✨
+Nie wiesz, co kupić na święta? Kup bon ✨
 
-Bon na pakiet DETAIL: 1 290 zł. Kupujesz online, PDF masz od razu.
+Blask na Nowy Rok: bon na pakiet 01 DETAIL, 1 290 zł.
 
 Kup bon 👉 shieldnsilent.pl/bon
 

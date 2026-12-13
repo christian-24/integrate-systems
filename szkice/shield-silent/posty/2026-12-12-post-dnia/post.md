@@ -2,13 +2,13 @@
 
 ## Post
 
-Zimą co słyszysz pierwsze?
+Kolejny gadżet do auta? Daj lepiej ciszę. 🤫
 
-Opony, nawiew czy boczek drzwi? Każdy hałas ma inne źródło.
+Bon na wygłuszenie kupisz do 21.12.
 
-Napisz w komentarzu, co u Ciebie wygrywa 👇
+Napisz BON 👇
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+#wygłuszanie #bonnaprezent #pomysłnaprezent
 
 ## Warianty
 
