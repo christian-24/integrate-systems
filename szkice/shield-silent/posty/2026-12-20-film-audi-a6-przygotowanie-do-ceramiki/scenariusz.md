@@ -69,3 +69,21 @@ Cięcia co 2 bity na 129,5 BPM. Bez rabatu: kod ŚWIĘTA dotyczy wygłuszeń.
 ## Wersja „kino 2” (13.12, główna: film.mp4)
 
 Jak „kino”, z opisem kroków: 01 mycie dwoma wiadrami, 02 dekontaminacja, RYSY (widać je dopiero pod światłem), 03 korekta, 04 lustro gotowe na ceramikę; pasy kinowe, poświata świateł. Wersja „skos” przeniesiona do wersja-skos.mp4.
+
+## Wersja po 3 recenzjach (13.12, główna: film.mp4 z „Loser”, film-bez-muzyki.mp4)
+
+Recenzje: typografia, obraz, odbiór na Instagramie. Zmiany: krój marki (Playfair tytuły, Inter podpisy, złote etykiety), 4 napisy (Rysy, Mycie i dekontaminacja, Korekta, Gotowe na ceramikę) + Umów termin na ostatnim ujęciu, głęboka czerń zamiast szarości, odszumienie i wyostrzenie klatek, bez ciężarówek i półek w kadrze. Ułożone pod „Loser” z reela wzorcowego: wygaszenie w ciszy 5,2 s, drop 6,33 s na lustrze lakieru pod heksami.
+
+## Do nagrania w studiu (wnioski z 2 wzorów, 13.12)
+
+Wzory: Lexus RC F (proces mycia, makro, ciemno) i Porsche GT3 (gotowe auto, światła zapalają się na dropie).
+Telefon na gimbalu albo statywie, 4K 60 kl./s, w studiu z heksami, nikogo w kadrze, ok. 30–60 min:
+1. Statyw na wprost przodu, ciemno: zapalasz światło w studiu, potem światła auta (to samo ujęcie raz z pianą, raz czyste).
+2. Makro: wolny najazd na felgę i logo na środku koła, tło ciemne.
+3. Makro: znaczki A6 i S line, cztery koła na grillu, z odbiciem heksów, suche.
+4. Wolny najazd na reflektor, włączenie świateł do jazdy dziennej.
+5. Lusterko z przesuwającym się światłem.
+6. Wnętrze: kierownica, fotele, listwa progowa, podświetlenie.
+7. Powolny przejazd wzdłuż boku (z pianą i czysty), tło ciemne.
+8. Koło z pianą płukane pod światło z tyłu (widać mgłę).
+9. Obrót wokół gotowego auta, tył 3/4, nisko.
