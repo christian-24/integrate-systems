@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-14: Post dnia 21.12 bez hasła „ostatni dzień bonów”
+
+- Kontekst: wpis kampanii na 21.12 mówił „Ostatni dzień sprzedaży bonów. CTA „Napisz BON””, a seria „Bon dnia” ma 22.12 post „bon PDF od razu po płatności”. Od 8.12 CTA bonów to link shieldnsilent.pl/bon.
+- Decyzja: posty dnia 21.12 nie piszą, że to ostatni dzień bonów. Bon jest tylko w wariancie 3 („Znowu skarpetki?”) z linkiem shieldnsilent.pl/bon; warianty 1 i 2 to detailing na prawdziwych zdjęciach z Drive. Wpis kampanii na 21.12 ma teraz „wybierz 1 z 3” i materiał.
+- Skutki: posty/2026-12-21-post-dnia/; jeśli sprzedaż bonów ma jednak skończyć się 21.12, post „Bon dnia” z 22.12 trzeba zmienić.
+- Kto: agent
+
 ## 2026-12-08: Bon dnia: 8.12 detailing, 10.12 wygłuszenie, link zamiast „Napisz BON”
 
 - Kontekst: właściciel 8.12 chce dziś post, że bony można kupować, z bonem na detailing, i poprawioną oś czasu serii. Foldery serii miały same warianty bez grafika.png, dlatego panel pokazywał brak grafiki.

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" width="1080" height="660">
+  <!-- Rysunek techniczny (płaski, cienka kreska): po lewej para skarpetek przekreślona złotem, po prawej koperta
+       z bonem; nad bonem fale dźwięku przechodzą w płaską linię (cisza). Kreska grafit, akcent złoto, papier z siatką.
+       Bez logo marek, ludzi i cen. -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="660" fill="#F7F5F1"/>
+  <rect x="20" y="20" width="1040" height="620" fill="url(#grid)"/>
+
+  <!-- blat -->
+  <line x1="60" y1="540" x2="1020" y2="540" stroke="#8C877E" stroke-width="1.6"/>
+
+  <!-- SKARPETKI: dwie skarpetki w kształcie litery L -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- skarpetka tylna -->
+    <path d="M196 200 L270 200 L270 400 Q270 420 286 432 L338 470 Q362 490 344 514 Q330 532 302 520 L214 466 Q196 454 196 430 Z"/>
+    <line x1="196" y1="236" x2="270" y2="236"/>
+    <line x1="196" y1="250" x2="270" y2="250" stroke="#8C877E" stroke-width="1.6"/>
+    <!-- skarpetka przednia -->
+    <path d="M136 230 L210 230 L210 420 Q210 440 226 452 L276 488 Q300 506 284 528 Q270 546 242 534 L154 488 Q136 476 136 452 Z" fill="#F7F5F1"/>
+    <line x1="136" y1="266" x2="210" y2="266"/>
+    <line x1="136" y1="280" x2="210" y2="280" stroke="#8C877E" stroke-width="1.6"/>
+    <!-- pięta i palce -->
+    <path d="M150 470 Q166 486 176 470" stroke="#8C877E" stroke-width="1.6"/>
+    <path d="M256 524 Q268 512 262 498" stroke="#8C877E" stroke-width="1.6"/>
+  </g>
+  <!-- złote przekreślenie -->
+  <g stroke="#9A7B4F" stroke-width="5" stroke-linecap="round">
+    <line x1="110" y1="190" x2="380" y2="540"/>
+    <line x1="380" y1="190" x2="110" y2="540"/>
+  </g>
+
+  <!-- strzałka -->
+  <g fill="none" stroke="#8C877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8">
+    <line x1="430" y1="380" x2="560" y2="380"/>
+  </g>
+  <path d="M556 368 L574 380 L556 392" fill="none" stroke="#8C877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- KOPERTA Z BONEM -->
+  <g fill="none" stroke="#2A2A2A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- bon wysunięty z koperty -->
+    <rect x="660" y="250" width="280" height="190" rx="6" fill="#FBFAF7"/>
+    <!-- tarcza na bonie -->
+    <path d="M700 290 L730 280 L760 290 L760 318 Q760 340 730 352 Q700 340 700 318 Z" stroke="#9A7B4F" stroke-width="2.2"/>
+    <line x1="782" y1="296" x2="900" y2="296" stroke-width="2"/>
+    <line x1="782" y1="320" x2="870" y2="320" stroke="#8C877E" stroke-width="1.6"/>
+    <!-- koperta -->
+    <path d="M630 360 L970 360 L970 540 L630 540 Z" fill="#F7F5F1"/>
+    <path d="M630 360 L800 460 L970 360"/>
+    <path d="M630 540 L760 440" stroke="#8C877E" stroke-width="1.6"/>
+    <path d="M970 540 L840 440" stroke="#8C877E" stroke-width="1.6"/>
+  </g>
+  <!-- kokarda -->
+  <g fill="none" stroke="#9A7B4F" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M800 460 Q770 420 760 446 Q756 470 800 460 Z"/>
+    <path d="M800 460 Q830 420 840 446 Q844 470 800 460 Z"/>
+    <path d="M800 460 L784 500 M800 460 L816 500" stroke-linecap="round"/>
+  </g>
+
+  <!-- fale dźwięku nad bonem gasną w płaską linię = cisza -->
+  <g fill="none" stroke="#9A7B4F" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M640 205 Q660 170 680 205 T720 205" stroke-width="3.2"/>
+    <path d="M720 205 Q736 184 752 205 T784 205" stroke-width="2.6" opacity=".75"/>
+    <path d="M784 205 Q796 194 808 205 T832 205" stroke-width="2.2" opacity=".55"/>
+    <line x1="832" y1="205" x2="960" y2="205" stroke-width="2.2"/>
+  </g>
+
+  <!-- etykiety -->
+  <g font-family="Inter, sans-serif" font-weight="600" font-size="24" fill="#9A7B4F" letter-spacing="4">
+    <text x="110" y="120">ZNOWU?</text>
+    <text x="700" y="120">CISZA</text>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="20" fill="#6D6A64" letter-spacing="3">
+    <text x="110" y="146">SKARPETKI</text>
+    <text x="700" y="146">BON NA WYCISZENIE</text>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="18" fill="#8C877E" letter-spacing="3">
+    <text x="80" y="600">PREZENT POD CHOINKĘ</text>
+  </g>
+</svg>

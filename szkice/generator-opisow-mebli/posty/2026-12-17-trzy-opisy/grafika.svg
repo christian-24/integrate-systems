@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<defs>
+<pattern id="siatka" x="60" y="370" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#eadfcd" stroke-width="1"/></pattern>
+<g id="komoda">
+ <!-- korpus -->
+ <rect x="-150" y="-110" width="300" height="220" rx="5" fill="#fffdf9" stroke="#2b1d12" stroke-width="4"/>
+ <line x1="0" y1="-110" x2="0" y2="110" stroke="#2b1d12" stroke-width="3"/>
+ <line x1="-150" y1="-37" x2="150" y2="-37" stroke="#2b1d12" stroke-width="3"/>
+ <line x1="-150" y1="37" x2="150" y2="37" stroke="#2b1d12" stroke-width="3"/>
+ <!-- uchwyty -->
+ <line x1="-95" y1="-73" x2="-55" y2="-73" stroke="#c79a3e" stroke-width="6" stroke-linecap="round"/>
+ <line x1="55" y1="-73" x2="95" y2="-73" stroke="#c79a3e" stroke-width="6" stroke-linecap="round"/>
+ <line x1="-95" y1="0" x2="-55" y2="0" stroke="#c79a3e" stroke-width="6" stroke-linecap="round"/>
+ <line x1="55" y1="0" x2="95" y2="0" stroke="#c79a3e" stroke-width="6" stroke-linecap="round"/>
+ <line x1="-95" y1="73" x2="-55" y2="73" stroke="#c79a3e" stroke-width="6" stroke-linecap="round"/>
+ <line x1="55" y1="73" x2="95" y2="73" stroke="#c79a3e" stroke-width="6" stroke-linecap="round"/>
+ <!-- nogi -->
+ <line x1="-130" y1="110" x2="-136" y2="132" stroke="#2b1d12" stroke-width="5" stroke-linecap="round"/>
+ <line x1="130" y1="110" x2="136" y2="132" stroke="#2b1d12" stroke-width="5" stroke-linecap="round"/>
+ <!-- wymiar szerokości -->
+ <line x1="-150" y1="-132" x2="150" y2="-132" stroke="#9e5f18" stroke-width="2"/>
+ <line x1="-150" y1="-142" x2="-150" y2="-122" stroke="#9e5f18" stroke-width="2"/>
+ <line x1="150" y1="-142" x2="150" y2="-122" stroke="#9e5f18" stroke-width="2"/>
+ <rect x="-48" y="-150" width="96" height="36" fill="#fbf7f1"/>
+ <text x="0" y="-122" text-anchor="middle" font-family="Inter" font-weight="600" font-size="26" fill="#9e5f18">90 cm</text>
+</g>
+<g id="karty">
+ <!-- karta 1: dostawca -->
+ <rect x="0" y="0" width="300" height="420" rx="18" fill="#f1ebe2" stroke="#8a7b6c" stroke-width="3"/>
+ <text x="150" y="52" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" letter-spacing="2" fill="#6f6052">OD DOSTAWCY</text>
+ <line x1="30" y1="74" x2="270" y2="74" stroke="#c9bcab" stroke-width="2"/>
+ <text font-family="Inter" font-weight="600" font-size="28" fill="#6f6052"><tspan x="26" y="122">Komoda 6S.</tspan><tspan x="26" y="162">Płyta wiórowa,</tspan><tspan x="26" y="202">fornir dąb,</tspan><tspan x="26" y="242">90x45x110,</tspan><tspan x="26" y="282">prow. kulkowe.</tspan></text>
+ <!-- karta 2: PL -->
+ <rect x="330" y="0" width="300" height="420" rx="18" fill="#fffdf9" stroke="#9e5f18" stroke-width="4"/>
+ <text x="480" y="52" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" letter-spacing="2" fill="#9e5f18">PO POLSKU</text>
+ <line x1="360" y1="74" x2="600" y2="74" stroke="#c79a3e" stroke-width="2"/>
+ <text font-family="Inter" font-weight="600" font-size="28" fill="#2b1d12"><tspan x="356" y="122">Komoda z 6</tspan><tspan x="356" y="162">szufladami,</tspan><tspan x="356" y="202">90 cm szerokości.</tspan><tspan x="356" y="242">Szuflady</tspan><tspan x="356" y="282">wysuwają się</tspan><tspan x="356" y="322">do końca.</tspan></text>
+ <!-- karta 3: DE -->
+ <rect x="660" y="0" width="300" height="420" rx="18" fill="#fffdf9" stroke="#9e5f18" stroke-width="4"/>
+ <text x="810" y="52" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" letter-spacing="2" fill="#9e5f18">PO NIEMIECKU</text>
+ <line x1="690" y1="74" x2="930" y2="74" stroke="#c79a3e" stroke-width="2"/>
+ <text font-family="Inter" font-weight="600" font-size="28" fill="#2b1d12"><tspan x="686" y="122">Kommode mit 6</tspan><tspan x="686" y="162">Schubladen,</tspan><tspan x="686" y="202">90 cm breit.</tspan><tspan x="686" y="242">Die Schubladen</tspan><tspan x="686" y="282">lassen sich</tspan><tspan x="686" y="322">ganz ausziehen.</tspan></text>
+</g>
+</defs>
+<rect width="1080" height="1350" fill="#fbf7f1"/>
+<rect width="1080" height="14" fill="#9e5f18"/>
+<text x="90" y="112" font-family="Inter" font-weight="600" font-size="30" letter-spacing="3" fill="#9e5f18">OPISARNIA · FILM</text>
+<text font-family="Fraunces" font-weight="600" font-size="80" fill="#2b1d12"><tspan x="90" y="212">Ten sam mebel,</tspan><tspan x="90" y="302">trzy opisy</tspan></text>
+<rect x="90" y="336" width="120" height="6" fill="#c79a3e"/>
+<rect x="60" y="370" width="960" height="320" fill="url(#siatka)"/>
+<use href="#komoda" x="540" y="540"/>
+<!-- strzałki do kart -->
+<path d="M420 690 L210 712" fill="none" stroke="#8a7b6c" stroke-width="3" stroke-dasharray="8 8"/>
+<path d="M540 690 L540 712" fill="none" stroke="#9e5f18" stroke-width="3"/>
+<path d="M660 690 L870 712" fill="none" stroke="#9e5f18" stroke-width="3"/>
+<use href="#karty" x="60" y="722"/>
+<rect x="0" y="1190" width="1080" height="160" fill="#2b1d12"/>
+<text x="90" y="1284" font-family="Fraunces" font-weight="600" font-size="46" fill="#fbf7f1">opisarnia.pl</text>
+<text x="990" y="1284" text-anchor="end" font-family="Inter" font-size="30" fill="#efdcb3">Te same dane, bez skrótów</text>
+</svg>

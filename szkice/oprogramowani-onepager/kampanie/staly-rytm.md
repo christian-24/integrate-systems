@@ -66,7 +66,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
   Pierwotnie przeróbka na jednej grafice: „przed” (kilka okien Excela, kopiuj-wklej, piątek 15:40), „po” (jedno okno zestawienia w programie firmy). Bez liczb oszczędzonego czasu, cen i nazw cudzych programów na grafice. Temat nowy w kampanii: dotąd były zamówienia, integracja i cena modułu, nie zestawienia (Grupa docelowa: „połączenia, modułu, zestawienia”). Do 6.12 przeróbka z kartą; właściciel 6.12 kazał zamienić na animację (marketing/animacje/zestawienie-piatek), stara wersja w posty/2026-12-10-zestawienie-w-piatek/stare/2026-12-06/.
   materiał: posty/2026-12-10-zestawienie-w-piatek/post.md
-- [ ] Opublikuj post „Stan magazynu aktualny po sprzedaży” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-11 | czas: 10
+- [-] Opublikuj post „Stan magazynu aktualny po sprzedaży” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-11 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: post tekstowy o połączeniu programu magazynowego ze sklepem internetowym. Gdy ostatnia sztuka schodzi z magazynu, sklep aktualizuje dostępność, co pomaga uniknąć przyjęcia zamówienia na towar, którego już nie ma.
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
 - [ ] Opublikuj post „Numer przesyłki trafia do zamówienia” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-14 | czas: 10

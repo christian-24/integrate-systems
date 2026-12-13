@@ -67,21 +67,21 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: marketing/linkedin/drafts/2026-07-15-rachunek-copywriter-vs-narzedzie.md
   materiał: marketing/plan-10-kont.md#4
   Post 4 z planu. Agent przy przygotowaniu: w akapicie „To buduję właśnie…” zamiast „Wczesna faza, solo, szukam testerów z branży” zdanie z punktu 4 planu (post 4).
-- [ ] Opublikuj film „Zwrot z Niemiec przez nieprecyzyjny opis” | kto: ty | kanał: reels, facebook | kiedy: 2026-12-03 | czas: 15
+- [-] Opublikuj film „Zwrot z Niemiec przez nieprecyzyjny opis” | kto: ty | kanał: reels, facebook | kiedy: 2026-12-03 | czas: 15 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: pokazać jeden problem: zwrot gabarytu z Niemiec (80–200 zł) przez opis nie w języku kupującego, i krótki pokaz opisu DE
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/plan-10-kont.md#6
   materiał: marketing/linkedin/drafts/2026-06-26-eksport-de-rachunek-ryzyka.md
   Film 1 z 6 na grudzień. Proponowany sposób według podziału z karty: panel (nagranie ekranu strony, szablon „pokaz-problem-de”). Temat ze slotu B planu (24.11), dotąd niewykorzystany.
   materiał: posty/2026-12-03-zwrot-z-niemiec/scenariusz.md
-- [ ] Opublikuj film „Szafa, która nie weszła po schodach: 5 wymiarów w opisie” | kto: ty | kanał: reels, facebook | kiedy: 2026-12-07 | czas: 15
+- [-] Opublikuj film „Szafa, która nie weszła po schodach: 5 wymiarów w opisie” | kto: ty | kanał: reels, facebook | kiedy: 2026-12-07 | czas: 15 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: pokazać, które wymiary w opisie chronią przed zwrotem mebla, który nie mieści się w drzwiach albo na klatce schodowej
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/linkedin/drafts/2026-06-29-wymiary-mebel-nie-wjedzie.md
   materiał: marketing/formy-grudzien.md
   Film 2 z 6. Proponowany sposób: ai (film z gotowych poleceń; sceny ilustrują problem, bez udawania prawdziwego produktu). Ten sam temat co poradnik do grup na Facebooku (forma C), więc film można wgrać także w grupach, które na to pozwalają.
   materiał: posty/2026-12-07-szafa-schody/scenariusz.md
-- [ ] Opublikuj film „Pierwszy opis w 2 minuty: typ mebla, wymiary, materiał” | kto: ty | kanał: linkedin, facebook, reels | kiedy: 2026-12-10 | czas: 15
+- [-] Opublikuj film „Pierwszy opis w 2 minuty: typ mebla, wymiary, materiał” | kto: ty | kanał: linkedin, facebook, reels | kiedy: 2026-12-10 | czas: 15 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: przeprowadzić nowe konto przez pierwszy opis krok po kroku, żeby rosła liczba kont aktywnych
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/formy-grudzien.md
@@ -106,6 +106,7 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/linkedin/drafts/2026-07-08-opis-od-dostawcy-kopiuj-wklej.md
   materiał: marketing/linkedin/drafts/2026-07-20-cechy-vs-korzysci-ten-sam-mebel.md
+  materiał: posty/2026-12-17-film-ten-sam-mebel-trzy-opisy-od-dostawc/scenariusz.md
   Film 6 z 6. Proponowany sposób: panel (nagranie ekranu strony: te same atrybuty i przełączenie PL/DE). Opis „od dostawcy” to przykład własny, nie cudza oferta. Ostatni film przed decyzją go/no-go 23.12.
 - [-] Opublikuj post „Przejrzę opis jednego Twojego mebla. Za darmo, 10 miejsc” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-01 | czas: 15 | anulowano: 2026-12-04 | powód: termin minął, nieopublikowane
   cel: produkt: ogłosić 10 darmowych przeglądów opisu mebla (3 uwagi i opis PL i DE) i zebrać zgłoszenia do 11.12
@@ -117,31 +118,31 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   cel: lekki mem dla sprzedawców mebli o opisie bez wymiarów, po którym kupujący pisze dziesięć pytań albo odsyła mebel
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   Mem bez prawdziwych osób i cudzych znaków towarowych (bez logo Allegro). Grafika z krótkim tekstem, krótki podpis.
-- [ ] Opublikuj przeróbkę „Komoda: opis z jednego zdania przed i po (PL i DE)” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-04 | czas: 10
+- [-] Opublikuj przeróbkę „Komoda: opis z jednego zdania przed i po (PL i DE)” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-04 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: przed i po: słaby opis komody („Ładna komoda, polecam”) przerobiony na dobry opis po polsku i po niemiecku z wymiarami, materiałem i pierwszym zdaniem dla kupującego
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   Przykład własny, nie cudza oferta. Inny mebel niż w filmie z 17.12 („Ten sam mebel, trzy opisy”). Opis „po” z Opisarni dla tych samych atrybutów, bez dopisanych cech.
-- [ ] Opublikuj mem „Kupujący z Niemiec czyta opis tylko po polsku” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-06 | czas: 10
+- [-] Opublikuj mem „Kupujący z Niemiec czyta opis tylko po polsku” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-06 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: lekki mem o sprzedawcy, który wystawia mebel w Niemczech z opisem tylko po polsku; podpis kieruje do opisu DE w Opisarni
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   Mem bez prawdziwych osób i cudzych znaków towarowych. Bez kwot zwrotów, których nie ma w materiałach.
-- [ ] Opublikuj post „Opis mebla po polsku i po niemiecku z jednego formularza” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-05 | czas: 10
+- [-] Opublikuj post „Opis mebla po polsku i po niemiecku z jednego formularza” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-05 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: produkt: pokazać, że z jednego formularza (typ, wymiary, materiał, kolor) powstaje opis po polsku i po niemiecku; konto Free: 10 opisów miesięcznie, bez karty
   gotowe gdy: post opublikowany w kanałach z wiersza, na LinkedInie link opisarnia.pl w pierwszym komentarzu
   materiał: posty/2026-12-05-konto-free/post.md
   Plan tygodnia 3–10.12 według pola „rytm:” (produkt 1 z 2).
-- [ ] Opublikuj post „Zostały wolne miejsca na darmowy przegląd opisu” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-08 | czas: 10
+- [-] Opublikuj post „Zostały wolne miejsca na darmowy przegląd opisu” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-08 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: produkt: przypomnienie o 10 darmowych przeglądach opisu (forma A), zgłoszenia do 11.12
   gotowe gdy: post opublikowany w kanałach z wiersza, w miejscu [X] liczba wolnych miejsc z rejestru w marketing/przeglad-opisu.md
   materiał: posty/2026-12-08-przeglad-opisu-przypomnienie/post.md
   materiał: marketing/przeglad-opisu.md
   Plan tygodnia 3–10.12 (produkt 2 z 2). Post przygotowany 30.11 razem z ogłoszeniem z 1.12; gdy wszystkie miejsca są zajęte, wersja „Miejsca zajęte” z post.md.
-- [ ] Opublikuj mem „Trzy komody, jeden opis od dostawcy” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-09 | czas: 10
+- [-] Opublikuj mem „Trzy komody, jeden opis od dostawcy” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-09 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: lekki mem o opisie skopiowanym od dostawcy pod różnymi meblami; podpis kieruje do opisu z wymiarów i materiału w Opisarni
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   materiał: posty/2026-12-09-opis-od-dostawcy/post.md
   Plan tygodnia 3–10.12 (mem 2 z 2). Mem bez prawdziwych osób i cudzych znaków towarowych; opis „od dostawcy” to przykład własny.
-- [ ] Opublikuj przeróbkę „Stół rozkładany: opis przed i po (PL i DE)” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-11 | czas: 10
+- [-] Opublikuj przeróbkę „Stół rozkładany: opis przed i po (PL i DE)” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-11 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: przed i po: słaby opis stołu („Stół rozkładany, solidny, wymiary na zdjęciu”) przerobiony na opis po polsku i po niemiecku z wymiarami złożonego i rozłożonego blatu, materiałem i liczbą miejsc; podpis: opis mebla PL i DE w 10 sekund, 10 opisów miesięcznie za darmo, opisarnia.pl
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   materiał: posty/2026-12-11-przerobke-stol-rozkladany-opis-przed-i-p/scenariusz.md

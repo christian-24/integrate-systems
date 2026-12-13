@@ -1,0 +1,19 @@
+{
+  "szablon": "pokaz-generatora",
+  "parametry": {
+    "hak": "Jak zmienić pomiar mebla w opis?",
+    "typ_mebla": "Krzesło tapicerowane",
+    "kategoria": "krzesło",
+    "szerokosc": "48",
+    "wysokosc": "92",
+    "glebokosc": "55",
+    "material": "tkanina + buk",
+    "kolor": "szary melanż",
+    "napis_start": "Podgląd na danych przykładowych",
+    "napis_typ": "Wybieram typ mebla",
+    "napis_wymiary": "Wpisuję wymiary, materiał i kolor",
+    "napis_czekaj": "Z tych danych powstaje opis",
+    "napis_pl": "Sprawdzam wymiary w opisie PL",
+    "napis_de": "Przełączam na opis DE"
+  }
+}

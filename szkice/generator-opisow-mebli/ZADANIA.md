@@ -431,3 +431,64 @@ termin: 2026-11-30
   materiał: STYL.md
   materiał: marketing/plan-10-kont.md
   wynik: posty/2026-12-11-przerobke-stol-rozkladany-opis-przed-i-p/scenariusz.md — scenariusz 28-sekundowego filmu do samodzielnego nagrania telefonem.
+- [x] Przygotować post na 2026-12-19 (stały rytm) | kto: claude | gdzie: chmura | kiedy: 2026-12-14 | czas: 5
+  cel: post na 2026-12-19: post w stałym rytmie, do zatwierdzenia przez właściciela; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił; obraz to rysunek albo płaska grafika, nigdy obraz udający prawdziwe zdjęcie; grafika.png jest zawsze (wariant-1.png jej nie zastępuje); kontrola.md: oceń tekst i grafikę według STYL.md, KARTA.md i marketing/recenzje.md: literówki, zgodność z kierunkiem z recenzji właściciela, czytelność napisu na grafice na telefonie, ostrość, czy kadr 4:5 i story 9:16 nie ucinają treści, czy nie ma wymyślonych danych (ceny, liczby, opinie spoza KARTA.md i materiałów)
+  gotowe gdy: obok KARTA.md jest folder posty/2026-12-19-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png 1080×1350 (grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): 1) Zdjęcie z Drive, 2) Inne prawdziwe zdjęcie, 3) Rysunek; bez fotorealistycznych obrazów z generatora AI; każda jako wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku); grafika-story.png 1080×1920 (treść poza górnymi 250 i dolnymi 340 px); grafika przechodzi twardą kontrolę: python3 /home/panel/IntegrateSystems/dashboard/kontrola.py <folder posta> "facebook, instagram" kończy się bez „UWAGA” (ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści; inaczej grafika w wyższej rozdzielczości; warianty: z --warianty); na końcu kontrola.md w folderze posta (zakres oceny w celu): jest pierwszy wi
+  materiał: kampanie/staly-rytm.md
+  materiał: STYL.md
+  materiał: marketing/plan-10-kont.md
+  materiał: studio/szablony/lista-kontrolna.json
+  materiał: studio/szablony/objasnienie-bledy.json
+  materiał: studio/szablony/opinia-klienta.json
+  materiał: studio/szablony/pokaz-generatora.json
+  materiał: studio/szablony/pokaz-problem-de.json
+  materiał: studio/szablony/zdjecie-i-opis.json
+  materiał: studio/marka.json
+  wynik: mem „„Łatwe w czyszczeniu”. A kto to sprawdził?”: posty/2026-12-19-latwe-w-czyszczeniu/post.md (Post, Facebook, LinkedIn, Alt, Warianty), posty/2026-12-19-latwe-w-czyszczeniu/grafika.png (1080×1350), posty/2026-12-19-latwe-w-czyszczeniu/grafika-story.png (1080×1920), posty/2026-12-19-latwe-w-czyszczeniu/wariant-1.png, posty/2026-12-19-latwe-w-czyszczeniu/wariant-1-story.png, posty/2026-12-19-latwe-w-czyszczeniu/grafika.svg, posty/2026-12-19-latwe-w-czyszczeniu/kontrola.md; rysunek biurka i karty opisu z przekreślonymi zwrotami; kontrola.py bez „UWAGA” (także z --warianty). Żadne zdjęcie z Drive nie pasuje do tematu (zwroty dopisane do opisu bez pokrycia w danych), więc jest tylko wariant 1 · Rysunek. Bez filmu, bo post nie idzie na reels
+  zostało: marketing/recenzje.md nie istnieje, więc nie było recenzji, z którymi można porównać post; Drive projektu nie był dostępny z tej sesji
+- [!] Przygotować post na 2026-12-15: Opublikuj film „Od miarki do opisu: prawdziwy mebel w 60 sekund” | kto: claude | gdzie: chmura | kiedy: 2026-12-14 | czas: 5 | wymaga: zgoda | blokada: brak materiału z pomiaru prawdziwego mebla i pliku recenzji właściciela
+  cel: post na 2026-12-15 (reels, facebook, linkedin): Opublikuj film „Od miarki do opisu: prawdziwy mebel w 60 sekund”, do zatwierdzenia przez właściciela; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił; obraz to rysunek albo płaska grafika, nigdy obraz udający prawdziwe zdjęcie; grafika.png jest zawsze (wariant-1.png jej nie zastępuje); kontrola.md: oceń tekst i grafikę według STYL.md, KARTA.md i marketing/recenzje.md: literówki, zgodność z kierunkiem z recenzji właściciela, czytelność napisu na grafice na telefonie, ostrość, czy kadr 4:5 i story 9:16 nie ucinają treści, czy nie ma wymyślonych danych (ceny, liczby, opinie spoza KARTA.md i materiałów)
+  gotowe gdy: obok KARTA.md jest folder posty/2026-12-15-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png 1080×1350 (grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): 1) Zdjęcie z Drive, 2) Inne prawdziwe zdjęcie, 3) Rysunek; bez fotorealistycznych obrazów z generatora AI; każda jako wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku); grafika-story.png 1080×1920 (treść poza górnymi 250 i dolnymi 340 px); grafika przechodzi twardą kontrolę: python3 /home/panel/IntegrateSystems/dashboard/kontrola.py <folder posta> "reels, facebook, linkedin" kończy się bez „UWAGA” (ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści; inaczej grafika w wyższej rozdzielczości; warianty: z --warianty); na końcu kontrola.md w folderze posta (zakres oceny w celu): jest pierw
+  materiał: kampanie/staly-rytm.md
+  materiał: STYL.md
+  materiał: marketing/plan-10-kont.md
+  materiał: studio/szablony/lista-kontrolna.json
+  materiał: studio/szablony/objasnienie-bledy.json
+  materiał: studio/szablony/opinia-klienta.json
+  materiał: studio/szablony/pokaz-generatora.json
+  materiał: studio/szablony/pokaz-problem-de.json
+  materiał: studio/szablony/zdjecie-i-opis.json
+  materiał: studio/marka.json
+  wynik: posty/2026-12-15-od-miarki-do-opisu/post.md, posty/2026-12-15-od-miarki-do-opisu/scenariusz.md, posty/2026-12-15-od-miarki-do-opisu/scenariusz.json, posty/2026-12-15-od-miarki-do-opisu/grafika.png, posty/2026-12-15-od-miarki-do-opisu/grafika-story.png, posty/2026-12-15-od-miarki-do-opisu/wariant-1.png, posty/2026-12-15-od-miarki-do-opisu/wariant-1-story.png, posty/2026-12-15-od-miarki-do-opisu/kontrola.md. Drive niedostępny, w dostępnych materiałach brak pasującego zdjęcia, więc przygotowano rysunek. Oba kadry przeszły kontrolę.
+  decyzja: po uzupełnieniu filmu zatwierdzić publikację w panelu.
+  zostało: nagrać pomiar prawdziwego krzesła, wstawić potwierdzone dane do pokazu i sprawdzić montaż. Nie sprawdzono marketing/recenzje.md, bo pliku brak w dostępnych katalogach.
+- [~] Przygotować post na 2026-12-17: Opublikuj film „Ten sam mebel, trzy opisy: od dostawcy, po polsku i po niemiecku” | kto: claude | gdzie: chmura | kiedy: 2026-12-14 | czas: 5
+  cel: post na 2026-12-17 (linkedin, facebook, reels): Opublikuj film „Ten sam mebel, trzy opisy: od dostawcy, po polsku i po niemiecku”, do zatwierdzenia przez właściciela; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił; obraz to rysunek albo płaska grafika, nigdy obraz udający prawdziwe zdjęcie; grafika.png jest zawsze (wariant-1.png jej nie zastępuje); kontrola.md: oceń tekst i grafikę według STYL.md, KARTA.md i marketing/recenzje.md: literówki, zgodność z kierunkiem z recenzji właściciela, czytelność napisu na grafice na telefonie, ostrość, czy kadr 4:5 i story 9:16 nie ucinają treści, czy nie ma wymyślonych danych (ceny, liczby, opinie spoza KARTA.md i materiałów)
+  gotowe gdy: obok KARTA.md jest folder posty/2026-12-17-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png 1080×1350 (grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): 1) Zdjęcie z Drive, 2) Inne prawdziwe zdjęcie, 3) Rysunek; bez fotorealistycznych obrazów z generatora AI; każda jako wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku); grafika-story.png 1080×1920 (treść poza górnymi 250 i dolnymi 340 px); grafika przechodzi twardą kontrolę: python3 /home/panel/IntegrateSystems/dashboard/kontrola.py <folder posta> "linkedin, facebook, reels" kończy się bez „UWAGA” (ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści; inaczej grafika w wyższej rozdzielczości; warianty: z --warianty); na końcu kontrola.md w folderze posta (zakres oceny w celu): jest pierw
+  materiał: kampanie/staly-rytm.md
+  materiał: STYL.md
+  materiał: marketing/plan-10-kont.md
+  materiał: studio/szablony/lista-kontrolna.json
+  materiał: studio/szablony/objasnienie-bledy.json
+  materiał: studio/szablony/opinia-klienta.json
+  materiał: studio/szablony/pokaz-generatora.json
+  materiał: studio/szablony/pokaz-problem-de.json
+  materiał: studio/szablony/zdjecie-i-opis.json
+  materiał: studio/marka.json
+- [ ] Zaplanuj publikacje na 2026-12-14–2026-12-21 | kto: claude | gdzie: chmura | kiedy: 2026-12-14
+  cel: Brakuje: memy 2, przeróbki 1, produkt 2. plan publikacji na 2026-12-14–2026-12-21 w kampanie/staly-rytm.md według pola „rytm:” (memy 2, przeróbki 1, produkt 2 w tygodniu; w zakresie jest już 0): dopisz brakujące wiersze w sekcji Harmonogram tak, żeby w zakresie było tyle postów każdego typu, ile mówi rytm; najpierw dni bez publikacji; istniejących wierszy nie zmieniaj. Typ w tytule: „Opublikuj mem „…””, „Opublikuj przeróbkę „…”” albo „Opublikuj post „…”” (produkt). Mem: grafika z krótkim, lekkim tekstem dla grupy docelowej, bez prawdziwych osób i bez cudzych znaków towarowych. Przeróbka: przed i po (słaby stan przerobiony na dobry według przekazu kampanii) albo znany format memu przerobiony na temat projektu. Produkt: konkretna funkcja, korzyść albo film z panelu. Tematy bierz z KARTA.md, STYL.md, DECYZJE.md, marketing/ i wcześniejszych postów (posty/), bez powtórek; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się kierunku z recenzji. Bez wymyślonych cen, liczb kl
+  gotowe gdy: w kampanie/staly-rytm.md każdy nowy wiersz ma format „- [ ] Opublikuj <typ> „<tytuł>” / kto: ty / kanał: facebook, linkedin, reels / kiedy: RRRR-MM-DD / czas: 10” (kanały z nagłówka kampanii, po: tylko gdy wiersz czeka na inny), a pod nim wcięte cel: i gotowe gdy:; daty od 2026-12-14 do 2026-12-21; liczba postów każdego typu w zakresie zgadza się z rytmem
+  materiał: kampanie/staly-rytm.md
+  materiał: KARTA.md
+  materiał: STYL.md
+  materiał: DECYZJE.md
+  materiał: marketing/plan-10-kont.md
+  materiał: marketing/
+  materiał: posty/
+- [ ] Przygotuj scenariusz nagrania na 2026-12-17: Film „Ten sam mebel, trzy opisy: od dostawcy, po polsku i po niemiecku” | kto: claude | gdzie: chmura | kiedy: 2026-12-14
+  cel: scenariusz filmu do publikacji „Film „Ten sam mebel, trzy opisy: od dostawcy, po polsku i po niemiecku”” z 2026-12-17 (linkedin, facebook, reels), który właściciel zrobi 2026-12-16 w narzędziu AI do wideo (np. CapCut, Runway, Kling): dla każdej sceny gotowe polecenie do skopiowania (co widać, ruch kamery, styl, długość), tekst lektora i napisy, muzyka; bez prawdziwych ludzi i bez udawania prawdziwego produktu — ujęcia, które muszą pokazać prawdziwy produkt albo ekran, oznacz „nagraj telefonem” albo „zrzut ekranu” (przeczytaj kampanię, plan filmów i dokumenty projektu)
+  gotowe gdy: obok KARTA.md jest plik posty/2026-12-17-film-ten-sam-mebel-trzy-opisy-od-dostawc/scenariusz.md w układzie: „# Scenariusz nagrania: <tytuł>”, pola „- stan: propozycja”, „- publikacja: 2026-12-17”, „- nagranie: 2026-12-16”, „- sposób: ai”, sekcje ## Po co (cel, dla kogo), ## Co nagrać (wiersze „- [ ] polecenie dla AI / 5 s”), ## Jak (narzędzie, format pionowy albo poziomy, styl i spójność scen), ## Co powiedzieć (tekst albo punkty), ## Na koniec (wezwanie do działania), ## Gotowe gdy; każda sekcja wypełniona; post.md i zadania nagrania bez zmian
+  materiał: kampanie/staly-rytm.md
+  materiał: STYL.md
+  materiał: marketing/plan-10-kont.md
+- [ ] Przygotować post na 2026-12-19 (stały rytm)

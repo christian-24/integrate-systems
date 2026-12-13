@@ -4,8 +4,7 @@
 - klient: nie
 - próg: pełna
 - priorytet: 1
-- stan: wstrzymany
-- wznowienie: 2026-12-14
+- stan: aktywny
 - maszyna: chmura
 - nagrywa: panel 50, ai 40, ty 10
 - repozytorium: serwer `~/projekty/generator-opisow-mebli` (GitHub, po migracji D13); wcześniej PC `C:\Users\Guest\Desktop\generator-opisow-mebli`
@@ -120,3 +119,6 @@ Opisarnia to narzędzie SaaS, które z ustrukturyzowanych atrybutów mebla gener
    skutek: nowe: Wybierz 3–5 grup sprzedawców na Facebooku i przeczytaj regulaminy | kto: ty | kiedy: 2026-12-01 | czas: 30
    skutek: nowe: Przygotuj teksty 3 maili aktywacyjnych z oceną RODO | kto: claude | gdzie: chmura | kiedy: 2026-12-02
    Odpowiedź: wariant 2: darmowy przegląd opisu (A), grupy sprzedawców na Facebooku (C) i maile aktywacyjne do założonych kont (D); 0 zł wydatków, ok. 2 h tygodniowo ponad stały rytm; pozostałe wiersze z punktu 5 pliku dopisze agent po przyjęciu
+15. Czy udostępnisz pionowe ujęcie prawdziwego krzesła z miarką oraz potwierdzisz szerokość, wysokość, głębokość, materiał i kolor tego krzesła do filmu „Od miarki do opisu”?
+   termin: 2026-12-15
+   propozycja: nagrać krzesło i odczyty z miarki telefonem według scenariusza montażowego w folderze posta.

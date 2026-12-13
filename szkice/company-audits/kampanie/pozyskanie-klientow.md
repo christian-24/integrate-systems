@@ -45,7 +45,7 @@ Filmy na grudzień (dopisane 2026-11-24): 6 publikacji, podział z karty „nagr
 - [-] Opublikuj post „Płacisz za 1000 portali, sprzedajesz na jednym” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-09 | czas: 10 | anulowano: 2026-12-12 | powód: termin minął, nieopublikowane
   cel: firma sprzedająca na Allegro widzi, że nie musi kupować pakietu 1000 portali, i trafia na oprogramowani.com, gdzie umawia demo
   Temat: przypadek 2 z marketing/STRATEGIA.md, drugi wpis (zastępuje post „Od ręcznego przepisywania do przeglądu na oprogramowani.com”, 2.12). Post statyczny: posty/2026-12-09-przypadek-2-jeden-kanal/ (post.md i grafika.png).
-- [ ] Opublikuj post „Za co dostawca liczy 30 tys. zł za integrację” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-11 | czas: 10
+- [-] Opublikuj post „Za co dostawca liczy 30 tys. zł za integrację” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-11 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: firma z wyceną integracji w ręku wie, o co zapytać, zanim podpisze, i widzi, że my wyceniamy jeden opisany zakres stałą kwotą
   Temat: przypadek 3 z marketing/STRATEGIA.md, drugi wpis (zastępuje post „Program mówi 12 sztuk, na regale jest 9”, 2.12). Post statyczny: posty/2026-12-11-przypadek-3-zakres/ (post.md i grafika.png).
 - [ ] Opublikuj post „300 tys. zł zapłacone przed zobaczeniem efektu” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-14 | czas: 10

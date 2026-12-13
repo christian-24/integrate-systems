@@ -1,0 +1,13 @@
+ocena: ok
+- literówki: brak (post.md i napisy na grafice przeczytane w całości)
+- kierunek z recenzji: marketing/recenzje.md nie istnieje w tym projekcie (ani obok karty, ani w repozytorium), więc nie było z czym porównać; trzymam się STYL.md i zasad grafik z 1–2.12: rysunek zamiast udawanego zdjęcia, bez osób i cudzych znaków, bez wykrzykników i bez „buduję”/„wkrótce”
+- typ i temat: mem (rytm kampanii: memy 2, przeróbki 1, produkt 2; 15.12 i 17.12 to filmy produktowe); temat z nieużytego szkicu marketing/linkedin/drafts/2026-07-01-pielegnacja-w-opisie.md, przerobiony: szkic obiecywał „sekcję pielęgnacji dopasowaną do materiału”, a Opisarnia celowo nie dopisuje pielęgnacji ani odporności spoza atrybutów (backend/app/llm/prompts.py, _WYGASZ_ATRAKTORY; korektor.py), więc post mówi tylko to, co produkt robi naprawdę
+- grafika: rysunek cienką kreską w kolorach marki (biurko i karta opisu z przekreślonymi zwrotami), nic nie udaje zdjęcia; biurko to inny mebel niż komody (4.12, 9.12), szafa (7.12), stół (11.12) i szafka RTV (12.12)
+- warianty: tylko wariant 1 · Rysunek; zdjęcia z Drive pominięte, bo żadne zdjęcie nie pokaże tematu (zwroty dopisane do opisu bez pokrycia), a z tej sesji nie ma dostępu do Drive projektu
+- czytelność na telefonie: tytuł 76 px, zwroty i atrybuty na karcie 32 px, podpis 40 px przy szerokości 1080 px; przekreślenie cienkie (3 px), przekreślone słowa da się przeczytać
+- ostrość: grafika z wektora (SVG) wyrenderowana w 1080×1350 i 1080×1920 w skali 1; kontrola.py: ostrość 1338 (post) i 1072 (story), próg 400
+- kadr 4:5: treść w marginesach 60–110 px, nic nie jest ucięte; story 9:16: cała treść w pasie 250–1580 px, poza górnymi 250 i dolnymi 340 px
+- dane: „10 opisów miesięcznie za darmo” z kampanii (Przekaz) i STYL.md; biurko z dębu litego, blat olejowany, jedna szuflada to przykład własny, nie oferta klienta; bez cen, bez kwot zwrotów, bez liczby klientów i bez opinii
+- teksty: Post/Facebook ok. 330 znaków bez hasztagów, haczyk w pierwszej linii, wezwanie w osobnym akapicie, 2 hasztagi w ostatniej linii; LinkedIn 6 krótkich akapitów, na końcu pytanie i zaproszenie do testu
+- film: brak; post bez kanału reels, a plan na 19.12 filmu nie przewiduje (STYL.md, „Filmy”)
+- kontrola automatyczna: kontrola.py "facebook, instagram" i "facebook, instagram, instagram story" --warianty bez „UWAGA”

@@ -1,0 +1,25 @@
+{
+  "typ": "objasnienie",
+  "plansza_startowa": false,
+  "plansze": [
+    {
+      "tekst": "Ten sam mebel, *trzy* opisy"
+    },
+    {
+      "tekst": "Od dostawcy: „Komoda 6S. Płyta wiórowa, fornir dąb, 90x45x110, prow. kulkowe.”",
+      "podpis": "Kody i skróty. Kupujący musi się domyślać"
+    },
+    {
+      "tekst": "„Komoda z 6 szufladami, 90 cm szerokości. Szuflady wysuwają się do *końca*.”",
+      "podpis": "PL: te same dane, napisane dla kupującego"
+    },
+    {
+      "tekst": "„Kommode mit 6 Schubladen, 90 cm breit. Die Schubladen lassen sich ganz *ausziehen*.”",
+      "podpis": "DE: ta sama treść dla kupującego z Niemiec"
+    },
+    {
+      "tekst": "Wpisujesz mebel *raz*, masz dwa opisy",
+      "podpis": "Typ, wymiary i materiał z Twojej karty"
+    }
+  ]
+}
