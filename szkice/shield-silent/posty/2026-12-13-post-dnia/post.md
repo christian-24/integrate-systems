@@ -2,21 +2,25 @@
 
 ## Post
 
-Ile ciszy dała Ci fabryka?
+Co daje wygłuszenie nadkoli? 🤫
 
-Zdejmij boczek i zobacz sam. W każdym aucie wygląda to inaczej.
+Opona kręci się kilka centymetrów od nadkola. Wygłuszenie tłumi szum toczenia i stuk kamyków, zanim wpadną do kabiny.
 
-Napisz model auta 👇
+Efekt: ciszej w trasie, mniej zmęczenia po dłuższej jeździe i po prostu większy komfort za kółkiem.
 
-#wygłuszanie #wygłuszaniesamochodu #wrocław
+Cennik na stronie 👉 shieldnsilent.pl/cennik
+
+#wygłuszanie #szumopon #wrocław
 
 ## Warianty
 
 ### Wariant 1 · Rysunek · Nadkole od środka
 
-Co siedzi za nadkolem?
+Co daje wygłuszenie nadkoli? 🤫
 
-Opona kręci się kilka centymetrów od niego. Tędy część szumu wbija się do kabiny.
+Opona kręci się kilka centymetrów od nadkola. Wygłuszenie tłumi szum toczenia i stuk kamyków, zanim wpadną do kabiny.
+
+Efekt: ciszej w trasie, mniej zmęczenia po dłuższej jeździe i po prostu większy komfort za kółkiem.
 
 Cennik na stronie 👉 shieldnsilent.pl/cennik
 

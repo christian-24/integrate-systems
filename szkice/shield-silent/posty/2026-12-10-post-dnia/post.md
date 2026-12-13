@@ -2,13 +2,13 @@
 
 ## Post
 
-Ten sam kawałek. Ta sama głośność. 🔊
+Mały wałek, a robi robotę.
 
-Tak robisz uczciwy test przed i po wygłuszeniu. Zmieniasz tylko jedno: drzwi.
+Dociska matę do blachy, żeby nie zostały puste miejsca.
 
-Napisz model auta 👇
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
-#wygłuszanie #caraudio #wrocław
+#wygłuszanie #wygłuszaniesamochodu #wrocław
 
 ## Warianty
 

@@ -2,11 +2,11 @@
 
 ## Post
 
-Cisza absolutna po wygłuszeniu? Bajka. 🤫
+Puk, puk. Kto brzmi krócej?
 
-Opony albo wiatr i tak trochę usłyszysz. Liczy się to, co najbardziej gra Ci na nerwach w kabinie.
+Zapukaj w ten sam panel przed matą i po niej. Nagraj oba i porównaj.
 
-Napisz model auta i co słyszysz 👇
+Napisz model auta 👇
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 

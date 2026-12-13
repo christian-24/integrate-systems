@@ -2,13 +2,13 @@
 
 ## Post
 
-Świszczy przy drzwiach?
+Biały nalot został po trasie?
 
-Na postoju zamknij drzwi na kartce papieru wsuniętej przy uszczelce i delikatnie ją pociągnij. Jeśli w jednym miejscu wychodzi dużo łatwiej niż obok, obejrzyj ten fragment uszczelki.
+Gdy odpuści mróz, spłucz sól także z dolnej części progów, gdzie łatwo ją przeoczyć.
 
-Napisz model auta 👇
+Zapisz na najbliższe mycie 👇
 
-#wygłuszanie #uszczelki #wrocław
+#detailingwrocław #mycieauta #wrocław
 
 ## Warianty
 

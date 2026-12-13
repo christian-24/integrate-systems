@@ -2,11 +2,11 @@
 
 ## Post
 
-Deszcz gra na twoim dachu jak na bębnie?
+„Co mówiłeś?” to u ciebie standard w trasie?
 
-Krople wprawiają blachę w drgania i to słychać w kabinie.
+Gdy w kabinie jest mniej szumu, łatwiej usłyszeć pasażera.
 
-Napisz model auta 👇
+Cennik na stronie 👉 shieldnsilent.pl/cennik
 
 #wygłuszanie #wygłuszaniesamochodu #wrocław
 
