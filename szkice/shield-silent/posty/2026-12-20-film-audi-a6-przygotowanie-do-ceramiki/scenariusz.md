@@ -58,3 +58,10 @@ Część 2, ciemno: ogólne światło zgaszone, świecą tylko heksy (od 6,33 s,
 10. Cały tył z daleka, na środku kadru, bez ruchu.
 11. Bok wzdłuż drzwi, w lakierze odbijają się heksy.
 12. Na koniec cały tył na wprost z daleka, 5 s bez ruchu.
+
+## Wersja „kino” (13.12, wersja-kino.mp4)
+
+Według wzoru z nagrania ekranu właściciela (promocyjny reel innego studia detailingu): przygaszone, prawie
+czarno-białe kolory, start z 5 pionowych pasków z różnymi ujęciami, napis CERAMIKA odszyfrowany z losowych znaków
+(krój Bebas Neue), krótkie zdania trwają ponad cięciami, zamknięcie paskami do czerni i „Umów termin”.
+Cięcia co 2 bity na 129,5 BPM. Bez rabatu: kod ŚWIĘTA dotyczy wygłuszeń.
