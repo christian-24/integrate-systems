@@ -87,3 +87,7 @@ Telefon na gimbalu albo statywie, 4K 60 kl./s, w studiu z heksami, nikogo w kadr
 7. Powolny przejazd wzdłuż boku (z pianą i czysty), tło ciemne.
 8. Koło z pianą płukane pod światło z tyłu (widać mgłę).
 9. Obrót wokół gotowego auta, tył 3/4, nisko.
+
+## Wersja pod „Loser” Tame Impala, 83 BPM (13.12, główna: film-bez-muzyki.mp4)
+
+Dźwięk z reela wzorcowego okazał się innym utworem (129,5 BPM). Oficjalny „Loser” ma 83 BPM: cięcia co 2 bity (1,45 s), drop obrazu na 8. bicie (5,78 s). Piosenkę dodać w Instagramie z biblioteki, start fragmentu ustawić tak, by pierwszy bit wypadł na początku filmu. Wersje 129,5 BPM: wersja-129bpm-*.mp4.
