@@ -153,9 +153,13 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-12 | czas: 10
   materiał: posty/2026-12-12-post-dnia/post.md
   Quiz o zimowych dźwiękach. Wariant prezentowy z bonem.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-13 | czas: 10
+- [x] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-13 | czas: 10
   materiał: posty/2026-12-13-post-dnia/post.md
   Nadkole od środka, fabryczne tłumienie i test balansu. Wariant prezentowy z bonem.
+  wyświetlenia: 0
+  kliknięcia: 0
+  link: https://www.instagram.com/p/Dg5QiPEioiJ/
+  wynik: opublikowane 13.12 17:00: instagram https://www.instagram.com/p/Dg5QiPEioiJ/, facebook https://www.facebook.com/1370101546190686_122132526987502924
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-14 | czas: 10
   materiał: posty/2026-12-14-post-dnia/post.md
   Zakresy wygłuszenia i przypomnienie: tydzień do końca sprzedaży bonów.
