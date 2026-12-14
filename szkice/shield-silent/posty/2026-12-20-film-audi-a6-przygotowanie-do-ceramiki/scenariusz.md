@@ -1,5 +1,7 @@
 # Film: Audi A6, przygotowanie auta do ceramiki (reels, TikTok)
 
+> 14.12.2026: właściciel nie wybrał żadnej wersji. Wszystkie pliki wideo usunięte z tego posta, nie publikujemy go. Kopia wersji jest na Macu właściciela (MarketingShield/filmy/Audi-A6-Cupra-reele). Lista ujęć do nagrania niżej zostaje.
+
 Źródło: nagrania właściciela z 12.12.2026 (IMG_4322–4389), kopia w /home/agent/praca-a6/zrodla.
 Tablica rejestracyjna rozmyta przy wjeździe do studia. Ujęcia ze śmieciami i rusztowaniem pominięte.
 
