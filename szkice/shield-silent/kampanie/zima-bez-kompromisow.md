@@ -156,7 +156,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [x] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-13 | czas: 10
   materiał: posty/2026-12-13-post-dnia/post.md
   Nadkole od środka, fabryczne tłumienie i test balansu. Wariant prezentowy z bonem.
-  wyświetlenia: 159
+  wyświetlenia: 163
   kliknięcia: 0
   link: https://www.instagram.com/p/Dg5QiPEioiJ/
   wynik: opublikowane 13.12 17:00: instagram https://www.instagram.com/p/Dg5QiPEioiJ/, facebook https://www.facebook.com/1370101546190686_122132526987502924
