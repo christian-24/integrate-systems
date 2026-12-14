@@ -88,7 +88,7 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: posty/2026-11-20-film-a-opis-pl-de/scenariusz.json
   Film 3 z 6. Proponowany sposób: panel (nagranie ekranu strony, szablon „pokaz-generatora”, inny mebel niż komoda z filmu A). Ten sam film nadaje się do podlinkowania w mailu aktywacyjnym 1 (forma D).
   materiał: posty/2026-12-10-pierwszy-opis/scenariusz.md
-- [ ] Opublikuj film „Pierwsze zdanie opisu decyduje, czy kupujący czyta dalej” | kto: ty | kanał: reels, linkedin | kiedy: 2026-12-12 | czas: 15
+- [-] Opublikuj film „Pierwsze zdanie opisu decyduje, czy kupujący czyta dalej” | kto: ty | kanał: reels, linkedin | kiedy: 2026-12-12 | czas: 15 | anulowano: 2026-12-15 | powód: termin minął, nieopublikowane
   cel: pokazać na jednym przykładzie różnicę między pierwszym zdaniem z listy cech a zdaniem, które mówi kupującemu, co dostaje
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/linkedin/drafts/2026-07-13-pierwsze-zdanie-opisu-decyduje.md

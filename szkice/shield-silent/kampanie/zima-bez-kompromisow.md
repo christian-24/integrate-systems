@@ -150,7 +150,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-11 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-11-post-dnia/post.md
   Mit absolutnej ciszy i dobór zakresu. Wariant prezentowy z bonem.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-12 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-12 | czas: 10 | anulowano: 2026-12-15 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-12-post-dnia/post.md
   Quiz o zimowych dźwiękach. Wariant prezentowy z bonem.
 - [x] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-13 | czas: 10
@@ -184,8 +184,9 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-21 | czas: 10
   materiał: posty/2026-12-21-post-dnia/post.md
   Najkrótszy dzień roku i brudny dywanik (zdjęcie z Drive), ekipa na święta i szary próg tylnych drzwi (drugie zdjęcie z Drive) albo „Znowu skarpetki?” z bonem na wyciszenie (rysunek, link shieldnsilent.pl/bon zamiast „Napisz BON”).
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-22 | czas: 10
-  Po zakończeniu sprzedaży bonów: krótki poradnik „Drzwi czy nadkola?”. CTA „Napisz model auta”.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-22 | czas: 10
+  materiał: posty/2026-12-22-post-dnia/post.md
+  Kurz przy nawiewie przed trasą na święta (zdjęcie z Drive), krótki poradnik „Drzwi czy nadkola?” z CTA „Napisz model auta” (prawdziwe zdjęcie drzwi z matą) albo „Fura czy odkurzacz?”: nagranie z trasy na DM (rysunek). Bon na ten dzień jest osobno w „Bon dnia”.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-23 | czas: 10
   Spokojny post z życzeniami i pytaniem o ulubioną trasę na święta, bez oferty bonów. Publikacja organiczna przed przerwą reklamową.
   Przerwa reklamowa Google i Meta: wstrzymanie wieczorem 23.12, wznowienie rano 27.12.
@@ -233,7 +234,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [-] Opublikuj story „Konferencja prasowa nawiewu” | kto: ty | kanał: instagram story | kiedy: 2026-12-10 | czas: 10 | anulowano: 2026-12-13 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   scenariusze.md – film 3.
-- [ ] Opublikuj reel „Przesłuchanie skrobaczki” | kto: ty | kanał: reels | kiedy: 2026-12-12 | czas: 15
+- [-] Opublikuj reel „Przesłuchanie skrobaczki” | kto: ty | kanał: reels | kiedy: 2026-12-12 | czas: 15 | anulowano: 2026-12-15 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-01-luzne-memy-i-story/scenariusze.md
   materiał: posty/2026-12-12-reel-przesluchanie-skrobaczki/scenariusz.md
   scenariusze.md – film 5.
@@ -271,7 +272,7 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
   kliknięcia: 0
   link: https://www.instagram.com/p/DgxeBtJivJZ/
   wynik: opublikowane 10.12 16:25: instagram https://www.instagram.com/p/DgxeBtJivJZ/, facebook https://www.facebook.com/1370101546190686_122131595439502924, story https://www.instagram.com/stories/shieldnsilent/4049149802444388853
-- [ ] Opublikuj post „Bon dnia”: Blask na Nowy Rok, DETAIL 1 290 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-12 | czas: 10
+- [-] Opublikuj post „Bon dnia”: Blask na Nowy Rok, DETAIL 1 290 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-12 | czas: 10 | anulowano: 2026-12-15 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-12-bon-dnia/post.md
   Publikacja o 8:00. Link shieldnsilent.pl/bon?usluga=d-detail.
 - [ ] Opublikuj post „Bon dnia”: 10 dni do Wigilii, bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł) | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-14 | czas: 10

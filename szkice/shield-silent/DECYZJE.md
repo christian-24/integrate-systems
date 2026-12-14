@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-15: Post dnia 22.12: „Drzwi czy nadkola?” jako wariant 2, bez bonu
+
+- Kontekst: wpis kampanii na 22.12 planował poradnik „Drzwi czy nadkola?” (1 z 4), a zasada grafik z 1.12 każe dać jako wariant 1 zdjęcie z Drive. Na Drive nie ma zdjęcia drzwi z matą ani nadkola od środka; jest w media/ (2026-11-22-wygluszenie-od-srodka-2.jpg).
+- Decyzja: wariant 1 to kurz przy nawiewie (zdjęcie z Drive, Mercedess A220/Przed/07_deska_nawiewy_przed.jpg), wariant 2 to „Drzwi czy nadkola?” na zdjęciu z media/, wariant 3 to rysunek „Fura czy odkurzacz?”. Żaden wariant nie mówi o bonach: bon na 22.12 jest w serii „Bon dnia”. Wpis kampanii na 22.12 ma „wybierz 1 z 3” i materiał.
+- Skutki: posty/2026-12-22-post-dnia/; właściciel może w oknie publikacji wybrać wariant 2, jeśli woli poradnik z planu.
+- Kto: agent
+
 ## 2026-12-14: Post dnia 21.12 bez hasła „ostatni dzień bonów”
 
 - Kontekst: wpis kampanii na 21.12 mówił „Ostatni dzień sprzedaży bonów. CTA „Napisz BON””, a seria „Bon dnia” ma 22.12 post „bon PDF od razu po płatności”. Od 8.12 CTA bonów to link shieldnsilent.pl/bon.
