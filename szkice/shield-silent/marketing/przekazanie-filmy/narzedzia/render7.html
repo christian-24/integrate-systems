@@ -1,0 +1,150 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PF;src:url('file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-SemiBold.ttf')}
+@font-face{font-family:PI;src:url('file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-Italic.ttf')}
+@font-face{font-family:IM;src:url('file:///home/agent/.local/share/fonts/Inter-Medium.ttf')}
+@font-face{font-family:IS;src:url('file:///home/agent/.local/share/fonts/Inter-SemiBold.ttf')}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Wersja po 3 recenzjach (13.12): pod „Loser” (129,5 BPM, pierwszy bit 0,309 s, cisza 5,20 s, drop 6,33 s, koniec 14,1 s).
+const Wd = 1080, Ht = 1920, FPS = 30, B = 60 / 83, PH = 0, END = 20 * 60 / 83;
+const c = document.getElementById('c'), x = c.getContext('2d');
+const tk = (k) => PH + k * B, SIL = tk(7.5), DROP = tk(8);
+const CREAM = '#F5F3EF', GOLD = '#B8955F';
+let M;
+const SH = {
+  bad1: { kl: 29, from: 0.15, sp: 0.55 }, cap: { kl: 31, from: 0.0, sp: 0.6 }, exh: { kl: 32, from: 0.0, sp: 0.5 },
+  carb: { kl: 33, from: 0.0, sp: 0.5 }, bad2: { kl: 30, from: 0.1, sp: 0.6 },
+  rev: { kl: 34, from: 0.9, sp: 0.6 }, side: { kl: 31, from: 2.4, sp: 0.6 }, w2: { kl: 35, from: 1.5, sp: 0.5 },
+  bad3: { kl: 28, from: 0.1, sp: 0.5 }, w3: { kl: 36, from: 0.0, sp: 0.6 }, hero: { kl: 36, from: 2.3, sp: 0.3 }, w4: { kl: 34, from: 0.0, sp: 0.5 },
+};
+// [czas od, ujęcie, przyciemnienie]: przed dropem ciemno (zgaszone światło), na dropie jasno
+const CUTS = [[0, 'bad1', 0.45], [tk(2), 'cap', 0.35], [tk(4), 'exh', 0.2], [tk(6), 'carb', 0.4], [tk(7), 'bad2', 0.35],
+  [DROP, 'rev'], [tk(10), 'side'], [tk(11), 'w4'], [tk(12), 'w2'], [tk(13), 'bad3'], [tk(14), 'w3'], [tk(15), 'hero']];
+const STRIPS = ['bad1', 'cap', 'exh', 'carb', 'w3'];
+const startOf = {}; for (const [t, n] of CUTS) if (startOf[n] == null) startOf[n] = t;
+for (const n of STRIPS) if (startOf[n] == null) startOf[n] = 0;
+
+async function init(meta) {
+  M = meta; for (const f of ['200px PF', '84px PI', '58px IM', '30px IS']) await document.fonts.load(f, 'ĄĘŁŚŻąęłśż');
+  makeGrain(); return { END, frames: Math.round(END * FPS) };
+}
+const cache = new Map();
+function img(k, f) {
+  const s = M.shots[k]; f = Math.max(1, Math.min(s.frames, Math.round(f) + 1));
+  const u = 'kl/' + String(k).padStart(2, '0') + '/' + String(f).padStart(4, '0') + '.jpg';
+  if (cache.has(u)) return cache.get(u);
+  const im = new Image(); im.src = u; const p = im.decode().then(() => im).catch(() => null);
+  cache.set(u, p); if (cache.size > 120) cache.delete(cache.keys().next().value); return p;
+}
+async function frameOf(n, t) {
+  const s = SH[n], m = M.shots[s.kl], S = m.S - 1 / m.fps;
+  return img(s.kl, Math.max(0, Math.min(S, s.from + (t - startOf[n]) * s.sp)) * m.fps);
+}
+const GR = 'saturate(0.62) contrast(1.12)';
+function drawImg(im, z, sliceX, sliceW, dx, dw, dy) {
+  if (!im) return;
+  const zz = z || 1, sw = (sliceW || 1) * Wd / zz, sh = Ht / zz;
+  const sx = (sliceX == null ? (Wd - sw) / 2 : sliceX * Wd + ((sliceW * Wd) - sw) / 2), sy = (Ht - sh) / 2;
+  x.save(); x.filter = GR; x.drawImage(im, sx, sy, sw, sh, dx || 0, dy || 0, dw || Wd, Ht); x.restore();
+}
+let grain;
+function makeGrain() {
+  grain = document.createElement('canvas'); grain.width = 1080; grain.height = 1920; const g = grain.getContext('2d'), id = g.createImageData(1080, 1920);
+  for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (Math.random() - 0.5) * 90; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
+  g.putImageData(id, 0, 0);
+}
+const sm = document.createElement('canvas'); sm.width = 270; sm.height = 480; const smx = sm.getContext('2d');
+function finish(fi) {
+  // poświata tylko z najjaśniejszych miejsc
+  smx.filter = 'brightness(0.55) contrast(3.2) blur(5px)'; smx.clearRect(0, 0, 270, 480); smx.drawImage(c, 0, 0, 270, 480); smx.filter = 'none';
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = 0.10; x.drawImage(sm, 0, 0, Wd, Ht); x.restore();
+  x.save(); x.globalCompositeOperation = 'overlay'; x.globalAlpha = 0.03;
+  x.translate((fi * 37) % 200 - 100, (fi * 53) % 200 - 100); x.drawImage(grain, -100, -100, Wd + 200, Ht + 200); x.restore();
+  const g = x.createRadialGradient(Wd / 2, Ht / 2, Ht * 0.35, Wd / 2, Ht / 2, Ht * 0.78);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.35)'); x.fillStyle = g; x.fillRect(0, 0, Wd, Ht);
+}
+const clamp = (v) => Math.max(0, Math.min(1, v)), eOut = (q) => 1 - Math.pow(1 - q, 3);
+const AZ = 'ABCDEFGHIJKLMNOPRSTUWYZĄĘŁŚŻŹĆŃÓ';
+function rnd(i, f) { const v = Math.sin(i * 12.9898 + f * 78.233) * 43758.5453; return v - Math.floor(v); }
+function env(t, t0, t1) { return Math.min(eOut(clamp((t - t0) / 0.45)), clamp((t1 - t) / 0.25)); }
+function shadowed(fn) { x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 14; x.shadowOffsetY = 0; fn(); }
+// tytuł: Playfair, litery odszyfrowują się z liter (bez symboli), etykieta złota pod spodem
+function title(word, label, t, t0, t1, y) {
+  if (t < t0 || t > t1) return;
+  const a = env(t, t0, t1), f = Math.floor(t * FPS / 2), n = word.length; let s = '';
+  for (let i = 0; i < n; i++) {
+    const lock = t0 + 0.05 + i * 0.035 + 0.2; const up = word[i] === word[i].toUpperCase();
+    if (word[i] === ' ' || t >= lock) s += word[i];
+    else { const ch = AZ[Math.floor(rnd(i, f) * AZ.length)]; s += up ? ch : ch.toLowerCase(); }
+  }
+  const rg = x.createRadialGradient(Wd / 2, y - 40, 0, Wd / 2, y - 40, 520); rg.addColorStop(0, 'rgba(0,0,0,' + 0.38 * a + ')'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = rg; x.fillRect(0, y - 560, Wd, 1040);
+  x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.fillStyle = CREAM;
+  let size = 200; x.font = size + 'px PF'; x.letterSpacing = '-2px';
+  const w = x.measureText(word).width; if (w > 840) { size = Math.floor(size * 840 / w); x.font = size + 'px PF'; }
+  shadowed(() => x.fillText(s, Wd / 2, y - (1 - eOut(clamp((t - t0) / 0.45))) * 14));
+  if (label) { const q = env(t, t0 + 0.55, t1); x.globalAlpha = q; x.font = '30px IS'; x.letterSpacing = '8px'; x.fillStyle = GOLD;
+    x.fillText(label.toUpperCase(), Wd / 2, y + 75 - (1 - eOut(clamp((t - t0 - 0.55) / 0.45))) * 14); }
+  x.restore();
+}
+function caption(label, text, t, t0, t1) {
+  if (t < t0 || t > t1) return;
+  const a = env(t, t0, t1), r = (1 - eOut(clamp((t - t0) / 0.45))) * 14;
+  const g = x.createLinearGradient(0, 1250, 0, 1800); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,' + 0.4 * a + ')');
+  x.fillStyle = g; x.fillRect(0, 1250, Wd, 670);
+  x.save(); x.globalAlpha = a; x.textAlign = 'center';
+  x.font = '30px IS'; x.letterSpacing = '6px'; x.fillStyle = GOLD; shadowed(() => x.fillText(label.toUpperCase(), Wd / 2, 1440 - r));
+  x.font = '58px IM'; x.letterSpacing = '0px'; x.fillStyle = CREAM; shadowed(() => x.fillText(text, Wd / 2, 1515 - r));
+  x.restore();
+}
+function cta(t, t0) {
+  if (t < t0) return;
+  const g = x.createLinearGradient(0, 1100, 0, 1920); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,' + 0.6 * clamp((t - t0) / 0.4) + ')');
+  x.fillStyle = g; x.fillRect(0, 1100, Wd, 820);
+  x.save(); x.textAlign = 'center';
+  x.globalAlpha = env(t, t0, 99); x.font = '30px IS'; x.letterSpacing = '10px'; x.fillStyle = GOLD; shadowed(() => x.fillText('SHIELD & SILENT', Wd / 2, 1380));
+  x.globalAlpha = env(t, t0 + 0.15, 99); x.font = '84px PI'; x.letterSpacing = '0px'; x.fillStyle = CREAM; shadowed(() => x.fillText('Umów termin', Wd / 2, 1480));
+  const w = 120 * eOut(clamp((t - t0 - 0.3) / 0.4)); x.globalAlpha = 1; x.fillStyle = GOLD; x.fillRect(Wd / 2 - w / 2, 1515, w, 2);
+  x.globalAlpha = env(t, t0 + 0.35, 99); x.font = '34px IM'; x.letterSpacing = '4px'; x.fillStyle = GOLD; shadowed(() => x.fillText('shieldnsilent.pl', Wd / 2, 1580));
+  x.restore();
+}
+async function render(fi) {
+  const t = fi / FPS;
+  x.filter = 'none'; x.fillStyle = '#000'; x.fillRect(0, 0, Wd, Ht);
+  if (false) {
+    // start: pięć pasków z różnymi ujęciami widocznych od pierwszej klatki, zsuwają się w jedno ujęcie
+    const q = clamp((t - (tk(1.2) - 0.35)) / 0.35), e = eOut(q), n = STRIPS.length, w = Wd / n;
+    const main = await frameOf('scr', t); drawImg(main, 1.04);
+    const ims = await Promise.all(STRIPS.map((s) => frameOf(s, t)));
+    for (let i = 0; i < n; i++) {
+      if (STRIPS[i] === 'scr') continue;
+      const dir = i % 2 ? 1 : -1, oy = e * Ht * dir, drift = (1 - e) * 20 * dir * t;
+      x.save(); x.beginPath(); x.rect(i * w + 2, 0, w - 4, Ht); x.clip();
+      drawImg(ims[i], 1.0, (1 - 1 / n) / 2, 1 / n, i * w, w, oy + drift); x.restore();
+    }
+    if (q < 1) { x.fillStyle = '#000'; for (let i = 1; i < n; i++) x.fillRect(i * w - 2, 0, 4, Ht); }
+  } else {
+    let k = 0; while (k + 1 < CUTS.length && CUTS[k + 1][0] <= t + 1e-9) k++;
+    const [t0, n, dim] = CUTS[k], e = t - t0;
+    const im = await frameOf(n, t);
+    const zDrop = t >= DROP && t < DROP + 0.5 ? 0.04 * Math.exp(-(t - DROP) / 0.15) : 0;
+    drawImg(im, 1.03 + 0.02 * e + zDrop);
+    if (dim) { x.fillStyle = 'rgba(0,0,0,' + dim + ')'; x.fillRect(0, 0, Wd, Ht); }
+  }
+  finish(fi);
+  // cisza w piosence: krótkie wygaszenie do czerni
+  if (t >= SIL && t < SIL + 0.2) { x.fillStyle = 'rgba(0,0,0,' + (1 - (t - SIL) / 0.2) * 0.9 + ')'; x.fillRect(0, 0, Wd, Ht); }
+  // przed dropem: delikatne „pulsowanie” światła na bitach; na dropie błysk jak włączenie światła
+  if (t < DROP) { const k = Math.floor(t / B), d = t - k * B; x.fillStyle = 'rgba(0,0,0,' + (0.25 * (1 - Math.exp(-d / 0.25))) + ')'; x.fillRect(0, 0, Wd, Ht); }
+  if (t >= DROP && t < DROP + 0.5) { x.fillStyle = 'rgba(255,255,255,' + 0.85 * Math.exp(-(t - DROP) / 0.09) + ')'; x.fillRect(0, 0, Wd, Ht); }
+  title('Po detailingu', 'shield & silent', t, tk(1) + 0.05, tk(4) - 0.05, 940);
+  caption('studio', 'Lakier pod światłem heksów', t, DROP + 0.4, tk(12) - 0.05);
+  cta(t, tk(16) + 0.1);
+  return true;
+}
+window.init = init; window.render = render;
+</script></body></html>

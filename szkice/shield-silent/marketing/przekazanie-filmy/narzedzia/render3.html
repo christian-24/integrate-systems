@@ -1,0 +1,140 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:BN;src:url('fonts/bebas.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:BN;src:url('fonts/bebas-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:IM;src:url('file:///home/agent/.local/share/fonts/Inter-Medium.ttf')}
+@font-face{font-family:IS;src:url('file:///home/agent/.local/share/fonts/Inter-SemiBold.ttf')}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Montaż „kino”: przygaszone kolory, paski na start, napis odszyfrowany, zdania trwają ponad cięciami. 129,5 BPM.
+const Wd = 1080, Ht = 1920, FPS = 30, B = 60 / 129.5, END = 32 * B;
+const c = document.getElementById('c'), x = c.getContext('2d');
+const tb = (k) => k * B;
+let M;
+const SH = {
+  foam: { kl: 2, from: 1.2, sp: 0.6 }, mitt: { kl: 4, from: 0.0, sp: 0.35 }, wheel: { kl: 5, from: 0.0, sp: 0.6 },
+  decon: { kl: 8, from: 0.3, sp: 0.7 }, rinse: { kl: 7, from: 0.4, sp: 0.6 }, drive: { kl: 16, from: 2.6, sp: 0.75 },
+  side: { kl: 27, from: 0.4, sp: 0.6 }, front: { kl: 26, from: 0.2, sp: 0.5 }, scr: { kl: 18, from: 0.1, sp: 0.45 },
+  pol: { kl: 21, from: 0.3, sp: 0.6 }, liq: { kl: 22, from: 0.1, sp: 0.6 }, low: { kl: 23, from: 0.1, sp: 0.4 },
+  half: { kl: 24, from: 0.2, sp: 0.7 }, mir: { kl: 25, from: 0.6, sp: 0.5 }, tape: { kl: 20, from: 0.2, sp: 0.6 },
+};
+// [bit od, ujęcie]; przed bitem 4 paski
+const CUTS = [[4, 'drive'], [6, 'side'], [8, 'foam'], [10, 'mitt'], [12, 'decon'], [14, 'wheel'], [16, 'scr'], [18, 'tape'],
+  [19, 'pol'], [20, 'liq'], [22, 'half'], [25, 'mir'], [28, null]];
+const STRIPS = ['foam', 'mitt', 'scr', 'pol', 'front'];
+const startOf = {}; for (const [k, n] of CUTS) if (n && startOf[n] == null) startOf[n] = tb(k);
+for (const n of STRIPS) if (startOf[n] == null) startOf[n] = 0;
+
+async function init(meta) {
+  M = meta; await document.fonts.load('200px BN'); await document.fonts.load('200px BN', 'ĘĄ'); await document.fonts.load('60px IM'); await document.fonts.load('60px IS');
+  makeGrain(); return { END, frames: Math.round(END * FPS) };
+}
+const cache = new Map();
+function img(k, f) {
+  const s = M.shots[k]; f = Math.max(1, Math.min(s.frames, Math.round(f) + 1));
+  const u = 'kl/' + String(k).padStart(2, '0') + '/' + String(f).padStart(4, '0') + '.jpg';
+  if (cache.has(u)) return cache.get(u);
+  const im = new Image(); im.src = u; const p = im.decode().then(() => im).catch(() => null);
+  cache.set(u, p); if (cache.size > 200) cache.delete(cache.keys().next().value); return p;
+}
+async function frameOf(n, t, ref) {
+  const s = SH[n], m = M.shots[s.kl], S = m.S - 1 / m.fps;
+  const st = Math.max(0, Math.min(S, s.from + (t - (ref == null ? startOf[n] : ref)) * s.sp));
+  return img(s.kl, st * m.fps);
+}
+const GR = 'grayscale(0.72) contrast(1.18) brightness(0.92)';
+function drawImg(im, dx, dy, w, h, z, sx0, sw) { // z: najazd; sx0/sw: wycinek źródła w poziomie (paski)
+  if (!im) return;
+  x.save(); x.filter = GR;
+  const cw = (sw || 1) * Wd, cx = (sx0 || 0) * Wd;
+  const zz = z || 1, srcW = cw / zz, srcH = Ht / zz, srcX = cx + (cw - srcW) / 2, srcY = (Ht - srcH) / 2;
+  x.drawImage(im, srcX, srcY, srcW, srcH, dx, dy, w, h); x.restore();
+}
+let grain;
+function makeGrain() {
+  grain = document.createElement('canvas'); grain.width = 540; grain.height = 960; const g = grain.getContext('2d'), id = g.createImageData(540, 960);
+  for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (Math.random() - 0.5) * 110; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
+  g.putImageData(id, 0, 0);
+}
+function finish() {
+  x.save(); x.globalCompositeOperation = 'overlay'; x.globalAlpha = 0.08;
+  x.drawImage(grain, Math.floor(Math.random() * 270), Math.floor(Math.random() * 480), 270, 480, 0, 0, Wd, Ht); x.restore();
+  const g = x.createRadialGradient(Wd / 2, Ht / 2, Ht * 0.28, Wd / 2, Ht / 2, Ht * 0.72);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)'); x.fillStyle = g; x.fillRect(0, 0, Wd, Ht);
+}
+const clamp = (v) => Math.max(0, Math.min(1, v)), eOut = (q) => 1 - Math.pow(1 - q, 3), eIO = (q) => q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+// --- napisy ---
+const GL = '#$%&*+-/\\~<>|=0123456789';
+function rnd(i, f) { const v = Math.sin(i * 12.9898 + f * 78.233) * 43758.5453; return v - Math.floor(v); }
+function scramble(word, t, t0, t1, y, size, sub) {
+  if (t < t0 || t > t1 + 0.3) return;
+  const fi = Math.floor(t * FPS / 2), out = clamp((t - t1) / 0.3), n = word.length;
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const lock = t0 + 0.12 + i * 0.07, show = t0 + i * 0.03;
+    if (t < show) { s += ' '; continue; }
+    if (word[i] === ' ') { s += ' '; continue; }
+    const unlock = out > 0 && rnd(i, 3) < out * 1.4;
+    s += (t >= lock && !unlock) ? word[i] : GL[Math.floor(rnd(i, fi) * GL.length)];
+  }
+  const z = 1 + 0.025 * clamp((t - t0) / (t1 - t0 + 0.01));
+  x.save(); x.translate(Wd / 2, y); x.scale(z, z);
+  x.font = size + 'px BN'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.letterSpacing = '6px';
+  x.shadowColor = 'rgba(0,0,0,0.65)'; x.shadowBlur = 30; x.shadowOffsetY = 8; x.fillStyle = '#fff'; x.fillText(s, 0, 0);
+  if (sub) { const q = clamp((t - t0 - 0.6) / 0.4); x.globalAlpha = q * (1 - out); x.font = '50px IM'; x.letterSpacing = (4 + 6 * (1 - eOut(q))) + 'px';
+    x.shadowBlur = 16; x.shadowOffsetY = 4; x.fillText(sub, 0, 82); }
+  x.restore();
+}
+function line(text, t, t0, t1, y, size, font) {
+  if (t < t0 || t > t1) return;
+  const qi = clamp((t - t0) / 0.35), qo = clamp((t - (t1 - 0.3)) / 0.3), a = eOut(qi) * (1 - qo);
+  x.save(); x.globalAlpha = a; x.filter = 'blur(' + ((1 - qi) * 10 + qo * 8).toFixed(1) + 'px)';
+  x.font = size + 'px ' + (font || 'IM'); x.textAlign = 'center'; x.letterSpacing = (1 + 4 * (1 - eOut(qi))) + 'px';
+  x.shadowColor = 'rgba(0,0,0,0.75)'; x.shadowBlur = 22; x.shadowOffsetY = 5; x.fillStyle = '#fff';
+  x.fillText(text, Wd / 2, y + (1 - eOut(qi)) * 24); x.restore();
+}
+async function render(fi) {
+  const t = fi / FPS;
+  x.filter = 'none'; x.fillStyle = '#000'; x.fillRect(0, 0, Wd, Ht);
+  if (t < tb(4) + 0.35) {
+    // start: pionowe paski z różnymi ujęciami, wjeżdżają po kolei; potem środkowy rośnie na cały kadr
+    const n = STRIPS.length, w = Wd / n, grow = clamp((t - tb(4)) / 0.35), g = eIO(grow);
+    const ims = await Promise.all(STRIPS.map((s, i) => frameOf(s, t, 0)));
+    if (grow > 0) { // przejście: paski rozjeżdżają się, pod spodem wchodzi pierwsze ujęcie
+      const im = await frameOf('drive', t); drawImg(im, 0, 0, Wd, Ht, 1.04 - 0.04 * g);
+    }
+    for (let i = 0; i < n; i++) {
+      const tin = i * B * 0.45 - 0.2, q = eOut(clamp((t - tin) / 0.3)); if (q <= 0) continue;
+      const dir = i % 2 ? 1 : -1, oy = (1 - q) * Ht * dir + g * Ht * dir * -1;
+      const sx0 = (1 - 1 / n) / 2;
+      x.save(); x.beginPath(); x.rect(i * w + 3, 0, w - 6, Ht); x.clip();
+      drawImg(ims[i], i * w, oy, w, Ht, 1.0, sx0, 1 / n); x.restore();
+    }
+  } else {
+    let k = 0; while (k + 1 < CUTS.length && tb(CUTS[k + 1][0]) <= t + 1e-9) k++;
+    const n = CUTS[k][1];
+    if (n) {
+      const e = t - tb(CUTS[k][0]), im = await frameOf(n, t);
+      drawImg(im, 0, 0, Wd, Ht, 1.03 + 0.025 * e);
+      // zamknięcie: paski zasuwają się do czerni przed końcową planszą
+      const cl = clamp((t - (tb(28) - 0.4)) / 0.4);
+      if (cl > 0) { const m = 5, w = Wd / m; x.fillStyle = '#000';
+        for (let i = 0; i < m; i++) { const q = eIO(clamp(cl * 1.6 - i * 0.12)); const h = q * Ht; if (i % 2) x.fillRect(i * w, 0, w + 1, h); else x.fillRect(i * w, Ht - h, w + 1, h); } }
+    }
+  }
+  finish();
+  // napisy: trwają ponad cięciami
+  scramble('CERAMIKA', t, tb(1.5), tb(7.6), 930, 260, 'przygotowanie lakieru');
+  line('mycie  ·  dekontaminacja  ·  felgi', t, tb(8) + 0.05, tb(16) - 0.05, 1520, 52);
+  scramble('RYSY', t, tb(16) + 0.05, tb(18.8), 930, 240);
+  line('korekta lakieru pod światłem', t, tb(18) + 0.05, tb(22) - 0.05, 1520, 52);
+  line('twoje auto zasługuje na więcej', t, tb(22) + 0.1, tb(28) - 0.3, 960, 56, 'IS');
+  line('Umów termin', t, tb(28.4), END + 1, 900, 64, 'IS');
+  line('shieldnsilent.pl', t, tb(29), END + 1, 990, 46);
+  return true;
+}
+window.init = init; window.render = render;
+</script></body></html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url('file:///home/agent/.local/share/fonts/Inter-Black.ttf')}
+@font-face{font-family:IS;src:url('file:///home/agent/.local/share/fonts/Inter-SemiBold.ttf')}
+@font-face{font-family:PI;src:url('file:///home/panel/IntegrateSystems/szkice/shield-silent/marketing/uklad/fonts/Playfair-Italic.ttf')}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const Wd = 1080, Ht = 1920, FPS = 30;
+const c = document.getElementById('c'), x = c.getContext('2d');
+let M, B, starts = [], END;
+const GOLD = '#D9B77E', GOLDD = '#9A7B4F';
+
+// ---------- dane ----------
+async function init(meta) {
+  M = meta; B = 60 / M.bpm;
+  let t = 0; for (const s of M.shots) { starts.push(t); t += s.beats * B; } END = t;
+  await document.fonts.load('150px IB'); await document.fonts.load('80px IS'); await document.fonts.load('90px PI');
+  makeGrain();
+  return { END, frames: Math.round(END * FPS) };
+}
+const TR = { 1: 'zoom', 2: 'whipU', 3: 'cut', 4: 'whipL', 5: 'cut', 6: 'cut', 7: 'zoom', 8: 'whipL', 9: 'cut', 10: 'spin', 11: 'whipU',
+  12: 'flash', 13: 'flash', 14: 'flash', 15: 'flash', 16: 'drop', 17: 'whipL', 18: 'zoom', 19: 'cut', 20: 'whipU', 21: 'spin',
+  22: 'cut', 23: 'whipL', 24: 'zoom', 25: 'flash' };
+const TW = 0.17; // pół szerokości przejścia (s)
+
+// ---------- obrazy ----------
+const cache = new Map();
+function img(k, f) {
+  const s = M.shots[k]; f = Math.max(1, Math.min(s.frames, Math.round(f) + 1));
+  const u = 'kl/' + String(k).padStart(2, '0') + '/' + String(f).padStart(4, '0') + '.jpg';
+  if (cache.has(u)) return cache.get(u);
+  const im = new Image(); im.src = u; const p = im.decode().then(() => im).catch(() => null);
+  cache.set(u, p); if (cache.size > 160) cache.delete(cache.keys().next().value);
+  return p;
+}
+// czas źródła (s) dla ujęcia k w czasie filmu t; zwraca też prędkość
+function srcT(k, t) {
+  const s = M.shots[k], D = s.beats * B; let u = (t - starts[k]) / D;
+  const S = s.S - 1 / s.fps;
+  const f = (u) => {
+    if (s.ramp === 'fastslow') return S * (0.25 * u + 0.75 * (1 - Math.pow(1 - u, 2)));
+    if (s.ramp === 'velo') return S * (u + 0.75 * Math.sin(2 * Math.PI * u) / (2 * Math.PI));
+    return S * u;
+  };
+  const uc = Math.max(0, Math.min(1, u));
+  const v = (f(Math.min(1, uc + 0.001)) - f(Math.max(0, uc - 0.001))) / (0.002 * D); // s źródła na s filmu
+  let st = f(uc); if (u > 1) st += (u - 1) * D * v; if (u < 0) st += u * D * v;
+  return { st: Math.max(0, Math.min(S, st)), v };
+}
+// klatka ujęcia k (z rozmyciem ruchu wynikającym z rampy) do bufora fr
+const fr = document.createElement('canvas'); fr.width = Wd; fr.height = Ht; const fx = fr.getContext('2d');
+async function frame(k, t) {
+  const s = M.shots[k], { st, v } = srcT(k, t);
+  const per = v * s.fps / FPS;
+  const n = Math.max(1, Math.min(5, Math.round(per / 1.5)));
+  const ims = [];
+  for (let j = 0; j < n; j++) ims.push(img(k, st * s.fps - j * per / n));
+  const got = await Promise.all(ims);
+  fx.globalAlpha = 1; fx.fillStyle = '#000'; fx.fillRect(0, 0, Wd, Ht);
+  for (let j = 0; j < got.length; j++) { if (!got[j]) continue; fx.globalAlpha = 1 / (j + 1); fx.drawImage(got[j], 0, 0, Wd, Ht); }
+  fx.globalAlpha = 1; return fr;
+}
+function put(src, tf, a) {
+  x.save(); applyTf(tf); x.globalAlpha = a == null ? 1 : a; x.drawImage(src, -Wd / 2, -Ht / 2, Wd, Ht); x.restore();
+}
+async function drawShot(k, t, tf) { put(await frame(k, t), tf); }
+function applyTf(tf) {
+  x.translate(Wd / 2 + (tf.dx || 0), Ht / 2 + (tf.dy || 0));
+  if (tf.a) x.rotate(tf.a);
+  const z = tf.z || 1; x.scale(z, z);
+}
+// ruch kierunkowy z rozmyciem: kilka kopii wzdłuż przesunięcia
+async function drawMoving(k, t, tf, vx, vy, vz) {
+  const src = await frame(k, t), N = 6;
+  for (let j = 0; j < N; j++) {
+    const f = j / (N - 1) - 0.5;
+    put(src, { dx: (tf.dx || 0) + vx * f, dy: (tf.dy || 0) + vy * f, z: (tf.z || 1) * (1 + (vz || 0) * f), a: tf.a }, 1 / (j + 1));
+  }
+}
+
+// ---------- efekty ----------
+const eIn = (q) => q * q * q, eOut = (q) => 1 - Math.pow(1 - q, 3);
+function beatFx(t) {
+  let z = 1, dx = 0, dy = 0;
+  const drop = starts[16];
+  for (let b = 0; b * B <= t + 1e-6; b++) {
+    const tb = b * B, d = t - tb; if (d < 0 || d > 0.6) continue;
+    const bar = b % 4 === 0, post = tb >= drop - 1e-6;
+    const e = Math.exp(-d / 0.11);
+    z += (bar ? (post ? 0.075 : 0.05) : (post ? 0.03 : 0.018)) * e;
+    if (bar) { const A = post ? 22 : 12; dx += A * e * Math.sin(d * 95 + b); dy += A * 0.8 * e * Math.cos(d * 77 + b * 2); }
+  }
+  return { z, dx, dy };
+}
+const small = document.createElement('canvas'); small.width = 270; small.height = 480; const sx = small.getContext('2d');
+function bloom(a) {
+  sx.filter = 'blur(5px) brightness(1.25) contrast(1.4)'; sx.clearRect(0, 0, 270, 480); sx.drawImage(c, 0, 0, 270, 480); sx.filter = 'none';
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = a; x.drawImage(small, 0, 0, Wd, Ht); x.restore();
+}
+let grain;
+function makeGrain() {
+  grain = document.createElement('canvas'); grain.width = 540; grain.height = 960; const g = grain.getContext('2d');
+  const id = g.createImageData(540, 960);
+  for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (Math.random() - 0.5) * 120; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
+  g.putImageData(id, 0, 0);
+}
+function finish(t) {
+  x.save(); x.globalCompositeOperation = 'overlay'; x.globalAlpha = 0.07;
+  const ox = Math.floor(Math.random() * 270), oy = Math.floor(Math.random() * 480);
+  x.drawImage(grain, ox, oy, 270, 480, 0, 0, Wd, Ht); x.restore();
+  const g = x.createRadialGradient(Wd / 2, Ht / 2, Ht * 0.3, Wd / 2, Ht / 2, Ht * 0.75);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.45)'); x.fillStyle = g; x.fillRect(0, 0, Wd, Ht);
+}
+function flash(a, col) { if (a <= 0.003) return; x.save(); x.globalAlpha = Math.min(1, a); x.fillStyle = col || '#fff'; x.fillRect(0, 0, Wd, Ht); x.restore(); }
+function leak(t, t0, dur) { // złote światło przechodzące przez kadr
+  const q = (t - t0) / dur; if (q < 0 || q > 1) return;
+  const px = -300 + q * (Wd + 600), a = Math.sin(Math.PI * q) * 0.55;
+  const g = x.createRadialGradient(px, Ht * 0.35, 0, px, Ht * 0.35, 900);
+  g.addColorStop(0, 'rgba(255,190,110,' + a + ')'); g.addColorStop(0.5, 'rgba(200,120,60,' + a * 0.4 + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = g; x.fillRect(0, 0, Wd, Ht); x.restore();
+}
+
+// ---------- napisy ----------
+function layout(word, font, size, track) {
+  x.font = size + 'px ' + font;
+  const pos = []; let acc = 0;
+  for (let i = 0; i < word.length; i++) {
+    const w = x.measureText(word.slice(0, i + 1)).width - x.measureText(word.slice(0, i)).width;
+    pos.push({ ch: word[i], x: acc, w }); acc += w + track * size;
+  }
+  const tot = acc - track * size;
+  for (const p of pos) p.x += (Wd - tot) / 2;
+  return { pos, tot };
+}
+function glyph(ch, px, py, size, font, o) {
+  o = o || {};
+  x.save(); x.translate(px, py); if (o.sx || o.sy) x.scale(o.sx || 1, o.sy || 1); if (o.r) x.rotate(o.r);
+  x.font = size + 'px ' + font; x.textBaseline = 'alphabetic'; x.globalAlpha = o.a == null ? 1 : o.a;
+  if (o.blur) x.filter = 'blur(' + o.blur + 'px)';
+  x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 24; x.shadowOffsetY = 8; x.fillStyle = o.col || '#fff'; x.fillText(ch, 0, 0);
+  if (o.glow) { x.shadowOffsetY = 0; x.shadowColor = o.glowCol || 'rgba(255,210,140,0.95)'; x.shadowBlur = o.glow; x.fillText(ch, 0, 0); }
+  x.restore();
+}
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const back = (p) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+function exitK(t, t1) { const q = clamp((t - (t1 - 0.16)) / 0.16); return q; } // 0..1 przy wyjściu
+
+// litery spadają z góry (pierwsza się pojawia), smuga, sprężyste lądowanie
+function tDrop(word, t, t0, t1, y, size) {
+  if (t < t0 || t > t1) return;
+  const L = layout(word, 'IB', size, 0.06), ex = exitK(t, t1);
+  L.pos.forEach((p, i) => {
+    let yy = y, a = 1, sy = 1, sx = 1, blur = 0;
+    if (i === 0) { const q = clamp((t - t0) / 0.14); a = q; sx = sy = 1.4 - 0.4 * eOut(q); blur = (1 - q) * 10; }
+    else {
+      const q = clamp((t - t0 - 0.12 - (i - 1) * 0.045) / 0.26); a = clamp(q * 4);
+      yy = y - (1 - back(q)) * 700;
+      const land = clamp((t - t0 - 0.12 - (i - 1) * 0.045 - 0.26) / 0.12);
+      if (q >= 1 && land < 1) { sy = 1 - 0.18 * Math.sin(Math.PI * land); sx = 1 + 0.1 * Math.sin(Math.PI * land); }
+      if (q > 0 && q < 0.85) for (let g = 1; g <= 3; g++) glyph(p.ch, p.x + p.w / 2 - p.w / 2, yy - g * 60 * (1 - q), size, 'IB', { a: a * 0.22 / g, blur: 4 * g });
+    }
+    a *= 1 - ex; blur += ex * 18; const s2 = 1 + ex * 0.35;
+    glyph(p.ch, (p.x - Wd / 2) * s2 + Wd / 2, yy - ex * 40, size, 'IB', { a, sx: sx * s2, sy: sy * s2, blur, glow: 26 });
+  });
+}
+// litery wbijają się po kolei (skala 2 -> 1, rozmycie)
+function tSlam(word, t, t0, t1, y, size) {
+  if (t < t0 || t > t1) return;
+  const L = layout(word, 'IB', size, 0.04), ex = exitK(t, t1);
+  L.pos.forEach((p, i) => {
+    const q = clamp((t - t0 - i * 0.035) / 0.16); if (q <= 0) return;
+    const s = 2.2 - 1.2 * eOut(q), cx = p.x + p.w / 2;
+    glyph(p.ch, cx - p.w / 2 * s, y + (s - 1) * size * 0.35, size, 'IB', { a: clamp(q * 3) * (1 - ex), sx: s, sy: s, blur: (1 - q) * 14 + ex * 16, glow: 18 });
+  });
+}
+// glitch: przesunięcia kanałów i plasterków
+function tGlitch(word, t, t0, t1, y, size) {
+  if (t < t0 || t > t1) return;
+  const L = layout(word, 'IB', size, 0.08), q = clamp((t - t0) / 0.2), ex = exitK(t, t1);
+  const jit = (t - t0 < 0.35 || ex > 0) ? 1 : (Math.sin(t * 40) > 0.93 ? 0.6 : 0);
+  const rnd = (s) => { const v = Math.sin(s * 12.9898 + Math.floor(t * FPS) * 78.233) * 43758.5; return v - Math.floor(v); };
+  for (const [col, off] of [['rgba(255,40,60,0.85)', -1], ['rgba(40,220,255,0.85)', 1], ['#fff', 0]]) {
+    L.pos.forEach((p, i) => {
+      const dx = off * 10 * jit + (rnd(i) - 0.5) * 40 * jit, dy = (rnd(i + 7) - 0.5) * 16 * jit;
+      x.save(); if (off) x.globalCompositeOperation = 'screen';
+      glyph(p.ch, p.x + dx, y + dy, size, 'IB', { a: q * (1 - ex) * (off ? 0.9 : 1), col, glow: off ? 0 : 14, glowCol: 'rgba(255,255,255,0.8)' });
+      x.restore();
+    });
+  }
+}
+// odsłanianie złotym paskiem
+function tWipe(word, t, t0, t1, y, size) {
+  if (t < t0 || t > t1) return;
+  const L = layout(word, 'IB', size, 0.06), q = clamp((t - t0) / 0.42), ex = exitK(t, t1);
+  const left = L.pos[0].x - 30, right = left + L.tot + 60, bx = left + (right - left) * eOut(q);
+  x.save(); x.beginPath(); x.rect(0, y - size * 1.1, bx, size * 1.5); x.clip();
+  L.pos.forEach((p) => glyph(p.ch, p.x, y + ex * -30, size, 'IB', { a: 1 - ex, glow: 20, blur: ex * 14 }));
+  x.restore();
+  const ba = q < 1 ? 1 : clamp(1 - (t - t0 - 0.42) / 0.25);
+  if (ba > 0) {
+    x.save(); x.globalAlpha = ba * (1 - ex); x.shadowColor = 'rgba(255,200,120,1)'; x.shadowBlur = 40; x.fillStyle = GOLD;
+    x.fillRect(bx - 7, y - size * 1.05, 14, size * 1.35); x.restore();
+  }
+  const ul = clamp((t - t0 - 0.3) / 0.3); // podkreślenie
+  x.save(); x.globalAlpha = (1 - ex); x.fillStyle = GOLD; x.shadowColor = 'rgba(255,200,120,0.9)'; x.shadowBlur = 20;
+  x.fillRect(Wd / 2 - (L.tot / 2) * eOut(ul), y + 34, L.tot * eOut(ul), 8); x.restore();
+}
+// litery wyskakują ze sprężyną + pulsująca poświata
+function tPop(word, t, t0, t1, y, size) {
+  if (t < t0 || t > t1) return;
+  const L = layout(word, 'IB', size, 0.07);
+  L.pos.forEach((p, i) => {
+    const q = clamp((t - t0 - i * 0.06) / 0.34); if (q <= 0) return;
+    const s = 0.2 + 0.8 * back(q), cx = p.x + p.w / 2;
+    const pulse = 26 + 14 * Math.sin((t - t0) * 7);
+    glyph(p.ch, cx - p.w / 2 * s, y - (1 - q) * 60, size, 'IB', { a: clamp(q * 3), sx: s, sy: s, blur: (1 - q) * 10, glow: pulse });
+  });
+}
+function tSub(text, t, t0, t1, y, size, col) {
+  if (t < t0 || t > t1) return;
+  const q = clamp((t - t0) / 0.4), ex = exitK(t, t1);
+  x.save(); x.font = size + 'px PI'; const w = x.measureText(text).width; x.restore();
+  glyph(text, (Wd - w) / 2, y + (1 - eOut(q)) * 40, size, 'PI', { a: q * (1 - ex), blur: (1 - q) * 12, col: col || GOLD, glow: 22 });
+}
+function tSmall(text, t, t0, t1, y, size) { // mały napis z rozstrzeleniem liter
+  if (t < t0 || t > t1) return;
+  const q = clamp((t - t0) / 0.35), ex = exitK(t, t1);
+  const L = layout(text, 'IS', size, 0.25 + 0.25 * (1 - eOut(q)));
+  L.pos.forEach((p) => glyph(p.ch, p.x, y, size, 'IS', { a: q * (1 - ex), col: '#F3D9A4', glow: 14 }));
+}
+
+function scrim(t, t0, t1, y, h) {
+  if (t < t0 || t > t1) return;
+  const a = Math.min(clamp((t - t0) / 0.2), clamp((t1 - t) / 0.2)) * 0.55;
+  const g = x.createRadialGradient(Wd / 2, y, 0, Wd / 2, y, h);
+  g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.save(); x.fillStyle = g; x.fillRect(0, y - h, Wd, 2 * h); x.restore();
+}
+function texts(t) {
+  const b = (n) => n * B;
+  scrim(t, 0.05, b(3.8), 850, 420); scrim(t, b(4), b(8), 860, 400); scrim(t, b(14), b(17.6), 870, 380);
+  scrim(t, b(32), b(35.6), 860, 400); scrim(t, b(38), b(41.8), 870, 400); scrim(t, b(47), END + 1, 920, 520);
+  tSmall('ZANIM', t, 0.05, b(3.8), 745, 78);
+  tSlam('CERAMIKA', t, 0.3, b(3.8), 900, 150);
+  tDrop('MYCIE', t, b(4) + 0.02, b(8) - 0.02, 900, 190);
+  tSlam('DEKONTAMINACJA', t, b(14) + 0.02, b(17.6), 900, 100);
+  tGlitch('RYSY', t, b(32) + 0.02, b(35.6), 900, 200);
+  tWipe('KOREKTA', t, b(38) + 0.02, b(41.8), 900, 160);
+  tPop('GOTOWE', t, b(47) + 0.05, END + 1, 860, 180);
+  tSub('na ceramikę', t, b(48), END + 1, 1030, 132, '#F3D9A4');
+}
+
+// ---------- klatka ----------
+async function render(fi) {
+  const t = fi / FPS;
+  x.fillStyle = '#000'; x.fillRect(0, 0, Wd, Ht);
+  let k = 0; while (k + 1 < starts.length && starts[k + 1] <= t + 1e-9) k++;
+  const bf = beatFx(t);
+  // najbliższa granica ujęć
+  let kb = null, d = 0;
+  if (k > 0 && t - starts[k] < TW) { kb = k; d = t - starts[k]; }
+  else if (k + 1 < starts.length && starts[k + 1] - t < TW) { kb = k + 1; d = t - starts[k + 1]; }
+  const tr = kb ? TR[kb] : 'cut';
+  const base = { z: bf.z, dx: bf.dx, dy: bf.dy };
+  if (kb && (tr === 'whipL' || tr === 'whipU')) {
+    const q = (d + TW) / (2 * TW), hor = tr === 'whipL', L = hor ? Wd : Ht;
+    const e = q < 0.5 ? 0.5 * eIn(q * 2) : 1 - 0.5 * eIn((1 - q) * 2);
+    const sh = e * L * base.z, vel = Math.sin(Math.PI * q) * L * 0.45;
+    const o = (v) => hor ? { dx: base.dx + v, dy: base.dy } : { dx: base.dx, dy: base.dy + v };
+    await drawMoving(kb - 1, t, { ...base, ...o(-sh) }, hor ? vel : 0, hor ? 0 : vel, 0);
+    await drawMoving(kb, t, { ...base, ...o(L * base.z - sh) }, hor ? vel : 0, hor ? 0 : vel, 0);
+  } else if (kb && (tr === 'zoom' || tr === 'drop')) {
+    const q = (d + TW) / (2 * TW);
+    if (q < 0.5) { const e = eIn(q * 2); await drawMoving(kb - 1, t, { ...base, z: base.z * (1 + 1.6 * e) }, 0, 0, 0.5 * e); }
+    else { const e = 1 - eOut((q - 0.5) * 2); await drawMoving(kb, t, { ...base, z: base.z * (1 + 0.9 * e) }, 0, 0, 0.4 * e); }
+  } else if (kb && tr === 'spin') {
+    const q = (d + TW) / (2 * TW), sgn = kb % 2 ? 1 : -1;
+    if (q < 0.5) { const e = eIn(q * 2); await drawMoving(kb - 1, t, { ...base, a: sgn * 0.7 * e, z: base.z * (1 + 1.1 * e) }, 0, 0, 0.25 * e); }
+    else { const e = 1 - eOut((q - 0.5) * 2); await drawMoving(kb, t, { ...base, a: -sgn * 0.7 * e, z: base.z * (1 + 1.1 * e) }, 0, 0, 0.25 * e); }
+  } else {
+    let z = base.z;
+    if (t >= starts[25]) z *= 1 + 0.05 * (t - starts[25]); // powolny najazd na koniec
+    await drawShot(k, t, { ...base, z });
+  }
+  if (M.shots[k].bloom) bloom(t >= starts[16] && t < starts[16] + 1.2 ? 0.75 : 0.45);
+  // błyski
+  for (const kk of [12, 13, 14, 15, 16, 25, 2]) {
+    const dd = t - starts[kk]; if (dd >= 0 && dd < 0.4) flash((kk === 16 ? 1 : kk === 2 ? 0.35 : 0.6) * Math.exp(-dd / (kk === 16 ? 0.12 : 0.06)));
+  }
+  leak(t, starts[16] - 0.05, 1.3); leak(t, starts[25] + 0.1, 1.6);
+  finish(t);
+  texts(t);
+  return true;
+}
+window.init = init; window.render = render;
+</script></body></html>
