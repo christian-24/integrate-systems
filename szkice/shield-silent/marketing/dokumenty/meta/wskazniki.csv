@@ -1,0 +1,64 @@
+data;pora;kanal;nazwa;wydane_zl;wyswietlenia;zasieg;klikniecia;rozmowy;zgloszenia_formularz;koszt_kontaktu_zl;uwagi
+2026-12-14;poludnie;reklama_7d;F4 Lepsze audio formularz;27,63;2089;1652;9;;1;27,63;okres 7-13.12, czestotliwosc 1,26, CTR link 0,43%
+2026-12-14;poludnie;reklama_7d;F1 Drzwi od 1590 formularz;21,80;1655;1114;17;;0;;okres 7-13.12, czestotliwosc 1,49, CTR link 1,03%
+2026-12-14;poludnie;kampania_7d;Formularz - Cisza (F1+F4);49,43;3744;;26;;1;49,43;okres 7-13.12, ocena po 15 zgloszeniach albo 250 zl
+2026-12-14;poludnie;reklama_7d;S1 Drzwi od 1590;33,46;3295;2429;13;;;;okres 7-13.12, czestotliwosc 1,36, CTR link 0,39%
+2026-12-14;poludnie;reklama_7d;S4 Lepsze audio;7,77;827;791;6;;;;okres 7-13.12, CTR link 0,73%
+2026-12-14;poludnie;reklama_7d;S5 Cennik;5,48;657;604;4;;;;okres 7-13.12, CTR link 0,61%
+2026-12-14;poludnie;kampania_7d;Wiadomosci - Cisza (S1+S4+S5);46,71;4779;;23;6;;7,79;okres 7-13.12, rozmowy liczone w skrzynce (7.12: 5, 10.12: 1), kampania WYLACZONA
+2026-12-14;poludnie;reklama_7d;B1 Bon film;65,29;7512;5505;157;;;;okres 7-13.12, 48 wejsc na strone (1,36 zl), CTR link 2,09%, ranking ponizej sredniej, konczy sie 19.12
+2026-12-14;poludnie;reklama_dzis;Formularz - Cisza;0,47;30;30;1;0;0;;do 16:05, status Przygotowywanie (edycja 14.12 ok. 10:31)
+2026-12-14;poludnie;reklama_dzis;Ruch - bon (B1);0,93;328;;12;;;;do 16:05
+2026-12-14;poludnie;reklama_dzis;Wiadomosci - Cisza;0;0;0;0;0;;;wylaczona
+2026-12-14;poludnie;reklama_dzis;Post Nowosc elastomerowa powloka (kampania formularz);0;0;0;0;;0;;NOWA, 30 zl/dzien, status Przygotowywanie
+2026-12-14;poludnie;post_ig;Co daje wygluszenie nadkoli (zdjecie 13.12);;196;114;;;;;15 interakcji, 8 polubien, 2 komentarze, 1 udostepnienie
+2026-12-14;poludnie;post_fb;Co daje wygluszenie nadkoli (zdjecie 13.12);;0;;;;;;FB 0 wyswietlen
+2026-12-14;poludnie;post_ig;Bon E36 (zdjecie 10.12);;266;138;;;;;12 interakcji, 1 udostepnienie
+2026-12-14;poludnie;post_fb;Bon E36 (zdjecie 10.12);;0;;;;;;
+2026-12-14;poludnie;post_ig;Elastomerowa powloka (zdjecie 9.12);;229;131;;;;;14 interakcji, 0 komentarzy
+2026-12-14;poludnie;post_fb;Elastomerowa powloka (zdjecie 9.12);;0;;;;;;
+2026-12-14;poludnie;post_ig;Nic nie chce na swieta, bon 450 (zdjecie 8.12);;256;135;;;;;14 interakcji
+2026-12-14;poludnie;post_fb;Nic nie chce na swieta (zdjecie 8.12);;1;;;;;;
+2026-12-14;poludnie;post_fbig;Caly korek trabi (rolka AI 7.12);;1012;215;;;;;41 interakcji, 3 udostepnienia, 62 odtworzen 3 s, sredni czas 4 s, 3 obserwujacych
+2026-12-14;poludnie;post_fb;Nie wiesz co wybrac na prezent (rolka bon 6.12);;5890;;106;;;;5690 z reklam, 2426 odtworzen 3 s, sredni czas 10 s
+2026-12-14;poludnie;post_ig;Nie wiesz co wybrac na prezent (rolka bon 6.12);;379;263;;;;;11 interakcji, sredni czas 6 s
+2026-12-14;poludnie;post_ig;Chcesz miec swiety spokoj -10% (zdjecie 4.12);;423;235;;;;;9 interakcji, 3 udostepnienia
+2026-12-14;poludnie;post_fb;Chcesz miec swiety spokoj -10% (zdjecie 4.12);;26;;;;;;
+2026-12-14;poludnie;post_ig;Audi SQ7 czyszczenie wnetrza (rolka 3.12);;794;547;;;;;30 interakcji, 7 udostepnien, sredni czas 5 s
+2026-12-14;poludnie;post_fb;Audi SQ7 czyszczenie wnetrza (rolka 3.12);;23;;;;;;8 odtworzen 3 s
+2026-12-14;poludnie;post_ig;Prezent dla kogos kto ma wszystko (zdjecie 1.12);;714;366;;;;;18 interakcji, 5 udostepnien, 1 obserwujacy
+2026-12-14;poludnie;obserwujacy;FB nowi w 30 dniach;;;;;;;;3 nowych (14.11-13.12); liczby lacznej FB i IG nie odczytano
+2026-12-14;wieczor;reklama_dzis;F1 Drzwi od 1590 formularz;4,66;452;452;6;;0;;do 20:10, CTR link 1,33%, budzet kampanii 42 zl/dzien od ok. 17:00
+2026-12-14;wieczor;reklama_dzis;F4 Lepsze audio formularz;0,66;70;67;1;;0;;do 20:10, CTR link 1,43%
+2026-12-14;wieczor;kampania_dzis;Formularz - Cisza (F1+F4);5,32;522;;7;;0;;do 20:10, 0 zgloszen w Centrum leadow
+2026-12-14;wieczor;reklama_dzis;Ruch - bon (B1);8,01;944;855;19;;;;do 20:10, CTR link 2,01%, 5 wejsc na strone (1,60 zl)
+2026-12-14;wieczor;reklama_dzis;Wiadomosci - Cisza;0;0;0;0;0;;;wylaczona, 0 nowych rozmow w skrzynce
+2026-12-14;wieczor;reklama_dzis;Post Nowosc elastomerowa powloka;0;0;0;0;;0;;wylaczona 14.12 ok. 17:00
+2026-12-14;wieczor;post_ig;Co daje wygluszenie nadkoli (zdjecie 13.12);;206;118;;;;;15 interakcji, 2 komentarze, 1 udostepnienie
+2026-12-14;wieczor;post_fb;Co daje wygluszenie nadkoli (zdjecie 13.12);;0;;;;;;
+2026-12-14;wieczor;obserwujacy;FB i IG lacznie;;;;;;;;FB 7, IG 40
+2026-12-15;poludnie;reklama_dzis;F1 Drzwi od 1590 formularz;0,00;1;1;0;;0;;do ok. 16:00, Meta nie wydaje na F1
+2026-12-15;poludnie;reklama_dzis;F4 Lepsze audio formularz;21,75;1681;1499;10;;0;;do ok. 16:00, CTR link 0,59%, czestotliwosc 1,12, CPM 12,94 zl, CPC link 2,17 zl
+2026-12-15;poludnie;kampania_dzis;Formularz - Cisza (F1+F4);21,75;1682;;10;;0;;0 nowych zgloszen w Centrum leadow; od podniesienia budzetu ok. 27 zl i 0 zgloszen
+2026-12-15;poludnie;reklama_dzis;Ruch - bon (B1);3,91;360;301;9;;;;do ok. 16:00, CTR link 2,50%, 1 wyswietlenie strony docelowej (3,91 zl)
+2026-12-15;poludnie;reklama_dzis;Wiadomosci - Cisza;0;0;0;0;0;;;wylaczona, 0 nowych rozmow
+2026-12-15;poludnie;reklama_dzis;Post Nowosc elastomerowa powloka;0,00;0;0;0;;0;;reklama Aktywna, ale 0 zl wydane (wylaczona na poziomie kampanii/zestawu)
+2026-12-15;poludnie;post_ig;Co daje wygluszenie nadkoli (zdjecie 13.12);;217;122;;;;;15 interakcji, 8 polubien, 2 komentarze, 1 udostepnienie
+2026-12-15;poludnie;post_fb;Co daje wygluszenie nadkoli (zdjecie 13.12);;0;;;;;;
+2026-12-15;poludnie;post_ig;Bon E36 (zdjecie 10.12);;275;140;;;;;13 interakcji
+2026-12-15;poludnie;obserwujacy;FB i IG lacznie;;;;;;;;FB 7, IG 40 (bez zmian od 14.12)
+2026-12-15;wieczor;reklama_dzis;F4 Lepsze audio formularz;26,77;2057;1801;17;;0;;do 20:10, CTR link 0,83%, czestotliwosc 1,14, CPM 13,01 zl, CPC link 1,57 zl
+2026-12-15;wieczor;reklama_dzis;F1 Drzwi od 1590 formularz;0,00;1;1;0;;0;;Meta nie wydaje na F1
+2026-12-15;wieczor;kampania_dzis;Formularz - Cisza (F1+F4);26,77;2058;1801;17;;0;;budzet 42 -> 15 zl o 16:26; od 14.12 ok. 32 zl i 0 zgloszen
+2026-12-15;wieczor;reklama_dzis;S1 Drzwi od 1590;1,82;191;184;0;0;;;wiadomosci wl. 16:19
+2026-12-15;wieczor;reklama_dzis;S4 Lepsze audio;3,33;346;320;2;0;;;CTR link 0,58%
+2026-12-15;wieczor;reklama_dzis;S5 Cennik;0,00;0;0;0;0;;;
+2026-12-15;wieczor;kampania_dzis;Wiadomosci - Cisza;5,15;537;468;2;0;;;od 16:19, CPM 9,59 zl, 0 nowych rozmow w skrzynce
+2026-12-15;wieczor;reklama_dzis;Ruch - bon (B1);6,83;569;451;22;;;;CTR link 3,87%, 6 wyswietlen strony docelowej (1,14 zl), 27% klikniec
+2026-12-15;wieczor;reklama_dzis;Post Nowosc elastomerowa powloka;0,00;0;0;0;;0;;wl. 15:34, budzet 30 zl, wszystko Aktywna, 0 zl po 4,5 h
+2026-12-15;wieczor;post_ig;Nie jestesmy najtansi (rolka detailing 15.12);;182;126;;;;;12 interakcji, 9 polubien, sredni czas 7 s, ok. 3 h po publikacji
+2026-12-15;wieczor;post_fb;Nie jestesmy najtansi (rolka detailing 15.12);;4;;;;;;2 widzow, 1 odtworzenie 3 s
+2026-12-15;wieczor;post_ig;Co daje wygluszenie nadkoli (zdjecie 13.12);;225;126;;;;;16 interakcji, 2 komentarze, 1 udostepnienie
+2026-12-15;wieczor;post_fb;Co daje wygluszenie nadkoli (zdjecie 13.12);;1;;;;;;
+2026-12-15;wieczor;post_ig;Bon E36 (zdjecie 10.12);;279;141;;;;;13 interakcji
+2026-12-15;wieczor;obserwujacy;FB i IG lacznie;;;;;;;;FB 8 (+1), IG 41 (+1)

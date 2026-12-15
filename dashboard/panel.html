@@ -1018,6 +1018,55 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 .odb-bars{list-style:none;margin:0;padding:0;font-size:13px}.odb-bars li{display:grid;grid-template-columns:minmax(0,7.5em) 1fr 3.2em;gap:6px;align-items:center;margin:3px 0}.odb-bars li>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .odb-bars b{display:block;height:8px;border-radius:3px;background:var(--accent)}.odb-bars small{text-align:right;color:var(--ink-2)}
 .odb-top{margin:0;padding-left:18px;font-size:13.5px}.odb-top li{margin:3px 0}.odb-days td.test{color:var(--l-yellow)}
+/* Marketing: silnik (prefiks mke-, widoki Kierunek, Rejestr, Plan, Dokumenty) */
+.mke-p{display:grid;gap:var(--g-s)}.mke-p>.sg-top{margin-bottom:0}.mke-p .sg-sub{margin:var(--g-s) 0 0}
+.mke-rl{list-style:none;margin:0;padding:0;display:grid;gap:var(--g-xs)}
+.mke-rl>li{border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;min-width:0}
+.mke-rl summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;min-height:32px;padding-top:4px}
+.mke-wn{flex-basis:100%;font-size:var(--fs-sm);font-weight:400;color:var(--ink-2);overflow-wrap:anywhere}
+.mke-row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.mke-row .muted{font-size:var(--fs-sm)}
+.mke-lnk{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;text-align:left;overflow-wrap:anywhere}
+.mke-os{list-style:none;margin:0 0 var(--g-s);padding:0;display:grid;gap:6px;font-size:var(--fs-sm)}.mke-os li{overflow-wrap:anywhere}
+.mke-tw{max-width:100%}.mke-t td,.mke-t th{vertical-align:top}.mke-t th small{font-weight:400}.mke-wrap{white-space:normal!important;min-width:12em;text-align:left!important}
+.mke-dl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.mke-dl>li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.mke-dt{display:grid;min-width:0}.mke-dt b{font-size:var(--fs-md);font-weight:600;overflow-wrap:anywhere}.mke-dt small{overflow-wrap:anywhere}
+.mke-old{color:var(--l-yellow)}
+.mke-form{display:grid;gap:var(--g-s);margin-top:var(--g-s)}
+.mke-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:var(--g-s)}
+.mke-f{display:grid;gap:var(--g-xs);min-width:0}.mke-f>span{font-size:var(--fs-xs);color:var(--ink-2)}.mke-f .fi{width:100%}
+.mke-json{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.mke-sub2{gap:var(--g-xs);margin-top:var(--g-s)}.mke-sub2 .seg{min-height:32px;padding:0 12px}
+.mke-md{max-width:none}.mke-ork{border-left:3px solid var(--accent)}
+.mke-prev{border-left:3px solid var(--accent)}
+/* wpisy rejestru i wiersze kursu jako karty: pierwsza linia obiekt i okres (z przyciskami), druga liczby */
+.mke-lh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.mke-akt{display:inline-flex;gap:6px;margin-left:auto;flex:none}
+.mke-on{box-shadow:inset 3px 0 0 var(--accent);padding-left:10px!important}
+.mke-ed{margin-top:var(--g-xs);padding-bottom:var(--g-xs)}
+.mke-kl{list-style:none;margin:0;padding:0;display:grid}
+.mke-kl>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.mke-kl>li:last-child{border-bottom:0}.mke-kl>li>.mke-ed{grid-column:1/-1}
+.mke-kt{min-width:0;overflow-wrap:anywhere}.mke-kt .lz{vertical-align:1px}
+.mke-kn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;font-size:var(--fs-sm);min-width:0}
+.mke-kn>div{display:flex;gap:5px;align-items:baseline;min-width:0}
+.mke-kn dt{color:var(--ink-2)}.mke-kn dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mke-kn .mke-wide dd{font-weight:400}.mke-kn .mke-wide dd small{display:inline}
+.mke-sh{display:flex;align-items:center;gap:8px}.mke-sh .btn{margin-left:auto}
+.mke-new{margin-top:var(--g-s)}.mke-fg>.mke-lng{grid-column:1/-1}
+.mke-ok{display:block}.mke-kd{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}.mke-kd .sg-bar{margin-top:4px}.mke-pc{font-weight:600}
+@media (max-width:820px){.mke-kn .mke-wide{display:block}.mke-kn .mke-wide dt,.mke-kn .mke-wide dd{display:inline}.mke-kn .mke-wide dt{margin-right:5px}}
+@media (min-width:821px){
+  .mke-mg>li,.mke-ld>li{grid-template-columns:minmax(0,2fr) minmax(0,5fr) auto;align-items:center}
+  .mke-mg .mke-kn,.mke-ld .mke-kn{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(var(--mk-n,6),minmax(0,1fr));gap:2px 10px}
+  .mke-ld .mke-kn{grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr) repeat(4,minmax(0,.9fr))}
+  .mke-mg .mke-kn>div,.mke-ld .mke-kn>div{display:grid;gap:0;align-content:start}
+  .mke-mg .mke-kn dt,.mke-ld .mke-kn dt{font-size:var(--fs-xs)}
+  .mke-mg .mke-akt,.mke-ld .mke-akt{grid-column:3;grid-row:1}}
+@media (max-width:820px){.mk-sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.mk-sub .seg{flex:none}
+  .mke-dl>li{grid-template-columns:minmax(0,1fr) auto}.mke-dl>li>small{grid-column:1}.mke-dl>li>.btn{grid-column:2;grid-row:1/3;min-height:40px}
+  .mke-rl summary{min-height:40px}.mke-sub2 .seg,.mke-form .btn,.mke-akt .btn,.mke-sh .btn{min-height:40px}
+  .mke-kn .mke-nul{display:none}}
 .okp-pora{margin:4px 0 0}
 .sg-ed .sg-f{display:grid;gap:2px;margin-bottom:6px;font-size:12.5px;color:var(--ink-2)}.sg-f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg-ta{width:100%;min-height:6em;font:inherit;font-size:13.5px}
 .mdx{padding:8px 12px 10px;font-size:13.5px;color:var(--ink-2);max-height:360px;overflow:auto;overflow-wrap:anywhere}
@@ -3541,6 +3590,7 @@ function normalize(raw){
       id:x.id,project:String(x.project||''),projectName:String(x.projectName||x.project||''),title:x.title,type:String(x.type||'post'),
       date:String(x.date||'').slice(0,10),channels:Array.isArray(x.channels)?x.channels.map(String):[],state:String(x.state||'')})),
     wyniki:raw.wyniki&&typeof raw.wyniki==='object'?raw.wyniki:null,   /* wyniki.py: połączenia, uprawnienia, miesiąc (bez tokenów) */
+    marketing:raw.marketing&&typeof raw.marketing==='object'&&!Array.isArray(raw.marketing)?raw.marketing:{},   /* Marketing: silnik: {pid: {swiatlo, nastepny_krok}} */
     pora:raw.pora&&typeof raw.pora==='object'?raw.pora:{},              /* odbiorcy.py: polecana pora publikacji (poraFor) */
     film:raw.film&&typeof raw.film==='object'?{available:!!raw.film.available,explainer:!!raw.film.explainer,account:String(raw.film.account||'')}:null,
     studio:raw.studio&&typeof raw.studio==='object'&&!Array.isArray(raw.studio)?raw.studio:{},
@@ -7020,12 +7070,12 @@ function wyTab(p){
   const pids=p.mem?[...p.mem]:[p.id];
   const sb=OS.sub['p:'+p.id];
   const mk=pids.filter(id=>(D.campaigns||[]).some(c=>c.project===id)||D.tasks.some(t=>t.project===id&&t.kind==='publikacja'));
-  return mkSub('p:'+p.id)+(sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):sb==='od'?odbView(mk.length?mk:[p.id]):osView(pids));
+  return mkSub('p:'+p.id)+(mkIs(sb)?mkView(sb,[p.id]):sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):sb==='od'?odbView(mk.length?mk:[p.id]):osView(pids));
 }
 /* Marketing: zakładki Oś czasu, Statystyki (decyzja właściciela 26.11) i Strategia (2.12) */
 function mkSub(key){
   const cur=OS.sub[key]||'os',b=(k,n)=>'<button type="button" class="seg" data-mksub="'+k+'" data-mkkey="'+esc(key)+'" aria-pressed="'+(cur===k)+'" data-k="mksub:'+k+'">'+n+'</button>';
-  return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+b('sg','Strategia')+b('od','Odbiorcy')+'</div>';
+  return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+b('sg','Strategia')+b('od','Odbiorcy')+mkSubBtns(key,b)+'</div>';   /* Marketing: silnik (mkSubBtns) */
 }
 /* Marketing → Strategia (3.12): dla każdego projektu z marketingiem cel i miernik kampanii z wynikiem, grupa docelowa
    i przekaz, rytm i kanały, kierunek z recenzji właściciela, zasady wyglądu (skrót z linkiem), wyniki 4 tygodni
@@ -7242,6 +7292,364 @@ function stOne(pid){
   return h+'</div>';
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;if(b.dataset.mksub==='sg'){SG.d={};SG.ed=''}if(b.dataset.mksub==='od')ODB.d={};render(true)});
+/* ---------- Marketing: silnik (prefiks mk, marketing/api.py, umowa marketing/UMOWA.md). Podzakładki Kierunek, Rejestr,
+   Plan i Dokumenty w Marketingu (menu i strona projektu). Dane: GET /api/marketing (profil, kurs, kontrola reguł,
+   modele, orkiestrator), /api/marketing/rejestr (bez danych osób), /api/marketing/dokumenty; zapis POST /api/marketing/*
+   z wersją pliku (409 = odświeżenie). Silnik tylko proponuje: nic nie wysyła i nie zmienia reklam. ---------- */
+const MK={pid:'',d:{},r:{},dk:{},prev:null,busy:'',poll:{},ed:'',ked:''};
+const MK_KOLEJ={wlasciciel:'czeka na studio',klient:'czeka na klienta'},MK_409='Plik zmienił się, odśwież. Wczytano nową wersję, zapisz ponownie.';
+const MK_SUBS=[['kr','Kierunek'],['rj','Rejestr'],['pl','Plan'],['dk','Dokumenty']];
+const MK_L={czerwone:['red','Czerwone','bad'],zolte:['yellow','Żółte','warn'],zielone:['green','Zielone','ok'],brak_danych:['grey','Brak danych','off']};
+const MK_ORD=['czerwone','zolte','brak_danych','zielone'];
+const MK_ETAP={zapytanie:'Zapytanie',wycena:'Wycena',termin:'Termin',ogledziny:'Oględziny',zadatek:'Zadatek',klient:'Klient',stracony:'Stracony'};
+const MK_KAN=['meta','google','wizytowka','strona','inne'];
+const MK_PROG={koszt_rozmowy:'Koszt rozmowy (zł)',koszt_zgloszenia:'Koszt zgłoszenia (zł)',koszt_kontaktu:'Koszt kontaktu (zł)',koszt_klienta:'Koszt klienta (zł)',
+  czas_odpowiedzi_min:'Czas odpowiedzi (min)',strona_docelowa_proc:'Strona docelowa (%)',przerwa_tresci_dni:'Przerwa w treściach (dni)',dni_bez_kontaktu:'Dni bez kontaktu',
+  mnoznik_kosztu:'Mnożnik kosztu',min_wydatki_oceny:'Wydatki do oceny (zł)',termin_w_odpowiedzi_proc:'Termin w odpowiedzi (%)',zapytanie_ogledziny_proc:'Zapytanie do oględzin (%)'};
+const MK_FORM={
+  zdarzenia:['Zdarzenie',[['kiedy','Kiedy','dt'],['kanal','Kanał','sel',MK_KAN],['obiekt','Kampania albo reklama','text'],['pole','Pole','sel',['stan','budzet_dzienny','cel','kreacja','grupa','inne']],
+    ['z','Z','text'],['na','Na','text'],['kto','Kto','sel',['właściciel','agent','meta','inne']],['uwagi','Uwagi','text']]],
+  decyzje:['Decyzja',[['kiedy','Kiedy','dt'],['kto','Kto','sel',['właściciel','agent','inne']],['co','Co','text'],['dlaczego','Dlaczego','text'],['oczekiwany_efekt','Oczekiwany efekt','text'],['sprawdzic_po','Sprawdzić po','date'],['wynik','Wynik','text']]],
+  leady:['Lead',[['kanal','Kanał','sel',MK_KAN],['zrodlo','Źródło','sel',['wiadomosci','formularz','komentarz','telefon','polecenie','google','wizytowka','strona','inne']],['kampania','Kampania','text'],['kod','Kod reklamy','text'],
+    ['pierwszy_kontakt','Pierwszy kontakt','dt'],['pierwsza_odpowiedz','Pierwsza odpowiedź','dt'],['odpowiedz_cena','Cena w odpowiedzi','bool'],['odpowiedz_termin','Termin w odpowiedzi','bool'],
+    ['etap','Etap','sel',Object.keys(MK_ETAP)],['powod_utraty','Powód utraty','text'],['wartosc','Wartość (zł)','num'],
+    ['ostatnia_wiadomosc','Ostatnia wiadomość','dt'],['kolej','Kolej','sel',['wlasciciel','klient'],MK_KOLEJ],['szkic','Szkic czeka','bool'],['uwagi','Uwagi','text']]],
+  wskazniki:['Migawka',[['od','Od','dt'],['do','Do','dt'],['kanal','Kanał','sel',MK_KAN],['poziom','Poziom','sel',['kampania','reklama','post','konto']],['obiekt','Obiekt','text'],['wydane','Wydane (zł)','num'],
+    ['wyswietlenia','Wyświetlenia','num'],['zasieg','Zasięg','num'],['klikniecia','Kliknięcia','num'],['wyswietlenia_strony','Wyświetlenia strony','num'],['rozmowy','Rozmowy','num'],['zgloszenia','Zgłoszenia','num'],['narastajaco','Narastająco','bool'],['kod','Kod reklamy','text'],['opinie','Opinie (łącznie)','num'],['uwagi','Uwagi','text']]],
+  tresci:['Treść',[['kiedy','Kiedy','dt'],['kanal','Kanał','sel',['instagram','facebook','tiktok','youtube','inne']],['tytul','Tytuł','text'],['rodzaj','Rodzaj','sel',['post','rolka','relacja']]]]};
+const MK_POLE={stan:'stan',budzet_dzienny:'budżet dzienny',cel:'cel',kreacja:'kreacja',grupa:'grupa',inne:'zmiana'};
+const mkWart=v=>v==='wl'?'włączona':v==='wyl'?'wyłączona':typeof v==='number'?fmtN(v):String(v);
+const mkIs=k=>MK_SUBS.some(x=>x[0]===k);
+const mkN=v=>v==null||v===''?'brak':fmtN(+v);
+const mkZl=v=>v==null||v===''?'brak':wyZl(v);
+const mkDt=s=>{s=String(s||'');if(!s)return '';const d=s.slice(0,10);return (isDay(d)?dd(d):s)+(s.length>10?' '+s.slice(11,16):'')};
+const mkLz=s=>{const L=MK_L[s]||MK_L.brak_danych;return '<span class="lz '+L[0]+'">'+L[1]+'</span>'};
+function mkSubBtns(key,b){
+  const pid=key.indexOf('p:')===0?key.slice(2):'',m=pid&&D.marketing&&D.marketing[pid];
+  return MK_SUBS.map(([k,n])=>b(k,n)).join('').replace('>Kierunek<','>'+(m&&MK_L[m.swiatlo]?'<span class="dot '+MK_L[m.swiatlo][2]+'" aria-hidden="true"></span> ':'')+'Kierunek<');
+}
+function mkLoad(kind,pid,force){
+  const S=kind==='d'?MK.d:kind==='r'?MK.r:MK.dk;
+  if(S[pid]!==undefined&&!force)return;if(S[pid]===undefined)S[pid]=null;
+  const url=(kind==='d'?'/api/marketing':kind==='r'?'/api/marketing/rejestr':'/api/marketing/dokumenty')+'?project='+encodeURIComponent(pid);
+  fetch(url,{cache:'no-store'}).then(r=>{if(r.status===401){location.assign('/wejscie');return null}return r.json()}).then(j=>{if(!j)return;
+    S[pid]=j&&j.ok?j:{err:(j&&j.error)||'Nie wczytano danych marketingu.'};
+    if(kind==='d'&&j&&j.orkiestrator&&j.orkiestrator.stan==='w_toku'&&!MK.poll[pid])MK.poll[pid]=setTimeout(()=>{MK.poll[pid]=0;mkLoad('d',pid,true)},5000);
+    render(true)}).catch(()=>{S[pid]={err:'Nie wczytano danych marketingu.'};render(true)});
+}
+function mkView(sb,ids){
+  if(!LIVE)return '<p class="note">Silnik marketingu działa w panelu na serwerze.</p>';
+  ids=ids.filter(id=>P(id));
+  if(!ids.length)return '<section class="panel"><div class="pad">'+sgEmpty('Żaden projekt nie ma jeszcze marketingu.')+'</div></section>';
+  const pid=ids.includes(MK.pid)?MK.pid:ids[0];
+  let h=ids.length>1?'<div class="row mk-bar"><select class="fi md-sel" data-mkpick aria-label="Projekt silnika marketingu">'+opt(ids.map(id=>[id,pShort(P(id))]),pid)+'</select></div>':'';
+  if(MK.prev&&MK.prev.pid===pid)h+=mkPrev();
+  setTimeout(()=>{const s=document.querySelector('.mk-sub [aria-pressed="true"]'),r=s&&s.parentElement;if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=Math.max(0,s.offsetLeft-r.offsetLeft-16)},0);
+  mkLoad('d',pid);
+  const X=MK.d[pid];
+  if(!X)return h+'<p class="muted">Wczytuję marketing…</p>';
+  if(X.err)return h+'<section class="panel sg-p"><p class="err">'+esc(X.err)+'</p></section>';
+  if(!X.ma_profil&&sb!=='dk')return h+'<section class="panel sg-p mke-p"><div class="sg-top"><h2>Brak profilu marketingu</h2></div><p class="sg-m">Profil (branża, cennik, kanały, limit budżetu) i kurs (cele, progi) są potrzebne do kontroli kierunku.</p>'+
+    '<div class="row"><button type="button" class="btn" data-mka="profil-nowy" data-pid="'+esc(pid)+'" data-k="mk:profil-nowy"'+(MK.busy?' disabled':'')+'>Załóż profil</button></div></section>';
+  return h+(sb==='kr'?mkKierunek(pid,X):sb==='rj'?mkRejestr(pid,X):sb==='pl'?mkPlan(pid,X):mkDokumenty(pid,X));
+}
+function mkPrev(){
+  const V=MK.prev;let body;
+  if(V.x==null&&!V.e)body='<p class="muted">Wczytuję…</p>';
+  else if(V.e)body='<p class="err">'+esc(V.e)+'</p>';
+  else if(V.k==='csv'){const L=V.x.split(/\r?\n/).filter(x=>x.trim()),sep=(L[0]||'').indexOf(';')>=0?';':',',R=L.map(x=>x.split(sep));
+    body='<div class="tw mke-tw"><table class="sg-t mke-t"><thead><tr>'+(R[0]||[]).map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+
+      R.slice(1,501).map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(R.length>501?'<p class="note">Pokazano 500 z '+(R.length-1)+' wierszy.</p>':'')}
+  else body='<div class="sg-md mke-md">'+(md(V.x)||'<p class="muted">Plik jest pusty.</p>')+'</div>';
+  return '<section class="panel sg-p mke-prev" id="mkprev" aria-label="Podgląd: '+esc(V.t)+'"><div class="sg-top"><h2>'+esc(V.t)+'</h2>'+
+    '<button type="button" class="btn sec sm" data-mka="prev-zamknij" data-k="mk:prev-zamknij">Zamknij</button></div>'+body+'</section>';
+}
+function mkOpen(pid,kind,arg,title){
+  MK.prev={pid:pid,t:title||arg,x:null,k:/\.csv$/i.test(arg)?'csv':'md'};render(true);
+  const url=kind==='wiedza'?'/api/marketing/wiedza?nazwa='+encodeURIComponent(arg):kind==='prywatny'?'/api/marketing/prywatny?project='+encodeURIComponent(pid)+'&nazwa='+encodeURIComponent(arg)
+    :'/api/marketing/dokument?project='+encodeURIComponent(pid)+'&sciezka='+encodeURIComponent(arg);
+  const V=MK.prev;
+  fetch(url,{cache:'no-store'}).then(r=>r.json()).then(j=>{if(MK.prev!==V)return;if(j&&j.ok)V.x=String(j.tekst||'');else V.e=(j&&j.error)||'Nie wczytano pliku.';render(true);
+    const el=document.getElementById('mkprev');if(el)el.scrollIntoView({block:'start'})}).catch(()=>{V.e='Nie wczytano pliku.';render(true)});
+}
+function mkSrc(z){
+  const m=/wiedza\/([A-Za-z0-9_.-]+\.md)/.exec(String(z||''));
+  return m?'<button type="button" class="mke-lnk" data-mka="wiedza" data-arg="'+esc(m[1])+'" title="Otwórz plik wiedzy">'+esc(z)+'</button>':esc(z||'');
+}
+function mkKierunek(pid,X){
+  const K=X.kontrola||{},O=X.orkiestrator||{},M=X.modele||{},run=O.stan==='w_toku';
+  let h='<section class="panel sg-p mke-p" aria-label="Kierunek"><div class="sg-top"><h2>Kierunek</h2>'+(K.swiatlo?mkLz(K.swiatlo):'')+
+    (K.teraz?'<span class="muted">stan na '+esc(mkDt(K.teraz))+'</span>':'')+'</div>';
+  if(X.kontrola_blad)h+='<p class="warn">'+esc(X.kontrola_blad)+'</p>';
+  if((X.bledy||[]).length)h+='<p class="warn">'+esc(X.bledy.join('; '))+'</p>';
+  h+='<p class="sg-big">'+esc(K.nastepny_krok||'Brak następnego kroku: reguły nie wskazały zmian.')+'</p>'+
+    '<div class="row"><button type="button" class="btn" data-mka="kontrola" data-pid="'+esc(pid)+'" data-k="mk:kontrola"'+(MK.busy?' disabled':'')+'>'+(MK.busy==='kontrola'?'Sprawdzam…':'Sprawdź teraz')+'</button>'+
+    '<button type="button" class="btn sec" data-mka="orkiestrator" data-pid="'+esc(pid)+'" data-k="mk:ork"'+(run||MK.busy?' disabled':'')+'>'+(run?'Analiza trwa…':'Analiza modelu')+'</button>'+
+    '<small class="muted">'+esc(M.glowny?'model '+M.glowny+(M.effort?', '+M.effort:''):'bez listy modeli')+(O.stan==='blad'?' · '+(O.blad||'błąd analizy'):O.do&&!run?' · ostatnia '+mkDt(O.do):'')+'</small></div>';
+  const W=O.wynik;
+  if(W)h+='<div class="sg-c mke-ork"><div class="sg-ch"><h3>Analiza modelu'+(W.nazwa||W.model?' ('+esc(W.nazwa||W.model)+(W.effort?', '+esc(W.effort):'')+')':'')+'</h3>'+(W.raport?'<button type="button" class="mke-lnk" data-mka="dokument" data-arg="'+esc(W.raport)+'" data-t="Analiza modelu">raport</button>':'')+'</div>'+
+    (W.dlaczego?'<p class="sg-m">'+esc(W.dlaczego)+'</p>':'')+
+    (W.nastepny_krok?'<p class="sg-big">'+esc(W.nastepny_krok)+'</p>':'')+
+    ((W.propozycje||[]).length?'<ul class="sg-l">'+W.propozycje.map(x=>'<li><b>'+esc(x.tytul)+'</b> <span class="muted">· '+esc(x.kto==='ty'?'Ty':x.kto||'')+'</span>'+(x.dlaczego?'<br><small class="muted">'+esc(x.dlaczego)+'</small>':'')+'</li>').join('')+'</ul>':'')+
+    ((W.analiza||[]).length?'<details class="sg-more" data-pvdet="mk-ana:'+esc(pid)+'"'+(PF.more['mk-ana:'+pid]?' open':'')+'><summary>Pełna analiza</summary>'+(Array.isArray(W.analiza)?'<ul class="sg-l">'+W.analiza.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="sg-md mke-md">'+md(String(W.analiza))+'</div>')+'</details>':'')+'</div>';
+  if((X.cele||[]).length)h+='<h3 class="sg-sub">Cele <span class="muted">'+X.cele.length+'</span></h3>'+mkCele(X);
+  const R=(K.wyniki||[]).slice().sort((a,b)=>MK_ORD.indexOf(a.swiatlo)-MK_ORD.indexOf(b.swiatlo));
+  h+='<h3 class="sg-sub">Reguły <span class="muted">'+R.length+'</span></h3>';
+  h+=R.length?'<ul class="mke-rl">'+R.map(r=>'<li><details data-pvdet="mk-r:'+esc(pid+':'+r.id)+'"'+(PF.more['mk-r:'+pid+':'+r.id]?' open':'')+'><summary>'+mkLz(r.swiatlo)+' <b>'+esc(r.nazwa||r.id)+'</b><span class="mke-wn">'+esc(r.wniosek||'')+'</span></summary>'+
+    ((r.dowody||[]).length?'<ul class="sg-l">'+r.dowody.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+    (r.nastepny_krok?'<p class="sg-m"><b>Krok:</b> '+esc(r.nastepny_krok)+'</p>':'')+(r.zrodlo?'<p class="sg-m">Źródło: '+mkSrc(r.zrodlo)+'</p>':'')+'</details></li>').join('')+'</ul>':sgEmpty('Brak wyników reguł.');
+  h+=mkModele(pid,M);
+  return h+'</section>';
+}
+function mkModele(pid,M){
+  const L=M.modele||[];
+  return '<details class="sg-more" data-pvdet="mk-mod"'+(PF.more['mk-mod']?' open':'')+'><summary>Modele</summary>'+
+    '<p class="sg-m">Główny: <b>'+esc(M.glowny||'brak')+'</b>'+(M.effort?' · effort '+esc(M.effort):'')+((M.zapasowe||[]).length?' · zapasowe: '+esc(M.zapasowe.join(', ')):'')+'</p>'+
+    (L.length?'<div class="tw mke-tw"><table class="sg-t mke-t"><thead><tr><th scope="col">Model</th><th scope="col">Dostawca</th><th scope="col">Effort</th><th scope="col">Dostęp</th></tr></thead><tbody>'+
+      L.map(m=>{const ok=m.dostepny!=null?m.dostepny:m.dostep;return '<tr><th scope="row">'+esc(m.nazwa||m.id)+'<br><small class="muted">'+esc(m.id)+'</small></th><td>'+esc(m.dostawca||'')+'</td><td>'+esc((m.effort||[]).join(', '))+'</td><td>'+
+        (ok===false?'<span class="lz yellow">niedostępny</span>':ok===true?'dostępny':esc(m.uwagi||''))+'</td></tr>'}).join('')+'</tbody></table></div>':'')+
+    '<form class="mke-form" data-mkform="modele" data-pid="'+esc(pid)+'"><label class="mke-f mke-wide"><span>Lista modeli (JSON)</span><textarea class="fi mke-json" name="json" rows="8" spellcheck="false">'+esc(JSON.stringify(M,null,1))+'</textarea></label>'+
+    '<div class="row"><button type="submit" class="btn sec sm"'+(MK.busy?' disabled':'')+'>Zapisz modele</button></div></form></details>';
+}
+/* przyciski wpisu rejestru: Zmień (formularz w miejscu wpisu) i Usuń (z potwierdzeniem); r = rodzaj, id wpisu */
+const mkAkt=(pid,r,id,t)=>id&&MK_FORM[r]?'<span class="mke-akt"><button type="button" class="btn sec sm" data-mka="ed" data-pid="'+esc(pid)+'" data-arg="'+esc(r+'|'+id)+'" aria-label="Zmień: '+esc(t)+'">Zmień</button>'+
+  '<button type="button" class="btn sec sm" data-mka="del" data-pid="'+esc(pid)+'" data-arg="'+esc(r+'|'+id)+'" data-t="'+esc(t)+'" aria-label="Usuń: '+esc(t)+'">Usuń</button></span>':'';
+function mkEdForm(pid,r,o){
+  return '<form class="mke-form mke-ed" data-mkform="zmien" data-pid="'+esc(pid)+'" data-rodzaj="'+r+'" data-id="'+esc(o.id)+'" aria-label="Zmiana wpisu '+esc(o.id)+'"><div class="mke-fg">'+MK_FORM[r][1].map(F=>mkField(F,o[F[0]],1)).join('')+'</div>'+
+    '<div class="row"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>Zapisz</button><button type="button" class="btn sec sm" data-mka="ed-anuluj">Anuluj</button><small class="muted">wpis '+esc(o.id)+'</small></div></form>';
+}
+const mkOn=(r,o)=>MK.ed===r+'|'+o.id;
+const MK_DLUGIE=['co','kryterium','efekt','miernik','dlaczego','oczekiwany_efekt','uwagi','powod_utraty','wynik','tytul'];
+/* okres migawki: ten sam dzień = „15.12 16:19 do 20:10” */
+const mkOkres=(a,b)=>{a=String(a||'');b=String(b||'');return a.slice(0,10)===b.slice(0,10)&&b.length>10?mkDt(a)+' do '+b.slice(11,16):mkDt(a)+' do '+mkDt(b)};
+function mkRejestr(pid,X){
+  mkLoad('r',pid);const R=MK.r[pid];
+  if(!R)return '<p class="muted">Wczytuję rejestr…</p>';
+  if(R.err)return '<section class="panel sg-p"><p class="err">'+esc(R.err)+'</p></section>';
+  const ev=[].concat((R.zdarzenia||[]).map(z=>({r:'zdarzenia',o:z,k:z.kiedy,t:'Zdarzenie',x:(z.obiekt||'')+': '+(MK_POLE[z.pole]||z.pole||'')+' '+(z.z!=null&&z.z!==''?mkWart(z.z)+' na ':'')+(z.na!=null?mkWart(z.na):''),s:(z.kto||'')+(z.uwagi?' · '+z.uwagi:'')})),
+    (R.decyzje||[]).map(z=>({r:'decyzje',o:z,k:z.kiedy,t:'Decyzja',x:z.co||'',s:[z.kto,z.dlaczego,z.sprawdzic_po?'sprawdzić po '+mkDt(z.sprawdzic_po):'',z.wynik?'wynik: '+z.wynik:''].filter(Boolean).join(' · ')})),
+    (R.tresci||[]).map(z=>({r:'tresci',o:z,k:z.kiedy,t:'Treść',x:z.tytul||'',s:[z.kanal,z.rodzaj].filter(Boolean).join(' · ')})))
+    .sort((a,b)=>String(b.k||'').localeCompare(String(a.k||'')));
+  const cut=(key,L,n)=>PF.more[key]?L:L.slice(0,n),
+    more=(key,L,n)=>L.length>n?'<button type="button" class="btn sec sm" data-mka="wiecej" data-arg="'+esc(key)+'" aria-expanded="'+!!PF.more[key]+'">'+(PF.more[key]?'Pokaż mniej':'Pokaż wszystkie ('+L.length+')')+'</button>':'';
+  let h='<section class="panel sg-p mke-p" aria-label="Rejestr"><div class="sg-top"><h2>Rejestr</h2><span class="muted">'+ev.length+' zdarzeń, decyzji i treści · '+(R.wskazniki||[]).length+' migawek · '+(R.leady||[]).length+' leadów</span></div><div class="sg-grid">';
+  const LJ=R.lejek||[],top=Math.max(1,...LJ.map(x=>x.liczba));
+  h+='<div class="sg-c"><div class="sg-ch"><h3>Lejek</h3></div><ul class="odb-bars">'+LJ.map(x=>'<li><span>'+esc(MK_ETAP[x.etap]||x.etap)+'</span><b style="width:'+Math.max(2,Math.round(100*x.liczba/top))+'%"></b><small>'+x.liczba+'</small></li>').join('')+'</ul></div>';
+  const KA=R.kampanie||[];
+  h+='<div class="sg-c"><div class="sg-ch"><h3>Kampanie</h3></div>'+(KA.length?'<ul class="sg-l">'+KA.map(k=>'<li><b>'+esc(k.nazwa)+'</b> <span class="muted">· '+esc([k.kanal,k.cel,k.stan==='wl'?'włączona':k.stan==='wyl'?'wyłączona':k.stan,k.budzet_dzienny!=null?mkZl(k.budzet_dzienny)+' dziennie':''].filter(Boolean).join(' · '))+'</span></li>').join('')+'</ul>':sgEmpty('Brak kampanii w rejestrze.'))+'</div>';
+  h+='<div class="sg-c sg-wide"><div class="sg-ch"><h3>Oś czasu</h3></div>'+(ev.length?'<ul class="mke-os">'+cut('mke-os',ev,15).map(e=>{const on=mkOn(e.r,e.o);
+    return '<li'+(on?' class="mke-on"':'')+'><div class="mke-lh"><small class="muted">'+esc(mkDt(e.k))+'</small><span class="lz out">'+e.t+'</span>'+mkAkt(pid,e.r,e.o.id,e.t+' '+mkDt(e.k))+'</div><span>'+esc(e.x)+'</span>'+(e.s?'<br><small class="muted">'+esc(e.s)+'</small>':'')+(on?mkEdForm(pid,e.r,e.o):'')+'</li>'}).join('')+'</ul>'+more('mke-os',ev,15):sgEmpty('Brak zdarzeń i decyzji.'))+'</div>';
+  const MG=(R.wskazniki||[]).slice().sort((a,b)=>String(b.do||'').localeCompare(String(a.do||'')));
+  const NM=[['wydane','Wydane',mkZl],['wyswietlenia','Wyświetlenia'],['klikniecia','Kliknięcia'],['wyswietlenia_strony','Strona'],['rozmowy','Rozmowy'],['zgloszenia','Zgłoszenia']]
+    .concat(MG.some(m=>m.opinie!=null)?[['opinie','Opinie']]:[]);
+  const kv=(l,v,c)=>'<div'+(c?' class="'+c+'"':'')+'><dt>'+esc(l)+'</dt><dd>'+v+'</dd></div>';
+  h+='<div class="sg-c sg-wide"><div class="sg-ch"><h3>Migawki wskaźników</h3></div>'+(MG.length?'<ul class="mke-kl mke-mg" style="--mk-n:'+NM.length+'">'+cut('mk-mg',MG,20).map(m=>{const on=mkOn('wskazniki',m),t=m.obiekt||m.kanal||'';
+    return '<li'+(on?' class="mke-on"':'')+'><div class="mke-kt"><b>'+esc(shortT(t,60))+'</b><small class="muted mke-ok">'+esc([m.kod,mkOkres(m.od,m.do),m.narastajaco?'narastająco':''].filter(Boolean).join(' · '))+'</small></div>'+
+      mkAkt(pid,'wskazniki',m.id,'migawka '+shortT(t,40))+
+      '<dl class="mke-kn">'+NM.map(([k,l,f])=>kv(l,m[k]==null?'<span class="muted">brak</span>':(f||mkN)(m[k]),m[k]==null?'mke-nul':'')).join('')+'</dl>'+(on?mkEdForm(pid,'wskazniki',m):'')+'</li>'}).join('')+
+    '</ul>'+more('mk-mg',MG,20):sgEmpty('Brak migawek. Dodaj ręcznie albo zaimportuj wskazniki.csv.'))+'</div>';
+  const LD=(R.leady||[]).slice().sort((a,b)=>String(b.pierwszy_kontakt||'').localeCompare(String(a.pierwszy_kontakt||'')));
+  const yn=v=>v===true?'tak':v===false?'nie':'<span class="muted">brak</span>';
+  h+='<div class="sg-c sg-wide"><div class="sg-ch"><h3>Leady</h3></div>'+(LD.length?'<ul class="mke-kl mke-ld">'+cut('mk-ld',LD,20).map(l=>{const on=mkOn('leady',l);
+    return '<li'+(on?' class="mke-on"':'')+'><div class="mke-kt"><b>'+esc(l.id)+'</b> <small class="muted">'+esc([[l.kanal,l.zrodlo].filter(Boolean).join(', '),shortT(l.kampania||l.kod||'',40)].filter(Boolean).join(' · '))+'</small>'+
+      (l.szkic===true?' <span class="lz yellow">szkic czeka</span>':'')+'</div>'+mkAkt(pid,'leady',l.id,'lead '+l.id)+
+      '<dl class="mke-kn">'+kv('Kontakt',esc(mkDt(l.pierwszy_kontakt)))+kv('Etap',esc(MK_ETAP[l.etap]||l.etap||'')+(l.powod_utraty?' <small class="muted">('+esc(l.powod_utraty)+')</small>':''),'mke-wide')+
+      kv('Termin w odp.',yn(l.odpowiedz_termin))+kv('Kolej',l.kolej?esc(MK_KOLEJ[l.kolej]||l.kolej):'<span class="muted">brak</span>',l.kolej?'':'mke-nul')+
+      kv('Ostatnia wiad.',l.ostatnia_wiadomosc?esc(mkDt(l.ostatnia_wiadomosc)):'<span class="muted">brak</span>',l.ostatnia_wiadomosc?'':'mke-nul')+
+      kv('Wartość',l.wartosc!=null?mkZl(l.wartosc):'<span class="muted">brak</span>',l.wartosc!=null?'':'mke-nul')+'</dl>'+(on?mkEdForm(pid,'leady',l):'')+'</li>'}).join('')+
+    '</ul>'+more('mk-ld',LD,20):sgEmpty('Brak leadów.'))+'</div></div>';
+  const f=MK.form||'zdarzenia',F=MK_FORM[f];
+  h+='<details class="sg-more" data-pvdet="mk-add"'+(PF.more['mk-add']?' open':'')+'><summary>Dodaj wpis</summary><div class="row mke-sub2" role="group" aria-label="Rodzaj wpisu">'+
+    Object.keys(MK_FORM).map(k=>'<button type="button" class="seg" data-mka="forma" data-arg="'+k+'" aria-pressed="'+(k===f)+'">'+MK_FORM[k][0]+'</button>').join('')+'</div>'+
+    '<form class="mke-form" data-mkform="wpis" data-pid="'+esc(pid)+'" data-rodzaj="'+f+'"><div class="mke-fg">'+F[1].map(x=>mkField(x)).join('')+'</div>'+
+    (f==='leady'?'<p class="note">Bez imion, nazwisk i telefonów: lead dostaje numer (#4).</p>':'')+'<div class="row"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>Dodaj: '+F[0].toLowerCase()+'</button></div></form></details>';
+  h+='<details class="sg-more" data-pvdet="mk-imp"'+(PF.more['mk-imp']?' open':'')+'><summary>Import wskazniki.csv</summary><form class="mke-form" data-mkform="import" data-pid="'+esc(pid)+'">'+
+    '<label class="mke-f mke-wide"><span>Treść pliku (separator ;)</span><textarea class="fi mke-json" name="csv" rows="6" spellcheck="false" placeholder="data;pora;kanal;nazwa;wydane_zl;…"></textarea></label>'+
+    '<div class="row"><button type="submit" class="btn sec sm"'+(MK.busy?' disabled':'')+'>Importuj</button></div></form></details>';
+  return h+'</section>';
+}
+/* wartość pola formularza z wartości wpisu; data-mk0 = wartość startowa (zmiana wysyła tylko zmienione pola) */
+function mkFv(t,v){
+  if(v==null)return '';
+  if(t==='bool')return v===true?'1':v===false?'0':'';
+  if(t==='num')return String(v).replace('.',',');
+  if(t==='dt'){v=String(v);return v.length===10?v+'T00:00':v.slice(0,16)}
+  if(t==='date')return String(v).slice(0,10);
+  return typeof v==='object'?JSON.stringify(v):String(v);
+}
+function mkField(F,v,ed){
+  const [k,l,t,o,lb]=F,val=mkFv(t,v),z=' data-mk0="'+esc(val)+'"',lab=x=>'<label class="mke-f'+(MK_DLUGIE.includes(k)?' mke-lng':'')+'"><span>'+esc(l)+'</span>'+x+'</label>';
+  const nm=x=>(lb&&lb[x])||MK_ETAP[x]||x;
+  if(t==='sel'){const O=o.slice();if(val&&!O.includes(val))O.push(val);
+    return lab('<select class="fi" name="'+k+'"'+z+'>'+((k==='kanal'||k==='etap'||k==='kto')&&val!==''||(!ed&&(k==='kanal'||k==='etap'||k==='kto'))?'':'<option value=""></option>')+O.map(x=>'<option value="'+esc(x)+'"'+(x===val?' selected':'')+'>'+esc(nm(x))+'</option>').join('')+'</select>')}
+  if(t==='bool')return lab('<select class="fi" name="'+k+'" data-mkt="bool"'+z+'><option value="">brak</option><option value="1"'+(val==='1'?' selected':'')+'>tak</option><option value="0"'+(val==='0'?' selected':'')+'>nie</option></select>');
+  return lab('<input class="fi" name="'+k+'"'+z+' value="'+esc(val)+'"'+(t==='num'?' inputmode="decimal" data-mkt="num"':t==='dt'?' type="datetime-local"':t==='date'?' type="date"':' type="text" maxlength="500"'+(k==='kpi'?' list="mk-kpi"':''))+'>');
+}
+/* zmienione pola formularza zmiany: pusty = null, liczby z przecinkiem, tak/nie; null przy złej liczbie */
+function mkZmiany(f){
+  const o={};let zla='';
+  f.querySelectorAll('input[name],select[name],textarea[name]').forEach(i=>{const v=i.value.trim();if(v===(i.dataset.mk0||''))return;
+    if(v===''){o[i.name]=null;return}
+    if(i.dataset.mkt==='num'){const n=+v.replace(/\s/g,'').replace(',','.');if(!isFinite(n)){zla=i.name;return}o[i.name]=n;return}
+    if(i.dataset.mkt==='bool'){o[i.name]=v==='1';return}
+    o[i.name]=(i.name==='z'||i.name==='na')&&/^-?\d+([.,]\d+)?$/.test(v)?+v.replace(',','.'):v});
+  return zla?null:o;
+}
+/* cele kursu ze światłami (kurs.postep_celow na liczbach kontroli): min = co najmniej, max = co najwyżej;
+   oczekiwane = ile powinno być do dziś przy równym tempie (gdy kurs je podaje) */
+function mkCel(c,P,dwa){
+  P=P||c;const w=P.wartosc!=null?P.wartosc:null,cel=+c.cel,mx=c.kierunek==='max',oc=P.oczekiwane,j=c.jednostka?' '+c.jednostka:'',
+    p=w!=null&&cel?Math.max(0,Math.min(100,Math.round(100*(mx?(w>0?cel/w:1):w/cel)))):null;
+  const txt=w==null?'brak danych, cel '+(mx?'najwyżej ':'co najmniej ')+mkN(c.cel)+j:
+    !mx&&oc!=null?mkN(w)+' z oczekiwanych '+mkN(oc)+' do dziś, cel '+mkN(c.cel)+j:mkN(w)+', cel '+(mx?'najwyżej ':'co najmniej ')+mkN(c.cel)+j;
+  const t=(P.swiatlo?mkLz(P.swiatlo)+' ':'')+'<b>'+esc(c.nazwa||c.kpi||c.id)+'</b>',d='<span class="muted">'+esc(txt+(c.do_dnia?' · do '+mkDt(c.do_dnia):''))+'</span>',
+    bar=p!=null?'<div class="sg-bar"><i style="width:'+p+'%"></i></div>':'';
+  return dwa?[t,d+bar]:'<div class="mke-row">'+t+d+'</div>'+bar;
+}
+function mkCele(X){
+  const C=X.cele&&X.cele.length?X.cele:((X.kurs||{}).cele||[]);
+  return C.length?'<ul class="mke-rl">'+C.map(c=>'<li>'+mkCel(c)+'</li>').join('')+'</ul>':sgEmpty('Kurs nie ma celów.');
+}
+/* wiersze kursu (cele, kamienie, plan, martwe okresy): dodaj, zmień, usuń; zapis całego kursu z wersją */
+const MK_STAN_K={otwarty:'otwarty',osiagniety:'osiągnięty',nieosiagniety:'nieosiągnięty'};
+const MK_KURS={
+  cele:['Cel',[['nazwa','Nazwa','text'],['kpi','KPI','text'],['cel','Cel','num'],['jednostka','Jednostka','text'],['kierunek','Kierunek','sel',['min','max'],{min:'co najmniej',max:'co najwyżej'}],['do_dnia','Do dnia','date']]],
+  kamienie:['Kamień',[['nazwa','Nazwa','text'],['termin','Termin','date'],['kryterium','Kryterium','text'],['stan','Stan','sel',['otwarty','osiagniety','nieosiagniety'],MK_STAN_K]]],
+  plan:['Krok planu',[['nr','Nr','num'],['co','Co','text'],['kto','Kto','text'],['koszt','Koszt (zł)','num'],['efekt','Efekt','text'],['miernik','Miernik','text'],['termin','Termin','date'],['stan','Stan','text']]],
+  martwe_okresy:['Martwy okres',[['nazwa','Nazwa','text'],['od','Od','date'],['do','Do','date']]]};
+function mkKForm(pid,L,i,o){
+  return '<form class="mke-form mke-ed" data-mkform="kwiersz" data-pid="'+esc(pid)+'" data-lista="'+L+'" data-i="'+i+'" aria-label="'+esc(MK_KURS[L][0])+'"><div class="mke-fg">'+
+    MK_KURS[L][1].map(F=>mkField(F,o[F[0]],1)).join('')+'</div><div class="row"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>'+(i==='new'?'Dodaj':'Zapisz')+'</button>'+
+    '<button type="button" class="btn sec sm" data-mka="ked-anuluj">Anuluj</button></div></form>';
+}
+function mkKLista(pid,K,L,row,pusty){
+  const A=Array.isArray(K[L])?K[L]:[],n=MK_KURS[L][0],ed=MK.ked;
+  let h='<h3 class="sg-sub mke-sh">'+esc(L==='plan'?'Plan':L==='cele'?'Cele':L==='kamienie'?'Kamienie':'Martwe okresy')+' <span class="muted">'+A.length+'</span>'+
+    '<button type="button" class="btn sec sm" data-mka="kadd" data-pid="'+esc(pid)+'" data-arg="'+L+'">Dodaj</button></h3>';
+  h+=A.length?'<ul class="mke-kl mke-kw">'+A.map((o,i)=>{const on=ed===L+'|'+i,t=o.nazwa||o.co||n;
+    const [rt,rd]=row(o);
+    return '<li'+(on?' class="mke-on"':'')+'><div class="mke-kt">'+rt+'</div><span class="mke-akt"><button type="button" class="btn sec sm" data-mka="ked" data-pid="'+esc(pid)+'" data-arg="'+L+'|'+i+'" aria-label="Zmień: '+esc(t)+'">Zmień</button>'+
+      '<button type="button" class="btn sec sm" data-mka="kdel" data-pid="'+esc(pid)+'" data-arg="'+L+'|'+i+'" data-t="'+esc(shortT(String(t),60))+'" aria-label="Usuń: '+esc(t)+'">Usuń</button></span>'+(rd?'<div class="mke-kd">'+rd+'</div>':'')+(on?mkKForm(pid,L,i,o):'')+'</li>'}).join('')+'</ul>':sgEmpty(pusty);
+  if(ed===L+'|new')h+='<div class="sg-c mke-new">'+mkKForm(pid,L,'new',L==='plan'?{nr:A.reduce((m,x)=>Math.max(m,+x.nr||0),0)+1}:L==='kamienie'?{stan:'otwarty'}:L==='cele'?{kierunek:'min'}:{})+'</div>';
+  return h;
+}
+function mkPlan(pid,X){
+  const K=X.kurs||{},O=K.okres||{},B=K.budzet||{},PG=Object.assign({},X.progi||{},K.progi||{}),PR=X.profil||{},V=X.wersja||{},PC=X.cele||[];
+  const num=(n,l,v)=>'<label class="mke-f"><span>'+esc(l)+'</span><input class="fi" name="'+n+'" inputmode="decimal" value="'+esc(v==null?'':String(v).replace('.',','))+'"></label>';
+  const kpi=Object.keys(((X.kontrola||{}).liczby)||{}).concat((K.cele||[]).map(c=>c.kpi)).filter((x,i,a)=>x&&a.indexOf(x)===i).sort();
+  let h='<section class="panel sg-p mke-p" aria-label="Plan"><div class="sg-top"><h2>Kurs</h2><span class="muted">'+(O.od||O.do?esc(mkDt(O.od)+' do '+mkDt(O.do)):'bez okresu')+(X.limit_dzienny!=null?' · limit '+mkZl(X.limit_dzienny)+' dziennie':'')+'</span></div>';
+  h+='<form class="mke-form" data-mkform="kurs" data-pid="'+esc(pid)+'"><div class="mke-fg"><label class="mke-f"><span>Okres od</span><input class="fi" type="date" name="od" value="'+esc(O.od||'')+'"></label>'+
+    '<label class="mke-f"><span>Okres do</span><input class="fi" type="date" name="do" value="'+esc(O.do||'')+'"></label>'+num('b:dzienny_limit','Budżet dzienny (zł)',B.dzienny_limit)+num('b:miesieczny_limit','Budżet miesięczny (zł)',B.miesieczny_limit)+
+    '<label class="mke-f"><span>Nazwa etapu oględzin</span><input class="fi" name="etap_spotkania" maxlength="60" placeholder="oględziny" value="'+esc(K.etap_spotkania||'')+'"></label></div>'+
+    '<details class="sg-more" data-pvdet="mk-progi"'+(PF.more['mk-progi']?' open':'')+'><summary>Progi ('+Object.keys(PG).length+')</summary><div class="mke-fg">'+Object.keys(PG).map(k=>num('p:'+k,MK_PROG[k]||k,PG[k])).join('')+'</div></details>'+
+    '<div class="row"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>Zapisz kurs</button><small class="muted">wersja '+esc(V.kurs||'nowa')+'</small></div></form>';
+  h+='<datalist id="mk-kpi">'+kpi.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>';
+  h+=mkKLista(pid,K,'cele',c=>mkCel(c,PC.find(p=>p.id&&p.id===c.id&&p.kpi===c.kpi),1),'Kurs nie ma celów.');
+  h+=mkKLista(pid,K,'kamienie',k=>['<b>'+esc(k.nazwa||'')+'</b>',(k.stan==='osiagniety'?'<span class="lz green">osiągnięty</span>':k.stan==='nieosiagniety'?'<span class="lz red">nieosiągnięty</span>':'<span class="lz out">otwarty</span>')+
+    ' <span class="muted">'+esc(k.termin?'do '+mkDt(k.termin):'bez terminu')+'</span>'+(k.kryterium?'<br><small class="muted">'+esc(k.kryterium)+'</small>':'')],'Brak kamieni.');
+  h+=mkKLista(pid,K,'plan',x=>[(x.nr!=null?'<b>'+esc(x.nr)+'.</b> ':'')+'<span class="mke-pc">'+esc(x.co||'')+'</span>','<small class="muted">'+esc([x.kto,x.koszt!=null&&x.koszt!==''?(typeof x.koszt==='number'?mkZl(x.koszt):x.koszt):'',x.termin?'do '+mkDt(x.termin):'',x.stan].filter(Boolean).join(' · '))+'</small>'+
+    ((x.efekt||x.miernik)?'<br><small class="muted">'+esc([x.efekt,x.miernik].filter(Boolean).join(' · '))+'</small>':'')],'Brak planu.');
+  h+=mkKLista(pid,K,'martwe_okresy',x=>['<b>'+esc(x.nazwa||'Martwy okres')+'</b>','<span class="muted">'+esc(mkDt(x.od)+' do '+mkDt(x.do))+'</span>'],'Brak martwych okresów (np. święta).');
+  h+='</section><section class="panel sg-p mke-p" aria-label="Profil firmy"><div class="sg-top"><h2>Profil firmy</h2><span class="muted">'+esc([PR.firma,PR.miasto].filter(Boolean).join(' · '))+'</span></div>'+
+    '<form class="mke-form" data-mkform="profil" data-pid="'+esc(pid)+'"><div class="mke-fg"><label class="mke-f"><span>Firma</span><input class="fi" name="firma" value="'+esc(PR.firma||'')+'"></label>'+
+    '<label class="mke-f"><span>Branża</span><input class="fi" name="branza" value="'+esc(PR.branza||'')+'"></label><label class="mke-f"><span>Miasto</span><input class="fi" name="miasto" value="'+esc(PR.miasto||'')+'"></label>'+
+    '<label class="mke-f"><span>Kanały (po przecinku)</span><input class="fi" name="kanaly" value="'+esc((PR.kanaly||[]).join(', '))+'"></label>'+num('limit_budzetu_mies','Limit budżetu miesięcznie (zł)',PR.limit_budzetu_mies)+'</div>'+
+    '<label class="mke-f mke-wide"><span>Cennik (wiersz: usługa; cena od)</span><textarea class="fi" name="cennik" rows="4">'+esc((PR.cennik||[]).map(c=>(c.usluga||'')+'; '+(c.cena_od==null?'':String(c.cena_od).replace('.',','))).join('\n'))+'</textarea></label>'+
+    '<div class="row"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>Zapisz profil</button><small class="muted">wersja '+esc(V.profil||'nowa')+'</small></div></form></section>';
+  return h;
+}
+/* zapis całego kursu (wiersze); 409 = plik zmienił się na dysku */
+function mkKursZapisz(pid,K,msg){
+  const X=MK.d[pid]||{};
+  return mkSend(pid,'/api/marketing/kurs',{dane:K,wersja:(X.wersja||{}).kurs||''},()=>{MK.ked='';return msg},'zapis',MK_409);
+}
+function mkDokumenty(pid,X){
+  mkLoad('dk',pid);const Q=MK.dk[pid];
+  if(!Q)return '<p class="muted">Wczytuję dokumenty…</p>';
+  if(Q.err)return '<section class="panel sg-p"><p class="err">'+esc(Q.err)+'</p></section>';
+  const row=(kind,arg,title,sub,st)=>'<li><div class="mke-dt"><b>'+esc(title)+'</b><small class="muted">'+esc(sub)+'</small></div><small class="'+(st?'muted':'mke-old')+'">'+(st?'stan '+esc(mkDt(st)):'bez daty stanu')+'</small>'+
+    '<button type="button" class="btn sec sm" data-mka="'+kind+'" data-arg="'+esc(arg)+'" data-t="'+esc(title)+'">Otwórz</button></li>';
+  const G={};(Q.dokumenty||[]).forEach(d=>{(G[d.grupa||'inne']=G[d.grupa||'inne']||[]).push(d)});
+  let h='<section class="panel sg-p mke-p" aria-label="Dokumenty"><div class="sg-top"><h2>Dokumenty projektu</h2><span class="muted">'+(Q.dokumenty||[]).length+'</span></div>';
+  h+=Object.keys(G).length?Object.keys(G).sort().map(g=>'<h3 class="sg-sub">'+esc(g)+' <span class="muted">'+G[g].length+'</span></h3><ul class="mke-dl">'+G[g].map(d=>row('dokument',d.sciezka,d.tytul||d.sciezka.split('/').pop(),d.sciezka.split('/').pop(),d.stan)).join('')+'</ul>').join('')
+    :sgEmpty('Brak dokumentów w marketing/dokumenty/.');
+  const RP=X.raporty||[];
+  if(RP.length)h+='<h3 class="sg-sub">Raporty silnika <span class="muted">'+RP.length+'</span></h3><ul class="mke-dl">'+RP.map(r=>{const n=r.split('/').pop(),m=/(\d{4}-\d\d-\d\d)/.exec(n);
+    return row('dokument',r,/^orkiestrator/.test(n)?'Analiza modelu':'Kontrola kierunku',n,m?m[1]:'')}).join('')+'</ul>';
+  h+='</section><section class="panel sg-p mke-p" aria-label="Wiedza ogólna"><div class="sg-top"><h2>Wiedza ogólna</h2><span class="muted">wspólna dla projektów</span></div>'+
+    ((Q.wiedza||[]).length?'<ul class="mke-dl">'+Q.wiedza.map(d=>{const n=d.nazwa||String(d.sciezka||'').split('/').pop();return row('wiedza',n,d.tytul||n,n,d.stan)}).join('')+'</ul>':sgEmpty('Brak plików wiedzy.'))+'</section>';
+  if((Q.prywatne||[]).length)h+='<section class="panel sg-p mke-p" aria-label="Prywatne"><div class="sg-top"><h2>Prywatne (poza repozytorium)</h2></div><ul class="mke-dl">'+
+    Q.prywatne.map(d=>{const n=d.nazwa||'';return row('prywatny',n,d.tytul||n,n,d.stan)}).join('')+'</ul></section>';
+  return h;
+}
+function mkVal(f){
+  const o={};f.querySelectorAll('input[name],select[name],textarea[name]').forEach(i=>{const v=i.value.trim();if(v==='')return;
+    o[i.name]=i.dataset.mkt==='num'?+v.replace(/\s/g,'').replace(',','.'):i.dataset.mkt==='bool'?v==='1':v});
+  return o;
+}
+function mkSend(pid,path,body,done,kind,c409){
+  if(!LIVE){say(PRV);return}if(MK.busy)return;
+  MK.busy=kind||'zapis';render(true);
+  enqueue(async()=>{const r=await post(path,Object.assign({project:pid},body));MK.busy='';
+    if(r.ok){if(done)say(done(r.data||{}))}else if(r.status===409&&c409)say(c409);else if(r.status!==401)say(failMsg(r,'Nie zapisano.'));
+    mkLoad('d',pid,true);if(MK.r[pid]!==undefined)mkLoad('r',pid,true);if(MK.dk[pid]!==undefined)mkLoad('dk',pid,true);render(true)});
+}
+document.addEventListener('change',ev=>{const s=ev.target.closest&&ev.target.closest('[data-mkpick]');if(!s)return;MK.pid=s.value;MK.prev=null;MK.ed='';MK.ked='';render(true)});
+const mkArg=s=>{s=String(s||'');const i=s.indexOf('|');return [s.slice(0,i),s.slice(i+1)]};
+/* po otwarciu formularza zmiany: pierwsze pole w fokusie, formularz widoczny */
+function mkFocus(){setTimeout(()=>{const f=document.querySelector('form.mke-ed');if(!f)return;const i=f.querySelector('input,select');if(i)i.focus({preventScroll:true});f.scrollIntoView({block:'nearest'})},0)}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-mka]');if(!b)return;
+  const a=b.dataset.mka,pid=b.dataset.pid||(MK.prev&&MK.prev.pid)||MK.pid||'',cur=document.querySelector('[data-mkpick]'),P0=b.dataset.pid||(cur?cur.value:'')||Object.keys(MK.d).find(k=>MK.d[k]&&!MK.d[k].err)||pid;
+  if(a==='prev-zamknij'){MK.prev=null;render(true);return}
+  if(a==='wiecej'){PF.more[b.dataset.arg]=!PF.more[b.dataset.arg];savePF();render(true);return}
+  if(a==='forma'){MK.form=b.dataset.arg;render(true);return}
+  if(a==='ed'){MK.ed=MK.ed===b.dataset.arg?'':b.dataset.arg;render(true);mkFocus();return}
+  if(a==='ed-anuluj'){MK.ed='';render(true);return}
+  if(a==='ked'||a==='kadd'){const k=a==='kadd'?b.dataset.arg+'|new':b.dataset.arg;MK.ked=MK.ked===k?'':k;render(true);mkFocus();return}
+  if(a==='ked-anuluj'){MK.ked='';render(true);return}
+  if(a==='del'){const [r,id]=mkArg(b.dataset.arg);if(!confirm('Usunąć wpis „'+(b.dataset.t||id)+'” z rejestru? Tego nie da się cofnąć.'))return;
+    return mkSend(pid,'/api/marketing/wpis/usun',{rodzaj:r,id:id},()=>{MK.ed='';return 'Usunięto wpis '+id+'.'})}
+  if(a==='kdel'){const [L,i]=mkArg(b.dataset.arg),X=MK.d[pid]||{},K=JSON.parse(JSON.stringify(X.kurs||{}));if(!Array.isArray(K[L])||!K[L][+i])return;
+    if(!confirm('Usunąć z kursu: „'+(b.dataset.t||MK_KURS[L][0])+'”?'))return;
+    K[L].splice(+i,1);return mkKursZapisz(pid,K,'Usunięto: '+MK_KURS[L][0].toLowerCase()+'.')}
+  if(a==='wiedza'||a==='dokument'||a==='prywatny'){mkOpen(P0,a,b.dataset.arg,b.dataset.t);return}
+  if(a==='kontrola')return mkSend(pid,'/api/marketing/kontrola',{},d=>'Sprawdzono kierunek'+(d.raport?': raport '+d.raport.split('/').pop():'')+'.','kontrola');
+  if(a==='orkiestrator')return mkSend(pid,'/api/marketing/orkiestrator',{},()=>'Analiza modelu ruszyła. Wynik pojawi się tutaj.','ork');
+  if(a==='profil-nowy'){const p=P(pid);return mkSend(pid,'/api/marketing/profil',{dane:{firma:p?pShort(p):pid,branza:'',miasto:'',opis:'',cennik:[],kanaly:[],zasady_wlasciciela:[],wiedza:[]},wersja:((MK.d[pid]||{}).wersja||{}).profil||''},()=>'Założono profil marketingu.')}
+});
+document.addEventListener('submit',ev=>{
+  const f=ev.target.closest&&ev.target.closest('form[data-mkform]');if(!f)return;ev.preventDefault();
+  const pid=f.dataset.pid,k=f.dataset.mkform,X=MK.d[pid]||{},V=X.wersja||{};
+  if(k==='zmien'){const z=mkZmiany(f);if(!z){say('Popraw liczbę w formularzu.');return}if(!Object.keys(z).length){MK.ed='';render(true);return}
+    return mkSend(pid,'/api/marketing/wpis/zmien',{rodzaj:f.dataset.rodzaj,id:f.dataset.id,zmiany:z},()=>{MK.ed='';return 'Zmieniono wpis '+f.dataset.id+'.'})}
+  if(k==='kwiersz'){const L=f.dataset.lista,i=f.dataset.i,K=JSON.parse(JSON.stringify(X.kurs||{})),A=Array.isArray(K[L])?K[L]:(K[L]=[]);
+    const o=i==='new'?{}:Object.assign({},A[+i]||{});let zla='';
+    f.querySelectorAll('input[name],select[name]').forEach(x=>{const v=x.value.trim();if(v===''){delete o[x.name];return}
+      if(x.dataset.mkt==='num'){const n=+v.replace(/\s/g,'').replace(',','.');if(!isFinite(n))zla=x.name;else o[x.name]=n}else o[x.name]=v});
+    if(zla){say('Popraw liczbę w formularzu.');return}
+    if(i==='new')A.push(o);else A[+i]=o;
+    return mkKursZapisz(pid,K,(i==='new'?'Dodano: ':'Zapisano: ')+MK_KURS[L][0].toLowerCase()+'.')}
+  if(k==='wpis'){const w=mkVal(f);if(f.dataset.rodzaj!=='leady')w.zrodlo='panel';
+    return mkSend(pid,'/api/marketing/wpis',{rodzaj:f.dataset.rodzaj,wpis:w},d=>'Dodano wpis'+(d.wpis&&d.wpis.id?' '+d.wpis.id:'')+'.')}
+  if(k==='import'){const t=f.querySelector('[name=csv]').value;if(!t.trim()){say('Wklej treść wskazniki.csv.');return}
+    return mkSend(pid,'/api/marketing/import-wskaznikow',{csv:t},d=>{const L=d.liczby||{};return 'Zaimportowano: nowe '+(L.dodane||0)+', zmienione '+(L.zmienione||0)+', bez zmian '+(L.bez_zmian||0)+'.'})}
+  if(k==='modele'){let d;try{d=JSON.parse(f.querySelector('[name=json]').value)}catch(e){say('Lista modeli to nie jest poprawny JSON.');return}
+    return mkSend(pid,'/api/marketing/modele',{dane:d},()=>'Zapisano listę modeli.')}
+  const v=mkVal(f);
+  if(k==='kurs'){const K=JSON.parse(JSON.stringify(X.kurs||{}));K.okres=Object.assign({},K.okres||{});K.budzet=Object.assign({},K.budzet||{});K.progi=Object.assign({},K.progi||{});
+    ['od','do'].forEach(x=>{if(v[x])K.okres[x]=v[x];else delete K.okres[x]});
+    if(v.etap_spotkania)K.etap_spotkania=v.etap_spotkania;else delete K.etap_spotkania;
+    f.querySelectorAll('input[name^="b:"],input[name^="p:"]').forEach(i=>{const [g,n]=i.name.split(':'),T=g==='b'?K.budzet:K.progi,s=i.value.trim().replace(/\s/g,'').replace(',','.');
+      if(s==='')delete T[n];else if(isFinite(+s))T[n]=+s});
+    return mkSend(pid,'/api/marketing/kurs',{dane:K,wersja:V.kurs||''},()=>'Zapisano kurs.','zapis',MK_409)}
+  if(k==='profil'){const R=Object.assign({},X.profil||{});['firma','branza','miasto'].forEach(x=>R[x]=v[x]||'');
+    R.kanaly=String(v.kanaly||'').split(',').map(x=>x.trim()).filter(Boolean);
+    const lim=String(f.querySelector('[name=limit_budzetu_mies]').value).trim().replace(/\s/g,'').replace(',','.');if(lim==='')delete R.limit_budzetu_mies;else R.limit_budzetu_mies=+lim;
+    R.cennik=String(v.cennik||'').split('\n').map(x=>x.split(';')).filter(x=>x[0].trim()).map(x=>{const c=String(x[1]||'').trim().replace(/\s/g,'').replace(',','.');return {usluga:x[0].trim(),cena_od:c===''?null:+c}});
+    return mkSend(pid,'/api/marketing/profil',{dane:R,wersja:V.profil||''},()=>'Zapisano profil.')}
+});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(b&&mkIs(b.dataset.mksub)){MK.d={};MK.r={};MK.dk={};MK.prev=null;MK.ed='';MK.ked=''}},true);
 /* ---------- Oś publikacji (prefiks os): jedyny widok Marketingu (projekt i menu). Wiersz = film, post, reklama Meta
    albo reklama Google z dniem, stanem i wyświetleniami z API (GET /api/wyniki/os). Publikacja bez połączenia:
    „Połącz z postem” wybiera post z API (GET /api/wyniki/posty-api) i zapisuje link w polu link: zadania.
@@ -10769,7 +11177,7 @@ function vMarketing(){
   const pids=[...new Set(D.tasks.filter(t=>t.state!=='cancelled'&&(t.kind==='publikacja'||mkRow(t)==='reklama')).map(t=>t.project))];
   let h='<div class="pagehead"><div class="ph-main"><h1 title="'+esc(VDESC.marketing)+'">Marketing</h1></div></div>'+
     (pids.length>1||fp?'<div class="row mk-bar"><select class="fi md-sel" data-mkp aria-label="Projekt">'+opt([['','Wszystkie projekty']].concat(D.allP.filter(p=>pids.includes(p.id)||p.id===fp).map(p=>[p.id,pShort(p)])),fp)+'</select></div>':'');
-  const key='all',sk=OS.sub[key];h+=mkSub(key)+(sk==='st'?stView(fp?[fp]:pids):sk==='od'?odbView(fp?[fp]:pids.filter(id=>P(id))):sk==='sg'?sgView(fp?[fp]:[...new Set(pids.concat((D.campaigns||[]).map(c=>c.project)))].filter(id=>P(id))):osView(fp?[fp]:pids));
+  const key='all',sk=OS.sub[key];h+=mkSub(key)+(mkIs(sk)?mkView(sk,fp?[fp]:[...new Set(Object.keys(D.marketing||{}).concat(pids))]):sk==='st'?stView(fp?[fp]:pids):sk==='od'?odbView(fp?[fp]:pids.filter(id=>P(id))):sk==='sg'?sgView(fp?[fp]:[...new Set(pids.concat((D.campaigns||[]).map(c=>c.project)))].filter(id=>P(id))):osView(fp?[fp]:pids));
   const days=[...Array(7)].map((_,i)=>addK(D.todayKey,i));
   return h+'<details class="pj-fold mk-more" data-pvdet="mk-more"'+(PF.more['mk-more']?' open':'')+'><summary>Kanały i studio</summary>'+pubPanel()+studioHead(days)+'</details>';
 }

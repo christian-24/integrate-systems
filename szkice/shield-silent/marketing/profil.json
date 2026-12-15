@@ -1,0 +1,41 @@
+{
+ "firma": "Shield & Silent Studio",
+ "branza": "wygłuszanie aut i detailing",
+ "miasto": "Piława k. Wrocławia",
+ "opis": "Studio wygłuszania aut i detailingu ok. 20 min od Wrocławia; odbiór auta z Wrocławia gratis od 1 000 zł, poniżej 99 zł. Główny przekaz reklam: cisza w aucie. Ceny ze strony 15.12.2026; pakiety 01, 02 i 05 w cenie promocyjnej (przekreślone 1 990, 2 990 i 4 490 zł).",
+ "cennik": [
+  {"usluga": "Wygłuszanie: drzwi przód", "cena_od": 1590},
+  {"usluga": "Wygłuszanie: nadkola przód", "cena_od": 1290},
+  {"usluga": "Wygłuszanie: drzwi + nadkola przód", "cena_od": 2790},
+  {"usluga": "Wygłuszanie: pakiet rozszerzony (bez podłogi i dachu)", "cena_od": 5290},
+  {"usluga": "Pakiet 01 DETAIL", "cena_od": 1290},
+  {"usluga": "Pakiet 02 DETAIL + CERAMIC", "cena_od": 1990},
+  {"usluga": "Pakiet 03 COMFORT DETAIL", "cena_od": 2990},
+  {"usluga": "Pakiet 04 COMFORT + ONE STEP", "cena_od": 3990},
+  {"usluga": "Pakiet 05 SOUND DETAIL PLUS", "cena_od": 3590},
+  {"usluga": "Pakiet 06 PROTECT & COMFORT", "cena_od": 5290},
+  {"usluga": "Pakiet 07 PROTECT & SOUND", "cena_od": 6990},
+  {"usluga": "Pakiet 08 PROJECT CAR PRO", "cena_od": 12490}
+ ],
+ "kanaly": ["meta", "google", "wizytowka", "strona", "instagram", "facebook", "tiktok"],
+ "limit_budzetu_mies": 1500,
+ "zasady_wlasciciela": [
+  "Claude nigdy nie pisze do klientów ani leadów; szkice odpowiedzi są tylko dla właściciela, wysyła je właściciel.",
+  "Bez gratisów i bez nowych rabatów (decyzja właściciela 18.11.2026).",
+  "Wyjątki istniejące: kod ŚWIĘTA -10% na samo wygłuszanie do 31.12.2026, bez łączenia z pakietami; rabat po 31.12 obiecany leadowi #3, nie rozszerzać na innych.",
+  "Reklamy Meta i Google: silnik i agenci tylko odczytują; zmiany budżetów i stanów wyłącznie na wyraźną prośbę właściciela.",
+  "Budżet reklam ok. 1 500 zł miesięcznie, czyli ok. 50 zł dziennie razem.",
+  "Pierwsza odpowiedź na zapytanie: cena dla tego auta i dwa konkretne terminy oględzin; nigdy samo pytanie o model ani sam link.",
+  "Elastomer: promowanie włączone 15.12 świadomie przez właściciela; zmiana tylko jego decyzją."
+ ],
+ "wiedza": ["zasady-meta.md", "zasady-rynku.md", "zasady-sprzedaz.md", "zasady-google-opinie.md"],
+ "rejestr_zrodla": {
+  "wskazniki": "~/MarketingShield/meta-analiza/wskazniki.csv",
+  "raporty": "~/MarketingShield/meta-analiza/raporty/",
+  "analiza_meta": "~/MarketingShield/meta-analiza/Meta-jak-to-dziala.md",
+  "leady": "~/MarketingShield/meta-analiza/leady.md (z danymi osób, poza repozytorium)",
+  "ocena_rynku": "~/MarketingShield/rynek-wroclaw/00-OCENA-RYNKU.md",
+  "cennik": "~/MarketingShield/rynek-wroclaw/01-oferta-ceny-dostepnosc.md, sekcja 3.1",
+  "dane_testowe": "dashboard/testy/dane/marketing-shield-2026-12.json"
+ }
+}
