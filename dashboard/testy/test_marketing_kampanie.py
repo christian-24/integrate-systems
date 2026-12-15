@@ -304,7 +304,10 @@ class Widok(Duzy):
             w = int(w)
             for k in ("projekt", "widok"):
                 self.assertLessEqual(o["sw-" + k], w, (w, k))
-                self.assertEqual(o["sub-" + k], ["Oś czasu", "Statystyki", "Strategia", "Odbiorcy"], (w, k))
+                self.assertEqual(o["sub-" + k][:4], ["Oś czasu", "Statystyki", "Strategia", "Odbiorcy"], (w, k))
+                # Marketing: silnik dokłada podzakładki Kierunek, Rejestr, Plan, Dokumenty
+                for sub in ("Kierunek", "Rejestr", "Plan", "Dokumenty"):
+                    self.assertIn(sub, o["sub-" + k], (w, k))
                 R = {t: (typ, st, pick) for t, typ, st, pick in o[k]}
                 # reklamy: zrobiona do wgrania, otwarta w przygotowaniu; z datą najpóźniej dziś „Połącz z reklamą”
                 self.assertEqual(R["S1: Drzwi od 1 590 zł"], ("Reklama Meta", "gotowa do wgrania", 1), (w, k))
