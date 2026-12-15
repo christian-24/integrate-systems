@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-16: Post dnia 23.12: życzenia we wszystkich 3 wariantach, bez oferty
+
+- Kontekst: wpis kampanii na 23.12 planował spokojny post z życzeniami i pytaniem o trasę na święta, bez bonów, „1 z 4”. Właściciel w recenzji z 10.12 chce luźniej i młodzieżowo („dudni jak rozklekotana e36”). Zasada grafik z 1.12: najpierw zdjęcie z Drive.
+- Decyzja: 3 warianty, każdy z życzeniami i bez oferty ani cen: 1) „Kanapa gotowa na prezenty i ciotki?” na zdjęciu z Drive (Mercedess A220/Po/11_tylna_kanapa_siedzisko_po.jpg) z pytaniem „Dokąd jedziesz na Wigilię?”; 2) „Ile km do Wigilii?” do komentarzy na drugim zdjęciu z Drive (Mercedess A220/Po/03_fotel_kierowcy_po.jpg); 3) „Wujek przy stole: czemu ci tak w aucie szumi?” do oznaczania kumpla, rysunek SVG (żadne zdjęcie nie pokazuje Wigilii). Wpis kampanii na 23.12 ma „wybierz 1 z 3” i materiał.
+- Skutki: posty/2026-12-23-post-dnia/; ostatni post dnia przed przerwą świąteczną (24.12 bez publikacji).
+- Kto: agent
+
 ## 2026-12-15: Post dnia 22.12: „Drzwi czy nadkola?” jako wariant 2, bez bonu
 
 - Kontekst: wpis kampanii na 22.12 planował poradnik „Drzwi czy nadkola?” (1 z 4), a zasada grafik z 1.12 każe dać jako wariant 1 zdjęcie z Drive. Na Drive nie ma zdjęcia drzwi z matą ani nadkola od środka; jest w media/ (2026-11-22-wygluszenie-od-srodka-2.jpg).
