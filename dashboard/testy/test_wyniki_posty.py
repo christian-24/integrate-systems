@@ -127,15 +127,24 @@ class Posty(unittest.TestCase):
         self.w.annotate(data)
         self.assertEqual(set(data["tasks"][0]["auto"]), {"facebook", "instagram"})
 
-    def test_rytm_co_6_h_przez_3_dni_potem_raz_dziennie_do_30(self):
+    def test_rytm_co_2_h_od_8_do_23_przez_3_dni_potem_raz_dziennie_do_30(self):
         self.tick()
         n = len(self.api.calls)
-        self.clock[0] += datetime.timedelta(hours=3)
+        self.clock[0] += datetime.timedelta(hours=1)
         self.tick()
         self.assertEqual(len(self.api.calls), n)                 # za wcześnie
-        self.clock[0] += datetime.timedelta(hours=4)
+        self.clock[0] += datetime.timedelta(hours=1)
         self.tick()
-        self.assertGreater(len(self.api.calls), n)               # po 7 h od odczytu
+        self.assertGreater(len(self.api.calls), n)               # po 2 h od odczytu
+        self.clock[0] = datetime.datetime(2026, 11, 21, 23, 30)   # noc: bez odczytu
+        n = len(self.api.calls)
+        self.tick()
+        self.clock[0] = datetime.datetime(2026, 11, 22, 7, 50)
+        self.tick()
+        self.assertEqual(len(self.api.calls), n)
+        self.clock[0] = datetime.datetime(2026, 11, 22, 8, 5)     # od 8:00 znowu
+        self.tick()
+        self.assertGreater(len(self.api.calls), n)
         self.clock[0] = datetime.datetime(2026, 11, 25, 12, 0)    # 4. dzień: raz dziennie
         self.tick()
         n = len(self.api.calls)
@@ -149,6 +158,27 @@ class Posty(unittest.TestCase):
         n = len(self.api.calls)
         self.tick()
         self.assertEqual(len(self.api.calls), n)
+
+    def test_stoi_dwa_odczyty_w_pierwszej_dobie_jedno_powiadomienie(self):
+        self.tick()                                              # 15:00, pierwszy odczyt
+        for h in (17, 19, 21):
+            self.clock[0] = datetime.datetime(2026, 11, 21, h, 0)
+            self.tick()
+        with open(os.path.join(self.post, "wyniki.json"), encoding="utf-8") as f:
+            rec = json.load(f)["kanaly"]
+        self.assertEqual(rec["instagram"]["postep"]["stan"], "stoi")
+        self.assertEqual(rec["instagram"]["postep"]["przyrost"], 0)
+        stoi = [n for n in self.notes if n.startswith("Post stoi")]
+        self.assertEqual(len(stoi), 2)                           # po jednym na kanał, bez powtórek
+
+    def test_ocena_przyrostu(self):
+        h = datetime.timedelta(hours=5)
+        self.assertEqual(wyniki.progress({"wyswietlenia": 300}, {"wyswietlenia": 420}, h), (120, "rośnie"))
+        self.assertEqual(wyniki.progress({"wyswietlenia": 50}, {"wyswietlenia": 56}, h), (6, "rośnie"))
+        self.assertEqual(wyniki.progress({"wyswietlenia": 800}, {"wyswietlenia": 830}, h), (30, "wolno"))
+        self.assertEqual(wyniki.progress({"wyswietlenia": 800}, {"wyswietlenia": 800}, h), (0, "stoi"))
+        self.assertEqual(wyniki.progress({"wyswietlenia": 800}, {"wyswietlenia": 803}, datetime.timedelta(days=2)), (3, "stoi"))
+        self.assertEqual(wyniki.progress(None, {"wyswietlenia": 10}, h), (None, ""))
 
     def test_blad_jedno_powiadomienie_bez_ponawiania_do_ponownego_polaczenia(self):
         self.api.expired = True

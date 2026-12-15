@@ -22,7 +22,8 @@ import wyniki_meta as meta
 import publikacja
 from publikacja import LI, LI_VERSION, PUBLIC_URL, ApiError, http as default_http
 
-ORG_FAST_HOURS = 6          # odczyt postu co 6 h przez pierwsze 3 dni
+ORG_FAST_HOURS = 2          # odczyt postu co 2 h przez pierwsze 3 dni (prośba właściciela 15.12)
+ORG_HOURS = (8, 23)         # te odczyty tylko od 8:00 do 23:00, w nocy przerwa (pierwszy odczyt zawsze)
 ORG_FAST_DAYS = 3
 ORG_DAYS = 30               # potem raz dziennie do 30 dni od publikacji
 ORG_READS = 60              # najwyżej tyle odczytów w historii jednego kanału
@@ -44,6 +45,20 @@ AD_LIST = 50               # tyle ostatnich reklam konta w wyborze „Połącz z
 def _norm_metric(text):
     return re.sub(r"\s+", " ", klienci.norm(text))
 
+
+
+def progress(prev, cur, age):
+    """(przyrost wyświetleń, stan) między dwoma odczytami posta albo (None, ""): „rośnie” od 100 wyświetleń albo 10%,
+    „stoi” bez przyrostu (post starszy niż doba: poniżej 5), inaczej „wolno”."""
+    a, b = (prev or {}).get("wyswietlenia"), (cur or {}).get("wyswietlenia")
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        return None, ""
+    d = b - a
+    if d >= 100 or (a > 0 and d >= 0.1 * a):
+        return d, "rośnie"
+    if d <= 0 or (age > datetime.timedelta(days=1) and d < 5):
+        return d, "stoi"
+    return d, "wolno"
 
 
 def _transient(error):
@@ -903,7 +918,10 @@ class Wyniki:
                     r["link"] = link
                 if r.get("stop") and r.get("conn") == conn and not _transient(r.get("error")):
                     continue                                    # błąd: bez ponawiania do ponownego połączenia
-                every = datetime.timedelta(hours=ORG_FAST_HOURS if age < datetime.timedelta(days=ORG_FAST_DAYS) else 24)
+                fast = age < datetime.timedelta(days=ORG_FAST_DAYS)
+                if fast and r.get("at") and not r.get("stop") and not ORG_HOURS[0] <= now.hour < ORG_HOURS[1]:
+                    continue                                    # noc: następny odczyt od 8:00
+                every = datetime.timedelta(hours=ORG_FAST_HOURS if fast else 24)
                 last = r.get("at")
                 if last and not r.get("stop"):
                     try:
@@ -923,8 +941,18 @@ class Wyniki:
                                              if r.get("id") else {}, bad, self.http)
                     r.update(known)
                     r.update({"at": stamp, "liczby": nums, "error": "", "stop": False})
-                    r.setdefault("odczyty", []).append(dict(nums, at=stamp))
+                    reads = r.setdefault("odczyty", [])
+                    before = (r.get("postep") or {}).get("stan", "")
+                    d, stan = progress(reads[-1] if reads else None, nums, age)
+                    reads.append(dict(nums, at=stamp))
                     del r["odczyty"][:-ORG_READS]
+                    if stan:
+                        r["postep"] = {"przyrost": d, "stan": stan, "od": reads[-2]["at"] if len(reads) > 1 else ""}
+                        if stan == "stoi" and before == "stoi" and age < datetime.timedelta(days=1) \
+                                and not r.get("postepAlarm"):
+                            r["postepAlarm"] = stamp            # jedno powiadomienie na kanał posta
+                            self.notify("Post stoi: %s (%s): %s wyświetleń, bez przyrostu od ostatnich odczytów"
+                                        % (t["title"], ch, nums.get("wyswietlenia")), "#marketing?z=" + t["id"])
                     perm.pop(ch, None)
                 except ApiError as e:
                     if getattr(e, "transient", False):  # kod 1, 2: następny cykl spróbuje znowu, bez powiadomienia
