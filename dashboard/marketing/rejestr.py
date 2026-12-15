@@ -218,9 +218,12 @@ def _zdarzenie(w):
          "pole": pole,
          "z": _wartosc_zdarzenia(pole, w.get("z"), "Wartość przed"),
          "na": _wartosc_zdarzenia(pole, w.get("na"), "Wartość po"),
-         "kto": _wybor(w.get("kto"), KTO, "Kto", "inne")}
+         "kto": _wybor(w.get("kto"), KTO, "Kto", "inne"),
+         "na_prosbe": _tak_nie(w.get("na_prosbe"), "Na prośbę właściciela")}
     if z["na"] is None and pole in ("stan", "budzet_dzienny"):
         raise Blad("Wartość po: pole wymagane.")
+    if z["na_prosbe"] is not None and z["kto"] == "właściciel":
+        raise Blad("Na prośbę właściciela: tylko przy zmianie agenta albo innej osoby (kto inny niż właściciel).")
     _wspolne_pola(w, z)
     return z
 
@@ -260,7 +263,8 @@ def _lead(w):
          "wartosc": _kwota(w.get("wartosc"), "Wartość"),
          "ostatnia_wiadomosc": _kiedy(w.get("ostatnia_wiadomosc"), "Ostatnia wiadomość"),
          "kolej": _wybor(w.get("kolej"), KOLEJ, "Kolej", "") or None,
-         "szkic": _tak_nie(w.get("szkic"), "Szkic")}
+         "szkic": _tak_nie(w.get("szkic"), "Szkic"),
+         "nastepny_kontakt": _kiedy(w.get("nastepny_kontakt"), "Następny kontakt")}
     if l["id"] is not None:
         if not isinstance(l["id"], str) or not re.fullmatch(r"#\d{1,7}", l["id"].strip()):
             raise Blad("Id leada w postaci „#4”.")
@@ -279,6 +283,8 @@ def _lead(w):
         raise Blad("Pierwsza odpowiedź przed pierwszym kontaktem.")
     if l["ostatnia_wiadomosc"] and _przed(l["ostatnia_wiadomosc"], l["pierwszy_kontakt"]):
         raise Blad("Ostatnia wiadomość przed pierwszym kontaktem.")
+    if l["nastepny_kontakt"] and _przed(l["nastepny_kontakt"], l["pierwszy_kontakt"]):
+        raise Blad("Następny kontakt przed pierwszym kontaktem.")
     _wspolne_pola(w, l)
     return l
 

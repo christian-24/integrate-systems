@@ -117,6 +117,7 @@
    "z": "wl",
    "na": "wyl",
    "kto": "właściciel",
+   "na_prosbe": null,
    "zrodlo": "historia Meta (meta-analiza/Meta-jak-to-dziala.md, sekcja 1 pkt 1)",
    "uwagi": "W historii zmian z konta właściciela; zmiany z jego Chrome, także sesji Claude, mają jego konto."
   },
@@ -129,8 +130,9 @@
    "z": 12.0,
    "na": 42.0,
    "kto": "agent",
+   "na_prosbe": null,
    "zrodlo": "meta-analiza/raporty/2026-12-14-poludnie.md, Zmiana po raporcie; meta-analiza/Meta-jak-to-dziala.md, sekcja 7",
-   "uwagi": "Godzina ok. 17:00. Wykonane przez pierwsze ręczne uruchomienie agenta na prośbę właściciela; w historii Meta jako konto właściciela."
+   "uwagi": "Godzina ok. 17:00. Zmianę zrobiło pierwsze ręczne uruchomienie agenta. Prośbę właściciela podaje tylko raport agenta (meta-analiza/raporty/2026-12-14-poludnie.md, Zmiana po raporcie); meta-analiza/Meta-jak-to-dziala.md, sekcja 7 zalicza tę zmianę do błędów agenta, a historia Meta pokazuje konto właściciela, więc na_prosbe = null (niepotwierdzone)."
   },
   {
    "id": "z3",
@@ -141,8 +143,9 @@
    "z": "wl",
    "na": "wyl",
    "kto": "agent",
+   "na_prosbe": null,
    "zrodlo": "historia Meta (meta-analiza/Meta-jak-to-dziala.md, sekcja 1 pkt 4: wczoraj o 17:26); meta-analiza/raporty/2026-12-14-poludnie.md, Zmiana po raporcie",
-   "uwagi": "Raport 14.12 i meta-analiza/wskazniki.csv podają ok. 17:00; wybrana godzina 17:26 z historii Meta. Wykonane przez agenta na prośbę właściciela (meta-analiza/Meta-jak-to-dziala.md, sekcja 7)."
+   "uwagi": "Raport 14.12 i meta-analiza/wskazniki.csv podają ok. 17:00; wybrana godzina 17:26 z historii Meta. Zmianę zrobiło pierwsze ręczne uruchomienie agenta. Prośbę właściciela podaje tylko raport agenta (meta-analiza/raporty/2026-12-14-poludnie.md, Zmiana po raporcie); meta-analiza/Meta-jak-to-dziala.md, sekcja 7 zalicza tę zmianę do błędów agenta, a historia Meta pokazuje konto właściciela, więc na_prosbe = null (niepotwierdzone)."
   },
   {
    "id": "z4",
@@ -153,6 +156,7 @@
    "z": "wyl",
    "na": "wl",
    "kto": "właściciel",
+   "na_prosbe": null,
    "zrodlo": "historia Meta (meta-analiza/raporty/2026-12-15-wieczor.md, Stan konta; meta-analiza/Meta-jak-to-dziala.md, sekcja 1 pkt 4 i sekcja 8)",
    "uwagi": "Reklama ponownie przetworzona i aktywna 15:35. Właściciel włączył świadomie (sekcja 8)."
   },
@@ -164,9 +168,10 @@
    "pole": "stan",
    "z": "wyl",
    "na": "wl",
-   "kto": "właściciel",
+   "kto": "agent",
+   "na_prosbe": true,
    "zrodlo": "historia Meta (meta-analiza/raporty/2026-12-15-wieczor.md, Stan konta: 16:19 Wiadomości - Cisza wł.)",
-   "uwagi": "meta-analiza/Meta-jak-to-dziala.md, sekcja 8 i rynek-wroclaw/00-OCENA-RYNKU.md, 6.2 podają ok. 16:30; wybrana 16:19 z historii zmian w raporcie wieczornym."
+   "uwagi": "meta-analiza/Meta-jak-to-dziala.md, sekcja 8 i rynek-wroclaw/00-OCENA-RYNKU.md, 6.2 podają ok. 16:30; wybrana 16:19 z historii zmian w raporcie wieczornym. Zmianę zrobił Claude na wyraźną prośbę właściciela po analizie 15.12 (meta-analiza/Meta-jak-to-dziala.md, sekcja 8: Zmiany po tej analizie, na prośbę właściciela; rynek-wroclaw/00-OCENA-RYNKU.md, 8.1 pkt 3: Claude ustawia na prośbę właściciela); w historii Meta konto właściciela (NAJNOWSZY.md, Stan konta)."
   },
   {
    "id": "z6",
@@ -176,9 +181,10 @@
    "pole": "budzet_dzienny",
    "z": 42.0,
    "na": 15.0,
-   "kto": "właściciel",
+   "kto": "agent",
+   "na_prosbe": true,
    "zrodlo": "historia Meta (meta-analiza/raporty/2026-12-15-wieczor.md, Stan konta: 16:26 budżet 42 na 15 zł); meta-analiza/wskazniki.csv, wiersz 52",
-   "uwagi": "meta-analiza/Meta-jak-to-dziala.md, sekcja 8 podaje ok. 16:40; wybrana 16:26 z historii. Zmiana na prośbę właściciela po analizie 15.12."
+   "uwagi": "meta-analiza/Meta-jak-to-dziala.md, sekcja 8 podaje ok. 16:40; wybrana 16:26 z historii. Zmianę zrobił Claude na wyraźną prośbę właściciela po analizie 15.12 (meta-analiza/Meta-jak-to-dziala.md, sekcja 8: Zmiany po tej analizie, na prośbę właściciela; rynek-wroclaw/00-OCENA-RYNKU.md, 8.1 pkt 3: Claude ustawia na prośbę właściciela); w historii Meta konto właściciela (NAJNOWSZY.md, Stan konta)."
   },
   {
    "id": "z7",
@@ -189,6 +195,7 @@
    "z": 18.0,
    "na": 25.0,
    "kto": "właściciel",
+   "na_prosbe": null,
    "zrodlo": "google-ads/Wdrozenie-Google-Ads-podsumowanie.md, wiersze 144-146 (30.11.2026, decyzja właściciela)",
    "uwagi": "Godzina nieznana. Tego dnia także limit stawki 6 na 9 zł za kliknięcie."
   },
@@ -201,6 +208,7 @@
    "z": "wl",
    "na": "wyl",
    "kto": "właściciel",
+   "na_prosbe": null,
    "zrodlo": "google-ads/Wdrozenie-Google-Ads-podsumowanie.md, wiersze 153-155; rynek-wroclaw/00-OCENA-RYNKU.md, wiersz 218 (wstrzymane 7.12)",
    "uwagi": "Godzina nieznana; wynik 22.11-6.12 obejmuje cały 6.12."
   }
@@ -767,6 +775,7 @@
    "ostatnia_wiadomosc": null,
    "kolej": null,
    "szkic": false,
+   "nastepny_kontakt": null,
    "uwagi": "Formularz (Centrum leadów). Kod F4 z meta-analiza/raporty/2026-12-14-poludnie.md (1 zgłoszenie z F4). Oględziny umówione telefonicznie przed 14.12, data wpisu 14.12, dzień oględzin nieznany. Wartość 1 590 zł, z kodem ŚWIĘTA 1 430 zł. Ostatnia wiadomość: telefon właściciela przed 14.12, dzień nieznany; szkic dla #1 nieaktualny. Źródło: meta-analiza/leady.md, wiersz 10."
   },
   {
@@ -791,6 +800,7 @@
    "ostatnia_wiadomosc": "2026-12-10",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Instagram. Studio detailingu i PPF (możliwy partner). Odpowiedź 10.12 ogólna, bez ceny i terminu; poza grupą 12 rozmów z oceny 9.12 (pierwszy kontakt po 8.12). Etap w leady.md: wycena niepodana. Szkic A niewysłany. Źródło: meta-analiza/leady.md, wiersz 11."
   },
   {
@@ -819,7 +829,8 @@
    "ostatnia_wiadomosc": "2026-12-09",
    "kolej": "klient",
    "szkic": false,
-   "uwagi": "Messenger. Chce zakres po nowym roku, kontakt 2.01.2027. Studio 9.12 obiecało wyjątek z rabatem po 31.12 (decyzja właściciela, nie rozszerzać). Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Źródło: meta-analiza/leady.md, wiersz 12."
+   "nastepny_kontakt": "2027-01-02",
+   "uwagi": "Messenger. Chce zakres po nowym roku; następny kontakt uzgodniony na 2.01.2027 (nastepny_kontakt; leady.md, kolumna Następny krok; rynek-wroclaw/00-OCENA-RYNKU.md, 8.1 pkt 1). Studio 9.12 obiecało wyjątek z rabatem po 31.12 (decyzja właściciela, nie rozszerzać). Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Źródło: meta-analiza/leady.md, wiersz 12."
   },
   {
    "id": "#4",
@@ -851,6 +862,7 @@
    "ostatnia_wiadomosc": "2026-12-09T23:57",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Wersja max, wartość od 5 290 zł. Cena i propozycja terminu dopiero 9.12 23:57, bez odpowiedzi 6 dni. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic D niewysłany. Źródło: meta-analiza/leady.md, wiersz 13."
   },
   {
@@ -883,6 +895,7 @@
    "ostatnia_wiadomosc": "2026-12-09T23:56",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Ceny pakietów z kodem i propozycja terminu 9.12 23:56, bez odpowiedzi 6 dni. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic D niewysłany. Źródło: meta-analiza/leady.md, wiersz 14."
   },
   {
@@ -911,6 +924,7 @@
    "ostatnia_wiadomosc": "2026-12-08",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Instagram, odpowiedź na reklamę. Studio 8.12: cennik, bez terminu. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic B niewysłany. Źródło: meta-analiza/leady.md, wiersz 15."
   },
   {
@@ -939,6 +953,7 @@
    "ostatnia_wiadomosc": "2026-12-03",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Pierwszy kontakt: ok. 3.12 lub wcześniej. Wycena 3 490 zł podana przed 3.12 (dokładna data nieznana), bez terminu. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic C niewysłany. Źródło: meta-analiza/leady.md, wiersz 16."
   },
   {
@@ -967,6 +982,7 @@
    "ostatnia_wiadomosc": "2026-12-07",
    "kolej": null,
    "szkic": false,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Studio 7.12: pakiety i pytanie o auto. Stracony wg raportu 14.12 południe (Leady). Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Źródło: meta-analiza/leady.md, wiersz 17."
   },
   {
@@ -991,6 +1007,7 @@
    "ostatnia_wiadomosc": "2026-12-07",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Pytanie o czas pracy; studio 7.12: przód do 2 dni, całe auto do 4 dni. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic E niewysłany. Źródło: meta-analiza/leady.md, wiersz 18."
   },
   {
@@ -1015,6 +1032,7 @@
    "ostatnia_wiadomosc": "2026-12-07",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Studio 7.12: pytanie o model auta. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic E niewysłany. Źródło: meta-analiza/leady.md, wiersz 19."
   },
   {
@@ -1039,6 +1057,7 @@
    "ostatnia_wiadomosc": "2026-12-07",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Studio 7.12: pytanie o model auta. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic E niewysłany. Źródło: meta-analiza/leady.md, wiersz 20."
   },
   {
@@ -1063,6 +1082,7 @@
    "ostatnia_wiadomosc": "2026-12-04",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Instagram. Studio 4.12: wszystko zależy od zakresu, pytanie o model. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic E niewysłany. Źródło: meta-analiza/leady.md, wiersz 21."
   },
   {
@@ -1087,6 +1107,7 @@
    "ostatnia_wiadomosc": "2026-12-03",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Pierwszy kontakt: ok. 2.12. Studio 3.12: przypomnienie bez ceny. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic E niewysłany. Źródło: meta-analiza/leady.md, wiersz 22."
   },
   {
@@ -1111,6 +1132,7 @@
    "ostatnia_wiadomosc": "2026-12-03",
    "kolej": "klient",
    "szkic": true,
+   "nastepny_kontakt": null,
    "uwagi": "Messenger. Pierwszy kontakt: ok. 2.12. Studio 3.12: przypomnienie bez ceny. Termin w pierwszej odpowiedzi: nie (Ocena-marketingu-2026-12-09.md, wiersz 19: 0 z 12 rozmów z konkretnym terminem). Szkic E niewysłany. Źródło: meta-analiza/leady.md, wiersz 23."
   }
  ],

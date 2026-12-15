@@ -241,3 +241,31 @@ Do `/api/data` trafia najwyżej `marketing: {pid: {"swiatlo","nastepny_krok"}}`.
 - Kontrola: KPI celów liczone tylko w okresie kursu (`od` … `teraz`); etap leada na chwilę `teraz` z historii `etapy`;
   „następny krok” według wpływu, nie kolejności listy (patrz reguly.py PRIORYTET), z uwzględnieniem otwartych decyzji (`sprawdzic_po`)
   i kamieni kursu (obiekt z otwartą decyzją: krok odsyła do jej daty zamiast pytać ponownie).
+
+## Runda 3 (16.12, weryfikacja końcowa): nowe pola i zasady
+
+- Lead: `nastepny_kontakt` (kiedy|null): uzgodniona data następnego kontaktu (np. klient pisze „po nowym roku” → `2027-01-02`).
+  Nie wcześniej niż `pierwszy_kontakt` (inaczej 400). Do tej chwili lead nie trafia do list „do zrobienia” (follow_up,
+  krok termin_w_odpowiedzi, martwy_okres); liczniki historyczne (np. „0 z 13”) go liczą. Teksty wspominają go osobno: „#3: kontakt 2.01”.
+  Gdy data minie, rytm prób liczy się od niej.
+- Zdarzenie: `na_prosbe` (bool|null): zmianę zrobił agent na wyraźną prośbę właściciela. Dla `kto` = `właściciel` tylko `null`
+  (inna wartość = 400). Reguła `zmiany_agenta`: zmiany agenta bez `na_prosbe: true` → 🟡; z `na_prosbe: true` → informacja w
+  dowodach (zielone, gdy innych brak).
+- follow_up: kolejność leadów w krokach (`reguly.kolejnosc_leadow`): etap (wycena i termin przed zapytaniem; oględziny i zadatek
+  wyżej), potem `wartosc` malejąco, potem najnowsza `ostatnia_wiadomosc`. Krok podaje termin: „dziś”, a przy kontroli od 18:00
+  „jutro do 10:00”, gdy próba jest zaległa. `liczby.kolejnosc` = lista id w tej kolejności, `liczby.termin_wyslania`.
+  Pola bez historii (`kolej`, `ostatnia_wiadomosc`, `szkic`) przy kontroli wcześniejszej niż ostatni wpis rejestru: dowód
+  „Stan rozmów z dnia ostatniego wpisu rejestru (<data>)”; lead, którego etap zmienił się po `teraz` (np. stracony później),
+  nie jest „bez kolei”.
+- koszt_kontaktu przy otwartej decyzji: prognoza (`reguly.prognoza_progu`), kiedy wydatki od ostatniej zmiany budżetu albo
+  włączenia osiągną próg oceny = max(`mnoznik_kosztu` × próg kosztu, `min_wydatki_oceny`) przy obecnym budżecie dziennym
+  („przy 15 zł dziennie próg oceny 50 zł wypada ok. 18.12; decyzja z 15.12, ocena 21.12”). `liczby`: `od_zmiany`,
+  `wydane_od_zmiany`, `prog_oceny`, `prog_oceny_dnia`.
+- Listy w tekstach: obcięta lista zawsze z dopiskiem „i N innych” (`reguly.lista_tekst`, `lista_id`); obcięte dowody kończy
+  wiersz „I N innych … (lista obcięta).”.
+- Daty wpisów z samym dniem (treści, koniec kampanii z planu): w tekstach sam dzień („10.12”), nigdy następna północ („11.12”)
+  ani godzina chwili raportu (`reguly.dzien_wpisu`). Do obliczeń nadal koniec dnia.
+- Sumy wydatków (brak_kontaktow, koszt_klienta, kanal_wylaczony): gdy kampania z budżetem była włączona ponad 12 h okresu bez
+  migawek wydatków, dowód dostaje „suma niepełna: brak migawek dla <kampanie>” (`reguly.luki_migawek`).
+- Źródła: przerwa_tresci = „próg z kursu (przerwa_tresci_dni)” (wiedza ogólna nie podaje progu przerwy); martwy_okres =
+  `wiedza/meta-jak-to-dziala.md, sekcja 3 pkt 5`. Źródło reguły zaczyna się od `wiedza/` albo `próg z kursu`.

@@ -193,12 +193,75 @@ def _krotko(tekst, n=90):
     return s if len(s) <= n else s[:n - 3].rstrip() + "..."
 
 
+def i_inne(reszta):
+    """„ i 3 inne”, „ i 1 inny”, „ i 12 innych” (dopisek obciętej listy); pusty, gdy nic nie obcięto."""
+    return "" if reszta <= 0 else " i %d %s" % (reszta, odm(reszta, "inny", "inne", "innych"))
+
+
+def lista_tekst(elementy, n=8, sep=", "):
+    """Pierwsze n elementów połączonych sep, zawsze z dopiskiem „i N innych”, gdy lista obcięta."""
+    elementy = [str(e) for e in elementy]
+    return sep.join(elementy[:n]) + i_inne(len(elementy) - n)
+
+
+def _obetnij(dowody, n, czego):
+    """Najwyżej n dowodów; przy obcięciu ostatni wiersz mówi, ilu pominięto („I 3 inne obiekty pominięte.”)."""
+    if len(dowody) <= n:
+        return list(dowody)
+    reszta = len(dowody) - (n - 1)
+    return list(dowody[:n - 1]) + ["I %d %s (lista obcięta)." % (reszta, {"obiektów": odm(
+        reszta, "inny obiekt", "inne obiekty", "innych obiektów")}.get(czego, czego))]
+
+
 def lista_id(leady_, n=8):
     ids = [str(x.get("id")) for x in leady_ if x.get("id")]
     if not ids:
         return "leady bez numeru"
-    reszta = len(ids) - n
-    return ", ".join(ids[:n]) + ("" if reszta <= 0 else " i %d %s" % (reszta, odm(reszta, "inny", "inne", "innych")))
+    return lista_tekst(ids, n)
+
+
+def dzien_wpisu(raw):
+    """Data wpisu do tekstu: sam dzień („10.12”) dla wpisu z samą datą, inaczej „10.12 21:30”; nigdy koniec dnia
+    przesunięty na następną północ ani godzina z chwili raportu."""
+    if _w is not None and hasattr(_w, "dzien_pl"):
+        return _w.dzien_pl(raw)
+    dt = parse(raw)
+    return dz(dt) if dt else ""
+
+
+def termin_wyslania(teraz):
+    """Termin zaległej wiadomości: „dziś”, a przy kontroli od 18:00 „jutro do 10:00”."""
+    return "dziś" if teraz.hour < 18 else "jutro do 10:00"
+
+
+# ---------------------------------------------------------------- leady: kolejność i uzgodniony kontakt
+
+def _ranga_etapu(etap):
+    """Zaawansowanie etapu do kolejności kontaktu: wycena i termin razem, przed zapytaniem."""
+    return {"zapytanie": 0, "wycena": 1, "termin": 1, "ogledziny": 2, "zadatek": 3}.get(etap, 0)
+
+
+def kolejnosc_leadow(leady_, teraz):
+    """Leady do kontaktu według dokumentów sprzedaży: najpierw najbardziej zaawansowany etap (wycena albo termin
+    przed zapytaniem), potem wartość malejąco, potem najnowsza ostatnia wiadomość; numer na końcu (stabilnie)."""
+    def klucz(lead):
+        ost = parse(lead.get("ostatnia_wiadomosc")) or parse(lead.get("pierwszy_kontakt")) or datetime.datetime.min
+        nr = str(lead.get("id") or "").lstrip("#")
+        return (-_ranga_etapu(etap_na(lead, teraz)), -(num(lead.get("wartosc")) or 0.0),
+                -ost.timestamp() if ost != datetime.datetime.min else 0.0, int(nr) if nr.isdigit() else 0)
+    return sorted(leady_, key=klucz)
+
+
+def odlozony(lead, teraz):
+    """Chwila uzgodnionego następnego kontaktu, gdy jest po teraz (lead czeka na nią); inaczej None."""
+    t = parse(lead.get("nastepny_kontakt"))
+    return t if t is not None and t > teraz else None
+
+
+def tekst_odlozonych(leady_):
+    """„#3: kontakt 2.01” dla leadów z uzgodnionym późniejszym kontaktem."""
+    return "; ".join("%s: kontakt %s" % (l.get("id") or "lead", dzien_wpisu(l.get("nastepny_kontakt")))
+                     for l in leady_)
 
 
 # ---------------------------------------------------------------- progi i kurs
@@ -683,6 +746,82 @@ def wydatki_w(ctx, od, do, kampania=None):
     return suma, ile_m
 
 
+LUKA_MIGAWEK = datetime.timedelta(hours=12)
+
+
+def luki_migawek(ctx, od, do):
+    """Kampanie z budżetem, które w [od, do) były włączone dłużej niż LUKA_MIGAWEK bez migawek wydatków
+    (poziom kampania albo jej reklamy): suma wydatków w tym okresie jest niepełna. Lista nazw."""
+    od = od or datetime.datetime.min
+    out = []
+    for kn, k in indeks(ctx)["kampanie"].items():
+        budzety = [num(k.get("budzet_dzienny")) or 0.0] + [num(z.get("na")) or 0.0 for _, z in indeks(ctx)["zd_ob"].get(kn, [])
+                                                           if z.get("pole") == "budzet_dzienny"]
+        if max(budzety) <= 0:
+            continue
+        czas = _aktywnosc(ctx, kn)
+        if czas.pelny:
+            continue
+        wlaczona = []
+        for a, b in zip(czas.st, czas.kon):
+            a, b = max(a, od), min(b, do)
+            if b > a:
+                wlaczona.append((a, b))
+        if not wlaczona:
+            continue
+        pokryte = sorted((x["od"], x["do"]) for x in migawki_obiektu(ctx, kn) if num(x["m"].get("wydane")) is not None)
+        luka = datetime.timedelta(0)
+        for a, b in wlaczona:
+            t = a
+            for p_od, p_do in pokryte:
+                if p_do <= t:
+                    continue
+                if p_od >= b:
+                    break
+                if p_od > t:
+                    luka += p_od - t
+                t = max(t, p_do)
+                if t >= b:
+                    break
+            if t < b:
+                luka += b - t
+        if luka > LUKA_MIGAWEK:
+            out.append(k["nazwa"])
+    return sorted(out)
+
+
+def dopisek_luk(ctx, od, do):
+    """„; suma niepełna: brak migawek dla A, B” albo pusty tekst."""
+    luki = luki_migawek(ctx, od, do)
+    return "; suma niepełna: brak migawek dla %s" % lista_tekst(luki, 5) if luki else ""
+
+
+def prognoza_progu(ctx, k, prog_oceny):
+    """Kiedy wydatki kampanii od ostatniej zmiany budżetu (albo włączenia) osiągną prog_oceny przy obecnym budżecie
+    dziennym. (tekst do dowodów, krótki tekst do kroku, liczby) albo (None, None, {}) bez budżetu."""
+    teraz = ctx["teraz"]
+    kn = K(k["nazwa"])
+    s = {K(n): v for n, v in (ctx.get("stan") or {}).items()}.get(kn) or {}
+    budzet = num(s.get("budzet_dzienny")) or 0.0
+    if s.get("stan") != "wl" or budzet <= 0 or not prog_oceny:
+        return None, None, {}
+    zmiany = [t for t, z in indeks(ctx)["zd_ob"].get(kn, []) if z.get("pole") == "budzet_dzienny"
+              or (z.get("pole") == "stan" and z.get("na") == "wl")]
+    od = max(zmiany) if zmiany else parse(k.get("start"))
+    if od is None:
+        return None, None, {}
+    wyd, _ = wydatki_w(ctx, od, teraz, kn)
+    liczby = {"od_zmiany": od.strftime("%Y-%m-%dT%H:%M"), "wydane_od_zmiany": round(wyd, 2),
+              "prog_oceny": prog_oceny}
+    if wyd >= prog_oceny:
+        krotki = "próg oceny %s już osiągnięty" % zl(prog_oceny)
+        return "od zmiany %s wydane ok. %s, %s" % (dz(od), zl(wyd), krotki), krotki, liczby
+    kiedy = teraz + datetime.timedelta(days=(prog_oceny - wyd) / budzet)
+    liczby["prog_oceny_dnia"] = kiedy.strftime("%Y-%m-%d")
+    krotki = "przy %s dziennie próg oceny %s wypada ok. %s" % (zl(budzet), zl(prog_oceny), dzien(kiedy))
+    return "od zmiany %s wydane ok. %s; %s" % (dz(od), zl(wyd), krotki), krotki, liczby
+
+
 # ---------------------------------------------------------------- otwarte decyzje i kamienie kursu
 
 def _pasuje(kn, tekst):
@@ -811,10 +950,11 @@ def kanal_wylaczony(ctx):
         wyl = [(t, z) for t, z in moje if z.get("pole") == "stan" and z.get("na") == "wyl"]
         kon = koniec(k.get("koniec"))
         if kon and kon <= teraz:
-            wyl.append((kon, {"kto": "plan", "id": None}))
+            wyl.append((kon, {"kto": "plan", "id": None, "_etyk": dzien_wpisu(k.get("koniec"))}))
         if not wyl:
             continue
         w_t, w_z = max(wyl, key=lambda x: x[0])
+        w_txt = w_z.get("_etyk") or dz(w_t)               # koniec z planu z samą datą: ten dzień, nie następny
         wl = [t for t, z in moje if z.get("pole") == "stan" and z.get("na") == "wl" and t > w_t]
         r_t = min(wl) if wl else None
         if r_t is not None and teraz - r_t > TYDZIEN:
@@ -829,12 +969,12 @@ def kanal_wylaczony(ctx):
             if c and zachodzi(x["od"], x["do"], przed_od, w_t):
                 przed_m.append((x, c))
         if not n_leady and not przed_m:
-            uwagi.append("%s wyłączona %s, ale w 7 dniach przed wyłączeniem nie dała kontaktów." % (nazwa, dz(w_t)))
+            uwagi.append("%s wyłączona %s, ale w 7 dniach przed wyłączeniem nie dała kontaktów." % (nazwa, w_txt))
             continue
         przerwa = (end - w_t).total_seconds() / 86400.0
         if przerwa < prog_dni:
             uwagi.append("%s wyłączona %s, przerwa %s, za krótka do oceny (próg %s)."
-                         % (nazwa, dz(w_t), dni(przerwa), dni(prog_dni)))
+                         % (nazwa, w_txt, dni(przerwa), dni(prog_dni)))
             continue
         kanal = k.get("kanal")
         i0, i1 = bisect.bisect_left(idx["leady_t"], w_t), bisect.bisect_left(idx["leady_t"], end)
@@ -845,7 +985,7 @@ def kanal_wylaczony(ctx):
         nowe = max(nowe_l, nowe_m)
         if nowe > 0:
             uwagi.append("%s wyłączona %s, ale w przerwie przyszło %d nowych kontaktów z innych źródeł."
-                         % (nazwa, dz(w_t), nowe))
+                         % (nazwa, w_txt, nowe))
             continue
         inne, z_migawkami = {}, set()
         for klucz, (o_nazwa, o_kamp, p) in ow.items():
@@ -862,9 +1002,9 @@ def kanal_wylaczony(ctx):
                 if K(n) != kn and K(n) not in z_migawkami and (num(s.get("budzet_dzienny")) or 0) > 0:
                     inne.setdefault(n, None)
         if not inne:
-            uwagi.append("%s wyłączona %s, ale inne kampanie w przerwie nie wydawały." % (nazwa, dz(w_t)))
+            uwagi.append("%s wyłączona %s, ale inne kampanie w przerwie nie wydawały." % (nazwa, w_txt))
             continue
-        trafienia.append({"k": k, "w": w_t, "wz": w_z, "r": r_t, "end": end, "przerwa": przerwa,
+        trafienia.append({"k": k, "w": w_t, "wt": w_txt, "wz": w_z, "r": r_t, "end": end, "przerwa": przerwa,
                           "n_leady": n_leady, "przed_m": przed_m, "inne": inne,
                           "swiatlo": "czerwone" if r_t is None else "zolte"})
     if not trafienia:
@@ -875,7 +1015,7 @@ def kanal_wylaczony(ctx):
     for t in trafienia:
         nazwa = t["k"]["nazwa"]
         kto = t["wz"].get("kto")
-        dowody.append("%s: wyłączona %s%s." % (nazwa, dz(t["w"]), " (kto: %s)" % kto if kto and kto != "plan"
+        dowody.append("%s: wyłączona %s%s." % (nazwa, t["wt"], " (kto: %s)" % kto if kto and kto != "plan"
                                                  else " (koniec z planu)" if kto == "plan" else ""))
         przed = []
         if t["n_leady"]:
@@ -884,26 +1024,29 @@ def kanal_wylaczony(ctx):
         for x, c in t["przed_m"][:3]:
             przed.append("migawka %s: %s" % (okres_tekst(x["m"].get("od"), x["m"].get("do")),
                                              ile(c, t["k"].get("cel"))))
+        if len(t["przed_m"]) > 3:
+            przed[-1] += i_inne(len(t["przed_m"]) - 3)
         dowody.append("Przed wyłączeniem: %s." % "; ".join(przed))
         dowody.append("Przerwa: od %s do %s, %s, 0 nowych kontaktów."
-                      % (dz(t["w"]), dz(t["end"]) if t["r"] else "teraz (%s)" % dz(t["end"]), dni(t["przerwa"])))
+                      % (t["wt"], dz(t["end"]) if t["r"] else "teraz (%s)" % dz(t["end"]), dni(t["przerwa"])))
         if t["r"]:
             dowody.append("Włączona ponownie %s." % dz(t["r"]))
         inne = ", ".join("%s (ok. %s w migawkach)" % (n, zl(v)) if v else "%s (włączona z budżetem)" % n
                          for n, v in sorted(t["inne"].items()))
-        dowody.append("W tym czasie wydawały (kwoty przycięte do przerwy): %s." % inne)
+        dowody.append("W tym czasie wydawały (kwoty przycięte do przerwy): %s%s." % (
+            inne, dopisek_luk(ctx, t["w"], t["end"])))
     dowody.extend(uwagi)
     g = trafienia[0]
     nazwa = g["k"]["nazwa"]
     if g["swiatlo"] == "czerwone":
         wniosek = ("%s wyłączona %s; przerwa %s, 0 nowych kontaktów, a inne kampanie wydawały. "
-                   "To przyczyna braku kontaktów." % (nazwa, dz(g["w"]), dni(g["przerwa"])))
+                   "To przyczyna braku kontaktów." % (nazwa, g["wt"], dni(g["przerwa"])))
         krok = ("Włącz z powrotem %s albo wskaż inny kanał, który ma dawać kontakty (decyzja właściciela). "
                 "Nie wyłączaj kanału z kontaktami, zanim nowy się sprawdzi." % nazwa)
     else:
         wniosek = ("%s wyłączona %s, włączona ponownie %s; przerwa %s, 0 nowych kontaktów, a inne kampanie wydawały. "
                    "To przyczyna braku kontaktów w przerwie, obserwuj powrót kontaktów."
-                   % (nazwa, dz(g["w"]), dz(g["r"]), dni(g["przerwa"])))
+                   % (nazwa, g["wt"], dz(g["r"]), dni(g["przerwa"])))
         krok = ("Obserwuj kontakty z %s przez %s i nie oceniaj innych kampanii po okresie przerwy."
                 % (nazwa, dni(prog_dni)))
     w = wynik(f, g["swiatlo"], wniosek, dowody, krok,
@@ -942,8 +1085,7 @@ def koszt_kampanii(ctx, k):
         wybrane = rozlaczne(lista)
         opis = ("migawka %s" % okres_tekst(wybrane[0]["m"].get("od"), wybrane[0]["m"].get("do"))
                 if len(wybrane) == 1 else "suma %d rozłącznych migawek %s" % (
-                    len(wybrane), ", ".join(okres_tekst(x["m"].get("od"), x["m"].get("do")) for x in wybrane[:6])
-                    + ("" if len(wybrane) <= 6 else " i inne")))
+                    len(wybrane), lista_tekst([okres_tekst(x["m"].get("od"), x["m"].get("do")) for x in wybrane], 6)))
     wydane = sum(num(x["m"].get("wydane")) or 0.0 for x in wybrane)
     cel = k.get("cel")
     pole = {"zgloszenia": "zgloszenia", "rozmowy": "rozmowy"}.get(cel)
@@ -1083,6 +1225,15 @@ def koszt_kontaktu(ctx):
         # koszt co najmniej 3× celu zostaje czerwony także przy otwartej decyzji (zasady-meta.md, reguła 19)
         w = _na_otwarte(ctx, w, nazwa, czekaj, obniz=not (g["krotnosc"] and g["krotnosc"] >= 3 or
                                                            (g["n"] == 0 and g["wyd"] > 3 * g["prog"])))
+        o = otwarte(ctx, nazwa)
+        if o and o["typ"] == "decyzja":
+            prog_oceny = max(mnoz * g["prog"], min_w)
+            tekst, krotki, lp = prognoza_progu(ctx, g["k"], prog_oceny)
+            if tekst:
+                w["dowody"].append("Prognoza: %s; decyzja z %s, ocena %s." % (tekst, dzien(o["kiedy"]), dzien(o["do"])))
+                w["nastepny_krok"] += " Prognoza: %s; decyzja z %s, ocena %s." % (krotki, dzien(o["kiedy"]),
+                                                                                 dzien(o["do"]))
+                w["liczby"].update(lp)
     return w
 
 
@@ -1113,7 +1264,7 @@ def brak_kontaktow(ctx):
                     % dz(ostatni), krok="Uzupełnij rejestr: dopisz migawki wydatków od ostatniego kontaktu.",
                     liczby=liczby)
     dowody.append("Wydatki od ostatniego kontaktu: ok. %s (migawki przycięte do okresu, bez dublowania reklam "
-                  "i kampanii, %d)." % (zl(wyd), ile_m))
+                  "i kampanii, %d%s)." % (zl(wyd), ile_m, dopisek_luk(ctx, ostatni, teraz)))
     if wyd > 0:
         return wynik(f, "czerwone", "Od %s (%s) 0 nowych kontaktów, a reklamy wydały ok. %s."
                      % (dz(ostatni), dni(przerwa), zl(wyd)), dowody,
@@ -1254,55 +1405,66 @@ def termin_w_odpowiedzi(ctx):
         return wynik(f, "zielone", wn + ".", dowody, liczby=liczby)
     sw = "czerwone" if p < 50 else "zolte"
     otw = [lead for lead in bez if etap_na(lead, teraz) not in ZAMKNIETE and not doszedl(lead, PO_OGLEDZINACH, teraz)]
+    # uzgodniony późniejszy kontakt: w liczniku zostaje (fakt historyczny), w liście do zrobienia go nie ma
+    odl = [lead for lead in otw if odlozony(lead, teraz)]
+    otw = kolejnosc_leadow([lead for lead in otw if not odlozony(lead, teraz)], teraz)
+    if odl:
+        dowody.append("Uzgodniony późniejszy kontakt, poza listą do zrobienia: %s." % tekst_odlozonych(odl))
     if otw:
         krok = ("Wyślij odpowiedzi z ceną i dwoma terminami (%s) do wyboru do otwartych zapytań bez terminu: %s "
                 "(szkice przygotowuje agent, wysyła tylko właściciel)." % (spotkanie(ctx), lista_id(otw)))
     else:
         krok = ("Sprawdź szkice odpowiedzi: każda pierwsza odpowiedź kończy się dwoma konkretnymi terminami "
                 "(%s) do wyboru (wysyła tylko właściciel)." % spotkanie(ctx))
+    if odl:
+        krok += " %s." % tekst_odlozonych(odl)
     return wynik(f, sw, wn + ": problem domknięcia.", dowody, krok, liczby)
 
 
 # ---------------------------------------------------------------- 7. przerwa_tresci
 
 @regula("przerwa_tresci", "Przerwy w publikacjach",
-        "wiedza/zasady-rynku.md, Jak mniejszy budżet wygrywa z większym, pkt 8; wiedza/meta-jak-to-dziala.md, "
-        "sekcja 2 pkt 6; próg z kursu (przerwa_tresci_dni)")
+        "próg z kursu (przerwa_tresci_dni); wiedza ogólna nie podaje progu przerwy w publikacjach")
 def przerwa_tresci(ctx):
     f = przerwa_tresci
     dane, teraz = ctx["dane"], ctx["teraz"]
     pr = prog(ctx, "przerwa_tresci_dni", 3) or 3
     # treść z samą datą = koniec dnia (godzina nieznana; nie północ), najpóźniej teraz
-    t = []
+    # w tekstach data wpisu: sam dzień („10.12”), nie następna północ ani godzina chwili raportu
+    pary = []
     for x in dane.get("tresci") or []:
         if not isinstance(x, dict):
             continue
         a = parse(x.get("kiedy"))
         if a is None or a > teraz:
             continue
-        t.append(min(koniec(x.get("kiedy")), teraz) if _sam_dzien(x.get("kiedy")) else a)
-    t.sort()
+        pary.append((min(koniec(x.get("kiedy")), teraz) if _sam_dzien(x.get("kiedy")) else a,
+                     dzien_wpisu(x.get("kiedy"))))
+    pary.sort(key=lambda p: p[0])
+    t = [p[0] for p in pary]
+    etyk = [p[1] for p in pary]
     if not t:
         return brak(f, "Brak publikacji w rejestrze.", krok="Uzupełnij rejestr: dopisz publikacje (treści) z datą.")
     okno = teraz - 2 * TYDZIEN
-    zamkniete = [(b - a, a, b) for a, b in zip(t, t[1:]) if b >= okno]
+    zamkniete = [(t[i + 1] - t[i], etyk[i], etyk[i + 1]) for i in range(len(t) - 1) if t[i + 1] >= okno]
     biezaca = (teraz - t[-1]).total_seconds() / 86400.0
     w_oknie = sum(1 for x in t if x >= okno)
-    dowody = ["Publikacji w ostatnich 14 dniach: %d, ostatnia %s." % (w_oknie, dz(t[-1])),
-              "Bieżąca przerwa: %s (od %s do teraz)." % (dni(biezaca), dz(t[-1]))]
+    ost = etyk[-1]
+    dowody = ["Publikacji w ostatnich 14 dniach: %d, ostatnia %s." % (w_oknie, ost),
+              "Bieżąca przerwa: %s (od %s do teraz)." % (dni(biezaca), ost)]
     liczby = {"biezaca_przerwa_dni": round(biezaca, 1), "publikacje_14_dni": w_oknie}
     if zamkniete:
         najw, a, b = max(zamkniete, key=lambda x: x[0])
         d = najw.total_seconds() / 86400.0
-        dowody.append("Najdłuższa zamknięta przerwa w 14 dniach: %s (od %s do %s)." % (dni(d), dz(a), dz(b)))
+        dowody.append("Najdłuższa zamknięta przerwa w 14 dniach: %s (od %s do %s)." % (dni(d), a, b))
         liczby["najdluzsza_przerwa_dni"] = round(d, 1)
     dowody.append("Próg: %s%s. Publikacja z samą datą liczona jako koniec dnia." % (
         dni(pr), dopisek_progu(ctx, "przerwa_tresci_dni")))
     if biezaca <= pr:
-        return wynik(f, "zielone", "Ostatnia publikacja %s, %s temu (próg %s)." % (dz(t[-1]), dni(biezaca), dni(pr)),
+        return wynik(f, "zielone", "Ostatnia publikacja %s, %s temu (próg %s)." % (ost, dni(biezaca), dni(pr)),
                      dowody, liczby=liczby)
     sw = "czerwone" if biezaca > 2 * pr else "zolte"
-    return wynik(f, sw, "Od ostatniej publikacji (%s) minęło %s, próg %s." % (dz(t[-1]), dni(biezaca), dni(pr)),
+    return wynik(f, sw, "Od ostatniej publikacji (%s) minęło %s, próg %s." % (ost, dni(biezaca), dni(pr)),
                  dowody, "Zaplanuj kolejną publikację i zatwierdź ją w oknie publikacji (decyzja właściciela).",
                  liczby)
 
@@ -1512,7 +1674,7 @@ def czeste_zmiany(ctx):
     if not trafienia:
         return wynik(f, "zielone", "W ostatnich 7 dniach %d %s stanu i budżetu, bez dużych skoków budżetu."
                      % (len(ostatnie), odm(len(ostatnie), "zmiana", "zmiany", "zmian")),
-                     dowody[:20], liczby=liczby)
+                     _obetnij(dowody, 20, "obiektów"), liczby=liczby)
     trafienia.sort(key=lambda x: (-len(x[1]), -len(x[2])))
     o, lista, duze = trafienia[0]
     czesci = []
@@ -1521,9 +1683,9 @@ def czeste_zmiany(ctx):
     if duze:
         t, a, b = max(duze, key=lambda d: abs(d[2] - d[1]) / d[1])
         czesci.append("zmiana budżetu %s z %s na %s (%s)" % (dz(t), zl(a), zl(b), proc((b - a) / a * 100)))
-    inne = "" if len(trafienia) == 1 else " Podobnie: %s." % ", ".join(x[0] for x in trafienia[1:6])
+    inne = "" if len(trafienia) == 1 else " Podobnie: %s." % lista_tekst([x[0] for x in trafienia[1:]], 5)
     w = wynik(f, "zolte", "%s: %s. Każda taka zmiana zaczyna naukę od nowa.%s" % (o, ", ".join(czesci), inne),
-              dowody[:20], "Zdecyduj o zmianach raz na 7 dni i zmieniaj budżet najwyżej o ok. 20% na raz "
+              _obetnij(dowody, 20, "obiektów"), "Zdecyduj o zmianach raz na 7 dni i zmieniaj budżet najwyżej o ok. 20% na raz "
               "(decyzja właściciela).", liczby)
     # zmiana < 7 dni temu i decyzja z terminem oceny: nie zalecaj kolejnej zmiany, poczekaj do oceny
     return _na_otwarte(ctx, w, o, "Poczekaj do %(data)s bez kolejnych zmian %(obiekt)s: każda zmiana zaczyna "
@@ -1559,54 +1721,70 @@ def follow_up(ctx):
                          "była ostatnia wiadomość i czy szkic czeka na wysłanie.",
                     liczby={"otwarte": len(otwarte_l)})
     pr_min = prog(ctx, "czas_odpowiedzi_min", 15) or 15
-    # „szkic” nie ma daty: to stan z chwili najnowszego wpisu rejestru, więc liczy się tylko przy kontroli
-    # nie wcześniejszej niż 1 dzień przed tym wpisem (kontrola wsteczna szkiców nie widzi)
+    # „szkic”, „kolej” i „ostatnia_wiadomosc” nie mają historii: to stan z chwili najnowszego wpisu rejestru.
+    # Szkic liczy się tylko przy kontroli nie wcześniejszej niż 1 dzień przed tym wpisem (kontrola wsteczna szkiców
+    # nie widzi); przy kontroli wcześniejszej niż ten wpis dowody mówią, z jakiego dnia jest stan rozmów.
     najn = indeks(ctx)["najnowszy"]
     szkic_aktualny = najn is None or teraz >= najn - DZIEN
-    studio, klient, szkice, bez = [], [], [], []
+    studio, klient, szkice, bez, odlozone = [], [], [], [], []
     for lead in otwarte_l:
+        if odlozony(lead, teraz):
+            odlozone.append(lead)                        # uzgodniony późniejszy kontakt: nie ma go w liście do zrobienia
+            continue
         ost = parse(lead.get("ostatnia_wiadomosc"))
         if ost is not None and ost > teraz:
             continue                                     # stan z przyszłości względem chwili kontroli
         if lead.get("szkic") is True and szkic_aktualny:
             szkice.append(lead)
         kolej = lead.get("kolej")
+        nk = parse(lead.get("nastepny_kontakt"))         # uzgodniony kontakt już nadszedł: rytm liczony od niego
         if kolej == "wlasciciel":
             od = ost or parse(lead.get("pierwszy_kontakt"))
             m = (teraz - od).total_seconds() / 60.0
             if m > pr_min:
                 studio.append((m, lead))
         elif kolej == "klient":
-            if ost is None:
+            if ost is None and nk is None:
                 bez.append(lead)
                 continue
-            d = (teraz - ost).total_seconds() / 86400.0
-            if d >= 1:
+            od = max(t for t in (ost, nk) if t is not None)
+            d = (teraz - od).total_seconds() / 86400.0
+            if d >= 1 or (nk is not None and od == nk and d >= 0):
                 klient.append((d, lead))
+        elif (lead.get("etap") or "zapytanie") != etap_na(lead, teraz):
+            continue                                     # etap zmienił się po teraz (np. stracony później): kolej nieznana
         else:
             bez.append(lead)
     studio.sort(key=lambda x: -x[0])
-    klient.sort(key=lambda x: -x[0])
+    po_kolei = {id(l): i for i, l in enumerate(kolejnosc_leadow([l for _, l in klient], teraz))}
+    klient.sort(key=lambda x: po_kolei[id(x[1])])
+    szkice = kolejnosc_leadow(szkice, teraz)
     sw = "zielone"
     czesci, dowody = [], []
+    if najn is not None and teraz < najn:
+        dowody.append("Stan rozmów z dnia ostatniego wpisu rejestru (%s): kolej, ostatnia wiadomość i szkice nie "
+                      "mają historii." % dzien(najn))
     if studio:
         sw = "czerwone" if studio[0][0] > 60 else "zolte"
         czesci.append("%d %s czeka na odpowiedź studia (najdłużej %s: %s)"
                       % (len(studio), odm(len(studio), "lead", "leady", "leadów"), studio[0][1].get("id") or "lead",
                          minuty(studio[0][0])))
         dowody.append("Czeka na odpowiedź studia: %s; próg %s, czerwone po 1 h%s."
-                      % ("; ".join("%s %s" % (l.get("id") or "lead", minuty(m)) for m, l in studio[:8]),
+                      % (lista_tekst(["%s %s" % (l.get("id") or "lead", minuty(m)) for m, l in studio], 8, "; "),
                          minuty(pr_min), dopisek_progu(ctx, "czas_odpowiedzi_min")))
     if klient:
-        sw_k = "czerwone" if klient[0][0] >= 5 else "zolte"
+        najd = max(klient, key=lambda x: x[0])
+        sw_k = "czerwone" if najd[0] >= 5 else "zolte"
         sw = najgorsze({sw, sw_k})
         czesci.append("%d %s bez kolejnej próby od co najmniej 1 dnia (najdłużej %s: %s)"
-                      % (len(klient), odm(len(klient), "lead", "leady", "leadów"), klient[0][1].get("id") or "lead",
-                         dni(klient[0][0])))
-        dowody.append("Kolej klienta, bez kolejnej próby: %s; rytm prób 1, 3, 7 i 14 dni, czerwone od 5 dni."
-                      % "; ".join("%s %s (ostatnia %s)" % (l.get("id") or "lead", dni(d),
-                                                         dz(parse(l["ostatnia_wiadomosc"])))
-                                  for d, l in klient[:8]))
+                      % (len(klient), odm(len(klient), "lead", "leady", "leadów"), najd[1].get("id") or "lead",
+                         dni(najd[0])))
+        dowody.append("Kolej klienta, bez kolejnej próby (kolejność kontaktu: etap, wartość, ostatnia wiadomość): %s; "
+                      "rytm prób 1, 3, 7 i 14 dni, czerwone od 5 dni."
+                      % lista_tekst(["%s %s (ostatnia %s)" % (l.get("id") or "lead", dni(d),
+                                                              dzien_wpisu(l.get("ostatnia_wiadomosc"))
+                                                              if l.get("ostatnia_wiadomosc") else "brak")
+                                     for d, l in klient], 8, "; "))
     if szkice:
         sw = najgorsze({sw, "zolte"})
         czesci.append("%d %s czeka na wysłanie przez właściciela (%s)"
@@ -1614,22 +1792,32 @@ def follow_up(ctx):
         dowody.append("Szkice czekają na wysłanie przez właściciela: %s." % lista_id(szkice, 12))
     if bez:
         dowody.append("Otwarte leady bez kolei albo daty ostatniej wiadomości: %s." % lista_id(bez, 12))
+    if odlozone:
+        dowody.append("Uzgodniony późniejszy kontakt, poza listą do zrobienia: %s." % tekst_odlozonych(odlozone))
     liczby = {"otwarte": len(otwarte_l), "czeka_studio": len(studio), "czeka_klient": len(klient),
-              "szkice": len(szkice), "najdluzej_dni": round(klient[0][0], 1) if klient else 0}
+              "szkice": len(szkice), "najdluzej_dni": round(max(d for d, _ in klient), 1) if klient else 0,
+              "odlozone": len(odlozone), "kolejnosc": [l.get("id") for l in (szkice or [l for _, l in klient])]}
     if sw == "zielone":
-        return wynik(f, "zielone", "Żaden otwarty lead nie czeka: studio odpisało, a kolejne próby są w rytmie "
-                     "1, 3, 7 i 14 dni.", dowody, liczby=liczby)
+        wn = ("Żaden otwarty lead nie czeka: studio odpisało, a kolejne próby są w rytmie 1, 3, 7 i 14 dni."
+              if not odlozone else
+              "Żaden otwarty lead nie czeka teraz; %s." % tekst_odlozonych(odlozone))
+        return wynik(f, "zielone", wn, dowody, liczby=liczby)
     wn = "; ".join(czesci) + "."
     wn = wn[:1].upper() + wn[1:]
+    kiedy = termin_wyslania(teraz)
+    zalegle_szkice = [l for l in szkice if any(l is x for _, x in klient) or any(l is x for _, x in studio)]
     if szkice:
-        krok = ("Wyślij szkice: %s (wysyła tylko właściciel); potem kolejne próby po 1, 3, 7 i 14 dniach, każda "
-                "z nową wartością i terminem." % lista_id(szkice))
+        krok = ("Wyślij szkice%s: %s (wysyła tylko właściciel); potem kolejne próby po 1, 3, 7 i 14 dniach, każda "
+                "z nową wartością i terminem." % (" " + kiedy if zalegle_szkice else "", lista_id(szkice)))
     elif studio:
-        krok = ("Odpowiedz %s: cena dla tego auta i dwa terminy (%s) do wyboru (odpowiada właściciel)."
-                % (lista_id([l for _, l in studio]), spotkanie(ctx)))
+        krok = ("Odpowiedz %s (%s): cena dla tego auta i dwa terminy (%s) do wyboru (odpowiada właściciel)."
+                % (lista_id([l for _, l in studio]), kiedy, spotkanie(ctx)))
     else:
-        krok = ("Wyślij kolejną wiadomość z nową wartością (film, przykład, termin) do %s (wysyła tylko właściciel); "
-                "rytm 1, 3, 7 i 14 dni." % lista_id([l for _, l in klient]))
+        krok = ("Wyślij %s kolejną wiadomość z nową wartością (film, przykład, termin) do %s (wysyła tylko właściciel); "
+                "rytm 1, 3, 7 i 14 dni." % (kiedy, lista_id([l for _, l in klient])))
+    if odlozone:
+        krok += " %s." % tekst_odlozonych(odlozone)
+    liczby["termin_wyslania"] = kiedy
     return wynik(f, sw, wn, dowody, krok, liczby)
 
 
@@ -1652,8 +1840,8 @@ def koszt_klienta(ctx):
     og = sum(1 for lead in lista if doszedl(lead, PO_OGLEDZINACH, teraz))
     kl = sum(1 for lead in lista if doszedl(lead, ("zadatek", "klient"), teraz))
     sp = spotkanie(ctx)
-    dowody = ["Wydatki reklam do %s: ok. %s (migawki przycięte, bez dublowania reklam i kampanii, %d)."
-              % (dz(teraz), zl(wyd), ile_m),
+    dowody = ["Wydatki reklam do %s: ok. %s (migawki przycięte, bez dublowania reklam i kampanii, %d%s)."
+              % (dz(teraz), zl(wyd), ile_m, dopisek_luk(ctx, None, teraz)),
               "Zapytania: %d, %s: %d%s, klienci z zadatkiem: %d." % (
                   len(lista), sp, og, " (ok. %s na jedno)" % zl(wyd / og) if og else "", kl)]
     liczby = {"wydane": round(wyd, 2), "ogledziny": og, "klienci": kl,
@@ -1706,9 +1894,15 @@ def kamienie_decyzje(ctx):
     for k in po_terminie[:8]:
         dowody.append("Kamień „%s”: termin %s, stan otwarty (kryterium: %s)." % (
             _krotko(k.get("nazwa")), dzien(parse(k["termin"])), _krotko(k.get("kryterium")) or "brak"))
+    if len(po_terminie) > 8:
+        dowody.append("I %d %s po terminie." % (len(po_terminie) - 8, odm(len(po_terminie) - 8, "inny kamień",
+                                                                          "inne kamienie", "innych kamieni")))
     for d in do_oceny[:8]:
         dowody.append("Decyzja z %s (%s): ocena %s, wynik niewpisany." % (
             dzien(parse(d["kiedy"])), _krotko(d.get("co")), dz(parse(d["sprawdzic_po"]))))
+    if len(do_oceny) > 8:
+        dowody.append("I %d %s do oceny." % (len(do_oceny) - 8, odm(len(do_oceny) - 8, "inna decyzja",
+                                                                     "inne decyzje", "innych decyzji")))
     nast_k = [k for k in kamienie if (k.get("stan") or "otwarty") == "otwarty" and koniec(k["termin"])
               and koniec(k["termin"]) > teraz]
     nast_d = [d for d in decyzje if not d.get("wynik") and parse(d["sprawdzic_po"]) and parse(d["sprawdzic_po"]) > teraz]
@@ -1742,7 +1936,8 @@ def kamienie_decyzje(ctx):
 # ---------------------------------------------------------------- 16. martwy_okres
 
 @regula("martwy_okres", "Umówienie przed martwym okresem",
-        "wiedza/meta-jak-to-dziala.md, sekcja 3 pkt 5; wiedza/zasady-sprzedaz.md, sekcja 2.7; martwe okresy z kursu")
+        "wiedza/meta-jak-to-dziala.md, sekcja 3 pkt 5 (święta to martwy okres, umówić w tygodniu przed nimi); "
+        "martwe okresy z kursu")
 def martwy_okres(ctx):
     f = martwy_okres
     teraz = ctx["teraz"]
@@ -1772,19 +1967,26 @@ def martwy_okres(ctx):
     if dni_do > 10:
         return wynik(f, "zielone", "Do martwego okresu „%s” (%s) zostało %s." % (nazwa, dzien(a), dni(dni_do)),
                      dowody, liczby=liczby)
-    do_umowienia = [lead for _, lead in indeks(ctx)["leady"]
-                    if etap_na(lead, teraz) in ("wycena", "termin") and not doszedl(lead, PO_OGLEDZINACH, teraz)]
+    kandydaci = [lead for _, lead in indeks(ctx)["leady"]
+                 if etap_na(lead, teraz) in ("wycena", "termin") and not doszedl(lead, PO_OGLEDZINACH, teraz)]
+    # lead z uzgodnionym kontaktem po teraz (np. „po nowym roku”) nie jest do umówienia przed okresem
+    odl = [lead for lead in kandydaci if odlozony(lead, teraz)]
+    do_umowienia = kolejnosc_leadow([lead for lead in kandydaci if not odlozony(lead, teraz)], teraz)
     liczby["do_umowienia"] = len(do_umowienia)
+    if odl:
+        dowody.append("Uzgodniony późniejszy kontakt, poza listą: %s." % tekst_odlozonych(odl))
     if not do_umowienia:
         return wynik(f, "zielone", "Do martwego okresu „%s” (%s) zostało %s; brak leadów w etapie wycena albo "
-                     "termin %s." % (nazwa, dzien(a), dni(dni_do), bez_spotkania(ctx)), dowody, liczby=liczby)
+                     "termin %s do umówienia." % (nazwa, dzien(a), dni(dni_do), bez_spotkania(ctx)), dowody,
+                     liczby=liczby)
     dowody.append("W etapie wycena albo termin, %s: %s." % (bez_spotkania(ctx), lista_id(do_umowienia, 12)))
     ostatni = a - DZIEN
     return wynik(f, "zolte", "Do martwego okresu „%s” (od %s) zostało %s, a %d %s w etapie wycena albo termin "
                  "nie ma umówionych: %s." % (nazwa, dzien(a), dni(dni_do), len(do_umowienia),
                                              odm(len(do_umowienia), "lead", "leady", "leadów"), lista_id(do_umowienia)),
-                 dowody, "Umów %s przed okresem „%s” (najpóźniej %s): %s (wiadomości wysyła tylko właściciel)."
-                 % (sp, nazwa, dzien(ostatni), lista_id(do_umowienia)), liczby)
+                 dowody, "Umów %s przed okresem „%s” (najpóźniej %s): %s (wiadomości wysyła tylko właściciel).%s"
+                 % (sp, nazwa, dzien(ostatni), lista_id(do_umowienia),
+                    " %s." % tekst_odlozonych(odl) if odl else ""), liczby)
 
 
 # ---------------------------------------------------------------- 17. zmiany_agenta
@@ -1799,25 +2001,45 @@ def zmiany_agenta(ctx):
     agent = [(t, z) for t, z in indeks(ctx)["zd"] if (z.get("kto") or "").strip().lower() == "agent"]
     okno = teraz - 2 * TYDZIEN
     swieze = [(t, z) for t, z in agent if t >= okno]
-    dowody = ["%s %s: %s z %s na %s." % (dz(t), z.get("obiekt") or "obiekt", {"budzet_dzienny": "budżet"}.get(
-        z.get("pole"), z.get("pole") or "zmiana"), _wart(z.get("z"), z.get("pole")), _wart(z.get("na"), z.get("pole")))
-              for t, z in swieze[-10:]]
+    # zmiana na wyraźną prośbę właściciela (na_prosbe: true) to tylko informacja; bez potwierdzonej prośby: żółte
+    bez_prosby = [(t, z) for t, z in swieze if z.get("na_prosbe") is not True]
+    na_prosbe = [(t, z) for t, z in swieze if z.get("na_prosbe") is True]
+
+    def opis(t, z):
+        return "%s %s: %s z %s na %s." % (dz(t), z.get("obiekt") or "obiekt", {"budzet_dzienny": "budżet"}.get(
+            z.get("pole"), z.get("pole") or "zmiana"), _wart(z.get("z"), z.get("pole")), _wart(z.get("na"), z.get("pole")))
+
+    dowody = []
+    if bez_prosby:
+        dowody.append("Bez potwierdzonej prośby właściciela%s: %s" % (
+            "" if len(bez_prosby) <= 10 else " (ostatnie 10 z %d)" % len(bez_prosby),
+            " ".join(opis(t, z) for t, z in bez_prosby[-10:])))
+    if na_prosbe:
+        dowody.append("Na wyraźną prośbę właściciela (informacja)%s: %s" % (
+            "" if len(na_prosbe) <= 10 else " (ostatnie 10 z %d)" % len(na_prosbe),
+            " ".join(opis(t, z) for t, z in na_prosbe[-10:])))
     zasady = [s for s in (ctx["profil"] or {}).get("zasady_wlasciciela") or []
               if isinstance(s, str) and ("odczyt" in s.lower() or "agent" in s.lower())]
     if zasady:
         dowody.append("Zasada właściciela: %s" % _krotko(zasady[0], 200))
-    liczby = {"zmiany_agenta_14_dni": len(swieze), "zmiany_agenta": len(agent)}
-    if not swieze:
-        if agent:
+    liczby = {"zmiany_agenta_14_dni": len(swieze), "bez_prosby_14_dni": len(bez_prosby),
+              "na_prosbe_14_dni": len(na_prosbe), "zmiany_agenta": len(agent)}
+    if not bez_prosby:
+        if not swieze and agent:
             dowody.append("Ostatnia zmiana agenta: %s (ponad 14 dni temu)." % dz(agent[-1][0]))
-        return wynik(f, "zielone", "W ostatnich 14 dniach brak zmian w reklamach zrobionych przez agenta.", dowody,
-                     liczby=liczby)
-    obiekty = sorted({z.get("obiekt") or "obiekt" for _, z in swieze})
-    return wynik(f, "zolte", "%d %s w reklamach zrobione przez agenta w 14 dniach (%s); silnik i agenci mają tylko "
-                 "odczyt." % (len(swieze), odm(len(swieze), "zmiana", "zmiany", "zmian"), ", ".join(obiekty[:4])),
-                 dowody, "Sprawdź, czy zmiany agenta z %s były na Twoją wyraźną prośbę; kolejne zmiany w reklamach "
-                 "i budżetach robi tylko właściciel (silnik i agenci mają tylko odczyt)." % ", ".join(
-                     sorted({dzien(t) for t, _ in swieze}, key=lambda x: x)[:5]), liczby)
+        wn = ("W ostatnich 14 dniach brak zmian w reklamach zrobionych przez agenta." if not swieze else
+              "W ostatnich 14 dniach %d %s agenta w reklamach, %s na wyraźną prośbę właściciela."
+              % (len(swieze), odm(len(swieze), "zmiana", "zmiany", "zmian"),
+                 "zrobiona" if len(swieze) == 1 else "wszystkie"))
+        return wynik(f, "zielone", wn, dowody, liczby=liczby)
+    obiekty = sorted({z.get("obiekt") or "obiekt" for _, z in bez_prosby})
+    dni_zmian = sorted({t.date() for t, _ in bez_prosby})
+    return wynik(f, "zolte", "%d %s w reklamach zrobione przez agenta w 14 dniach bez potwierdzonej prośby właściciela "
+                 "(%s); silnik i agenci mają tylko odczyt." % (len(bez_prosby), odm(len(bez_prosby), "zmiana", "zmiany",
+                                                                                   "zmian"), lista_tekst(obiekty, 4)),
+                 dowody, "Sprawdź, czy zmiany agenta z %s były na Twoją wyraźną prośbę, i zaznacz to w rejestrze "
+                 "(pole „na prośbę”); kolejne zmiany w reklamach i budżetach tylko na Twoją wyraźną prośbę (silnik ma "
+                 "tylko odczyt)." % lista_tekst(["%d.%02d" % (d.day, d.month) for d in dni_zmian], 5), liczby)
 
 
 # ---------------------------------------------------------------- katalog

@@ -561,6 +561,27 @@ class TestRunda2(Baza):
             self.assertIsNone(w, zle)
             self.assertTrue(blad)
 
+    def test_runda3_nastepny_kontakt_i_na_prosbe(self):
+        w, blad = rejestr.waliduj("leady", {"id": "#3", "pierwszy_kontakt": "2026-12-05", "nastepny_kontakt": "2027-01-02"})
+        self.assertIsNone(blad)
+        self.assertEqual(w["nastepny_kontakt"], "2027-01-02")
+        w, _ = rejestr.waliduj("leady", {"pierwszy_kontakt": "2026-12-05"})
+        self.assertIsNone(w["nastepny_kontakt"])
+        for zle in ("2.01", "2026-12-04"):
+            w, blad = rejestr.waliduj("leady", {"pierwszy_kontakt": "2026-12-05", "nastepny_kontakt": zle})
+            self.assertIsNone(w, zle)
+            self.assertTrue(blad)
+        baza = {"kiedy": "2026-12-15T16:19", "obiekt": "A", "pole": "stan", "z": "wyl", "na": "wl"}
+        w, blad = rejestr.waliduj("zdarzenia", dict(baza, kto="agent", na_prosbe="tak"))
+        self.assertIsNone(blad)
+        self.assertIs(w["na_prosbe"], True)
+        w, _ = rejestr.waliduj("zdarzenia", dict(baza, kto="agent"))
+        self.assertIsNone(w["na_prosbe"])
+        for zle in (dict(baza, kto="agent", na_prosbe="może"), dict(baza, kto="właściciel", na_prosbe=True)):
+            w, blad = rejestr.waliduj("zdarzenia", zle)
+            self.assertIsNone(w, zle)
+            self.assertTrue(blad)
+
     def test_nowe_pola_migawki(self):
         baza = {"od": "2026-12-15", "do": "2026-12-15", "kanal": "wizytowka", "poziom": "konto",
                 "obiekt": "Wizytówka Google"}
