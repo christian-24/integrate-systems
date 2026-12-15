@@ -223,6 +223,52 @@ class Akceptacja(unittest.TestCase):
             md = kontrola.raport_md(self.wynik, "Shield & Silent")
             self.assertEqual((zakazane_w(md), modele_w(md)), ([], []))
 
+    # runda 3
+    def test_krok_ogolny_zaczyna_od_szkicow_a_c_i_d(self):
+        krok = self.wynik["nastepny_krok"]
+        ids = re.findall(r"#\d+", krok)
+        self.assertTrue(ids, krok)
+        poz = {i: ids.index(i) for i in ids}
+        cieple = [poz[i] for i in ("#2", "#6", "#7")]
+        zimne = [poz[i] for i in ("#9", "#10", "#11") if i in poz]
+        self.assertTrue(zimne, krok)
+        self.assertLess(max(cieple), min(zimne), "szkice A-C (#2, #6, #7) przed zimnymi #9-#14: %s" % krok)
+        self.assertLess(max(poz["#4"], poz["#5"]), min(zimne), "szkice D (#4, #5) przed zimnymi: %s" % krok)
+        self.assertTrue(krok.startswith("Wyślij szkice jutro do 10:00:"), krok)   # kontrola po 18:00
+        self.assertNotIn("#3,", krok)
+        self.assertIn("#3: kontakt 2.01", krok)
+
+    def test_nastepny_kontakt_3(self):
+        po_id = {l["id"]: l for l in self.dane["leady"]}
+        self.assertEqual(po_id["#3"]["nastepny_kontakt"], "2027-01-02")
+        self.assertEqual([i for i, l in po_id.items() if l.get("nastepny_kontakt")], ["#3"])
+        w = self.regula("termin_w_odpowiedzi")
+        self.assertRegex(tekst_wyniku(w), r"\b0 z 13\b")
+        self.assertNotIn("#3,", w["nastepny_krok"])
+        self.assertIn("#3: kontakt 2.01", w["nastepny_krok"])
+        w = self.regula("martwy_okres")
+        self.assertNotIn("#3", w["wniosek"])
+        self.assertIn("#3: kontakt 2.01", w["nastepny_krok"])
+
+    def test_zmiany_z_15_12_na_prosbe_wlasciciela(self):
+        po_id = {z["id"]: z for z in self.dane["zdarzenia"]}
+        self.assertEqual([(po_id[i]["kto"], po_id[i]["na_prosbe"]) for i in ("z2", "z3", "z5", "z6")],
+                         [("agent", None), ("agent", None), ("agent", True), ("agent", True)])
+        w = self.regula("zmiany_agenta")
+        self.assertEqual(w["swiatlo"], "zolte", w)
+        self.assertEqual((w["liczby"]["bez_prosby_14_dni"], w["liczby"]["na_prosbe_14_dni"]), (2, 2))
+        self.assertIn("z 14.12 były na Twoją wyraźną prośbę", w["nastepny_krok"])
+
+    def test_prognoza_formularza_i_daty_tresci(self):
+        w = self.regula("koszt_kontaktu")
+        self.assertRegex(w["nastepny_krok"], r"przy 15 zł dziennie próg oceny 50 zł wypada ok\. 1[78]\.12")
+        self.assertIn("ocena 21.12", w["nastepny_krok"])
+        w = self.regula("przerwa_tresci")
+        self.assertIn("(od 10.12 do 13.12 17:00)", tekst_wyniku(w))
+        self.assertNotIn("11.12", tekst_wyniku(w))
+        w = self.regula("follow_up", self.wynik_12)
+        self.assertIn("Stan rozmów z dnia ostatniego wpisu rejestru (15.12)", " ".join(w["dowody"]))
+
     def test_rejestr_zachowuje_nowe_pola(self):
         """Pola rundy 2 przechodzą przez rejestr (walidacja, normalizacja, zapis) bez zmian."""
         po_id = {l["id"]: l for l in self.dane["leady"]}

@@ -7308,12 +7308,12 @@ const MK_PROG={koszt_rozmowy:'Koszt rozmowy (zł)',koszt_zgloszenia:'Koszt zgło
   mnoznik_kosztu:'Mnożnik kosztu',min_wydatki_oceny:'Wydatki do oceny (zł)',termin_w_odpowiedzi_proc:'Termin w odpowiedzi (%)',zapytanie_ogledziny_proc:'Zapytanie do oględzin (%)'};
 const MK_FORM={
   zdarzenia:['Zdarzenie',[['kiedy','Kiedy','dt'],['kanal','Kanał','sel',MK_KAN],['obiekt','Kampania albo reklama','text'],['pole','Pole','sel',['stan','budzet_dzienny','cel','kreacja','grupa','inne']],
-    ['z','Z','text'],['na','Na','text'],['kto','Kto','sel',['właściciel','agent','meta','inne']],['uwagi','Uwagi','text']]],
+    ['z','Z','text'],['na','Na','text'],['kto','Kto','sel',['właściciel','agent','meta','inne']],['na_prosbe','Na prośbę właściciela','bool'],['uwagi','Uwagi','text']]],
   decyzje:['Decyzja',[['kiedy','Kiedy','dt'],['kto','Kto','sel',['właściciel','agent','inne']],['co','Co','text'],['dlaczego','Dlaczego','text'],['oczekiwany_efekt','Oczekiwany efekt','text'],['sprawdzic_po','Sprawdzić po','date'],['wynik','Wynik','text']]],
   leady:['Lead',[['kanal','Kanał','sel',MK_KAN],['zrodlo','Źródło','sel',['wiadomosci','formularz','komentarz','telefon','polecenie','google','wizytowka','strona','inne']],['kampania','Kampania','text'],['kod','Kod reklamy','text'],
     ['pierwszy_kontakt','Pierwszy kontakt','dt'],['pierwsza_odpowiedz','Pierwsza odpowiedź','dt'],['odpowiedz_cena','Cena w odpowiedzi','bool'],['odpowiedz_termin','Termin w odpowiedzi','bool'],
     ['etap','Etap','sel',Object.keys(MK_ETAP)],['powod_utraty','Powód utraty','text'],['wartosc','Wartość (zł)','num'],
-    ['ostatnia_wiadomosc','Ostatnia wiadomość','dt'],['kolej','Kolej','sel',['wlasciciel','klient'],MK_KOLEJ],['szkic','Szkic czeka','bool'],['uwagi','Uwagi','text']]],
+    ['ostatnia_wiadomosc','Ostatnia wiadomość','dt'],['kolej','Kolej','sel',['wlasciciel','klient'],MK_KOLEJ],['szkic','Szkic czeka','bool'],['nastepny_kontakt','Następny kontakt','date'],['uwagi','Uwagi','text']]],
   wskazniki:['Migawka',[['od','Od','dt'],['do','Do','dt'],['kanal','Kanał','sel',MK_KAN],['poziom','Poziom','sel',['kampania','reklama','post','konto']],['obiekt','Obiekt','text'],['wydane','Wydane (zł)','num'],
     ['wyswietlenia','Wyświetlenia','num'],['zasieg','Zasięg','num'],['klikniecia','Kliknięcia','num'],['wyswietlenia_strony','Wyświetlenia strony','num'],['rozmowy','Rozmowy','num'],['zgloszenia','Zgłoszenia','num'],['narastajaco','Narastająco','bool'],['kod','Kod reklamy','text'],['opinie','Opinie (łącznie)','num'],['uwagi','Uwagi','text']]],
   tresci:['Treść',[['kiedy','Kiedy','dt'],['kanal','Kanał','sel',['instagram','facebook','tiktok','youtube','inne']],['tytul','Tytuł','text'],['rodzaj','Rodzaj','sel',['post','rolka','relacja']]]]};

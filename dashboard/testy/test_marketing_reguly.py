@@ -14,6 +14,8 @@ from marketing import kontrola, reguly  # noqa: E402
 TERAZ = "2026-12-12T12:00"
 KURS = {"budzet": {"dzienny_limit": 50}}
 DLUGIE = ("–", "—")
+# źródło reguły: plik wiedzy albo (gdy wiedza ogólna nie podaje progu) sam próg z kursu
+ZRODLA_POCZATEK = ("wiedza/", "próg z kursu")
 DOZWOLONE_KROKI = ("Zdecyduj", "Sprawdź", "Obserwuj", "Uzupełnij", "Zaplanuj", "Włącz z powrotem", "Bez zmian",
                    "Nic pilnego", "Wyślij", "Odpowiedz", "Umów", "Oceń", "Poczekaj", "Decyzja z", "Kamień kursu")
 
@@ -60,7 +62,7 @@ class Pomoc(unittest.TestCase):
         self.assertEqual(w["swiatlo"], oczekiwane, w)
         for pole in ("id", "nazwa", "wniosek", "dowody", "nastepny_krok", "zrodlo", "liczby"):
             self.assertIn(pole, w)
-        self.assertTrue(w["zrodlo"].startswith("wiedza/"), w["zrodlo"])
+        self.assertTrue(w["zrodlo"].startswith(ZRODLA_POCZATEK), w["zrodlo"])
         if oczekiwane == "brak_danych":
             self.assertTrue(w["wniosek"].strip())
         return w
@@ -516,7 +518,7 @@ class Kontrola(Pomoc):
         self.assertEqual(sorted(reguly.PRIORYTET), sorted(ids))
         self.assertEqual(reguly.PRIORYTET[:3], ["follow_up", "termin_w_odpowiedzi", "lejek"])
         for r in reguly.REGULY:
-            self.assertTrue(r.nazwa and r.zrodlo.startswith("wiedza/"))
+            self.assertTrue(r.nazwa and r.zrodlo.startswith(ZRODLA_POCZATEK))
 
     def test_uruchom_kolejnosc_swiatlo_krok(self):
         w = kontrola.uruchom(scenariusz(), {}, KURS, TERAZ)
@@ -756,7 +758,7 @@ class FollowUp(Pomoc):
                            lead2(2, "2026-12-01", kolej="klient", ostatnia="2026-12-11T20:00", szkic=True),
                            lead2(3, "2026-12-01", kolej="klient", ostatnia="2026-12-03", etap="stracony")])
         w = self.swiatlo(ocen(reguly.follow_up, d), "czerwone")
-        self.assertTrue(w["nastepny_krok"].startswith("Wyślij szkice: #1, #2 (wysyła tylko właściciel)"),
+        self.assertTrue(w["nastepny_krok"].startswith("Wyślij szkice dziś: #2, #1 (wysyła tylko właściciel)"),
                         w["nastepny_krok"])
         self.assertIn("szkice czekają na wysłanie przez właściciela", w["wniosek"].lower().replace("2 szkice czeka",
                                                                                                    "szkice czekają"))
@@ -904,6 +906,169 @@ class Uniwersalnosc(Pomoc):
         self.assertIn("brak pomiaru zgłoszeń", g)
         self.assertIn("wyłączona 2.12", g)
         self.assertNotIn("0 zgłoszeń", g)
+
+
+class Runda3(Pomoc):
+    """Poprawki rundy 3 (UMOWA.md, sekcja Runda 3)."""
+
+    def test_kolejnosc_leadow_i_termin_wyslania(self):
+        d = rejestr(leady=[dict(lead2(1, "2026-12-01", kolej="klient", ostatnia="2026-12-05", szkic=True), wartosc=1590),
+                           dict(lead2(2, "2026-12-01", kolej="klient", ostatnia="2026-12-04", szkic=True,
+                                      etap="wycena"), wartosc=2790),
+                           dict(lead2(3, "2026-12-01", kolej="klient", ostatnia="2026-12-03", szkic=True,
+                                      etap="termin"), wartosc=5290),
+                           dict(lead2(4, "2026-12-01", kolej="klient", ostatnia="2026-12-08", szkic=True), wartosc=1590),
+                           dict(lead2(5, "2026-12-01", kolej="klient", ostatnia="2026-12-02", szkic=True), wartosc=2790)])
+        w = ocen(reguly.follow_up, d, "2026-12-12T12:00")
+        # wycena/termin przed zapytaniem, potem wartość malejąco, potem najnowsza ostatnia wiadomość
+        self.assertTrue(w["nastepny_krok"].startswith("Wyślij szkice dziś: #3, #2, #5, #4, #1 "), w["nastepny_krok"])
+        self.assertEqual(w["liczby"]["kolejnosc"], ["#3", "#2", "#5", "#4", "#1"])
+        w = ocen(reguly.follow_up, d, "2026-12-12T18:30")
+        self.assertTrue(w["nastepny_krok"].startswith("Wyślij szkice jutro do 10:00: #3"), w["nastepny_krok"])
+        # bez szkiców: krok z terminem, kolejność ta sama
+        for x in d["leady"]:
+            x["szkic"] = False
+        w = ocen(reguly.follow_up, d, "2026-12-12T12:00")
+        self.assertTrue(w["nastepny_krok"].startswith("Wyślij dziś kolejną wiadomość"), w["nastepny_krok"])
+        self.assertIn("do #3, #2, #5, #4, #1", w["nastepny_krok"])
+
+    def test_nastepny_kontakt_poza_lista_do_zrobienia(self):
+        kurs = dict(KURS, martwe_okresy=[{"od": "2026-12-24", "do": "2026-12-27", "nazwa": "święta"}])
+        d = rejestr(leady=[dict(lead2(1, "2026-12-05", kolej="klient", ostatnia="2026-12-09", etap="wycena"),
+                                termin=False, nastepny_kontakt="2027-01-02"),
+                           dict(lead2(2, "2026-12-05", kolej="klient", ostatnia="2026-12-09", etap="wycena"),
+                                termin=False)])
+        d["leady"][0]["odpowiedz_termin"] = d["leady"][1]["odpowiedz_termin"] = False
+        teraz = "2026-12-15T20:15"
+        w = ocen(reguly.follow_up, d, teraz, kurs=kurs)
+        self.assertEqual(w["liczby"]["czeka_klient"], 1)
+        self.assertNotIn("#1,", w["nastepny_krok"])
+        self.assertTrue(w["nastepny_krok"].endswith("#1: kontakt 2.01."), w["nastepny_krok"])
+        self.assertTrue(any("#1: kontakt 2.01" in x for x in w["dowody"]))
+        w = ocen(reguly.termin_w_odpowiedzi, d, teraz, kurs=kurs)
+        self.assertRegex(w["wniosek"], r"\b0 z 2\b")                 # licznik: fakt historyczny
+        self.assertIn("bez terminu: #2 (", w["nastepny_krok"])
+        self.assertIn("#1: kontakt 2.01", w["nastepny_krok"])
+        w = ocen(reguly.martwy_okres, d, teraz, kurs=kurs)
+        self.assertIn("(najpóźniej 23.12): #2 (", w["nastepny_krok"])
+        self.assertIn("#1: kontakt 2.01", w["nastepny_krok"])
+        self.assertEqual(w["liczby"]["do_umowienia"], 1)
+        # po uzgodnionej dacie lead wraca do listy
+        w = ocen(reguly.follow_up, d, "2027-01-02T12:00", kurs=kurs)
+        self.assertEqual(w["liczby"]["czeka_klient"], 2)
+        self.assertEqual(w["liczby"]["odlozone"], 0)
+
+    def test_prognoza_progu_oceny_przy_otwartej_decyzji(self):
+        d = rejestr(kampanie=[kampania("Formularz - Oferta", "zgloszenia", budzet=12, start="2026-12-09")],
+                    zdarzenia=[zdarzenie("2026-12-15T16:00", "Formularz - Oferta", "budzet_dzienny", 42, 15)],
+                    wskazniki=[migawka("Formularz - Oferta", "2026-12-09", "2026-12-15T16:00", 112,
+                                       narastajaco=True, zgloszenia=1),
+                               migawka("Formularz - Oferta", "2026-12-15T16:00", "2026-12-15T20:00", 5)],
+                    decyzje=[decyzja("2026-12-15T16:00", "Formularz - Oferta z 42 na 15 zł dziennie", "2026-12-21")])
+        kurs = dict(KURS, progi={"koszt_zgloszenia": 25, "mnoznik_kosztu": 2, "min_wydatki_oceny": 30})
+        w = ocen(reguly.koszt_kontaktu, d, "2026-12-15T20:00", kurs=kurs)
+        # próg oceny: większe z 2 × 25 zł i 30 zł = 50 zł; od zmiany 5 zł, zostaje 45 zł przy 15 zł dziennie = 3 dni
+        self.assertIn("przy 15 zł dziennie próg oceny 50 zł wypada ok. 18.12", w["nastepny_krok"])
+        self.assertIn("decyzja z 15.12, ocena 21.12", w["nastepny_krok"])
+        self.assertTrue(any(x.startswith("Prognoza: od zmiany 15.12 16:00 wydane ok. 5 zł") for x in w["dowody"]),
+                        w["dowody"])
+        self.assertEqual(w["liczby"]["prog_oceny_dnia"], "2026-12-18")
+        # bez otwartej decyzji: bez prognozy
+        d["decyzje"] = []
+        w = ocen(reguly.koszt_kontaktu, d, "2026-12-15T20:00", kurs=kurs)
+        self.assertFalse(any("Prognoza" in x for x in w["dowody"]))
+
+    def test_listy_obciete_z_dopiskiem(self):
+        self.assertEqual(reguly.lista_tekst(list("abcdefghij"), 8), "a, b, c, d, e, f, g, h i 2 inne")
+        self.assertEqual(reguly.lista_tekst(list("abc"), 8), "a, b, c")
+        self.assertEqual(reguly.lista_tekst(list("abcdefghi"), 8), "a, b, c, d, e, f, g, h i 1 inny")
+        leady_ = [lead2(i, "2026-12-01", kolej="klient", ostatnia="2026-12-03") for i in range(1, 13)]
+        w = ocen(reguly.follow_up, rejestr(leady=leady_))
+        kolej = [x for x in w["dowody"] if x.startswith("Kolej klienta")][0]
+        self.assertIn(" i 4 inne;", kolej)
+        studio = [lead2(i, "2026-12-12T08:00", kolej="wlasciciel", ostatnia="2026-12-12T08:00") for i in range(1, 11)]
+        w = ocen(reguly.follow_up, rejestr(leady=studio))
+        self.assertTrue(any(x.startswith("Czeka na odpowiedź studia") and " i 2 inne;" in x for x in w["dowody"]))
+        zd = [zdarzenie("2026-12-%02dT10:00" % (i + 5), "K%d" % i, "budzet_dzienny", 10, 20) for i in range(8)]
+        w = ocen(reguly.czeste_zmiany, rejestr(kampanie=[kampania("K%d" % i) for i in range(8)], zdarzenia=zd))
+        self.assertIn("Podobnie: K2, K3, K4, K5, K6 i 1 inny.", w["wniosek"])   # 6 obiektów, pokazane 5
+        kurs = dict(KURS, kamienie=[{"nazwa": "K%d" % i, "termin": "2026-12-0%d" % (i % 9 + 1), "stan": "otwarty"}
+                                    for i in range(10)])
+        w = ocen(reguly.kamienie_decyzje, rejestr(), kurs=kurs)
+        self.assertTrue(any(x.startswith("I 2 inne kamienie") for x in w["dowody"]), w["dowody"])
+
+    def test_daty_wpisow_z_sama_data(self):
+        w = ocen(reguly.przerwa_tresci, rejestr(tresci=tresci("2026-12-06", "2026-12-10", "2026-12-13T17:00")),
+                 "2026-12-15T20:15")
+        t = " ".join([w["wniosek"]] + w["dowody"])
+        self.assertIn("Najdłuższa zamknięta przerwa w 14 dniach: 4 dni (od 6.12 do 10.12)", t)
+        self.assertNotIn("11.12", t)                               # nie następna północ
+        self.assertNotIn("7.12", t)
+        # treść z dziś bez godziny: sam dzień, nie godzina z chwili raportu
+        w = ocen(reguly.przerwa_tresci, rejestr(tresci=tresci("2026-12-09")), "2026-12-09T23:00")
+        t = " ".join([w["wniosek"]] + w["dowody"])
+        self.assertIn("ostatnia 9.12.", t)
+        self.assertNotIn("23:00", t)
+        # kampania z końcem z samą datą: wyłączona tego dnia, nie następnego
+        d = rejestr(kampanie=[kampania("Czat", "rozmowy", koniec="2026-12-08"),
+                              kampania("Formularz", "zgloszenia", start="2026-12-01")],
+                    leady=[lead(1, "2026-12-05T10:00", "Czat")],
+                    wskazniki=[migawka("Formularz", "2026-12-08", "2026-12-11", 80, zgloszenia=0)])
+        w = ocen(reguly.kanal_wylaczony, d)
+        t = " ".join([w["wniosek"]] + w["dowody"])
+        self.assertIn("wyłączona 8.12", t)
+        self.assertNotIn("9.12", t)
+
+    def test_stan_rozmow_bez_historii(self):
+        d = rejestr(leady=[lead2(1, "2026-12-01", kolej="klient", ostatnia="2026-12-03"),
+                           dict(lead2(2, "2026-12-01", etap="stracony", etapy=[("zapytanie", "2026-12-01"),
+                                                                                ("stracony", "2026-12-14")]),
+                                powod_utraty="brak kontaktu"),
+                           lead2(3, "2026-12-01")],
+                    tresci=tresci("2026-12-15T10:00"))
+        w = ocen(reguly.follow_up, d, "2026-12-12T12:00")
+        self.assertIn("Stan rozmów z dnia ostatniego wpisu rejestru (15.12): kolej, ostatnia wiadomość i szkice nie "
+                      "mają historii.", w["dowody"])
+        bez = [x for x in w["dowody"] if "bez kolei" in x]
+        self.assertEqual(bez, ["Otwarte leady bez kolei albo daty ostatniej wiadomości: #3."])
+        w = ocen(reguly.follow_up, d, "2026-12-15T12:00")
+        self.assertFalse(any("Stan rozmów z dnia" in x for x in w["dowody"]))
+
+    def test_suma_niepelna_bez_migawek(self):
+        d = rejestr(kampanie=[kampania("Czat", "rozmowy", start="2026-12-01"),
+                              kampania("Bon", "klikniecia", start="2026-12-01")],
+                    leady=[lead(1, "2026-12-02T10:00", "Czat")],
+                    wskazniki=[migawka("Czat", "2026-12-01", "2026-12-12T11:00", 300, rozmowy=1)])
+        w = ocen(reguly.brak_kontaktow, d)
+        self.assertTrue(any("suma niepełna: brak migawek dla Bon" in x for x in w["dowody"]), w["dowody"])
+        w = ocen(reguly.koszt_klienta, d)
+        self.assertTrue(any("suma niepełna: brak migawek dla Bon" in x for x in w["dowody"]), w["dowody"])
+        d["wskazniki"].append(migawka("Bon", "2026-12-01", "2026-12-12T11:00", 50, klikniecia=10))
+        w = ocen(reguly.koszt_klienta, d)
+        self.assertFalse(any("suma niepełna" in x for x in w["dowody"]), w["dowody"])
+
+    def test_zmiany_agenta_na_prosbe(self):
+        zd = zdarzenie("2026-12-10T17:00", "A", "budzet_dzienny", 12, 42, kto="agent")
+        d = rejestr(kampanie=[kampania("A")], zdarzenia=[dict(zd, na_prosbe=True)])
+        w = self.swiatlo(ocen(reguly.zmiany_agenta, d), "zielone")
+        self.assertIn("na wyraźną prośbę właściciela", w["wniosek"])
+        self.assertTrue(any(x.startswith("Na wyraźną prośbę właściciela (informacja): 10.12 17:00 A") for x in w["dowody"]))
+        d["zdarzenia"].append(dict(zd, kiedy="2026-12-11T09:00", na_prosbe=None))
+        w = self.swiatlo(ocen(reguly.zmiany_agenta, d), "zolte")
+        self.assertEqual((w["liczby"]["bez_prosby_14_dni"], w["liczby"]["na_prosbe_14_dni"]), (1, 1))
+        self.assertIn("z 11.12 były na Twoją wyraźną prośbę", w["nastepny_krok"])
+
+    def test_zrodla_przerwy_i_martwego_okresu(self):
+        self.assertTrue(reguly.przerwa_tresci.zrodlo.startswith("próg z kursu (przerwa_tresci_dni)"))
+        self.assertNotIn("pkt 8", reguly.przerwa_tresci.zrodlo)
+        self.assertIn("wiedza/meta-jak-to-dziala.md, sekcja 3 pkt 5", reguly.martwy_okres.zrodlo)
+        self.assertNotIn("2.7", reguly.martwy_okres.zrodlo)
+        with open(os.path.join(os.path.dirname(reguly.__file__), "wiedza", "meta-jak-to-dziala.md"),
+                  encoding="utf-8") as f:
+            tekst = f.read()
+        sekcja3 = tekst.split("## 3.")[1].split("## 4.")[0]
+        self.assertIn("5. **Święta", sekcja3)
+        self.assertIn("martwy okres", sekcja3)
 
 
 class Wydajnosc(unittest.TestCase):

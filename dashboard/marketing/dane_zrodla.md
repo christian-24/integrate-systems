@@ -26,19 +26,27 @@ Kampania jest wstrzymana, nie usunięta, więc `koniec` = null, a wyłączenie t
 
 ## Zdarzenia (oś zmian)
 
-| id | Kiedy | Co | Kto | Źródło i wybór godziny |
+| id | Kiedy | Co | Kto (`na_prosbe`) | Źródło i wybór godziny |
 |---|---|---|---|---|
 | z1 | 10.12 21:30 | Wiadomości - Cisza wl → wyl | właściciel | historia Meta: MJ w. 7 (zmiana z konta właściciela); RYNEK sekcja 6.2 |
-| z2 | 14.12 17:00 | Formularz 12 → 42 zł | agent | R14P w. 46-48 („ok. 17:00, na prośbę właściciela”); MJ sekcja 7 (agent zmienił reklamy). Godzina „ok.” |
-| z3 | 14.12 17:26 | elastomer wl → wyl | agent | MJ w. 10 („wczoraj o 17:26”); R14P w. 47 i CSV w. 36 mówią „ok. 17:00”, wybrano 17:26 z historii |
+| z2 | 14.12 17:00 | Formularz 12 → 42 zł | agent (`null`) | R14P w. 46-48 („ok. 17:00, na prośbę właściciela”); MJ sekcja 7 (agent zmienił reklamy). Godzina „ok.” |
+| z3 | 14.12 17:26 | elastomer wl → wyl | agent (`null`) | MJ w. 10 („wczoraj o 17:26”); R14P w. 47 i CSV w. 36 mówią „ok. 17:00”, wybrano 17:26 z historii |
 | z4 | 15.12 15:34 | elastomer wyl → wl | właściciel | R15W w. 15 (historia), MJ w. 10 i sekcja 8 (świadomie) |
-| z5 | 15.12 16:19 | Wiadomości - Cisza wyl → wl | właściciel | R15W w. 15 (historia: 16:19). MJ w. 104 i RYNEK 6.2 podają „ok. 16:30”: wybrano 16:19 |
-| z6 | 15.12 16:26 | Formularz 42 → 15 zł | właściciel | R15W w. 15 i CSV w. 52 (16:26). MJ w. 105 podaje „ok. 16:40”: wybrano 16:26 |
+| z5 | 15.12 16:19 | Wiadomości - Cisza wyl → wl | agent (`true`) | R15W w. 15 (historia: 16:19). MJ w. 104 i RYNEK 6.2 podają „ok. 16:30”: wybrano 16:19 |
+| z6 | 15.12 16:26 | Formularz 42 → 15 zł | agent (`true`) | R15W w. 15 i CSV w. 52 (16:26). MJ w. 105 podaje „ok. 16:40”: wybrano 16:26 |
 | z7 | 30.11 (dzień) | SNS - Wygłuszanie 18 → 25 zł | właściciel | GADS w. 144-146 („decyzja właściciela”; tego dnia także limit stawki 6 → 9 zł). Godzina nieznana |
 | z8 | 7.12 (dzień) | SNS - Wygłuszanie wl → wyl | właściciel | GADS w. 153-155 („Kampania wstrzymana (7.12.2026)”, decyzja właściciela); RYNEK w. 218. Godzina nieznana, wynik 22.11-6.12 obejmuje cały 6.12 |
 
-Kto: w historii Meta wszystkie zmiany są z konta właściciela (także te z sesji Claude w jego Chrome, MJ w. 7). Dla 14.12 MJ sekcja 7
-mówi wprost, że zmienił je agent na prośbę właściciela, stąd `agent`. Zmiany 15.12 są decyzją właściciela (MJ sekcja 8).
+Kto: w historii Meta wszystkie zmiany są z konta właściciela (także te z sesji Claude w jego Chrome, MJ w. 7; NAJNOWSZY.md
+w. 15: „wszystkie z konta właściciela”). Pole `na_prosbe` (runda 3) mówi, czy agent zmienił reklamę na wyraźną prośbę właściciela:
+- z2, z3 (14.12): zmienił agent (pierwsze ręczne uruchomienie, MJ sekcja 7), więc `agent`. Prośbę właściciela podaje tylko raport
+  samego agenta (R14P w. 46: „na prośbę właściciela”); MJ sekcja 7 zalicza tę zmianę do błędów agenta i zaznacza, że w historii
+  Meta widać ją jako zmianę właściciela. Prośba niepotwierdzona przez właściciela: `na_prosbe` = `null` (reguła zmiany_agenta: 🟡).
+- z5, z6 (15.12 16:19 i 16:26): zmiany po analizie zrobił Claude na prośbę właściciela (MJ sekcja 8, nagłówek „Zmiany po tej
+  analizie (15.12.2026, na prośbę właściciela)”; RYNEK 8.1 pkt 3: „Claude ustawia na prośbę właściciela”), więc `agent`,
+  `na_prosbe` = `true` (reguła: tylko informacja). Decyzje d8 i d9 zostają decyzjami właściciela (`kto` = właściciel).
+- z4 (15.12 15:34, elastomer): włączył właściciel świadomie (MJ sekcja 8), `właściciel`, `na_prosbe` = `null`.
+  Dla zmian właściciela `na_prosbe` jest zawsze `null` (rejestr odrzuca inną wartość).
 Pominięte: edycja formularza 14.12 ok. 10:31 (CSV w. 10, nie wiadomo, co zmieniono).
 
 ## Migawki wskaźników
@@ -120,7 +128,7 @@ wyświetlenia profilu wizytówki 29 (RYNEK w. 271, okres nieznany). Rozbieżnoś
 |---|---|---|---|
 | #1 | `null`: telefon właściciela przed 14.12, dzień nieznany (w. 10) | `null` (umówiony, w. 28) | false (szkic #1 „NIEAKTUALNE”, w. 34) |
 | #2 | 10.12 (w. 11) | klient | true (szkic A, w. 39-40) |
-| #3 | 9.12 (w. 12) | klient | false (następny krok 2.01.2027, bez szkicu) |
+| #3 | 9.12 (w. 12) | klient | false (następny krok 2.01.2027, bez szkicu; `nastepny_kontakt` 2027-01-02) |
 | #4 | 9.12 23:57 (w. 13) | klient | true (szkic D, w. 49-50) |
 | #5 | 9.12 23:56 (w. 14) | klient | true (szkic D) |
 | #6 | 8.12 (w. 15) | klient | true (szkic B, w. 43-44) |
@@ -135,6 +143,9 @@ wyświetlenia profilu wizytówki 29 (RYNEK w. 271, okres nieznany). Rozbieżnoś
 - Dni bez godziny zapisane jako sam dzień (RRRR-MM-DD). `szkic` to stan na 15.12; szkice powstały 14-15.12 (RYNEK w. 214),
   pole nie ma daty, więc przy kontroli na wcześniejszy dzień nie mówi, od kiedy szkic czeka. Treści szkiców (z imionami)
   zostają w LEADY.
+- `nastepny_kontakt` (runda 3): uzgodniona data następnego kontaktu. Tylko #3: 2027-01-02 (LEADY w. 12, kolumna „Następny krok”:
+  „2.01.2027 zapytać o termin”; RYNEK 8.1 pkt 1: „(#3): kontakt 2.01”; klient chce zakres „po nowym roku”). Pozostałe leady `null`.
+  Do tej daty #3 nie jest w liście „do zrobienia” (follow_up, termin_w_odpowiedzi, martwy_okres); w liczniku „0 z 13” zostaje.
 - Historia `etapy`: daty etapów z kolumny „Etap” i raportów; #1 `ogledziny` 14.12 (w. 10: „info od właściciela 14.12”;
   R14P w. 5), #8 `stracony` 14.12 (R14P w. 35). Na 12.12 oba leady są jeszcze zapytaniami.
 
