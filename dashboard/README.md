@@ -278,6 +278,15 @@ z `marketing/recenzje.md`, skrót `marketing/wyglad-grafik.md`, wyniki 4 tygodni
 danych) i `marketing/STRATEGIA.md` w „Szczegółach”. „Zmień” zapisuje w tym samym pliku (z wersją: zmiana pliku w tym
 czasie to konflikt). „Porozmawiaj o strategii” wysyła pierwszą wiadomość Rozmowy w projekcie z kontekstem strategii.
 
+Silnik marketingu (Marketing → „Kierunek”, „Rejestr”, „Plan”, „Dokumenty”, ogólnie i w projekcie; zlecenie 15.12;
+umowa `marketing/UMOWA.md`, API `marketing/api.py`): Kierunek pokazuje światło i następny krok z reguł
+(`GET /api/marketing`), wyniki reguł z dowodami i źródłem (plik wiedzy w podglądzie), „Sprawdź teraz” (raport
+`marketing/raporty/kontrola-RRRR-MM-DD.md`), „Analiza modelu” (orkiestrator w tle, 202) i listę modeli. Rejestr
+(`GET /api/marketing/rejestr`, plik 0600 w `PANEL_MARKETING_DIR`, bez danych osób): oś czasu, migawki, lejek, leady,
+dodawanie wpisów i import `wskazniki.csv`. Plan: kurs (okres, budżet, progi) i profil firmy z zapisem z wersją (409).
+Dokumenty: `marketing/dokumenty/**`, raporty silnika, wiedza ogólna i pliki prywatne poza repozytorium. Do `/api/data`
+trafia tylko `marketing: {projekt: {swiatlo, nastepny_krok}}` (60 s). Silnik nic nie wysyła i nie zmienia reklam.
+
 Odbiorcy i polecana pora (Marketing → „Odbiorcy”, zlecenie 5.12; `odbiorcy.py`, `GET /api/odbiorcy?project=`):
 - Odczyt z Meta (tylko GET) raz na dobę od 6:00 w cyklu wyników (`Wyniki.audience_tick`) dla każdego projektu ze stroną
   połączoną w publikacji: Instagram `online_followers` (godziny, 30 dni, przeliczone z czasu pacyficznego na lokalny),

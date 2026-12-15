@@ -160,6 +160,7 @@ import miniatury  # noqa: E402  (zmniejszone podglądy grafik: okno publikacji, 
 import wyslane  # noqa: E402  (wysłana wersja posta: wyslane.json, archiwum wariantów)
 import kopie  # noqa: E402  (kopia projektu a GitHub: stan, wysłanie, klon, kosz)
 import stan_projektu  # noqa: E402  (projekty wstrzymane i wyłączone: pomijanie i odmowa startu)
+from marketing import api as marketing_api  # noqa: E402  (Marketing: silnik; rejestr, kurs, kontrola, marketing/UMOWA.md)
 SHARES = udostepnij.Shares()
 COSTS = koszty.Costs()
 HOST = os.environ.get("PANEL_HOST", "").strip() or "127.0.0.1"
@@ -2976,6 +2977,9 @@ WRITES = {"/api/task/cancel": cancel_task, "/api/task/restore": lambda b: cancel
           "/api/plan/ask": lambda b: get_agents().run_plan(b.get("text", "")),
           "/api/plan/accept": lambda b: get_agents().accept_plan(b.get("id", ""), b.get("ids"))}
 WRITES.update({k: (lambda key: lambda b: get_wyniki().post(key, b))(k) for k in wyniki.WRITE_PATHS})
+# Marketing: silnik (marketing/api.py): zapisy POST /api/marketing/* (ciało do 192 KB), GET w do_GET, światło w /api/data
+marketing_api.polacz(load_projects, _write_lock, projekt.write_atomic, project_file, lambda name: globals().get(name))
+WRITES.update(marketing_api.writes())
 
 
 def pm_note(sample):
@@ -3952,6 +3956,8 @@ def build_data():
                        {"available": False, "account": "", "explainer": False})
     out["studio"] = part("studio", lambda: studio_summary(index), {}) if out["projectsSource"] == "registry" else {}
     # kontrola marketingu: publikacje na 7 dni bez gotowego posta z grafiką (Asystent: „Marketing: brakuje grafik …”)
+    # Marketing: silnik: tylko światło i następny krok na projekt z profilem (bez wpisów rejestru), cache 60 s
+    out["marketing"] = part("silnik marketingu", lambda: marketing_api.do_danych(out["projects"], index), {})
     out["marketingGaps"] = part("braki marketingu", lambda: agents.marketing_gaps(out, index, today, projekt.QUIET_STATES),
                                 []) if out["projectsSource"] == "registry" else []
     if out["projectsSource"] == "registry":
@@ -5313,6 +5319,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._send_range(data, FILE_CTYPES[os.path.splitext(fpath)[1].lower()],
                                     "attachment; filename*=UTF-8''" + quote(os.path.basename(fpath), safe=""),
                                     [("X-Content-Type-Options", "nosniff")])
+        if path.startswith("/api/marketing"):      # Marketing: silnik (marketing/api.py)
+            hit = marketing_api.api_get(path, parse_qs(url.query))
+            if hit:
+                return self._send(hit[0], json.dumps(hit[1], ensure_ascii=False), "application/json; charset=utf-8",
+                                  [("Cache-Control", "no-store")])
         if path == "/api/strategia":
             code, answer = strategy_get(url.query)
             return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
@@ -5492,7 +5503,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/asystent/glos":
             return self._voice_upload(urlparse(self.path).query)
         if path in WRITES:
-            body = self._json_body(wyniki.Wyniki.BODY_LIMITS[path]) if path in wyniki.Wyniki.BODY_LIMITS else self._json_body(STRATEGY_BODY) if path == "/api/strategia" else self._json_body(CHAT_BODY if path in ("/api/strategia/rozmowa", "/api/odbior/popraw", "/api/odbior/akceptuj", "/api/project/chat", "/api/asystent", "/api/asystent/karty",
+            body = self._json_body(marketing_api.BODY_LIMIT) if path.startswith("/api/marketing/") else self._json_body(wyniki.Wyniki.BODY_LIMITS[path]) if path in wyniki.Wyniki.BODY_LIMITS else self._json_body(STRATEGY_BODY) if path == "/api/strategia" else self._json_body(CHAT_BODY if path in ("/api/strategia/rozmowa", "/api/odbior/popraw", "/api/odbior/akceptuj", "/api/project/chat", "/api/asystent", "/api/asystent/karty",
                                                          "/api/film/zmien", "/api/post/tekst", "/api/strona/uwaga", "/api/strona/koncepcja",
                                                          "/api/scenariusz/tekst", "/api/drive/klient", "/api/task/finish") else 4096)
             if body is None:

@@ -1,0 +1,18 @@
+{
+  "glowny": "claude-fable-5-2",
+  "effort": "high",
+  "zapasowe": ["claude-opus-5-5", "claude-sonnet-5-5"],
+  "modele": [
+    {"id": "claude-fable-5-2", "nazwa": "Fable 5.2", "dostawca": "claude", "dostepny": true,
+     "effort": ["low", "medium", "high", "xhigh", "max"],
+     "uwagi": "Model główny analizy. Powyżej high zysk nierówny, więc domyślnie high."},
+    {"id": "claude-opus-5-5", "nazwa": "Opus 5.5", "dostawca": "claude", "dostepny": true,
+     "effort": ["low", "medium", "high", "xhigh", "max"],
+     "uwagi": "Pierwszy zapasowy. Bez podanego effort działa na medium, dlatego panel podaje high."},
+    {"id": "claude-sonnet-5-5", "nazwa": "Sonnet 5.5", "dostawca": "claude", "dostepny": true,
+     "effort": ["low", "medium", "high", "xhigh", "max"],
+     "uwagi": "Drugi zapasowy, tańszy."},
+    {"id": "astra", "nazwa": "Astra", "dostawca": "nieznany", "dostepny": false, "effort": [],
+     "uwagi": "Model nieznany, do potwierdzenia przez właściciela (dostawca i identyfikator)"}
+  ]
+}
