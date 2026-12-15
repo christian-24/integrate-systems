@@ -3237,6 +3237,7 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 .os-day.os-today::before{background:var(--accent);border-color:var(--accent)}
 .os-day h3{margin:0 0 var(--g-xs);font-size:var(--fs-sm);font-weight:650;color:var(--ink-2);text-transform:none;letter-spacing:0}
 .os-today h3{color:var(--accent)}
+.os-tl>.os-today,.os-tl>.os-now{scroll-margin-top:var(--g-l,16px)}
 .os-day ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--g-xs)}
 .os-now{position:relative;margin:0 0 0 -18px;padding:0 0 0 18px;border-top:2px dashed var(--accent);height:0}
 .os-now span{position:absolute;top:-11px;left:24px;background:var(--bg);padding:0 8px;font-size:11px;font-weight:700;color:var(--accent)}
@@ -7349,6 +7350,12 @@ function osRow(t,many){
     '<span class="lz '+st[0]+'">'+st[1]+'</span>'+osNew(t)+(osRev(t)?'<span class="lz '+OKP_OC[osRev(t)][0]+' okp-oc" title="Recenzja właściciela">'+OKP_OC[osRev(t)][1]+'</span>':'')+'</button><span class="os-right">'+right+'</span>'+
     (S&&S.err&&S.err.length?'<p class="warn os-err">'+esc(S.err.join('; '))+'</p>':'')+'</li>';
 }
+/* Oś czasu (Marketing i zakładka projektu): po wejściu jedno przewinięcie do dzisiejszego dnia (lista zaczyna się
+   14 dni wcześniej). Raz na adres widoku: odświeżenie danych i ręczne przewijanie potem już nie skaczą. */
+let OSJ='';
+function osJump(){const k=(location.hash||'').replace(/[?&](z|u)=[^&]*/,'');if(OSJ===k)return;
+  const n=document.querySelector('#view .os-tl>.os-today,#view .os-tl>.os-now');if(!n)return;
+  OSJ=k;if(scrollY>40||DR)return;n.scrollIntoView({block:'start'})}
 function osView(pids){
   pids.forEach(pid=>osLoad(pid));
   const all=osItems(pids),many=pids.length>1,from=addK(D.todayKey,-14),old=all.filter(t=>t.date.slice(0,10)<from),ok=OS.old[pids.join(',')];
@@ -13620,6 +13627,7 @@ function render(force){
   renderDrawer(force);
   if(ED.cur)edActs();
   deepLink();
+  osJump();
   asRender();
 }
 /* zakładki projektu na telefonie w jednym przewijanym wierszu: bieżąca zawsze widoczna */
@@ -14445,7 +14453,7 @@ document.addEventListener('change',ev=>{const c=ev.target;if(!c||!c.dataset||c.d
   const pid=c.dataset.dracc,P0=(A.drp||(A.drp={}))[pid]||(A.drp[pid]={});P0.acc=c.value;P0.open={};render(true)});
 window.addEventListener('hashchange',()=>{pjdMobClose();if(DR){DR=null;$('#drawerHost').innerHTML='';SL.y=0}A.confirm='';A.lo=false;A.mconf='';A.bnMore=false;
   const a=document.activeElement,lost=!a||a===document.body||!document.contains(a)||!!(a.closest&&a.closest('#view,#bnsheet'));
-  render(true);window.scrollTo(0,0);
+  render(true);window.scrollTo(0,0);OSJ='';osJump();
   if(LIVE&&D&&route().v==='agenci')load();
   /* Marketing: przy wejściu jedno przewinięcie do dzisiejszego dnia, gdy jest poniżej pierwszego ekranu (nie przy celu z mkDay) */
   if(route().v==='marketing'&&!A.mweek&&!A.mkGo){const n=$('#view .tl-day.tl-now');if(n&&n.getBoundingClientRect().top>innerHeight-60)n.scrollIntoView({block:'start'})}
