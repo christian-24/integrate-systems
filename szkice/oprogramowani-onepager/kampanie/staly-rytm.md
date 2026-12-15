@@ -75,5 +75,8 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
 - [ ] Opublikuj post „Faktura gotowa, gdy klient zapłaci” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-17 | czas: 10
   cel: produkt: post tekstowy o połączeniu sklepu albo Allegro z programem do faktur, który firma już ma (Subiekt, Optima). Gdy zamówienie zostaje opłacone, dokument sprzedaży powstaje sam w programie, z danymi kupującego z zamówienia, więc nikt nie przepisuje NIP-u i adresu ani nie sprawdza, czy za to zamówienie faktura już była; korzyść: mniej pomyłek w dokumentach i mniej pracy w biurze. Bez cen, terminów, liczb i nazw klientów; nie powtarza tematu przekazania samego zamówienia (wiersz z 4.12) ani stanu magazynu i numeru przesyłki.
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
+- [ ] Opublikuj post „Co się zmieniło w cenniku dostawcy?” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-22 | czas: 10
+  cel: post tekstowy dla firmy handlowej. Dostawca przysyła nowy cennik w Excelu. Pokaż, jak moduł dopisany do używanego programu sprzedaży może porównać ceny zakupu po kodach produktów. Pracownik widzi obok siebie starą i nową cenę tylko przy zmienionych pozycjach i wybiera, które zmiany zatwierdzić.
+  gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
 
 ## Wyniki i wnioski

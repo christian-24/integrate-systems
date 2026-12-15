@@ -793,3 +793,20 @@
   materiał: kampanie/staly-rytm.md
   materiał: STYL.md
   materiał: marketing/wyglad-grafik.md
+- [x] Zaplanuj publikacje na 2026-12-16–2026-12-23 | kto: claude | gdzie: chmura | kiedy: 2026-12-16
+  cel: Brakuje: produkt 1. plan publikacji na 2026-12-16–2026-12-23 w kampanie/staly-rytm.md według pola „rytm:” (memy 0, przeróbki 0, produkt 2 w tygodniu; w zakresie jest już 1): dopisz brakujące wiersze w sekcji Harmonogram tak, żeby w zakresie było tyle postów każdego typu, ile mówi rytm; najpierw dni bez publikacji; istniejących wierszy nie zmieniaj. Typ w tytule: „Opublikuj mem „…””, „Opublikuj przeróbkę „…”” albo „Opublikuj post „…”” (produkt). Mem: grafika z krótkim, lekkim tekstem dla grupy docelowej, bez prawdziwych osób i bez cudzych znaków towarowych. Przeróbka: przed i po (słaby stan przerobiony na dobry według przekazu kampanii) albo znany format memu przerobiony na temat projektu. Produkt: konkretna funkcja, korzyść albo film z panelu. Tematy bierz z KARTA.md, STYL.md, DECYZJE.md, marketing/ i wcześniejszych postów (posty/), bez powtórek; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się kierunku z recenzji. Bez wymyślonych cen, liczb klientów i opinii. Nie 
+  gotowe gdy: w kampanie/staly-rytm.md każdy nowy wiersz ma format „- [ ] Opublikuj <typ> „<tytuł>” / kto: ty / kanał: facebook, linkedin / kiedy: RRRR-MM-DD / czas: 10” (kanały z nagłówka kampanii, po: tylko gdy wiersz czeka na inny), a pod nim wcięte cel: i gotowe gdy:; daty od 2026-12-16 do 2026-12-23; liczba postów każdego typu w zakresie zgadza się z rytmem
+  materiał: kampanie/staly-rytm.md
+  materiał: KARTA.md
+  materiał: STYL.md
+  materiał: DECYZJE.md
+  materiał: marketing/
+  materiał: posty/
+  wynik: W kampanie/staly-rytm.md dopisano na 22 grudnia post o porównaniu cennika dostawcy. W okresie 16–23 grudnia są dwa posty produktowe, bez memów i przeróbek.
+  zostało: Nie udało się sprawdzić marketing/recenzje.md, bo pliku brakuje. Uwzględniono uwagi właściciela z DECYZJE.md i STYL.md.
+- [~] Przygotować post na 2026-12-22: Opublikuj post „Co się zmieniło w cenniku dostawcy?” | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 5
+  cel: post na 2026-12-22 (facebook, linkedin): Opublikuj post „Co się zmieniło w cenniku dostawcy?”, do zatwierdzenia przez właściciela; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił; obraz to rysunek albo płaska grafika, nigdy obraz udający prawdziwe zdjęcie; grafika.png jest zawsze (wariant-1.png jej nie zastępuje); kontrola.md: oceń tekst i grafikę według STYL.md, KARTA.md i marketing/recenzje.md: literówki, zgodność z kierunkiem z recenzji właściciela, czytelność napisu na grafice na telefonie, ostrość, czy kadr 4:5 i story 9:16 nie ucinają treści, czy nie ma wymyślonych danych (ceny, liczby, opinie spoza KARTA.md i materiałów)
+  gotowe gdy: obok KARTA.md jest folder posty/2026-12-22-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png 1080×1350 (grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): 1) Zdjęcie z Drive, 2) Inne prawdziwe zdjęcie, 3) Rysunek; bez fotorealistycznych obrazów z generatora AI; każda jako wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku); grafika-story.png 1080×1920 (treść poza górnymi 250 i dolnymi 340 px); grafika przechodzi twardą kontrolę: python3 /home/panel/IntegrateSystems/dashboard/kontrola.py <folder posta> "facebook, linkedin" kończy się bez „UWAGA” (ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści; inaczej grafika w wyższej rozdzielczości; warianty: z --warianty); na końcu kontrola.md w folderze posta (zakres oceny w celu): jest pierwszy wie
+  materiał: kampanie/staly-rytm.md
+  materiał: STYL.md
+  materiał: marketing/wyglad-grafik.md
