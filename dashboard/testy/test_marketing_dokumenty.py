@@ -283,3 +283,35 @@ class DokumentyShieldSilent(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Skrzynka(unittest.TestCase):
+    """Pliki prywatne wysłane z Maca do skrzynki trafiają do katalogu prywatnego projektu (0600, 0700)."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.skrzynka = os.path.join(self.tmp, "skrzynka")
+        self.dane = os.path.join(self.tmp, "dane")
+        p = os.path.join(self.skrzynka, "shield-silent", "prywatne")
+        zapisz(os.path.join(p, "meta", "leady.md"), "# Leady\n")
+        zapisz(os.path.join(p, "partnerstwa", "firmy.csv"), "nazwa;miasto\n")
+        zapisz(os.path.join(p, "obraz.png"), "x")
+        zapisz(os.path.join(p, ".ukryty.md"), "x")
+        os.symlink("/etc/hosts", os.path.join(p, "link.md"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_przenosi_tylko_dozwolone(self):
+        self.assertEqual(dokumenty.odbierz_prywatne("shield-silent", self.skrzynka, self.dane), 2)
+        cel = os.path.join(self.dane, "shield-silent", "prywatne")
+        self.assertEqual(sorted(os.path.relpath(os.path.join(k, n), cel) for k, _, ns in os.walk(cel) for n in ns),
+                         ["meta/leady.md", "partnerstwa/firmy.csv"])
+        self.assertEqual(os.stat(os.path.join(cel, "meta", "leady.md")).st_mode & 0o777, 0o600)
+        self.assertEqual(os.stat(os.path.join(cel, "meta")).st_mode & 0o777, 0o700)
+        self.assertFalse(os.path.exists(os.path.join(self.skrzynka, "shield-silent", "prywatne", "meta", "leady.md")))
+        self.assertEqual(dokumenty.odbierz_prywatne("shield-silent", self.skrzynka, self.dane), 0)
+
+    def test_zly_projekt_i_wylaczona(self):
+        self.assertEqual(dokumenty.odbierz_prywatne("../x", self.skrzynka, self.dane), 0)
+        self.assertEqual(dokumenty.odbierz_prywatne("shield-silent", "", self.dane), 0)

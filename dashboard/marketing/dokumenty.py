@@ -10,6 +10,8 @@ Tylko biblioteka standardowa.
 """
 import datetime
 import os
+import tempfile
+import stat
 import re
 
 TU = os.path.dirname(os.path.abspath(__file__))
@@ -210,3 +212,53 @@ def czytaj_prywatny(pid, nazwa, katalog=None):
     if nazwa not in {w["nazwa"] for w in prywatne(pid, katalog)}:
         return None
     return _czytaj(os.path.join(baza, *nazwa.split("/")))
+
+
+SKRZYNKA = "/home/agent/dane/marketing-wysylka"   # wysyłka plików prywatnych z Maca (grupa projekty, 2770)
+SKRZYNKA_TYPY = (".md", ".csv", ".txt")
+SKRZYNKA_MAX = 2 * 1024 * 1024
+
+
+def odbierz_prywatne(pid, skrzynka=None, katalog=None):
+    """Przenosi pliki z `<skrzynka>/<pid>/prywatne/**` do katalogu prywatnego projektu (pliki 0600, katalogi 0700).
+
+    Skrzynka: argument, inaczej PANEL_MARKETING_SKRZYNKA (pusta wartość wyłącza), inaczej SKRZYNKA. Bierze tylko zwykłe
+    pliki .md/.csv/.txt do 2 MB, bez dowiązań i ukrytych nazw; plik w skrzynce usuwa po skopiowaniu (gdy może).
+    Zwraca liczbę przeniesionych plików. Nigdy nie rzuca wyjątku."""
+    try:
+        if skrzynka is None:
+            env = os.environ.get("PANEL_MARKETING_SKRZYNKA")
+            skrzynka = env.strip() if env is not None else SKRZYNKA
+        cel = _katalog_prywatny(pid, katalog)
+        if not skrzynka or not cel:
+            return 0
+        zrodlo = os.path.join(skrzynka, pid, "prywatne")
+        if not os.path.isdir(zrodlo) or os.path.islink(zrodlo):
+            return 0
+        ile = 0
+        for kat, katalogi, pliki in os.walk(zrodlo):
+            katalogi[:] = [k for k in katalogi if not k.startswith(".") and not os.path.islink(os.path.join(kat, k))]
+            for nazwa in pliki:
+                sciezka = os.path.join(kat, nazwa)
+                rel = os.path.relpath(sciezka, zrodlo)
+                st = os.lstat(sciezka)
+                if (nazwa.startswith(".") or os.path.splitext(nazwa)[1].lower() not in SKRZYNKA_TYPY
+                        or not stat.S_ISREG(st.st_mode) or st.st_size > SKRZYNKA_MAX or ".." in rel.split(os.sep)):
+                    continue
+                with open(sciezka, "rb") as f:
+                    dane = f.read(SKRZYNKA_MAX + 1)
+                docel = os.path.join(cel, rel)
+                os.makedirs(os.path.dirname(docel), mode=0o700, exist_ok=True)
+                fd, tmp = tempfile.mkstemp(dir=os.path.dirname(docel), prefix=".tmp-")
+                with os.fdopen(fd, "wb") as f:
+                    f.write(dane)
+                os.chmod(tmp, 0o600)
+                os.replace(tmp, docel)
+                ile += 1
+                try:
+                    os.remove(sciezka)
+                except OSError:
+                    pass
+        return ile
+    except Exception:  # noqa: BLE001  (skrzynka nie może zepsuć widoku dokumentów)
+        return 0

@@ -303,6 +303,7 @@ def dokumenty_widok(pid):
     if not p:
         return _blad(404, "Nie ma takiego projektu.")
     dok = _m("dokumenty")
+    dok.odbierz_prywatne(p["pid"])     # pliki prywatne wysłane z Maca do skrzynki (marketing-wysylka)
     out = {"ok": True, "project": p["pid"], "dokumenty": dok.lista(p["folder"]), "wiedza": dok.wiedza(), "prywatne": []}
     try:
         out["prywatne"] = [{k: d.get(k) for k in ("nazwa", "tytul", "grupa", "stan", "rozmiar")}

@@ -11,6 +11,8 @@ import stat
 import time
 import types
 import unittest
+
+os.environ["PANEL_MARKETING_SKRZYNKA"] = ""   # testy nie ruszają skrzynki wysyłek z Maca
 from unittest import mock
 from urllib.parse import quote
 
