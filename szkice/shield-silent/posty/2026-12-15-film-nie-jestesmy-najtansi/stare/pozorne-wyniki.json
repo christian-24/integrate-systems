@@ -1,0 +1,18 @@
+{
+ "kanaly": {
+  "instagram": {
+   "link": "https://www.instagram.com/reel/Dg-V96vBGXX/",
+   "at": "2026-12-15T17:24:12",
+   "error": "nie znaleziono posta na koncie Instagram (sprawdź link)",
+   "stop": true,
+   "conn": "2026-11-26T21:59:31"
+  },
+  "facebook": {
+   "link": "https://www.facebook.com/reel/1872565184131472",
+   "at": "2026-12-15T17:24:12",
+   "error": "brak uprawnienia: Unsupported get request. Object with ID '1872565184131472' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at h",
+   "stop": true,
+   "conn": "2026-11-26T21:59:31"
+  }
+ }
+}

@@ -61,11 +61,13 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-16 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
-- [ ] Opublikuj film „Nie jesteśmy najtańsi.” | kto: ty | kanał: instagram, reels | kiedy: 2026-12-16 | czas: 10
+- [x] Opublikuj film „Nie jesteśmy najtańsi.” (Forever) | kto: ty | kanał: instagram, reels | kiedy: 2026-12-15 | czas: 10
   materiał: posty/2026-12-15-film-nie-jestesmy-najtansi/post.md
   Film pod bit z muzyką z Meta Sound Collection (IG, FB). Okładka: pierwsza klatka. TikTok: wersja bez muzyki.
+  Pierwsza wysyłka 15.12 16:25 usunięta z IG i FB (właściciel chciał sprawdzić inną muzykę); zostaje „Forever”, wysłane ponownie.
   wyświetlenia: 0
-  Pierwsza wersja wyszła 15.12 16:25 z „Forever” i została usunięta z IG i FB na prośbę właściciela (nowa muzyka). Nowa wersja: szkic w Meta Business Suite z dźwiękiem z biblioteki, publikuje właściciel po akceptacji.
+  link: https://www.instagram.com/reel/Dg-c946g8s3/
+  wynik: opublikowane 15.12 17:26: instagram https://www.instagram.com/reel/Dg-c946g8s3/, reels https://www.facebook.com/reel/1472315207792136
 - [ ] Opublikuj film Luźno o wygłuszaniu i audio: „Który głośnik brzęczy?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-18 | czas: 15
   materiał: posty/2026-12-18-film-audio-balans-fader/scenariusz.md
   Odcinek 3/6 · uczący.
