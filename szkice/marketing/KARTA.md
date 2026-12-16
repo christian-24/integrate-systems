@@ -37,8 +37,10 @@ Każdy aktywny projekt z marketingiem ma profil i kurs; kontrola na danych proje
 1. Model „Astra”: jaki to dostawca i identyfikator modelu? Do czasu odpowiedzi jest na liście modeli jako niedostępny.
    termin: 2026-12-18
    propozycja: podać dostawcę i identyfikator; do tego czasu główny Fable 5.2 (high), zapasowe Opus 5.5 i Sonnet 5.5
+   Odpowiedź: podać dostawcę i identyfikator; do tego czasu główny Fable 5.2 (high), zapasowe Opus 5.5 i Sonnet 5.5
 2. Czy orkiestrator przy twardym limicie subskrypcji ma od razu podać wynik z reguł, bez próby modelu zapasowego?
    termin: 2026-12-18
    opcja: tak, od razu reguły
    opcja: nie, najpierw model zapasowy
    propozycja: nie, najpierw model zapasowy
+   Odpowiedź: nie, najpierw model zapasowy
