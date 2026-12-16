@@ -35,7 +35,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
 - [x] Opublikuj film Auto klienta: Audi SQ7, czyszczenie wnętrza | kto: ty | kanał: instagram, reels, tiktok | kiedy: 2026-12-03 | czas: 10
   materiał: posty/2026-12-03-film-audi-sq7-czyszczenie-wnetrza/post.md
   Pierwszy film 3.12 o 8:00. Film z muzyką z Meta Sound Collection (IG, FB); TikTok: wersja bez muzyki, dźwięk w aplikacji.
-  wyświetlenia: 809
+  wyświetlenia: 811
   link: https://www.instagram.com/reel/Dgei5IdTAxo/
   wynik: opublikowane 03.12 08:02: instagram https://www.instagram.com/reel/Dgei5IdTAxo/, reels https://www.facebook.com/reel/1414470517425731
 - [-] Opublikuj film Luźno o wygłuszaniu i audio: „Mata i pianka mają różne zadania” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-04 | czas: 15 | anulowano: 2026-12-07 | powód: termin minął, nieopublikowane
@@ -303,7 +303,7 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
 - [x] Opublikuj post „Powłoka elastomerowa”: nowość u nas | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-09 | czas: 10
   materiał: posty/2026-12-09-powloka-elastomerowa/post.md
   Publikacja o 8:00.
-  wyświetlenia: 235
+  wyświetlenia: 241
   kliknięcia: 0
   link: https://www.instagram.com/p/DguLlHIivkw/
   wynik: opublikowane 09.12 09:46: instagram https://www.instagram.com/p/DguLlHIivkw/, facebook https://www.facebook.com/1370101546190686_122131147857502924, story https://www.instagram.com/stories/shieldnsilent/4048224240775358016
