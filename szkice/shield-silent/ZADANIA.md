@@ -186,6 +186,75 @@ termin: 2027-01-28
   cel: filmy z planu na ten tydzień nagrane i zmontowane, CTA „Napisz model auta”; publikację (18:00–20:00) odhaczasz osobno przy każdym filmie w harmonogramie kampanii „Zima bez kompromisów”
   materiał: Plan-filmow-do-28-stycznia.md
 
+## Etap: Pakiet do auta po usłudze: 8 wariantów i 7 iteracji agentów
+termin: 2026-12-20
+
+- [~] Pakiet do auta, krok 01: research produktów, dostawców i konkurencji | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40
+  cel: lista 35-50 produktów, które studio może włożyć klientowi do auta przy wydaniu (pielęgnacja po ceramice i PPF, mikrofibry, wnętrze, akcesoria, papier: karta pielęgnacji, certyfikat powłoki, QR do opinii Google, drobne premium, żywność), z ceną detal i hurt, dostawcą w Polsce, znakowaniem logo i ryzykami; dostawcy hurtowi (chemia private label, mikrofibry z haftem, czarne pudełka z nadrukiem, karty premium, gadżety z grawerem) z min. ilościami i kosztami matryc; wzorce z welcome packów studiów detailingu i salonów premium; 10 rzeczy, które kierowcy naprawdę używają, i 10, które lądują w koszu
+  gotowe gdy: jest pakiety-do-auta/01-research.md z tymi czterema częściami; każda cena ma źródło „szacunek” albo „cennik producenta (z pamięci, do sprawdzenia)”; nic nie zamówiono
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: STYL.md
+  materiał: marketing/wyglad-grafik.md
+- [ ] Pakiet do auta, krok 02: 8 wariantów z kosztami i zakupem hurtowym | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: krok 01
+  cel: 8 realnie różnych wariantów (V1-V8) pakietu do auta na podstawie researchu, np. minimalny karta + mikrofibra, pielęgnacja po ceramice, po wygłuszeniu, premium dla pakietów 07-08, pod opinię Google, zimowy, dla szybkich usług (mycie), czarne pudełko „unboxing”; każdy 3-8 produktów z ceną detal i hurt, dostawcą, znakowaniem, opakowaniem, kosztem przy 50 i 200 szt., kosztem jednorazowym, % ceny zlecenia, oceną 1-10 (przydatność, styl, wartość biznesowa) i ryzykami
+  gotowe gdy: są pakiety-do-auta/02-warianty.md (tabela porównawcza i opis każdego wariantu) i pakiety-do-auta/warianty.json w formacie z BRIEF.md; w pakiety-do-auta/oceny.csv są nagłówek i wiersze kroku 02
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/01-research.md
+- [ ] Pakiet do auta, krok 03: iteracja 1, klient po wygłuszeniu i Comfort | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 02
+  cel: iteracja 1 z perspektywy z BRIEF.md (trzech klientów: Superb, XC60, BMW M po Sound); przejdź każdy wariant produkt po produkcie, wyrzuć to, czego nie użyją, co grzechocze albo pachnie, popraw warianty i oceny uczciwie (mogą spaść)
+  gotowe gdy: jest pakiety-do-auta/03-iteracja-1.md (co zmieniono i dlaczego, usunięte produkty, najważniejszy wniosek); warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-02.json; w oceny.csv wiersze kroku 03
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+- [ ] Pakiet do auta, krok 04: iteracja 2, klient po ceramice i PPF | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 03
+  cel: iteracja 2 z perspektywy z BRIEF.md: chemia bezpieczna dla ceramiki i PPF (także matowej), to, co realnie utrzymuje efekt i warunki gwarancji, sensowne pojemności; dodaj brakującą pielęgnację, usuń szkodliwe
+  gotowe gdy: jest pakiety-do-auta/04-iteracja-2.md; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-03.json; w oceny.csv wiersze kroku 04
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+  materiał: pakiety-do-auta/03-iteracja-1.md
+- [ ] Pakiet do auta, krok 05: iteracja 3, właściciel: koszt, czas, logistyka | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 04
+  cel: iteracja 3 z perspektywy właściciela z BRIEF.md: % ceny zlecenia, minuty kompletowania, magazyn, ważność chemii, rytm zamówień przy 30 autach miesięcznie, wartość dla opinii Google, poleceń, powrotu i sprzedaży uzupełnień; przypisz warianty do pakietów usług, obetnij to, co kosztuje a nie zarabia
+  gotowe gdy: jest pakiety-do-auta/05-iteracja-3.md z tabelą: wariant, pakiety usług, koszt przy 50 i 200 szt., % zlecenia, minuty kompletowania; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-04.json; w oceny.csv wiersze kroku 05
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+  materiał: Strategia-zysku.md
+- [ ] Pakiet do auta, krok 06: iteracja 4, spójność liczb i dostawców | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 05
+  cel: iteracja 4 z BRIEF.md: przelicz każdy koszt od nowa, sprawdź min. ilości i stosunek ceny hurtowej do detalicznej, ogranicz dostawców do 3-5 firm na całość, oznacz najbardziej niepewne ceny
+  gotowe gdy: jest pakiety-do-auta/06-iteracja-4.md z listą poprawek „stara liczba -> nowa” i listą dostawców; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-05.json; w oceny.csv wiersze kroku 06
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+- [ ] Pakiet do auta, krok 07: iteracja 5, marka i styl Shield & Silent | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 06
+  cel: iteracja 5 z BRIEF.md: jeden system wizualny dla wszystkich wariantów (pudełko, kolor, materiał, znakowanie, karta z QR do opinii, ułożenie w aucie) zgodny ze STYL.md i marketing/wyglad-grafik.md; odrzuć elementy niezgodne (drewno, beż, złoto, kursywy, kokardy, kicz)
+  gotowe gdy: jest pakiety-do-auta/07-iteracja-5.md z opisem systemu wizualnego i zmian; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-06.json; w oceny.csv wiersze kroku 07
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+  materiał: STYL.md
+  materiał: marketing/wyglad-grafik.md
+- [ ] Pakiet do auta, krok 08: iteracja 6, ryzyka: zima, grzechotanie, zapach, prawo | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 07
+  cel: iteracja 6 z BRIEF.md: zamarzanie płynów, grzechotanie po wygłuszeniu, zapachy i alergie, etykiety CLP przy chemii pod własną marką, żywność, luźne przedmioty w kabinie; żadne ryzyko bez rozwiązania
+  gotowe gdy: jest pakiety-do-auta/08-iteracja-6.md (ryzyko, wariant, rozwiązanie); warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-07.json; w oceny.csv wiersze kroku 08
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+- [ ] Pakiet do auta, krok 09: iteracja 7, werdykt końcowy | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 08
+  cel: iteracja 7 z BRIEF.md: 7-8 dopracowanych wariantów, przy każdym POLECANY, WARUNKOWO albo NIE POLECANY z powodem; rekomendacja: które 2-3 wdrożyć najpierw, do których pakietów usług, pierwsze zamówienie (ilości, kwota) i u kogo; oceny spójne po wszystkich iteracjach
+  gotowe gdy: jest pakiety-do-auta/09-iteracja-7.md z rekomendacją; warianty.json w wersji końcowej, poprzednia w pakiety-do-auta/historia/warianty-po-kroku-08.json; w oceny.csv wiersze kroku 09
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+  materiał: pakiety-do-auta/oceny.csv
+- [ ] Pakiet do auta, sprawdzenie cen w sieci (robi Claude na Macu, zamknie sam) | kto: ty | kiedy: 2026-12-16 | czas: 5 | po: krok 09
+  cel: agenci w panelu nie mają internetu, więc Claude z sesji na Macu sprawdza w sieci ceny, minimalne ilości i dostawców z końcowego warianty.json; nic nie zamawia; Ty nic tu nie robisz, zadanie zamknie Claude
+  gotowe gdy: jest pakiety-do-auta/ceny-sprawdzone.md (produkt, cena szacowana, cena sprawdzona, źródło z adresem, data sprawdzenia) i warianty.json ma przeliczone koszty
+  materiał: pakiety-do-auta/warianty.json
+- [ ] Pakiet do auta, krok 10: widok porównania wariantów dla właściciela | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: krok 09, sprawdzenie cen w sieci | wymaga: odbiór
+  cel: jedna strona do przejrzenia w stylu marki (czarne tło, biel, czerwony akcent): rekomendacja na górze, karty 7-8 wariantów (co jest w środku, koszt przy 50 i 200 szt., % zlecenia, do których pakietów, gdzie zamówić, werdykt), tabela porównawcza, wykres zmian ocen przez 7 iteracji z oceny.csv, lista zakupów pierwszego zamówienia i lista cen do sprawdzenia przez właściciela (wszystkie ze źródłem „szacunek”); render do PDF i PNG przez html-do-pdf.py
+  gotowe gdy: są pakiety-do-auta/widok.html, widok.pdf (A4) i widok.png; tekst bez długich myślników; nic nie zamówiono; w decyzja: które warianty właściciel ma zatwierdzić do pierwszego zamówienia
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+  materiał: pakiety-do-auta/oceny.csv
+  materiał: pakiety-do-auta/09-iteracja-7.md
+  materiał: pakiety-do-auta/ceny-sprawdzone.md
+  materiał: STYL.md
+  ceny: bierz z ceny-sprawdzone.md (sprawdzone w sieci); na liście do sprawdzenia przez właściciela zostaw tylko to, czego nie udało się sprawdzić
+
 ## Do rozplanowania
 - [x] Popraw tekst reklamy B1 „Bon na ciszę” i posta z 29.11 pod bony od 400 zł | kto: agent | gdzie: chmura | kiedy: 2026-12-06
   cel: tekst reklamy B1 i post bez „dowolnej kwoty”, pod bony od 400 zł; tekst główny: „Bon na wyciszenie auta albo na naszą usługę od 400 zł. Prezent, który słychać od pierwszego kilometra. Napisz BON, przygotujemy go na wybrany dzień.”; nagłówek „Bon podarunkowy na wygłuszenie” bez zmian, jeśli pasuje; bez długich myślników; pliki: posty/2026-11-29-publikacja/post.md, posty/2026-11-29-reklama-b1/ (scenariusz-zdjecia.md i napisy na grafice, jeśli mówią „dowolną kwotę”), meta-ads/Reklamy-statyczne-Meta.md i kampanie/meta-statyczne.md; niczego w Meta nie zmieniaj, nic nie publikuj
