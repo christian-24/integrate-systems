@@ -215,6 +215,41 @@ def zasil_start(p):
     return licz
 
 
+def import_cen_rynku(p):
+    """Runda 6 D, jednorazowo na projekt: ceny z marketing/ceny-rynku-*.json jako obserwacje `konkurencja`
+    (co: cena, zbieranie: null, zrodlo: „raport rynku D.MM.RRRR”) i brakujące firmy (firmy.csv i firmy z cen) dopisane
+    do profil.konkurenci (priorytet zwykly). Powtórka nic nie dopisuje. {"obserwacje": n, "konkurenci": m} albo None."""
+    if p.get("sample"):
+        return None
+    kon, km = _m("konkurencja"), _m("kurs")
+    ceny = kon.ceny_rynku(p["folder"])
+    if not ceny:
+        return None
+    rej = _rejestr()
+    pk = km.wczytaj(p["folder"])
+    profil = pk.get("profil") or {}
+    firmy = kon.firmy_z_csv(p["folder"])
+    obs, nowi = kon.import_raportu(rej.wczytaj(p["pid"]), profil, ceny, firmy)
+    dodane = [0]
+    if obs:
+        def f(dane):
+            o2, _ = kon.import_raportu(dane, profil, ceny)
+            if not o2:
+                return 409, "Już zaimportowano.", None
+            dane.setdefault("konkurencja", []).extend(o2)
+            dodane[0] = len(o2)
+            return 200, None, None
+        rej.transakcja(p["pid"], f)
+    if nowi and not pk.get("bledy"):
+        nowy = dict(profil, konkurenci=list(profil.get("konkurenci") or []) + nowi)
+        lock = _S.get("lock") or threading.Lock()
+        with lock:
+            kod, _, _ = km.zapisz(p["folder"], "profil", nowy, str((pk.get("wersja") or {}).get("profil") or ""))
+        if kod != 200:
+            nowi = []
+    return {"obserwacje": dodane[0], "konkurenci": len(nowi)}
+
+
 # ---------- odczyt ----------
 
 def _orkiestrator_stan(pid):
@@ -433,7 +468,7 @@ def harmonogram_widok(pid, kurs, teraz):
     return H.widok(H.ustawienia(kurs), st, teraz, wlaczony=_harmonogram_dziala())
 
 
-STAN_KOLEJNOSC = {"czeka": 0, "kolejka": 1}
+STAN_KOLEJNOSC = {"czeka": 0, "czeka_weto": 1, "kolejka": 2}
 
 
 def _od_najnowszych(lista):
@@ -455,7 +490,7 @@ def decyzje_widok(pid):
     dane = _bez_osob(surowe)
     prop = _od_najnowszych(dane.get("propozycje"))
     prop.sort(key=lambda x: (STAN_KOLEJNOSC.get(x.get("stan"), 3),) +
-              (H._kolejnosc_propozycji(x) if x.get("stan") in ("czeka", "kolejka") else (99, "")))
+              (H._kolejnosc_propozycji(x) if x.get("stan") in ("czeka", "czeka_weto", "kolejka") else (99, "")))
     dec = _decyzje_m()
     decyzje = _od_najnowszych(dane.get("decyzje"))
     bez = [d for d in decyzje if not isinstance(d.get("zgodnosc"), list)]
@@ -478,6 +513,13 @@ def decyzje_widok(pid):
            "decyzje": decyzje,
            "kierunek": H.kierunek(dec, H.katalog(rej, p["pid"]), teraz, kurs, dane),
            "harmonogram": harmonogram_widok(p["pid"], kurs, teraz), "analiza": _orkiestrator_stan(p["pid"])}
+    km = _m("kurs")
+    out["autonomia"] = km.autonomia(kurs) if hasattr(km, "autonomia") else "zgoda"
+    out["weto"] = sum(1 for x in prop if x.get("stan") == "czeka_weto")
+    try:                                     # runda 6 B: plan dostaw leadów tydzień po tygodniu
+        out["plan_leadow"] = km.plan_leadow(kurs, surowe, teraz) if hasattr(km, "plan_leadow") else []
+    except Exception:  # noqa: BLE001  (plan nie blokuje widoku)
+        out["plan_leadow"] = []
     if dane.get("_blad"):
         out["blad_rejestru"] = _czysty(dane["_blad"])
     return 200, out
@@ -528,13 +570,26 @@ def rynek_widok(pid):
         pass                                   # brak modułu konkurencji: zgłoszony już przy zmianach
     except Exception as e:  # noqa: BLE001
         bledy.append(_czysty("Porównanie cen: błąd (%s)." % type(e).__name__))
+    ranking, slabe, raport = [], [], None
+    try:
+        km = _m("konkurencja")
+        cr = km.ceny_rynku(p["folder"]) if hasattr(km, "ceny_rynku") else None
+        if cr:
+            ranking, slabe = km.ranking(dane, profil, cr), km.slabe(cr)
+            raport = {"stan": cr.get("stan"), "zrodlo": _czysty(str(cr.get("zrodlo") or "")), "plik": cr.get("plik"),
+                      "uwagi": _czysty(str(cr.get("uwagi") or ""))}
+    except Brak:
+        pass
+    except Exception as e:  # noqa: BLE001
+        bledy.append(_czysty("Ranking cen: błąd (%s)." % type(e).__name__))
     if ostatnie is not None:
         ostatnie = _bez_martwych(p["pid"], {"konkurencja": ostatnie})["konkurencja"]
     konkurenci = profil.get("konkurenci") if isinstance(profil.get("konkurenci"), list) else []
     out = {"ok": True, "project": p["pid"], "przyklad": p["sample"], "konkurenci": konkurenci,
            "obserwacje": [dict({k: v for k, v in o.items() if k != "surowe"}, ma_surowe=bool(o.get("surowe")))
                           for o in obs],
-           "zmiany": zmiany, "virale": virale, "ceny": ceny,
+           "zmiany": zmiany, "virale": virale, "ceny": ceny, "ranking": ranking, "slabe": slabe,
+           "raport_cen": raport,
            "zbieranie": {"ostatnie": H.ostatnie_widok(ostatnie),
                          "nastepne": H.nastepny(H.ustawienia(kurs), "konkurencja", teraz,
                                                 (st.get("sloty") or {}).get("konkurencja")),
@@ -688,6 +743,10 @@ def _kontrola(p, teraz, tryb=None):
     panelu). tryb="reczna": wpis w harmonogram.json ostatnie.kontrola. Błąd zapisu raportu: OSError do wołającego."""
     rej = _rejestr()
     zasil_start(p)   # nowy projekt: dane startowe przed pierwszą kontrolą (kontrola zakłada rejestr)
+    try:
+        import_cen_rynku(p)   # runda 6 D: ceny z raportu rynku jako obserwacje (raz), firmy do listy konkurentów
+    except Exception:  # noqa: BLE001  (import nie blokuje kontroli)
+        pass
     if tryb:
         _ostatnie(p["pid"], "kontrola", {"od": _iso(teraz), "do": None, "stan": "w_toku", "tryb": tryb, "blad": None})
     try:
@@ -870,7 +929,7 @@ def _odpowiedz(body, przyjmij):
         prop = next((x for x in dane.get("propozycje") or [] if isinstance(x, dict) and x.get("id") == id_), None)
         if prop is None:
             return 404, "Nie ma propozycji %s." % id_, None
-        if prop.get("stan") != "czeka":
+        if prop.get("stan") not in ("czeka", "czeka_weto"):
             return 409, "Propozycja %s ma już odpowiedź (%s)." % (id_, prop.get("stan")), None
         ctx = kontrola.kontekst(dane, profil, kurs, teraz)
         try:
@@ -900,6 +959,12 @@ def _odpowiedz(body, przyjmij):
                 pass
         if isinstance(propozycja, dict) and propozycja is not prop:
             prop.update({k: v for k, v in propozycja.items() if k != "id"})
+        if przyjmij and ((decyzja.get("wykonanie") or {}).get("zrodlo") == "silnik"):
+            wyk = getattr(dec, "_wykonaj_wewnetrzna", None)     # decyzja wewnętrzna: silnik wykonuje w rejestrze
+            if callable(wyk):
+                zam = wyk(dane, prop, teraz)
+                if zam:
+                    decyzja["wynik"] = "Zamknięte: %s." % ", ".join(zam)
         prop["stan"] = "przyjeta" if przyjmij else "odrzucona"
         prop["odpowiedz_kiedy"] = prop.get("odpowiedz_kiedy") or _iso(teraz)
         prop["decyzja"] = decyzja["id"]

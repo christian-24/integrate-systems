@@ -488,7 +488,7 @@ class Decyzje(Runda4):
         self.assertEqual(self.w_danych()["propozycje_czeka"], 1)        # od razu, bez drugiej kontroli
         d = self.decyzje()
         self.assertEqual(set(d), {"ok", "project", "przyklad", "propozycje", "czeka", "kolejka", "decyzje", "kierunek",
-                                  "harmonogram", "analiza"})
+                                  "harmonogram", "analiza", "autonomia", "weto", "plan_leadow"})
         self.assertEqual(d["czeka"], 1)
         self.assertEqual(d["kierunek"]["trend"], "za_malo_danych")
         self.assertEqual(set(d["harmonogram"]["nastepne"]), {"kontrola", "analiza", "konkurencja"})
@@ -636,7 +636,7 @@ class Rynek(Runda4):
         tekst, d = self.rynek()
         self.assertNotIn("SUROWY-ZNACZNIK", tekst)
         self.assertEqual(set(d), {"ok", "project", "przyklad", "konkurenci", "obserwacje", "zmiany", "virale",
-                                  "ceny", "zbieranie", "bledy"})
+                                  "ceny", "zbieranie", "bledy", "ranking", "slabe", "raport_cen"})
         self.assertEqual(d["ceny"][0]["usluga"], "Wygłuszenie drzwi")
         self.assertTrue(d["obserwacje"][0]["ma_surowe"])
         self.assertEqual(d["zmiany"][0]["firma"], "Konkurent 1")
@@ -736,3 +736,35 @@ class Harmonogram(Baza):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CenyRynku(Wspolne):
+    """Runda 6 D: import cen z raportu rynku (raz), firmy do profilu, ranking i „Co u nas słabe” w Rynku."""
+
+    def test_import_raz_i_ranking(self):
+        import shutil
+        mk = os.path.join(self.folder, "marketing")
+        shutil.copy(os.path.join(SS, "ceny-rynku-2026-12-15.json"), mk)
+        shutil.copy(os.path.join(SS, "dokumenty", "rynek", "firmy.csv"), os.path.join(mk, "dokumenty", "rynek"))
+        p = api._projekt(PID)
+        w = api.import_cen_rynku(p)
+        self.assertGreater(w["obserwacje"], 20)
+        self.assertEqual(w["konkurenci"], 45)
+        self.assertEqual(api.import_cen_rynku(p), {"obserwacje": 0, "konkurenci": 0})
+        dane = api._rejestr().wczytaj(PID)
+        obs = dane["konkurencja"]
+        self.assertEqual(len(obs), w["obserwacje"])
+        self.assertTrue(all(o["co"] == "cena" and o["zbieranie"] is None and o["zrodlo"] == "raport rynku 15.12.2026"
+                            for o in obs))
+        with open(os.path.join(mk, "profil.json"), encoding="utf-8") as f:
+            self.assertEqual(len(json.load(f)["konkurenci"]), 45)
+        code, d = self.get("/api/marketing/rynek?project=" + PID)
+        self.assertEqual(code, 200, d)
+        r = {x["usluga"]: x for x in d["ranking"]}
+        self.assertEqual((r["Ceramika 5 lat"]["werdykt"], r["Ceramika 5 lat"]["miejsce"]), ("za_tanio", 1))
+        self.assertEqual(r["Korekta 1-etapowa"]["werdykt"], "brak_ceny")
+        self.assertIn("najtańszy z", r["Wygłuszanie: drzwi przód"]["zdanie"])
+        self.assertTrue(d["slabe"] and d["slabe"][0]["obszar"])
+        self.assertEqual(d["raport_cen"]["stan"], "2026-12-15")
+        for x in d["ranking"]:
+            self.assertFalse(set(x["zdanie"]) & {"\u2013", "\u2014"}, x["zdanie"])

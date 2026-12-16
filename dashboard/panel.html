@@ -7498,7 +7498,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
    Plan i Dokumenty w Marketingu (menu i strona projektu); runda 4: Decyzje i Rynek (opis przy mkTrend). Dane: GET /api/marketing (profil, kurs, kontrola reguł,
    modele, orkiestrator), /api/marketing/rejestr (bez danych osób), /api/marketing/dokumenty; zapis POST /api/marketing/*
    z wersją pliku (409 = odświeżenie). Silnik tylko proponuje: nic nie wysyła i nie zmienia reklam. ---------- */
-const MK={pid:'',d:{},r:{},dk:{},dc:{},rn:{},ob:{},obo:{},dcn:{},prev:null,busy:'',poll:{},ed:'',ked:'',pf:'',dcf:'wszystkie',rnf:{}};
+const MK={redt:'',pid:'',d:{},r:{},dk:{},dc:{},rn:{},ob:{},obo:{},dcn:{},prev:null,busy:'',poll:{},ed:'',ked:'',pf:'',dcf:'wszystkie',rnf:{}};
 const MK_KOLEJ={wlasciciel:'czeka na studio',klient:'czeka na klienta'},MK_409='Plik zmienił się, odśwież. Wczytano nową wersję, zapisz ponownie.';
 const MK_SUBS=[['kr','Kierunek'],['dc','Decyzje'],['rn','Rynek'],['rj','Rejestr'],['pl','Plan'],['dk','Dokumenty']];
 const MK_L={czerwone:['red','Czerwone','bad'],zolte:['yellow','Żółte','warn'],zielone:['green','Zielone','ok'],brak_danych:['grey','Brak danych','off']};
@@ -7624,7 +7624,8 @@ function mkModele(pid,M){
    proponuje; brak pól = „Za mało danych” albo „brak danych”. ---------- */
 const MK_TREND={lepiej:['green','Lepiej'],gorzej:['red','Gorzej'],bez_zmian:['out','Bez zmian'],za_malo_danych:['grey','Za mało danych']};
 const MK_OC={zielone:['green','Zadziałała'],zolte:['yellow','Bez zmian'],czerwone:['red','Pogorszenie'],za_wczesnie:['out','Za wcześnie'],brak_danych:['grey','Brak danych'],nie_dotyczy:['out','Zasada']};
-const MK_WYK={czeka:['out','Czeka na wykonanie'],wykonana:['blue','Wykonana'],niewykonana:['grey','Niewykonana']};
+const MK_WYK={czeka:['out','Czeka na wykonanie'],w_toku:['blue','W toku'],wykonana:['green','Wykonana'],blad:['red','Błąd'],czeka_na_maca:['yellow','Czeka na Maca'],recznie:['out','Ręcznie'],niewykonana:['grey','Niewykonana']};
+const MK_PLSW={zielone:'green',zolte:'yellow',czerwone:'red',brak_danych:'grey'},MK_WERD={za_tanio:['red','Za tanio'],ponizej:['yellow','Poniżej mediany'],w_medianie:['green','W medianie'],powyzej:['blue','Powyżej mediany'],brak_ceny:['grey','Niewidoczni']};
 const MK_ZB={w_toku:['blue','w toku'],gotowe:['green','gotowe'],blad:['red','błąd'],przerwane:['yellow','przerwane']};
 const MK_MIER={kontakty:'Kontakty',koszt_kontaktu:'Koszt kontaktu',wydane:'Wydane',zasieg:'Zasięg',ogledziny:'Oględziny',klienci:'Klienci',inne:'Inne'};
 const MK_HARM={kontrola:'Kontrola',analiza:'Analiza modelu',konkurencja:'Zbieranie konkurencji'};
@@ -7698,15 +7699,46 @@ function mkTrend(pid,X){
   if(ZM.length)h+='<details class="sg-more" data-pvdet="mk-zm:'+esc(pid)+'"'+(PF.more['mk-zm:'+pid]?' open':'')+'><summary>Zmiany reguł ('+ZM.length+')</summary><ul class="sg-l">'+
     ZM.map(z=>'<li><b>'+esc(RG[z.regula]||z.regula||'')+'</b>: '+esc(z.z==null?'nowe: '+sw(z.na):'było '+sw(z.z)+', jest '+sw(z.na))+'</li>').join('')+'</ul></details>';
   const ALL=(Array.isArray(Q.propozycje)?Q.propozycje:[]).filter(Boolean),pr=p=>p.priorytet==null?999:+p.priorytet||999,
-    CZ=ALL.filter(p=>!p.stan||p.stan==='czeka').sort((a,b)=>pr(a)-pr(b)||mkByKiedy(a,b)),PR=CZ.slice(0,3),
-    KL=(Array.isArray(Q.kolejka)?Q.kolejka:ALL.filter(p=>p.stan==='kolejka')).filter(Boolean).concat(CZ.slice(3)).sort((a,b)=>pr(a)-pr(b)),
-    nK=Math.max(KL.length,typeof Q.kolejka==='number'?Q.kolejka:0);
-  h+='<h3 class="sg-sub">Propozycje do decyzji <span class="muted">'+PR.length+'</span></h3>';
-  h+=PR.length?'<ul class="mke-cl">'+PR.map(p=>mkPropKarta(pid,p)).join('')+'</ul>':sgEmpty('Brak propozycji do decyzji.');
+    CZ=ALL.filter(p=>!p.stan||p.stan==='czeka').sort((a,b)=>pr(a)-pr(b)||mkByKiedy(a,b)),PR=CZ.slice(0,5),
+    WT=ALL.filter(p=>p.stan==='czeka_weto').sort((a,b)=>String(a.weto_do||'').localeCompare(String(b.weto_do||''))),
+    KL=ALL.filter(p=>p.stan==='kolejka').concat(CZ.slice(5)).sort((a,b)=>pr(a)-pr(b)),nK=KL.length;
+  /* runda 6: na górze tylko to, co wymaga właściciela (Tak albo Nie); pod spodem, co wykonuje Claude */
+  h+='<h3 class="sg-sub">Do Twojej decyzji <span class="muted">'+PR.length+'</span></h3>';
+  h+=PR.length?'<ul class="mke-cl">'+PR.map(p=>mkPropKarta(pid,p)).join('')+'</ul>':sgEmpty('Nic nie czeka na Twoją decyzję.');
   if(nK)h+='<details class="sg-more" data-pvdet="mk-kol:'+esc(pid)+'"'+(PF.more['mk-kol:'+pid]?' open':'')+'><summary>'+nK+' w kolejce</summary>'+
-    (KL.length?'<ul class="sg-l">'+KL.map(p=>'<li>'+esc(p.co||'')+(MK_ZRP[p.zrodlo_prop]?' <small class="muted">· '+esc(MK_ZRP[p.zrodlo_prop])+'</small>':'')+'</li>').join('')+'</ul>':'')+
-    '<p class="note">Wchodzą, gdy zwolni się miejsce (najwyżej 3 naraz).</p></details>';
+    '<ul class="sg-l">'+KL.map(p=>'<li>'+esc(p.co||'')+(MK_ZRP[p.zrodlo_prop]?' <small class="muted">· '+esc(MK_ZRP[p.zrodlo_prop])+'</small>':'')+'</li>').join('')+'</ul>'+
+    '<p class="note">Wchodzą, gdy zwolni się miejsce (najwyżej 5 naraz).</p></details>';
+  if(WT.length)h+='<h3 class="sg-sub">Claude zdecyduje sam <span class="muted">'+WT.length+'</span></h3><ul class="mke-cl">'+WT.map(p=>mkPropKarta(pid,p)).join('')+'</ul>';
+  h+=mkWykonuje(pid,Q)+mkPlanLeadow(Q);
   return h+'</section>';
+}
+/* runda 6: decyzje przyjęte, które wykonuje Claude (stan wykonania; właściciel niczego tu nie oznacza) */
+function mkWykonuje(pid,Q){
+  const D=(Array.isArray(Q.decyzje)?Q.decyzje:[]).filter(d=>d&&d.wykonanie&&typeof d.wykonanie==='object'&&!/^nie robić/i.test(String(d.co||''))).slice().sort(mkByKiedy),
+    otw=D.filter(d=>d.wykonanie.stan!=='wykonana'),zr=D.filter(d=>d.wykonanie.stan==='wykonana').slice(0,Math.max(0,5-otw.length)),L=otw.concat(zr);
+  if(!L.length)return '';
+  return '<h3 class="sg-sub">Claude wykonuje <span class="muted">'+otw.length+'</span></h3><ul class="mke-kl">'+L.map(d=>{const W=d.wykonanie;
+    return '<li><div class="mke-kt">'+mkTag(MK_WYK,W.stan)+' <b>'+esc(d.co||'')+'</b></div><small class="muted">'+esc([d.przyjeta_auto?'decyzja silnika bez weta':d.kto==='silnik'?'decyzja silnika':'Twoja decyzja '+mkDt(d.kiedy),
+      W.stan==='czeka'?'wykonawca jeszcze niewłączony: silnik tylko czyta Meta i Google':'',W.kiedy&&W.stan!=='czeka'?mkDt(W.kiedy):'',d.wynik||''].filter(Boolean).join(' · '))+'</small></li>'}).join('')+'</ul>';
+}
+/* runda 6 B: plan dostaw leadów tydzień po tygodniu (kurs.plan_leadow) */
+function mkPlanLeadow(Q){
+  const L=(Array.isArray(Q.plan_leadow)?Q.plan_leadow:[]).filter(Boolean);if(!L.length)return '';
+  const bie=L.find(w=>w.stan==='biezacy')||L.find(w=>w.stan==='przyszly')||L[L.length-1],
+    c=x=>x?(x.od===x.do?x.od:x.od+'-'+x.do)+(x.jest!=null?' <small class="muted">jest '+x.jest+'</small>':''):'';
+  return '<h3 class="sg-sub">Plan dostaw leadów</h3>'+(bie&&bie.zdanie?'<p class="sg-m">'+esc(bie.zdanie)+'</p>':'')+
+    '<div class="tw mke-tw"><table class="sg-t mke-t"><thead><tr><th>Tydzień</th><th>Rozmowy</th><th>Oględziny</th><th>Klienci</th><th>Stan</th></tr></thead><tbody>'+
+    L.map(w=>'<tr'+(w.stan==='biezacy'?' class="mke-on"':'')+'><td>'+esc(mkDt(w.od)+' - '+mkDt(w.do))+'</td><td>'+c(w.rozmowy)+'</td><td>'+c(w.ogledziny)+'</td><td>'+c(w.klienci)+'</td><td>'+
+      (w.stan==='przyszly'?'<span class="muted">przed nami</span>':'<span class="dot '+(MK_L[w.swiatlo]?MK_L[w.swiatlo][2]:'off')+'" aria-hidden="true"></span> '+esc(MK_L[w.swiatlo]?MK_L[w.swiatlo][1]:'Brak danych'))+'</td></tr>').join('')+
+    '</tbody></table></div>';
+}
+/* co się stanie po Tak (runda 6): decyzje wewnętrzne wykonuje silnik w rejestrze, reszta czeka na wykonawcę */
+function mkPoTak(p){
+  const z=p.dzialanie&&typeof p.dzialanie==='object'?p.dzialanie:{},t=z.typ;
+  if(['plan','kolejnosc','ocena','zamknij_lead'].includes(t))return 'Po Tak: silnik zapisze to sam.';
+  if(t==='wiadomosc')return 'Po Tak: wiadomość do klienta (silnik niczego nie wysyła).';
+  if(['wylacz','wlacz','budzet'].includes(t))return 'Po Tak: zmiana w reklamach (silnik tylko czyta Meta i Google).';
+  return '';
 }
 function mkPropKarta(pid,p){
   const id=String(p.id||''),ed=MK.pf==='z|'+id,od=MK.pf==='o|'+id,t=shortT(String(p.co||'propozycja'),60),a=' data-pid="'+esc(pid)+'" data-arg="'+esc(id)+'"';
@@ -7720,11 +7752,13 @@ function mkPropKarta(pid,p){
     '<label class="mke-f mke-dt1"><span>Sprawdzić po (puste = termin silnika)</span><input class="fi" type="date" name="sprawdzic_po"></label>'+
     '<div class="row mke-pb"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>Przyjmij zmienioną</button><button type="button" class="btn sec sm" data-mka="p-anuluj">Anuluj</button></div></form>';
   else if(od)h+='<form class="mke-form mke-ed" data-mkform="p-odrzuc" data-pid="'+esc(pid)+'" data-id="'+esc(id)+'" aria-label="Odrzuć: '+esc(t)+'">'+
-    '<label class="mke-f"><span>Powód odrzucenia (wymagany)</span><textarea class="fi" name="powod" rows="2" maxlength="500" required></textarea></label>'+
-    '<div class="row mke-pb"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>Odrzuć propozycję</button><button type="button" class="btn sec sm" data-mka="p-anuluj">Anuluj</button></div></form>';
-  else h+='<div class="row mke-pb"><button type="button" class="btn sm" data-mka="p-przyjmij"'+a+' aria-label="Przyjmij: '+esc(t)+'"'+(MK.busy?' disabled':'')+'>Przyjmij</button>'+
-    '<button type="button" class="btn sec sm" data-mka="p-zmien"'+a+' aria-label="Zmień i przyjmij: '+esc(t)+'">Zmień i przyjmij</button>'+
-    '<button type="button" class="btn sec sm" data-mka="p-odrzuc"'+a+' aria-label="Odrzuć: '+esc(t)+'">Odrzuć</button></div>';
+    '<label class="mke-f"><span>Dlaczego nie (wymagane)</span><textarea class="fi" name="powod" rows="2" maxlength="500" required></textarea></label>'+
+    '<div class="row mke-pb"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>Nie</button><button type="button" class="btn sec sm" data-mka="p-anuluj">Anuluj</button></div></form>';
+  else if(p.stan==='czeka_weto')h+='<div class="row mke-pb"><small class="muted">'+esc('Przyjmie się sama '+mkDt(p.weto_do)+', jeśli nie powiesz Nie.')+'</small>'+
+    '<button type="button" class="btn sec sm" data-mka="p-odrzuc"'+a+' aria-label="Nie: '+esc(t)+'">Nie</button></div>';
+  else h+='<div class="row mke-pb"><button type="button" class="btn sm" data-mka="p-przyjmij"'+a+' aria-label="Tak: '+esc(t)+'"'+(MK.busy?' disabled':'')+'>Tak</button>'+
+    '<button type="button" class="btn sec sm" data-mka="p-odrzuc"'+a+' aria-label="Nie: '+esc(t)+'">Nie</button>'+
+    '<small class="muted">'+esc(mkPoTak(p))+'</small></div>';
   return h+'</li>';
 }
 /* Kierunek, pod celami i regułami: harmonogram (ostatnie i następne uruchomienie; godziny z harmonogram.ustawienia
@@ -7787,9 +7821,10 @@ function mkDecKarta(pid,d){
   const M=[d.sprawdzic_po?kv('Sprawdzić po',esc(mkDt(d.sprawdzic_po))):'',O&&O.kiedy?kv('Oceniono',esc(mkDt(O.kiedy))):'',W&&W.kiedy&&W.stan!=='czeka'?kv(W.stan==='wykonana'?'Wykonana':'Oznaczono',esc(mkDt(W.kiedy)+(W.zrodlo==='rejestr'?' (z rejestru)':''))):'',
     d.miernik?kv('Miernik',esc(MK_MIER[d.miernik]||d.miernik)):'',d.obiekt?kv('Obiekt',esc(d.obiekt)):'',d.oczekiwany_efekt?kv('Oczekiwany efekt',esc(d.oczekiwany_efekt),'mke-wide'):'',d.wynik?kv('Wynik',esc(d.wynik),'mke-wide'):''].join('');
   h+=M?'<dl class="mke-kn">'+M+'</dl>':'';
-  if(d.id&&!zas&&!nie&&(!W||!W.stan||W.stan==='czeka')){const a=' data-pid="'+esc(pid)+'" data-arg="'+esc(d.id)+'"';
-    h+='<div class="row mke-pb"><button type="button" class="btn sec sm" data-mka="wyk" data-stan="wykonana"'+a+' aria-label="Wykonana: '+esc(t)+'"'+(MK.busy?' disabled':'')+'>Wykonana</button>'+
-      '<button type="button" class="btn sec sm" data-mka="wyk" data-stan="niewykonana"'+a+' aria-label="Nie wykonana: '+esc(t)+'"'+(MK.busy?' disabled':'')+'>Nie wykonana</button></div>'}
+  /* runda 6: właściciel nie oznacza wykonania; przy decyzji jasno, kto co robi */
+  if(!zas&&!nie){const sp=d.sprawdzic_po&&!mkOcenione(d)?'Ocena automatyczna '+mkDt(d.sprawdzic_po)+', nic nie robisz.':'';
+    const kw=W&&W.stan&&W.stan!=='wykonana'?'Claude wykonuje: '+(MK_WYK[W.stan]?MK_WYK[W.stan][1]:W.stan).toLowerCase()+'.':'';
+    if(sp||kw)h+='<p class="sg-m">'+esc([kw,sp].filter(Boolean).join(' '))+'</p>'}
   return h+'</li>';
 }
 /* Rynek: zbieranie konkurencji, co nowego, ceny my vs konkurencja, oś obserwacji (filtr firmy i rodzaju, surowy tekst
@@ -7808,7 +7843,7 @@ function mkRynek(pid,X){
   const ZM=Array.isArray(Q.zmiany)?Q.zmiany.filter(Boolean):[];
   h+='<h3 class="sg-sub">Co nowego u konkurencji <span class="muted">'+ZM.length+'</span></h3>'+(ZM.length?'<ul class="sg-l">'+ZM.map(z=>{const n=(z.wpisy||[]).length;
     return '<li><b>'+esc(z.firma||'')+'</b>: '+esc(z.zdanie||'')+(n?' <small class="muted">('+n+' '+pl(n,'wpis','wpisy','wpisów')+')</small>':'')+'</li>'}).join('')+'</ul>':sgEmpty('Brak zmian od ostatniego zbierania.'));
-  h+=mkCeny(Q.ceny);
+  h+=mkRanking(pid,Q)+mkCeny(Q.ceny);
   const OB=(Array.isArray(Q.obserwacje)?Q.obserwacje:[]).filter(Boolean).slice().sort(mkByKiedy),u=a=>a.filter((x,i)=>x&&a.indexOf(x)===i).sort((a,b)=>String(a).localeCompare(String(b),'pl'));
   const FI=u(KN.map(k=>k.nazwa).concat(OB.map(o=>o.firma))),CO=u(OB.map(o=>o.co)),F=MK.rnf||{},ff=FI.includes(F.firma)?F.firma:'',fc=CO.includes(F.co)?F.co:'';
   const L=OB.filter(o=>(!ff||o.firma===ff)&&(!fc||o.co===fc));
@@ -7833,6 +7868,26 @@ function mkDostep(pid,ZO){
   return '<details class="sg-more" data-pvdet="'+esc(k)+'"'+(PF.more[k]?' open':'')+'><summary><span class="lz yellow">brak dostępu: '+n+'</span></summary>'+
     (L.length?'<ul class="sg-l">'+L.map(x=>'<li><b>'+esc(x.firma||'')+'</b>'+(x.kanal?': '+esc(MK_KANR[x.kanal]||x.kanal):'')+(x.powod?' <small class="muted">('+esc(x.powod)+')</small>':'')+'</li>').join('')+'</ul>':'')+
     '<p class="note">'+esc((kan.length?kan.join(' i ')+(kan.length>1?' wymagają':' wymaga'):'Te strony wymagają')+' logowania. Dodaj obserwację ręcznie niżej.')+'</p></details>';
+}
+/* runda 6 D: ranking cen z raportu rynku (miejsce, mediana, werdykt) i „Co u nas słabe” */
+function mkRanking(pid,Q){
+  const R=(Array.isArray(Q.ranking)?Q.ranking:[]).filter(Boolean),S=(Array.isArray(Q.slabe)?Q.slabe:[]).filter(Boolean),RP=Q.raport_cen||{};
+  if(!R.length&&!S.length)return '';
+  let h='';
+  if(R.length){const k='mk-rk:'+pid;
+    h+='<h3 class="sg-sub">Ranking cen <span class="muted">'+R.length+(RP.stan?' · raport '+esc(mkDt(RP.stan)):'')+'</span></h3>'+
+      '<div class="tw mke-tw"><table class="sg-t mke-t"><thead><tr><th>Usługa</th><th>U nas</th><th>Mediana</th><th>Rynek</th><th>Miejsce</th><th>Werdykt</th></tr></thead><tbody>'+
+      R.map(r=>'<tr><td class="mke-wrap"><b>'+esc(r.usluga||'')+'</b>'+(r.nasza_uwaga?'<br><small class="muted">'+esc(r.nasza_uwaga)+'</small>':'')+'</td>'+
+        '<td>'+(r.nasza_cena!=null?mkZl(r.nasza_cena):'<span class="muted">brak</span>')+'</td><td>'+(r.mediana!=null?mkZl(r.mediana):'')+'</td>'+
+        '<td>'+(r.min!=null?mkZl(r.min)+' - '+mkZl(r.max):'')+(r.n?' <small class="muted">('+r.n+')</small>':'')+'</td>'+
+        '<td>'+(r.miejsce?r.miejsce+'. z '+r.z:'')+'</td><td>'+mkTag(MK_WERD,r.werdykt)+'</td></tr>').join('')+'</tbody></table></div>'+
+      '<details class="sg-more" data-pvdet="'+esc(k)+'"'+(PF.more[k]?' open':'')+'><summary>Ceny firm</summary><ul class="sg-l">'+
+        R.map(r=>'<li><b>'+esc(r.usluga||'')+'</b>: '+esc((r.ceny||[]).map(c=>c.firma+' '+mkZl(c.cena)).join('; ')||'brak cen podanych wprost')+'</li>').join('')+'</ul>'+
+        (RP.zrodlo?'<p class="note">Źródło: '+esc(RP.zrodlo)+'</p>':'')+'</details>'}
+  if(S.length)h+='<h3 class="sg-sub">Co u nas słabe <span class="muted">'+S.length+'</span></h3><ul class="mke-cl">'+S.map(x=>
+    '<li><b>'+esc(x.obszar||'')+'</b><dl class="mke-pd"><div><dt>U nas:</dt><dd>'+esc(x.my||'')+'</dd></div><div><dt>Rynek:</dt><dd>'+esc(x.rynek||'')+'</dd></div></dl>'+
+    (x.zrodlo?'<small class="muted">'+mkSrc(x.zrodlo)+'</small>':'')+'</li>').join('')+'</ul>';
+  return h;
 }
 /* ceny: nasza cena od i ostatnia cena każdej firmy, różnica w zł */
 function mkCeny(C){
@@ -7903,7 +7958,8 @@ document.addEventListener('change',ev=>{const s=ev.target.closest&&ev.target.clo
 /* fokus w formularzu propozycji (pole tekstowe) po otwarciu */
 function mkFocusP(){setTimeout(()=>{const t=document.querySelector('form[data-mkform^="p-"] textarea');if(t){t.focus({preventScroll:true});t.closest('form').scrollIntoView({block:'nearest'})}},0)}
 /* przyciski wpisu rejestru: Zmień (formularz w miejscu wpisu) i Usuń (z potwierdzeniem); r = rodzaj, id wpisu */
-const mkAkt=(pid,r,id,t)=>id&&MK_FORM[r]?'<span class="mke-akt"><button type="button" class="btn sec sm" data-mka="ed" data-pid="'+esc(pid)+'" data-arg="'+esc(r+'|'+id)+'" aria-label="Zmień: '+esc(t)+'">Zmień</button>'+
+/* runda 6: Zmień i Usuń w Rejestrze dopiero po „Edytuj dane” (to poprawki danych, nie zadania) */
+const mkAkt=(pid,r,id,t)=>id&&MK_FORM[r]&&MK.redt===pid?'<span class="mke-akt"><button type="button" class="btn sec sm" data-mka="ed" data-pid="'+esc(pid)+'" data-arg="'+esc(r+'|'+id)+'" aria-label="Zmień: '+esc(t)+'">Zmień</button>'+
   '<button type="button" class="btn sec sm" data-mka="del" data-pid="'+esc(pid)+'" data-arg="'+esc(r+'|'+id)+'" data-t="'+esc(t)+'" aria-label="Usuń: '+esc(t)+'">Usuń</button></span>':'';
 function mkEdForm(pid,r,o){
   return '<form class="mke-form mke-ed" data-mkform="zmien" data-pid="'+esc(pid)+'" data-rodzaj="'+r+'" data-id="'+esc(o.id)+'" aria-label="Zmiana wpisu '+esc(o.id)+'"><div class="mke-fg">'+MK_FORM[r][1].map(F=>mkField(F,o[F[0]],1)).join('')+'</div>'+
@@ -7923,7 +7979,8 @@ function mkRejestr(pid,X){
     .sort((a,b)=>String(b.k||'').localeCompare(String(a.k||'')));
   const cut=(key,L,n)=>PF.more[key]?L:L.slice(0,n),
     more=(key,L,n)=>L.length>n?'<button type="button" class="btn sec sm" data-mka="wiecej" data-arg="'+esc(key)+'" aria-expanded="'+!!PF.more[key]+'">'+(PF.more[key]?'Pokaż mniej':'Pokaż wszystkie ('+L.length+')')+'</button>':'';
-  let h='<section class="panel sg-p mke-p" aria-label="Rejestr"><div class="sg-top"><h2>Rejestr</h2><span class="muted">'+ev.length+' zdarzeń, decyzji i treści · '+(R.wskazniki||[]).length+' migawek · '+(R.leady||[]).length+' leadów</span></div><div class="sg-grid">';
+  let h='<section class="panel sg-p mke-p" aria-label="Rejestr"><div class="sg-top"><h2>Rejestr</h2><span class="muted">'+ev.length+' zdarzeń, decyzji i treści · '+(R.wskazniki||[]).length+' migawek · '+(R.leady||[]).length+' leadów</span>'+
+    '<button type="button" class="btn sec sm" data-mka="redt" data-pid="'+esc(pid)+'" aria-pressed="'+(MK.redt===pid)+'">'+(MK.redt===pid?'Zakończ edycję':'Edytuj dane')+'</button></div><div class="sg-grid">';
   const LJ=R.lejek||[],top=Math.max(1,...LJ.map(x=>x.liczba));
   h+='<div class="sg-c"><div class="sg-ch"><h3>Lejek</h3></div><ul class="odb-bars">'+LJ.map(x=>'<li><span>'+esc(MK_ETAP[x.etap]||x.etap)+'</span><b style="width:'+Math.max(2,Math.round(100*x.liczba/top))+'%"></b><small>'+x.liczba+'</small></li>').join('')+'</ul></div>';
   const KA=R.kampanie||[];
@@ -8097,6 +8154,7 @@ document.addEventListener('click',ev=>{
   if(a==='forma'){MK.form=b.dataset.arg;render(true);return}
   if(a==='ed'){MK.ed=MK.ed===b.dataset.arg?'':b.dataset.arg;render(true);mkFocus();return}
   if(a==='ed-anuluj'){MK.ed='';render(true);return}
+  if(a==='redt'){MK.redt=MK.redt===pid?'':pid;MK.ed='';render(true);return}
   if(a==='ked'||a==='kadd'){const k=a==='kadd'?b.dataset.arg+'|new':b.dataset.arg;MK.ked=MK.ked===k?'':k;render(true);mkFocus();return}
   if(a==='ked-anuluj'){MK.ked='';render(true);return}
   if(a==='del'){const [r,id]=mkArg(b.dataset.arg);if(!confirm('Usunąć wpis „'+(b.dataset.t||id)+'” z rejestru? Tego nie da się cofnąć.'))return;
@@ -8107,7 +8165,7 @@ document.addEventListener('click',ev=>{
   if(a==='wiedza'||a==='dokument'||a==='prywatny'){mkOpen(P0,a,b.dataset.arg,b.dataset.t);return}
   if(a==='kontrola')return mkSend(pid,'/api/marketing/kontrola',{},d=>'Sprawdzono kierunek'+(d.raport?': raport '+d.raport.split('/').pop():'')+'.','kontrola');
   if(a==='orkiestrator')return mkSend(pid,'/api/marketing/orkiestrator',{},()=>'Analiza modelu ruszyła. Wynik pojawi się tutaj.','ork');
-  if(a==='p-przyjmij')return mkSend(pid,'/api/marketing/propozycja/przyjmij',{id:b.dataset.arg},()=>{MK.pf='';return 'Przyjęto propozycję. Decyzja jest w rejestrze.'});
+  if(a==='p-przyjmij')return mkSend(pid,'/api/marketing/propozycja/przyjmij',{id:b.dataset.arg},()=>{MK.pf='';return 'Tak: decyzja jest w rejestrze.'});
   if(a==='p-zmien'||a==='p-odrzuc'){const k=(a==='p-zmien'?'z|':'o|')+b.dataset.arg;MK.pf=MK.pf===k?'':k;render(true);mkFocusP();return}
   if(a==='p-anuluj'){MK.pf='';render(true);return}
   if(a==='dcf'){MK.dcf=b.dataset.arg;render(true);return}
@@ -8143,8 +8201,8 @@ document.addEventListener('submit',ev=>{
     const w={firma:firma,kanal:g('kanal')||'inne',co:g('co')||'inne',opis:opis,link:link||null,surowe:g('surowe')||null,zbieranie:null,zrodlo:'panel'};if(g('kiedy'))w.kiedy=g('kiedy');
     if(ceny.length)w.ceny=ceny;if(g('aktywna_od'))w.aktywna_od=g('aktywna_od');
     return mkSend(pid,'/api/marketing/wpis',{rodzaj:'konkurencja',wpis:w},d=>d.duplikat||(d.liczby||{}).duplikat||(d.wpis||{}).duplikat?'Taka obserwacja już jest w rejestrze.':'Dodano obserwację'+(d.wpis&&d.wpis.id?' '+d.wpis.id:'')+'.')}
-  if(k==='p-odrzuc'){const t=f.querySelector('[name=powod]'),pw=t.value.trim();if(!pw){say('Podaj powód odrzucenia.');t.focus();return}
-    return mkSend(pid,'/api/marketing/propozycja/odrzuc',{id:f.dataset.id,powod:pw},()=>{MK.pf='';return 'Odrzucono propozycję. Zapisano decyzję „Nie robić”.'})}
+  if(k==='p-odrzuc'){const t=f.querySelector('[name=powod]'),pw=t.value.trim();if(!pw){say('Napisz, dlaczego nie.');t.focus();return}
+    return mkSend(pid,'/api/marketing/propozycja/odrzuc',{id:f.dataset.id,powod:pw},()=>{MK.pf='';return 'Nie: zapisano decyzję „Nie robić”.'})}
   if(k==='modele'){let d;try{d=JSON.parse(f.querySelector('[name=json]').value)}catch(e){say('Lista modeli to nie jest poprawny JSON.');return}
     return mkSend(pid,'/api/marketing/modele',{dane:d},()=>'Zapisano listę modeli.')}
   const v=mkVal(f);
@@ -13224,7 +13282,7 @@ function mkGapLine(){
 function mkPropLine(){
   const M=(D&&D.marketing)||{};
   return Object.keys(M).filter(pid=>M[pid]&&+M[pid].propozycje_czeka>0).map(pid=>{const n=+M[pid].propozycje_czeka,p=P(pid);
-    return '<p class="pt-gap"><a href="#marketing" data-mkgo="'+esc(pid)+'" data-k="mkgo:'+esc(pid)+'">'+esc('Marketing: '+n+' '+pl(n,'propozycja','propozycje','propozycji')+' do decyzji ('+(p?pShort(p):pid)+')')+'</a></p>'}).join('')}
+    return '<p class="pt-gap"><a href="#marketing" data-mkgo="'+esc(pid)+'" data-k="mkgo:'+esc(pid)+'">'+esc('Marketing: '+n+' do decyzji ('+(p?pShort(p):pid)+')')+'</a></p>'}).join('')}
 document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('[data-mkgo]');if(!a)return;ev.preventDefault();const pid=a.dataset.mkgo;
   if(PF.mkp&&PF.mkp!==pid){PF.mkp=pid;savePF()}
   OS.sub.all='kr';MK.pid=pid;MK.dc={};MK.prev=null;MK.ed='';MK.ked='';MK.pf='';

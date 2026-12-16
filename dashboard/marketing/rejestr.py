@@ -77,8 +77,9 @@ ZRODLA_PROPOZYCJI = ("kontrola", "orkiestrator", "konkurencja", "viral", "reczna
 MIERNIKI = ("kontakty", "koszt_kontaktu", "wydane", "zasieg", "ogledziny", "klienci", "inne")
 STANY_PROPOZYCJI = ("czeka", "czeka_weto", "kolejka", "przyjeta", "odrzucona", "wygasla")
 LIMIT_PROB = 50
-STANY_WYKONANIA = ("czeka", "wykonana", "niewykonana")
-ZRODLA_WYKONANIA = ("rejestr", "wlasciciel")
+STANY_WYKONANIA = ("czeka", "w_toku", "wykonana", "blad", "czeka_na_maca", "recznie", "niewykonana")
+ZRODLA_WYKONANIA = ("rejestr", "wlasciciel", "silnik")
+TYPY_DZIALANIA = ("wylacz", "wlacz", "budzet", "wiadomosc", "zamknij_lead", "plan", "kolejnosc", "ocena", "inne")
 SWIATLA_OCENY = ("zielone", "zolte", "czerwone", "za_wczesnie", "brak_danych", "nie_dotyczy")
 LIMIT_ZGODNOSCI = 20
 
@@ -405,7 +406,8 @@ def _decyzja(w):
             "zgodnosc": _zgodnosc,
             "ocena": _ocena,
             "wykonanie": _wykonanie,
-            "przyjeta_auto": lambda v: _tak_nie(v, "Przyjęta automatycznie")}
+            "przyjeta_auto": lambda v: _tak_nie(v, "Przyjęta automatycznie"),
+            "dzialanie": _dzialanie}
     for pole, f in nowe.items():
         if pole in w:
             d[pole] = f(w.get(pole))
@@ -456,6 +458,25 @@ def _wykonanie(v):
             "zrodlo": _wybor(v.get("zrodlo"), ZRODLA_WYKONANIA, "Wykonanie: źródło", "rejestr")}
 
 
+def _dzialanie(v):
+    """Działanie rozstrzygniętej propozycji (runda 6): {typ, obiekt, z, na, tresc}."""
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        raise Blad("Działanie: obiekt {typ, obiekt, z, na, tresc}.")
+
+    def wart(x, nazwa):
+        if x is None or isinstance(x, bool):
+            return None if x is None else x
+        if isinstance(x, (int, float)):
+            return x
+        return _tekst(x, nazwa, limit=200) or None
+    return {"typ": _wybor(v.get("typ"), TYPY_DZIALANIA, "Działanie: typ", "inne"),
+            "obiekt": _tekst(v.get("obiekt"), "Działanie: obiekt", limit=200) or None,
+            "z": wart(v.get("z"), "Działanie: z"), "na": wart(v.get("na"), "Działanie: na"),
+            "tresc": _tekst(v.get("tresc"), "Działanie: treść") or None}
+
+
 def _propozycja(w):
     p = {"kiedy": _kiedy(w.get("kiedy"), "Kiedy", True),
          "zrodlo_prop": _wybor(w.get("zrodlo_prop"), ZRODLA_PROPOZYCJI, "Źródło propozycji", "reczna"),
@@ -476,6 +497,8 @@ def _propozycja(w):
          "ocena_po": _kiedy(w.get("ocena_po"), "Ocena po"),
          "zgodnosc": _zgodnosc(w.get("zgodnosc")) or [],
          "weto_do": _kiedy(w.get("weto_do"), "Weto do")}
+    if "dzialanie" in w:
+        p["dzialanie"] = _dzialanie(w.get("dzialanie"))
     if p["stan"] == "czeka_weto" and not p["weto_do"]:
         raise Blad("Propozycja do weta wymaga terminu weta (weto_do).")
     if not p["klucz"]:

@@ -65,8 +65,10 @@ GRUPY = {"domkniecie": ("follow_up", "termin_w_odpowiedzi", "lejek", "koszt_klie
          "budzet": ("suma_budzetow", "rozproszenie", "czeste_zmiany"),
          "kanal": ("kanal_wylaczony", "brak_kontaktow")}
 GRUPA_REGULY = {r: g for g, lista in GRUPY.items() for r in lista}
-AKTYWNE = ("czeka", "kolejka")
-LIMIT_CZEKA = 3
+AKTYWNE = ("czeka", "czeka_weto", "kolejka")
+LIMIT_CZEKA = 5                     # runda 6: najwyżej 5 decyzji Tak/Nie naraz, reszta w kolejce
+WEWNETRZNE = ("plan", "kolejnosc", "ocena", "zamknij_lead")   # weto: przyjmują się same po weto_do
+DNI_KOSZTU = 14
 DNI_WAZNOSCI = 7
 DOBA_EMISJI = datetime.timedelta(hours=24)
 OKNO_WYKONANIA = datetime.timedelta(days=3)     # zmiana w rejestrze potwierdza decyzję, gdy jest do 3 dni po niej
@@ -371,9 +373,14 @@ def kandydaci_z_kontroli(dane, wynik_kontroli, teraz):
     wyniki = [w for w in (wynik_kontroli or {}).get("wyniki") or [] if isinstance(w, dict) and w.get("id")]
     grupy = {}
     kanal_w_toku = _otwarta_decyzja_kanalu(dane, teraz)
+    zamkniecia = []
     for w in sorted(wyniki, key=lambda w: R.priorytet(w["id"])):
         if not _ma_dzialanie(w, dane, teraz):
             continue
+        if w["id"] == "follow_up" and (w.get("liczby") or {}).get("do_zamkniecia"):
+            zamkniecia.append(w)
+            if (w.get("liczby") or {}).get("tylko_zamkniecie"):
+                continue
         if kanal_w_toku and GRUPA_REGULY.get(w["id"]) == "kanal":
             continue                # decyzja o włączeniu albo wyłączeniu kampanii kontaktowej czeka na ocenę
         ob = _obiekt_wyniku(dane, w)
@@ -385,11 +392,44 @@ def kandydaci_z_kontroli(dane, wynik_kontroli, teraz):
         p = _propozycja_z_grupy(dane, g, lista, teraz)
         if p is not None:
             out.append(p)
+    for w in zamkniecia:
+        p = _propozycja_zamkniecia(w, teraz)
+        if p is not None:
+            out.append(p)
+    try:
+        stan = R.stan_na(dane, teraz)
+    except Exception:  # noqa: BLE001
+        stan = {}
+    for p in out:                            # runda 6: treść rozstrzygnięta przed porównaniem z czekającymi
+        rozstrzygnij(p, dane, {"stan": stan}, teraz)
     return out
 
 
+def _propozycja_zamkniecia(w, teraz):
+    """Runda 6 C: leady po ostatniej próbie bez odpowiedzi (7 dni) → „Zamknąć jako stracone” (decyzja wewnętrzna,
+    w trybie weta przyjmuje się sama)."""
+    ids = [i for i in (w.get("liczby") or {}).get("do_zamkniecia") or [] if i]
+    if not ids:
+        return None
+    lista = ", ".join(ids)
+    p = {"kiedy": _t(teraz), "zrodlo_prop": "kontrola", "regula": "follow_up", "reguly": ["follow_up"],
+         "obiekt": None, "klucz": REJ.klucz_propozycji("zamknij", "leady"),
+         "co": _skroc("Zamknąć jako %s (brak odpowiedzi po ostatniej próbie): %s." % (
+             "stracony" if len(ids) == 1 else "stracone", lista)),
+         "dlaczego_teoria": _skroc(_teoria(w)),
+         "dlaczego_rynek": "Ostatnia wiadomość studia ponad %d dni temu, bez odpowiedzi; kolejne próby wyczerpane."
+                           % R.DNI_DO_ZAMKNIECIA,
+         "oczekiwany_efekt": "Lista leadów pokazuje tylko rozmowy w toku.", "miernik": "inne", "stan": "czeka",
+         "odpowiedz_kiedy": None, "decyzja": None, "powod_odrzucenia": None, "priorytet": None, "zgodnosc": [],
+         "zrodlo": "kontrola %s, reguła follow_up" % R.dz(teraz), "uwagi": None, "ocena_po": None,
+         "dzialanie": {"typ": "zamknij_lead", "obiekt": lista, "z": None, "na": "stracony",
+                       "tresc": "brak odpowiedzi"}}
+    wpis, blad = REJ.waliduj("propozycje", p)
+    return None if blad else wpis
+
+
 POLA_AKTUALIZACJI = ("co", "dlaczego_rynek", "dlaczego_teoria", "reguly", "regula", "obiekt", "klucz", "miernik",
-                     "oczekiwany_efekt", "ocena_po")
+                     "oczekiwany_efekt", "ocena_po", "dzialanie")
 
 
 def propozycje_z_kontroli(dane, wynik_kontroli, teraz=None):
@@ -542,6 +582,13 @@ def scal_propozycje(dane, nowe_z_kontroli, nowe_z_rynku, profil=None, kurs=None,
         p["zgodnosc"] = zg
         kandydaci.append(p)
     stan_k = {R.K(nazwa): (nazwa, s) for nazwa, s in (ctx.get("stan") or {}).items()}
+    for p in aktywne + kandydaci:            # runda 6: rozstrzygnięcie propozycji bez pola dzialanie (rynek, starsze)
+        if isinstance(p.get("dzialanie"), dict):
+            continue
+        przed = (p.get("co"), p.get("obiekt"), json.dumps(p.get("dzialanie"), sort_keys=True))
+        rozstrzygnij(p, dane, ctx, t)
+        if p.get("id") and przed != (p.get("co"), p.get("obiekt"), json.dumps(p.get("dzialanie"), sort_keys=True)):
+            zmienione.append(p.get("id"))
     zostaja = []
     for p in sorted(aktywne + kandydaci, key=_klucz_kolejnosci):
         intencje = _intencje(dane, p, stan_k)
@@ -565,8 +612,16 @@ def scal_propozycje(dane, nowe_z_kontroli, nowe_z_rynku, profil=None, kurs=None,
                     dane, intencje, _intencje(dane, kolizja, stan_k))), wygasle)
             continue
         zostaja.append((p, intencje))
+    weto = _autonomia(kurs) == "weto"
+    miejsca = 0
     for i, (p, _) in enumerate(zostaja):
-        stan = "czeka" if i < LIMIT_CZEKA else "kolejka"
+        if weto and wewnetrzna(p):
+            stan = "czeka_weto"
+            p["weto_do"] = p.get("weto_do") or _t(termin_weta(t))
+        else:
+            stan = "czeka" if miejsca < LIMIT_CZEKA else "kolejka"
+            miejsca += 1
+            p.pop("weto_do", None)
         if p.get("id") and (p.get("stan"), p.get("priorytet")) != (stan, i + 1):
             zmienione.append(p.get("id"))
         p["stan"], p["priorytet"] = stan, i + 1
@@ -631,6 +686,11 @@ def przyjmij(dane, id, teraz=None, zmiana_co=None, sprawdzic_po=None, profil=Non
                                              ", reguła %s" % p["regula"] if p.get("regula") else ""),
          "uwagi": "Zmienione przy przyjęciu: %s" % _skroc(p.get("co"), 400) if zmiana_co and co != p.get("co") else None,
          "wykonanie": {"stan": "czeka", "kiedy": None, "zrodlo": "rejestr"}}
+    if isinstance(p.get("dzialanie"), dict):
+        d["dzialanie"] = dict(p["dzialanie"], tresc=p["dzialanie"].get("tresc")) if co == p.get("co") else \
+            dict(p["dzialanie"], typ="inne", tresc=_skroc(co, 200))
+    if wewnetrzna(p) and co == p.get("co"):
+        d["wykonanie"] = {"stan": "wykonana", "kiedy": _t(t), "zrodlo": "silnik"}   # wykonuje zapis_odpowiedzi
     d["zgodnosc"] = zgodnosc(d, _ctx(dane, profil, kurs, t))
     wpis, blad = REJ.waliduj("decyzje", d)
     if blad:
@@ -667,6 +727,172 @@ def odrzuc(dane, id, teraz, powod):
     wpis["id"] = d["id"]
     nowa = dict(p, stan="odrzucona", odpowiedz_kiedy=_t(t), decyzja=d["id"], powod_odrzucenia=powod)
     return REJ._z_id_na_poczatku(wpis), nowa
+
+
+# ---------------------------------------------------------------- runda 6: rozstrzygnięcie, weto, wykonanie
+
+def _autonomia(kurs):
+    t = (kurs or {}).get("autonomia") if isinstance(kurs, dict) else None
+    return t if t in ("weto", "zgoda") else "weto"
+
+
+def termin_weta(teraz):
+    """Do kiedy właściciel może zawetować: dziś 20:00, a po 18:00 jutro 12:00."""
+    if teraz.hour >= 18:
+        return (teraz + DZIEN).replace(hour=12, minute=0, second=0, microsecond=0)
+    return teraz.replace(hour=20, minute=0, second=0, microsecond=0)
+
+
+def wewnetrzna(p):
+    """Decyzja wewnętrzna (plan, kolejność, oceny, zamknięcie leada po regule): nie zmienia reklam i nie idzie do
+    klientów, więc w trybie weta przyjmuje się sama. Wszystko inne zawsze Tak/Nie."""
+    dz = (p or {}).get("dzialanie")
+    return isinstance(dz, dict) and dz.get("typ") in WEWNETRZNE
+
+
+def _kwota(x):
+    x = round(float(x), 2)
+    return ("%d" % x if x == int(x) else ("%.2f" % x).replace(".", ","))
+
+
+def _wyniki_kampanii(dane, nazwa, teraz):
+    """(wydane, kontakty) kampanii z ostatnich 14 dni: migawki bez narastających, kontakty = większa z liczb:
+    rozmowy i zgłoszenia z migawek albo leady z tej kampanii."""
+    od = teraz - datetime.timedelta(days=DNI_KOSZTU)
+    kn = R.K(nazwa)
+    wyd = kont = 0.0
+    for m in (dane or {}).get("wskazniki") or []:
+        if not isinstance(m, dict) or m.get("narastajaco") or m.get("poziom") != "kampania" \
+                or R.K(m.get("obiekt") or "") != kn:
+            continue
+        a = R.parse(m.get("od"))
+        if a is None or a < od or a > teraz:
+            continue
+        wyd += W.liczba(m.get("wydane")) or 0.0
+        kont += (W.liczba(m.get("rozmowy")) or 0.0) + (W.liczba(m.get("zgloszenia")) or 0.0)
+    leady = sum(1 for l in (dane or {}).get("leady") or [] if isinstance(l, dict) and l.get("kampania")
+                and R.K(l["kampania"]) == kn and od <= (R.parse(l.get("pierwszy_kontakt")) or datetime.datetime.min) <= teraz)
+    return wyd, max(kont, leady)
+
+
+def wybierz_do_wylaczenia(dane, ctx, teraz):
+    """Suma budżetów ponad limit: (nazwa, budżet, suma) kampanii do wyłączenia albo None. Najpierw kampania bez
+    kontaktów i z największym wydatkiem w 14 dniach, potem większy budżet. Nigdy kampania kontaktowa ani dająca
+    kontakty; nigdy kampania z otwartą decyzją właściciela (np. decyzja z 15.12: bez niego nie ruszać)."""
+    stan = (ctx or {}).get("stan") or {}
+    wl = [(n, W.liczba(s.get("budzet_dzienny")) or 0.0) for n, s in stan.items()
+          if isinstance(s, dict) and s.get("stan") == "wl"]
+    suma = sum(b for _, b in wl)
+    kand = []
+    for n, b in wl:
+        k = _kampania(dane, n)
+        if k is None or b <= 0 or R.kontaktowa(k) or otwarta_decyzja(dane, n, teraz):
+            continue
+        wyd, kont = _wyniki_kampanii(dane, n, teraz)
+        if kont > 0:
+            continue
+        kand.append((-wyd, -b, n, b))
+    if not kand:
+        return None
+    _, _, n, b = sorted(kand)[0]
+    return n, b, suma
+
+
+def rozstrzygnij(p, dane, ctx, teraz):
+    """Runda 6: propozycja jako jedna konkretna decyzja Tak/Nie. Ustawia p["dzialanie"] {typ, obiekt, z, na, tresc};
+    suma budżetów ponad limit dostaje wybraną kampanię („Wyłączyć X (15 zł dziennie)? Suma spadnie z 66 do 51 zł.”).
+    Bez rozstrzygnięcia treść zostaje, typ „inne”."""
+    if isinstance(p.get("dzialanie"), dict) and p["dzialanie"].get("typ") in WEWNETRZNE:
+        return p
+    reg = [r for r in (p.get("reguly") or [p.get("regula")]) if r]
+    if p.get("zrodlo_prop") == "kontrola" and reg and reg[0] == "suma_budzetow":
+        wyb = wybierz_do_wylaczenia(dane, ctx, teraz)
+        if wyb is not None:
+            n, b, suma = wyb
+            p["co"] = _skroc("Wyłączyć %s (%s zł dziennie)? Suma spadnie z %s do %s zł." % (
+                n, _kwota(b), _kwota(suma), _kwota(suma - b)))
+            p["obiekt"] = n
+            p["dzialanie"] = {"typ": "wylacz", "obiekt": n, "z": b, "na": 0,
+                              "tresc": "suma budżetów z %s na %s zł dziennie" % (_kwota(suma), _kwota(suma - b))}
+            return p
+    if reg and reg[0] == "follow_up":
+        ids = _LEAD.findall(p.get("co") or "")
+        p["dzialanie"] = {"typ": "wiadomosc", "obiekt": ", ".join(dict.fromkeys(ids)) or None, "z": None, "na": None,
+                          "tresc": _skroc(p.get("co"), 200)}
+        return p
+    stan_k = {R.K(nazwa): (nazwa, s) for nazwa, s in (ctx.get("stan") or {}).items()}
+    try:
+        dz = _dzialania(dane, {"co": p.get("co"), "obiekt": p.get("obiekt")}, W.norm(p.get("co")), stan_k)
+    except Exception:  # noqa: BLE001  (bez rozstrzygnięcia: typ inne)
+        dz = []
+    if len(dz) == 1:
+        x = dz[0]
+        typ = "wylacz" if x["wylacz"] else "wlacz" if x["wlacz"] else "budzet" if x["b"] is not None else "inne"
+        p["dzialanie"] = {"typ": typ, "obiekt": x["k"]["nazwa"], "z": x["a"],
+                          "na": 0 if typ == "wylacz" else x["b"], "tresc": None}
+    else:
+        p["dzialanie"] = {"typ": "inne", "obiekt": p.get("obiekt"), "z": None, "na": None, "tresc": None}
+    return p
+
+
+def _wykonaj_wewnetrzna(dane, p, teraz, symulacja=False):
+    """Decyzja wewnętrzna wykonana przez silnik w rejestrze: zamknięcie leadów (etap stracony, powód „brak
+    odpowiedzi”). Zmienia dane w miejscu (symulacja=True: tylko sprawdza). Lista zamkniętych id."""
+    dz = p.get("dzialanie") or {}
+    if dz.get("typ") != "zamknij_lead":
+        return []
+    ids = set(_LEAD.findall(dz.get("obiekt") or ""))
+    out = []
+    for l in (dane or {}).get("leady") or []:
+        if isinstance(l, dict) and l.get("id") in ids and l.get("etap") not in ("klient", "stracony"):
+            out.append(l["id"])
+            if not symulacja:
+                l["etap"] = "stracony"
+                l["powod_utraty"] = "brak odpowiedzi (zamknięte po regule follow_up, propozycja %s)" % (p.get("id") or "")
+                l["etapy"] = list(l.get("etapy") or []) + [{"etap": "stracony", "kiedy": _t(teraz)}]
+                l["kolej"] = None
+    return out
+
+
+def rozstrzygnij_weto(dane, teraz):
+    """Propozycje „czeka_weto” po weto_do bez weta → decyzja silnika (kto: silnik, przyjeta_auto: true). Decyzje
+    wewnętrzne silnik wykonuje sam w rejestrze (wykonanie: wykonana, źródło silnik). Zmienia dane w miejscu;
+    zwraca nowe decyzje."""
+    t = _chwila(teraz)
+    nowe = []
+    for p in (dane or {}).get("propozycje") or []:
+        if not isinstance(p, dict) or p.get("stan") != "czeka_weto":
+            continue
+        wd = R.parse(p.get("weto_do"))
+        if wd is None or wd > t:
+            continue
+        wew = wewnetrzna(p)
+        d = {"id": _nastepne_id(dane, "decyzje"), "kiedy": _t(t), "kto": "silnik", "co": _skroc(p.get("co")),
+             "dlaczego": _skroc(p.get("dlaczego_rynek") or p.get("dlaczego_teoria") or "") or None,
+             "oczekiwany_efekt": p.get("oczekiwany_efekt"), "sprawdzic_po": None, "wynik": None,
+             "propozycja": p.get("id"), "obiekt": p.get("obiekt"), "miernik": p.get("miernik"),
+             "zrodlo": "propozycja %s bez weta do %s" % (p.get("id"), W.dzien_pl(p.get("weto_do"))),
+             "uwagi": None, "zgodnosc": [], "przyjeta_auto": True, "dzialanie": p.get("dzialanie"),
+             "wykonanie": {"stan": "wykonana" if wew else "czeka", "kiedy": _t(t) if wew else None,
+                           "zrodlo": "silnik" if wew else "rejestr"}}
+        if wew:
+            zam = _wykonaj_wewnetrzna(dane, p, t)
+            if p["dzialanie"].get("typ") == "zamknij_lead":
+                d["wynik"] = "Zamknięte: %s." % (", ".join(zam) or "nic (leady już zamknięte)")
+        wpis, blad = REJ.waliduj("decyzje", d)
+        if blad:
+            continue
+        wpis["id"] = d["id"]
+        dane.setdefault("decyzje", []).append(wpis)
+        p.update(stan="przyjeta", odpowiedz_kiedy=_t(t), decyzja=d["id"])
+        nowe.append(wpis)
+    return nowe
+
+
+def wykonaj_kolejke(dane, teraz):
+    """Zaślepka wykonawcy (runda 6): silnik tylko czyta Meta i Google i nic nie wysyła klientom, więc decyzje,
+    które zmieniają reklamy albo idą do klientów, zostają w stanie wykonanie „czeka”. Nic nie zmienia; []."""
+    return []
 
 
 # ---------------------------------------------------------------- zgodność z wiedzą i zasadami właściciela

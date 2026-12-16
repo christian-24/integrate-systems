@@ -3,6 +3,7 @@
 Małe dane syntetyczne (firma bez nazwy), każda reguła: czerwone albo żółte, zielone i brak danych.
 """
 import copy
+import datetime
 import os
 import sys
 import tempfile
@@ -747,7 +748,7 @@ class FollowUp(Pomoc):
     def test_kolej_klienta_rytm(self):
         d = rejestr(leady=[lead2(1, "2026-12-08", kolej="klient", ostatnia="2026-12-10T10:00")])
         w = self.swiatlo(ocen(reguly.follow_up, d), "zolte")
-        self.assertIn("1, 3, 7 i 14", w["nastepny_krok"])
+        self.assertIn("#1 nigdy nie dostał ceny: jedna wiadomość z ceną", w["nastepny_krok"])   # zimny (runda 6 C)
         d = rejestr(leady=[lead2(1, "2026-12-01", kolej="klient", ostatnia="2026-12-06T10:00")])
         self.swiatlo(ocen(reguly.follow_up, d), "czerwone")
         d = rejestr(leady=[lead2(1, "2026-12-01", kolej="klient", ostatnia="2026-12-12T08:00")])
@@ -929,8 +930,9 @@ class Runda3(Pomoc):
         for x in d["leady"]:
             x["szkic"] = False
         w = ocen(reguly.follow_up, d, "2026-12-12T12:00")
-        self.assertTrue(w["nastepny_krok"].startswith("Wyślij dziś kolejną wiadomość"), w["nastepny_krok"])
-        self.assertIn("do #3, #2, #5, #4, #1", w["nastepny_krok"])
+        self.assertTrue(w["nastepny_krok"].startswith("Wyślij dziś (wysyła tylko właściciel): "), w["nastepny_krok"])
+        self.assertIn("#5, #4, #1 nigdy nie dostali ceny: jedna wiadomość z ceną", w["nastepny_krok"])
+        self.assertIn("#3, #2: kolejna próba z nową wartością", w["nastepny_krok"])
 
     def test_nastepny_kontakt_poza_lista_do_zrobienia(self):
         kurs = dict(KURS, martwe_okresy=[{"od": "2026-12-24", "do": "2026-12-27", "nazwa": "święta"}])
@@ -1131,3 +1133,43 @@ class FaktyOkresu(Pomoc):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProbyRunda6(unittest.TestCase):
+    """Runda 6 C: kolejne próby według temperatury leada (pole proby)."""
+    T = datetime.datetime(2026, 12, 20, 12, 0)
+
+    def lead(self, **pola):
+        l = {"id": "#1", "pierwszy_kontakt": "2026-12-01T10:00", "etap": "zapytanie", "kolej": "klient",
+             "ostatnia_wiadomosc": "2026-12-02T10:00"}
+        l.update(pola)
+        return l
+
+    def test_cieply_rytm_i_limit(self):
+        np = reguly.nastepna_proba
+        self.assertEqual(np(self.lead(auto_i_zakres=True), self.T), "proba")
+        self.assertEqual(np(self.lead(auto_i_zakres=True, proby=["2026-12-19T10:00"]), self.T), None)   # 1 dzień < 2
+        self.assertEqual(np(self.lead(auto_i_zakres=True, proby=["2026-12-17T10:00"]), self.T), "proba")
+        trzy = ["2026-12-03T10:00", "2026-12-05T10:00", "2026-12-09T10:00"]
+        self.assertEqual(np(self.lead(auto_i_zakres=True, proby=trzy), self.T), "ostatnia")
+        cztery = trzy + ["2026-12-16T10:00"]
+        self.assertIsNone(np(self.lead(auto_i_zakres=True, proby=cztery), self.T))
+        self.assertEqual(np(self.lead(auto_i_zakres=True, proby=cztery), datetime.datetime(2026, 12, 23, 11)), "zamknij")
+
+    def test_zimny_jedna_wiadomosc_z_cena(self):
+        np = reguly.nastepna_proba
+        self.assertEqual(np(self.lead(), self.T), "cena")
+        self.assertIsNone(np(self.lead(proby=["2026-12-15T10:00"]), self.T))
+        self.assertEqual(np(self.lead(proby=["2026-12-12T10:00"]), self.T), "zamknij")
+        self.assertEqual(np(self.lead(etap="wycena", proby=["2026-12-12T10:00"]), self.T), "proba")   # dostał cenę
+
+    def test_krok_i_zamkniecie(self):
+        d = rejestr(leady=[dict(self.lead(), id="#1", proby=["2026-12-10T10:00"]),
+                           dict(self.lead(), id="#2"), dict(self.lead(), id="#3", odpowiedz_cena=True)])
+        w = ocen(reguly.follow_up, d, "2026-12-20T12:00")
+        self.assertIn("#2 nigdy nie dostał ceny", w["nastepny_krok"])
+        self.assertIn("#3: kolejna próba", w["nastepny_krok"])
+        self.assertNotIn("1, 3, 7 i 14", w["nastepny_krok"])
+        self.assertEqual(w["liczby"]["do_zamkniecia"], ["#1"])
+        self.assertFalse(w["liczby"]["tylko_zamkniecie"])
+        self.assertNotIn("\u2013", w["nastepny_krok"])

@@ -491,3 +491,24 @@ i „Decyzje silnika do weta” (z `weto_do`); reszta pod „Co silnik zrobił s
 jasno: „Ocena automatyczna 21.12, nic nie robisz” albo „Do wykonania przez Ciebie”. Przyciski Zmień/Usuń w Rejestrze tylko
 po „Edytuj” (to poprawki danych, nie zadania). Plan dostaw leadów: tabela tygodni w Kierunku. Rynek: „Ranking cen” i
 „Co u nas słabe”.
+
+**Korekta właściciela (ważniejsza niż A i E) i wykonanie rundy 6.**
+- Właściciel tylko decyduje: Tak albo Nie (Nie z powodem). Kierunek na górze: „Do Twojej decyzji” (najwyżej 5,
+  `decyzje.LIMIT_CZEKA`), potem „Claude zdecyduje sam” (`czeka_weto` z `weto_do`, przycisk Nie), „Claude wykonuje”
+  (`wykonanie.stan`: czeka, w_toku, wykonana, blad, czeka_na_maca, recznie) i „Plan dostaw leadów”. Właściciel nie
+  oznacza wykonania (przyciski Wykonana i Nie wykonana usunięte z panelu; endpoint zostaje dla zgodności).
+- Propozycja ma pole `dzialanie` {typ: wylacz|wlacz|budzet|wiadomosc|zamknij_lead|plan|kolejnosc|ocena|inne, obiekt,
+  z, na, tresc} (`decyzje.rozstrzygnij`). Suma budżetów ponad limit: silnik wybiera kampanię
+  (`wybierz_do_wylaczenia`: bez kontaktów w 14 dniach, największy wydatek, nigdy kontaktowa ani z otwartą decyzją
+  właściciela) i pyta „Wyłączyć X (15 zł dziennie)? Suma spadnie z 66 do 51 zł.”.
+- Weto (`kurs.autonomia`, domyślnie `weto`) tylko dla decyzji wewnętrznych (`decyzje.WEWNETRZNE`: plan, kolejnosc,
+  ocena, zamknij_lead). Po `weto_do` `rozstrzygnij_weto` (w kontroli, przed propozycjami) zapisuje decyzję
+  `kto: silnik`, `przyjeta_auto: true`, `wykonanie: wykonana` (źródło `silnik`) i sam zamyka leady w rejestrze.
+  Reklamy i wiadomości do klientów zawsze Tak/Nie; po Tak `wykonanie.stan = czeka`.
+- Wykonawcy nie ma: `decyzje.wykonaj_kolejke` to zaślepka (silnik tylko czyta Meta i Google, nic nie wysyła klientom).
+- C: `reguly.nastepna_proba` (cena | proba | ostatnia | zamknij), krok follow_up grupuje leady; zamknięcia idą osobną
+  propozycją `zamknij|leady` (weto).
+- D: `konkurencja.ceny_rynku`, `ranking`, `slabe`, `import_raportu`; `api.import_cen_rynku` przy kontroli (raz na
+  raport: obserwacje `co: cena`, firmy z firmy.csv do `profil.konkurenci`). GET /api/marketing/rynek: `ranking`,
+  `slabe`, `raport_cen`. GET /api/marketing/decyzje: `autonomia`, `weto`, `plan_leadow`.
+- E: Rejestr: Zmień i Usuń po „Edytuj dane”. Asystent: „Marketing: N do decyzji (projekt)”.
