@@ -1067,6 +1067,43 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
   .mke-dl>li{grid-template-columns:minmax(0,1fr) auto}.mke-dl>li>small{grid-column:1}.mke-dl>li>.btn{grid-column:2;grid-row:1/3;min-height:40px}
   .mke-rl summary{min-height:40px}.mke-sub2 .seg,.mke-form .btn,.mke-akt .btn,.mke-sh .btn{min-height:40px}
   .mke-kn .mke-nul{display:none}}
+/* Marketing → Analiza Meta (prefiks ma): stan, raport, wykres dzienny (słupki z jedną osią, dzień niepełny kreskowany), leady, historia */
+.ma-v{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g-m);min-width:0}.ma-v>.panel{margin:0;min-width:0}.ma-sec>.pad{grid-template-columns:minmax(0,1fr)}
+.ma-st{justify-content:space-between;color:var(--ink-2);font-size:var(--fs-sm)}.ma-v>.banner{margin:0}
+.ma-md{max-width:100ch}.ma-md h3{font-size:var(--fs-md);margin:14px 0 4px}.ma-md>h3:first-child{margin-top:0}.ma-md p{margin:0 0 6px}.ma-md ul,.ma-md ol{margin:0 0 6px;padding-left:20px}
+.ma-pre{color:var(--ink-2);font-size:var(--fs-sm);margin-bottom:var(--g-s)}
+.ma-ro{font-size:var(--fs-sm);color:var(--ink-2);min-height:2.6em;margin-bottom:var(--g-s);font-variant-numeric:tabular-nums}
+.ma-ch{margin:0 0 22px;max-width:960px}.ma-cht{font-size:var(--fs-sm);margin-bottom:6px}
+.ma-pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;min-width:0}
+.ma-ax{position:relative;height:96px;min-width:2.4em;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ma-ax span{position:absolute;right:0;transform:translateY(50%);line-height:1;white-space:nowrap}
+.ma-bars{position:relative;height:96px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;min-width:0}
+.ma-gl{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--line);pointer-events:none}.ma-gl0{border-top-color:var(--line-2)}
+.ma-col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0;cursor:default}
+.ma-col.on::before{content:"";position:absolute;inset:0 -1px;background:var(--hover);border-radius:var(--r-sm)}
+.ma-col b{position:relative;display:block;width:100%;max-width:24px;background:var(--mc);border-radius:4px 4px 0 0}
+.ma-part b{background:repeating-linear-gradient(135deg,var(--mc) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1.5px var(--mc)}
+.ma-xl{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;font-size:11px;line-height:1;color:var(--ink-3);white-space:nowrap}
+.ma-xr{left:auto;right:0;transform:none}
+.ma-key{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--ink-3);margin:0 0 4px}
+.ma-key i{flex:none;width:12px;height:12px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--ink-3) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.ma-sum{font-size:var(--fs-sm);color:var(--ink-2);overflow-wrap:anywhere}.ma-sum b{color:var(--ink);font-weight:600}
+.ma-t td:last-child{text-align:left;color:var(--ink-2)}
+.ma-lds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--g-s)}
+.ma-ld{border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;min-width:0;background:var(--surface)}
+.ma-ld h3{font-size:var(--fs-md);margin:0 0 6px;overflow-wrap:anywhere}
+.ma-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ma-tag{border:1px solid var(--line-2);border-radius:var(--r-sm);padding:1px 7px;font-size:var(--fs-sm);font-weight:600;background:var(--sunk)}
+.ma-kv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:2px 10px;margin:0;font-size:var(--fs-sm)}
+.ma-kv dt{color:var(--ink-3);overflow-wrap:anywhere}.ma-kv dd{margin:0;overflow-wrap:anywhere}
+.ma-det{margin-top:var(--g-m)}
+.ma-hl{list-style:none;margin:0;padding:0}
+.ma-hd{display:grid;grid-template-columns:minmax(0,8em) repeat(1,minmax(0,1fr));gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.ma-hdd{font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.ma-hp{display:grid;grid-template-columns:repeat(3,minmax(0,8em));gap:6px}.ma-hp .seg{min-width:0}
+.ma-hs{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.ma-rh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.ma-rh h3{margin:0;font-size:var(--fs-md)}
+@media (max-width:620px){.ma-old{display:none}.ma-lds{grid-template-columns:minmax(0,1fr)}.ma-hd{grid-template-columns:minmax(0,1fr)}.ma-hp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .okp-pora{margin:4px 0 0}
 .sg-ed .sg-f{display:grid;gap:2px;margin-bottom:6px;font-size:12.5px;color:var(--ink-2)}.sg-f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg-ta{width:100%;min-height:6em;font:inherit;font-size:13.5px}
 .mdx{padding:8px 12px 10px;font-size:13.5px;color:var(--ink-2);max-height:360px;overflow:auto;overflow-wrap:anywhere}
@@ -3592,6 +3629,7 @@ function normalize(raw){
       date:String(x.date||'').slice(0,10),channels:Array.isArray(x.channels)?x.channels.map(String):[],state:String(x.state||'')})),
     wyniki:raw.wyniki&&typeof raw.wyniki==='object'?raw.wyniki:null,   /* wyniki.py: połączenia, uprawnienia, miesiąc (bez tokenów) */
     marketing:raw.marketing&&typeof raw.marketing==='object'&&!Array.isArray(raw.marketing)?raw.marketing:{},   /* Marketing: silnik: {pid: {swiatlo, nastepny_krok}} */
+    metaAnaliza:Array.isArray(raw.metaAnaliza)?raw.metaAnaliza.map(String):[],   /* meta_analiza.py: projekty z raportami (same id, treść w /api/meta-analiza) */
     pora:raw.pora&&typeof raw.pora==='object'?raw.pora:{},              /* odbiorcy.py: polecana pora publikacji (poraFor) */
     film:raw.film&&typeof raw.film==='object'?{available:!!raw.film.available,explainer:!!raw.film.explainer,account:String(raw.film.account||'')}:null,
     studio:raw.studio&&typeof raw.studio==='object'&&!Array.isArray(raw.studio)?raw.studio:{},
@@ -7071,12 +7109,13 @@ function wyTab(p){
   const pids=p.mem?[...p.mem]:[p.id];
   const sb=OS.sub['p:'+p.id];
   const mk=pids.filter(id=>(D.campaigns||[]).some(c=>c.project===id)||D.tasks.some(t=>t.project===id&&t.kind==='publikacja'));
-  return mkSub('p:'+p.id)+(mkIs(sb)?mkView(sb,[p.id]):sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):sb==='od'?odbView(mk.length?mk:[p.id]):osView(pids));
+  const ma=maPids(p);
+  return mkSub('p:'+p.id,ma.length>0)+(mkIs(sb)?mkView(sb,[p.id]):sb==='ma'&&ma.length?maView(ma):sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):sb==='od'?odbView(mk.length?mk:[p.id]):osView(pids));
 }
 /* Marketing: zakładki Oś czasu, Statystyki (decyzja właściciela 26.11) i Strategia (2.12) */
-function mkSub(key){
+function mkSub(key,ma){
   const cur=OS.sub[key]||'os',b=(k,n)=>'<button type="button" class="seg" data-mksub="'+k+'" data-mkkey="'+esc(key)+'" aria-pressed="'+(cur===k)+'" data-k="mksub:'+k+'">'+n+'</button>';
-  return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+b('sg','Strategia')+b('od','Odbiorcy')+mkSubBtns(key,b)+'</div>';   /* Marketing: silnik (mkSubBtns) */
+  return '<div class="row mk-sub" role="group" aria-label="Marketing">'+b('os','Oś czasu')+b('st','Statystyki')+b('sg','Strategia')+b('od','Odbiorcy')+(ma?b('ma','Analiza Meta'):'')+mkSubBtns(key,b)+'</div>';   /* Marketing: silnik (mkSubBtns) */
 }
 /* Marketing → Strategia (3.12): dla każdego projektu z marketingiem cel i miernik kampanii z wynikiem, grupa docelowa
    i przekaz, rytm i kanały, kierunek z recenzji właściciela, zasady wyglądu (skrót z linkiem), wyniki 4 tygodni
@@ -7243,6 +7282,149 @@ function odbOne(pid,multi){
   if(A.braki&&A.braki.length)h+='<details class="sg-more"><summary>Czego Meta nie podaje ('+A.braki.length+')</summary><ul class="sg-l">'+A.braki.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>';
   return h+'</section>';
 }
+/* Marketing → Analiza Meta (15.12): raporty analizy reklam Meta wysyłane z Maca albo z serwera (meta_analiza.py).
+   Dane tylko z sesją: GET /api/meta-analiza?project= i GET /api/meta-analiza/raport?project=&plik=; /api/data podaje
+   wyłącznie metaAnaliza: [pid] (projekty z danymi), stąd część „Analiza Meta” tylko w zakładce projektu z danymi.
+   Układ: wiersz stanu (wysyłka, wiek, błąd, Odśwież), najnowszy raport, wykres dzienny z dni (wydane i kontakty jako
+   dwa osobne wykresy słupkowe z jedną osią każdy; dzień niepełny kreskowany; 30 dni, na telefonie 14), leady jako karty,
+   historia raportów po dniach (raport otwiera się pod swoim dniem). Prefiks ma. */
+const MA={d:{},r:{},sel:{}};
+const MA_PORA={rano:'rano',poludnie:'południe',wieczor:'wieczór'},MA_PO=['rano','poludnie','wieczor'],MA_WD=['nd','pn','wt','śr','cz','pt','sb'];
+const maPora=x=>MA_PORA[x]||x||'';
+const maPids=p=>(p.mem?[...p.mem]:[p.id]).filter(id=>(D.metaAnaliza||[]).indexOf(id)>=0);
+const maDay=k=>MA_WD[fromKey(k).getDay()]+' '+dd(k);
+/* nagłówek raportu („# Meta: raport …”) powtarza datę z nagłówka sekcji: bez pierwszego wiersza # */
+const maBody=t=>String(t||'').replace(/^\s*#\s[^\n]*\n?/,'');
+const maGet=url=>fetch(url,{cache:'no-store'}).then(r=>{if(r.status===401){location.assign('/wejscie');return null}return r.json()});
+function maLoad(pid,force){
+  const X=MA.d[pid];if(X!==undefined&&!force)return;if(X&&X.busy)return;
+  if(X&&!X.err){X.busy=true;X.lerr=''}else MA.d[pid]=null;
+  maGet('/api/meta-analiza?project='+encodeURIComponent(pid))
+    .then(j=>{if(!j)return;MA.d[pid]=j.ok?j:{err:j.error||'Nie wczytano analizy Meta.'};render(true)})
+    .catch(()=>{MA.d[pid]=X&&!X.err?Object.assign(X,{busy:false,lerr:'Nie odświeżono. Widać dane z poprzedniego odczytu.'}):{err:'Nie wczytano analizy Meta.'};render(true)});
+}
+function maRap(pid,plik){
+  const k=pid+'|'+plik;if(MA.r[k]!==undefined)return;MA.r[k]=null;
+  maGet('/api/meta-analiza/raport?project='+encodeURIComponent(pid)+'&plik='+encodeURIComponent(plik))
+    .then(j=>{if(!j)return;MA.r[k]=j.ok?j:{err:j.error||'Nie wczytano raportu.'};render(true)})
+    .catch(()=>{MA.r[k]={err:'Nie wczytano raportu.'};render(true)});
+}
+function maStan(pid,X){
+  const w=String(X.wyslano||''),src=X.zrodlo==='mac'?'Mac':X.zrodlo==='serwer'?'serwer':String(X.zrodlo||'');
+  let h='<div class="row ma-st"><span>'+(w?'Ostatnia wysyłka: '+esc(dd(w.slice(0,10))+', '+w.slice(11,16))+(src?' ('+esc(src)+')':''):'Brak wysyłki')+'</span>'+
+    '<button type="button" class="btn sec sm" data-maref="'+esc(pid)+'" data-k="maref:'+esc(pid)+'" aria-busy="'+!!X.busy+'">'+(X.busy?'Odświeżam…':'Odśwież')+'</button></div>';
+  if(X.wiek_h!=null&&+X.wiek_h>8)h+='<p class="banner warn">Brak nowego raportu od '+Math.round(+X.wiek_h)+' h.</p>';
+  if(X.blad)h+='<p class="banner bad">Błąd ostatniej wysyłki: '+esc(shortT(String(X.blad),200))+'</p>';
+  if(X.lerr)h+='<p class="banner warn">'+esc(X.lerr)+'</p>';
+  return h}
+/* górna granica osi: pieniądze 1/2/4/5/6/8/10 × 10^n, kontakty liczba parzysta (połowa = linia pomocnicza z etykietą) */
+function maNice(v,cnt){
+  if(!(v>0))return cnt?2:10;if(cnt)return Math.max(2,Math.ceil(v/2)*2);
+  const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=4?4:f<=5?5:f<=6?6:f<=8?8:10)*e}
+const maAx=v=>String(Math.round(v*100)/100).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const maPart=x=>x.z!=='wczoraj';
+function maRoT(x){
+  return maDay(x.data)+(x.data===D.todayKey?' (dziś)':'')+(maPart(x)?', dzień niepełny'+(x.z?' (do raportu: '+maPora(x.z)+')':''):'')+
+    ': wydane '+wyZl(x.wydane)+' · kontakty '+(+x.kontakty||0)+' (rozmowy '+(+x.rozmowy||0)+', zgłoszenia '+(+x.zgloszenia||0)+')'}
+/* jeden wykres słupkowy (jedna miara, jedna oś): oś Y z 0, połową i górą; etykiety dat co 7 dni od najnowszego;
+   kolumny starsze niż 14 dni mają ma-old (ukryte na telefonie) */
+function maChart(L,key,title,unit,col){
+  const cnt=key==='kontakty',vals=L.map(x=>+x[key]||0),mx=Math.max(0,...vals),top=maNice(mx,cnt),n=L.length;
+  const best=vals.indexOf(mx),fmt=v=>cnt?String(v):wyZl(v);
+  const al=title+' dziennie, '+n+' dni od '+dd(L[0].data)+' do '+dd(L[n-1].data)+(mx?'. Najwięcej '+fmt(mx)+' ('+dd(L[best].data)+')':'. Same zera')+
+    '. Ostatni dzień: '+fmt(vals[n-1])+(maPart(L[n-1])?' (niepełny)':'')+'. Wartości w tabeli pod wykresem.';
+  let h='<figure class="ma-ch"><figcaption class="ma-cht"><b>'+esc(title)+'</b> <span class="muted">'+esc(unit)+'</span></figcaption>'+
+    '<div class="ma-pl" role="img" aria-label="'+esc(al)+'"><div class="ma-ax" aria-hidden="true"><span style="bottom:100%">'+maAx(top)+'</span><span style="bottom:50%">'+maAx(top/2)+'</span><span style="bottom:0">0</span></div>'+
+    '<div class="ma-bars" aria-hidden="true"><i class="ma-gl" style="bottom:100%"></i><i class="ma-gl" style="bottom:50%"></i><i class="ma-gl ma-gl0" style="bottom:0"></i>';
+  L.forEach((x,i)=>{const v=vals[i],back=n-1-i;
+    h+='<div class="ma-col'+(back>=14?' ma-old':'')+(maPart(x)?' ma-part':'')+'" data-maday="'+esc(x.data)+'"><b style="height:'+(v>0?Math.max(1.5,100*v/top).toFixed(1):0)+'%;--mc:var('+col+')"></b>'+
+      (back%7===0?'<span class="ma-xl'+(back===0?' ma-xr':'')+'">'+esc(x.data===D.todayKey?'dziś':dd(x.data))+'</span>':'')+'</div>'});
+  return h+'</div></div></figure>'}
+function maDni(pid,X){
+  const A=X.dni||[];if(!A.length)return '<section class="panel ma-sec"><h2>Wydane i kontakty dziennie</h2><div class="pad">'+sgEmpty('Brak danych dziennych (wskazniki.csv).')+'</div></section>';
+  const L=A.slice(-30),last=L[L.length-1],L7=A.slice(-7),w7=L7.reduce((a,x)=>a+(+x.wydane||0),0),k7=L7.reduce((a,x)=>a+(+x.kontakty||0),0);
+  let h='<section class="panel ma-sec"><h2>Wydane i kontakty dziennie</h2><div class="pad ma-dz" data-mapid="'+esc(pid)+'">'+
+    '<p class="ma-ro">'+esc(maRoT(last))+'</p>'+maChart(L,'wydane','Wydane','zł dziennie','--c1')+maChart(L,'kontakty','Kontakty','rozmowy i zgłoszenia dziennie','--c3');
+  if(L.some(maPart))h+='<p class="ma-key"><i aria-hidden="true"></i>Słupek kreskowany: dzień niepełny, dane do ostatniego raportu tego dnia.</p>';
+  h+='<p class="ma-sum">Ostatnie 7 dni'+(L7.some(maPart)?' (z dniem niepełnym)':'')+': wydane <b>'+wyZl(w7)+'</b> · kontakty <b>'+k7+'</b> · koszt kontaktu <b>'+(k7?wyZl(w7/k7):'brak kontaktów')+'</b></p>'+
+    '<details class="sg-more" data-pvdet="ma-tab:'+esc(pid)+'"'+(PF.more['ma-tab:'+pid]?' open':'')+'><summary>Tabela dni ('+L.length+')</summary><div class="tw"><table class="sg-t ma-t"><thead><tr><th scope="col">Dzień</th><th scope="col">Wydane</th><th scope="col">Rozmowy</th><th scope="col">Zgłoszenia</th><th scope="col">Kontakty</th><th scope="col">Dane</th></tr></thead><tbody>'+
+    L.slice().reverse().map(x=>'<tr><th scope="row">'+esc(maDay(x.data))+'</th><td>'+wyZl(x.wydane)+'</td><td>'+(+x.rozmowy||0)+'</td><td>'+(+x.zgloszenia||0)+'</td><td>'+(+x.kontakty||0)+'</td><td>'+(maPart(x)?'niepełny'+(x.z?', do raportu: '+esc(maPora(x.z)):''):'pełny dzień')+'</td></tr>').join('')+
+    '</tbody></table></div></details>';
+  return h+'</div></section>'}
+/* leady.md: karta na osobę (tytuł z kolumny „Osoba…”, wyróżnione Ocena i Etap, reszta niepustych kolumn jako pary);
+   tekst przed tabelą krótko nad listą, sekcje po tabeli przez md(), szkice zwinięte */
+function maLeady(pid,Ld){
+  const hd=n=>'<section class="panel ma-sec"><h2>Leady'+(n!=null?' <small>'+dsCnt(n,pl(n,'osoba','osoby','osób'))+'</small>':'')+'</h2><div class="pad">';
+  if(!Ld)return hd()+sgEmpty('Brak leady.md w ostatniej wysyłce.')+'</div></section>';
+  const K=Ld.kolumny||[],W=Ld.wiersze||[],fi=re=>K.findIndex(k=>re.test(String(k).trim()));
+  const io=fi(/osoba/i),ic=fi(/^ocena/i),ie=fi(/^etap/i),ih=fi(/^(#|nr\.?|lp\.?)$/i),emp=v=>!String(v==null?'':v).trim()||/^[-–—]$/.test(String(v).trim());
+  let h=hd(W.length);
+  const pre=maBody(Ld.przed).trim();if(pre)h+='<div class="sg-md ma-md ma-pre">'+md(pre)+'</div>';
+  if(W.length){const id='ma-lds-'+pid,cut=dsCut('ma-ld:'+pid,W,20,id);
+    h+='<ul class="ma-lds" id="'+esc(id)+'">'+cut.L.map(r=>{
+      const nm=(ih>=0&&!emp(r[ih])?'#'+r[ih]+' ':'')+(io>=0&&!emp(r[io])?r[io]:(r.find((v,i)=>i!==ih&&!emp(v))||'Bez nazwy'));
+      const tg=[[ic,'Ocena'],[ie,'Etap']].filter(x=>x[0]>=0&&!emp(r[x[0]])).map(x=>'<span class="ma-tag"><span class="muted">'+x[1]+':</span> '+esc(r[x[0]])+'</span>').join('');
+      const kv=K.map((k,i)=>[k,r[i]]).filter((x,i)=>i!==io&&i!==ic&&i!==ie&&i!==ih&&!emp(x[1]));
+      return '<li class="ma-ld"><h3>'+esc(nm)+'</h3>'+(tg?'<p class="ma-tags">'+tg+'</p>':'')+
+        (kv.length?'<dl class="ma-kv">'+kv.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>':'')+'</li>'}).join('')+'</ul>'+cut.more}
+  else h+=sgEmpty('Tabela leadów jest pusta.');
+  /* reszta: sekcje „## …”; „Szkice…” zwinięte w <details> */
+  const rest=String(Ld.reszta||'').trim();
+  if(rest){const parts=rest.split(/\n(?=##\s)/);
+    parts.forEach((s,i)=>{const m=/^##\s+([^\n]*)\n?([\s\S]*)$/.exec(s.trim());
+      if(m&&/szkic/i.test(m[1])){const k='ma-sz:'+pid+':'+i;h+='<details class="sg-more ma-det" data-pvdet="'+esc(k)+'"'+(PF.more[k]?' open':'')+'><summary>'+mdInl(m[1])+'</summary><div class="sg-md ma-md">'+md(m[2])+'</div></details>'}
+      else h+='<div class="sg-md ma-md">'+md(s)+'</div>'})}
+  return h+'</div></section>'}
+function maSel(pid,plik){
+  const R=MA.r[pid+'|'+plik];if(R===undefined)maRap(pid,plik);
+  if(!R)return '<p class="muted">Wczytuję raport…</p>';
+  if(R.err)return '<p class="banner bad">'+esc(R.err)+'</p>';
+  return '<div class="ma-rh"><h3>Raport '+esc(maDay(R.data)+', '+maPora(R.pora))+'</h3><button type="button" class="btn sec sm" data-maclose="'+esc(pid)+'" data-k="maclose:'+esc(pid)+'">Zamknij</button></div>'+
+    '<div class="sg-md ma-md">'+md(maBody(R.tekst))+'</div>'}
+/* historia: dni od najnowszego, w dniu przyciski rano/południe/wieczór; na starcie 7 dni i „Pokaż starsze” (PF.more) */
+function maHist(pid,X){
+  const R=X.raporty||[],days=[];
+  R.forEach(r=>{let g=days[days.length-1];if(!g||g.data!==r.data){g={data:r.data,p:{}};days.push(g)}g.p[r.pora]=r.plik});
+  const key='ma-hi:'+pid,open=!!PF.more[key],L=open?days:days.slice(0,7),sel=MA.sel[pid]||'',id='ma-hl-'+pid;
+  let h='<section class="panel ma-sec"><h2>Historia raportów <small>'+dsCnt(R.length,pl(R.length,'raport','raporty','raportów'))+'</small></h2><div class="pad">';
+  if(!days.length)return h+sgEmpty('Brak raportów w historii.')+'</div></section>';
+  h+='<ul class="ma-hl" id="'+esc(id)+'">';
+  L.forEach(g=>{
+    h+='<li class="ma-hd"><span class="ma-hdd">'+esc(maDay(g.data))+(g.data===D.todayKey?' <span class="muted">dziś</span>':'')+'</span><span class="ma-hp">'+
+      MA_PO.map(po=>g.p[po]?'<button type="button" class="seg" data-marap="'+esc(pid+'|'+g.p[po])+'" data-k="marap:'+esc(pid+'|'+g.p[po])+'" aria-pressed="'+(sel===g.p[po])+'" aria-label="Raport '+esc(dd(g.data)+', '+maPora(po))+'">'+maPora(po)+'</button>':'<span></span>').join('')+'</span></li>';
+    if(sel&&MA_PO.some(po=>g.p[po]===sel))h+='<li class="ma-hs">'+maSel(pid,sel)+'</li>'});
+  h+='</ul>';
+  if(days.length>7){const k=days.length-7;
+    h+='<p class="nw-more ds-more"><button type="button" class="linkbtn" data-more="'+esc(key)+'" data-k="more:'+esc(key)+'" aria-expanded="'+open+'" aria-controls="'+esc(id)+'">'+(open?'Pokaż mniej':'Pokaż starsze ('+k+' '+pl(k,'dzień','dni','dni')+')')+'</button></p>'}
+  return h+'</div></section>'}
+function maOne(pid,multi){
+  const X=MA.d[pid],p=P(pid),hd=multi?'<h2 class="st-ph">'+esc(p?pShort(p):pid)+'</h2>':'';
+  if(!X)return hd+'<p class="muted">Wczytuję analizę Meta…</p>';
+  if(X.err)return hd+'<p class="banner bad">'+esc(X.err)+'</p>';
+  let h=hd+'<div class="ma-v">'+maStan(pid,X);
+  if(!X.jest)return h+dsEmpty('Brak danych analizy Meta dla tego projektu.')+'</div>';
+  const N=X.najnowszy;
+  h+='<section class="panel ma-sec"><h2>Najnowszy raport'+(N?' <small>'+esc(maDay(N.data)+', '+maPora(N.pora))+'</small>':'')+'</h2><div class="pad">'+
+    (N?'<div class="sg-md ma-md">'+md(maBody(N.tekst))+'</div>':sgEmpty('Brak raportu w ostatniej wysyłce.'))+'</div></section>';
+  return h+maDni(pid,X)+maLeady(pid,X.leady)+maHist(pid,X)+'</div>'}
+function maView(pids){
+  if(!LIVE)return '<p class="note">Analiza Meta działa w panelu na serwerze.</p>';
+  pids.forEach(pid=>maLoad(pid));return pids.map(pid=>maOne(pid,pids.length>1)).join('');
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-maref],[data-marap],[data-maclose]');if(!b)return;
+  if(b.dataset.maref!=null){const pid=b.dataset.maref;Object.keys(MA.r).forEach(k=>{if(k.indexOf(pid+'|')===0)delete MA.r[k]});
+    maLoad(pid,true);render(true);focusK('maref:'+pid);return}
+  if(b.dataset.marap!=null){const v=b.dataset.marap,i=v.indexOf('|'),pid=v.slice(0,i),f=v.slice(i+1);
+    MA.sel[pid]=MA.sel[pid]===f?'':f;render(true);focusK('marap:'+v);return}
+  if(b.dataset.maclose!=null){const pid=b.dataset.maclose,f=MA.sel[pid];MA.sel[pid]='';render(true);if(f)focusK('marap:'+pid+'|'+f)}
+});
+/* odczyt dnia nad wykresem: najechanie albo dotknięcie słupka (oba wykresy zaznaczają ten sam dzień) */
+document.addEventListener('pointerover',ev=>{
+  const c=ev.target.closest&&ev.target.closest('.ma-col');if(!c)return;const v=c.closest('.ma-dz');if(!v)return;
+  const X=MA.d[v.dataset.mapid],k=c.dataset.maday,x=X&&X.dni&&X.dni.find(d=>d.data===k);if(!x)return;
+  v.querySelectorAll('.ma-col.on').forEach(e=>e.classList.remove('on'));v.querySelectorAll('.ma-col[data-maday="'+k+'"]').forEach(e=>e.classList.add('on'));
+  const ro=v.querySelector('.ma-ro');if(ro)ro.textContent=maRoT(x)});
 /* Statystyki: najpierw reklamy (Google Ads, Meta Ads) z /api/wyniki, potem posty Facebook i Instagram z odczytów API (/api/wyniki/os) */
 const stN=v=>v==null||v===''?'—':fmtN(Math.round(+v));
 function stView(pids){
@@ -7292,7 +7474,7 @@ function stOne(pid){
   });
   return h+'</div>';
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;if(b.dataset.mksub==='sg'){SG.d={};SG.ed=''}if(b.dataset.mksub==='od')ODB.d={};render(true)});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mksub]');if(!b)return;OS.sub[b.dataset.mkkey]=b.dataset.mksub;if(b.dataset.mksub==='sg'){SG.d={};SG.ed=''}if(b.dataset.mksub==='od')ODB.d={};if(b.dataset.mksub==='ma')MA.d={};render(true)});
 /* ---------- Marketing: silnik (prefiks mk, marketing/api.py, umowa marketing/UMOWA.md). Podzakładki Kierunek, Rejestr,
    Plan i Dokumenty w Marketingu (menu i strona projektu). Dane: GET /api/marketing (profil, kurs, kontrola reguł,
    modele, orkiestrator), /api/marketing/rejestr (bez danych osób), /api/marketing/dokumenty; zapis POST /api/marketing/*

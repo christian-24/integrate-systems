@@ -144,6 +144,7 @@ import kopie_robocze  # noqa: E402  (sprzątanie kopii roboczych wt-* zleceń ro
 import koszty  # noqa: E402  (koszty Hetznera z API Hetzner Cloud)
 import publikacja  # noqa: E402  (publikacja postów: Facebook, LinkedIn)
 import wyniki  # noqa: E402  (wyniki marketingu: klienci, posty, reklamy; wyniki.py)
+import meta_analiza  # noqa: E402  (analiza Meta i leadów: raporty z Maca albo z serwera, poza /api/data)
 import konta  # noqa: E402  (logowanie Meta, Google Ads, LinkedIn przez OAuth; konta.py)
 import film  # noqa: E402  (nagrywanie filmów ze scenariusza)
 import scenariusz  # noqa: E402  (scenariusz nagrania filmu właściciela: scenariusz.md w folderze posta)
@@ -2472,6 +2473,17 @@ def get_publisher():
 
 
 _wyniki = {"obj": None}
+_meta_analiza = {"obj": None}
+
+
+def get_meta_analiza():
+    """Analiza Meta (meta_analiza.py): magazyn ~/dane/meta-analiza i skrzynka wysyłek z Maca; jeden na proces."""
+    with _agents_lock:
+        if _meta_analiza["obj"] is None:
+            _meta_analiza["obj"] = meta_analiza.MetaAnaliza(load_projects)
+        return _meta_analiza["obj"]
+
+
 
 
 def get_wyniki():
@@ -3947,6 +3959,8 @@ def build_data():
 
     out["publish"] = part("publikacje", lambda: get_publisher().status(), None)
     part("wyniki", lambda: get_wyniki().annotate(out), None)
+    out["metaAnaliza"] = part("analiza Meta", lambda: get_meta_analiza().projekty_z_danymi(
+        [p["id"] for p in out["projects"]], out["projectsSource"]), [])      # tylko identyfikatory projektów, treść w /api/meta-analiza
     out["resources"] = part("zasoby", resources_state, None)
     out["deploy"] = part("wdrożenie", deploy_state, None)
     out["version"] = part("wersja", lambda: get_versions().current(), None)
@@ -5172,6 +5186,8 @@ class Handler(BaseHTTPRequestHandler):
             code, body, ctype, headers = get_agents().site.serve(path)
             return self._send(code, body, ctype, headers)
         hit = get_wyniki().api_get(path, parse_qs(url.query)) if path.startswith("/api/") else None
+        if not hit and path.startswith("/api/meta-analiza"):
+            hit = get_meta_analiza().api_get(path, parse_qs(url.query))
         if hit:
             return self._send(hit[0], json.dumps(hit[1], ensure_ascii=False), "application/json; charset=utf-8")
         if path == "/api/strona":
@@ -5824,6 +5840,7 @@ if __name__ == "__main__":
     get_publisher().start()
     threading.Thread(target=migrate_sent, daemon=True).start()   # wysłane posty: warianty do stare/ (wyslane.py)
     get_wyniki().start()
+    get_meta_analiza().start()                  # skrzynka wysyłek analizy Meta, co minutę
     get_versions().start()                      # numer wersji i zmiany z historii git, w tle
     kopie_robocze.start(DEV_REPO)               # kopie wt-* po scaleniu i co 15 min; tylko proces z prawem zapisu w repozytorium
     try:

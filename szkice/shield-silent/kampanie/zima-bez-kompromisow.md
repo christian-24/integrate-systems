@@ -194,8 +194,9 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-22 | czas: 10
   materiał: posty/2026-12-22-post-dnia/post.md
   Kurz przy nawiewie przed trasą na święta (zdjęcie z Drive), krótki poradnik „Drzwi czy nadkola?” z CTA „Napisz model auta” (prawdziwe zdjęcie drzwi z matą) albo „Fura czy odkurzacz?”: nagranie z trasy na DM (rysunek). Bon na ten dzień jest osobno w „Bon dnia”.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-23 | czas: 10
-  Spokojny post z życzeniami i pytaniem o ulubioną trasę na święta, bez oferty bonów. Publikacja organiczna przed przerwą reklamową.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-23 | czas: 10
+  materiał: posty/2026-12-23-post-dnia/post.md
+  Spokojny post z życzeniami i pytaniem o ulubioną trasę na święta, bez oferty bonów. Publikacja organiczna przed przerwą reklamową. Do wyboru: kanapa gotowa na prezenty i ciotki z pytaniem „Dokąd jedziesz na Wigilię?” (zdjęcie z Drive), „Ile km do Wigilii?” do komentarzy (drugie zdjęcie z Drive) albo wujek przy stole pyta, czemu ci szumi w aucie, do oznaczania kumpla (rysunek).
   Przerwa reklamowa Google i Meta: wstrzymanie wieczorem 23.12, wznowienie rano 27.12.
 - [ ] Wigilia · przerwa świąteczna | kiedy: 2026-12-24
   Bez publikacji organicznej. Przerwa reklamowa trwa.
