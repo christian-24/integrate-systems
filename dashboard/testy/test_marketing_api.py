@@ -24,6 +24,7 @@ from marketing import api  # noqa: E402  (dashboard/ na ścieżce przez wspolne)
 from marketing import orkiestrator  # noqa: E402
 from marketing import kontrola as kontrola_m  # noqa: E402
 from test_marketing_harmonogram import atrapa_decyzje, wynik_kontroli  # noqa: E402
+from marketing import harmonogram as H  # noqa: E402
 
 PID = "projekt-testowy"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -315,7 +316,7 @@ class Przyklad(Serwer):
 class Bezposrednio(Baza):
     def test_writes_i_sciezki(self):
         w = api.writes()
-        self.assertEqual(len(w), 13)
+        self.assertEqual(len(w), 14)
         self.assertTrue(all(k in server.WRITES for k in w))
         self.assertIsNone(api.api_get("/api/inne", {}))
         self.assertEqual(api.api_get("/api/marketing/wiedza", {"nazwa": ["../x.md"]})[0], 400)
@@ -420,15 +421,22 @@ def atrapa_konkurencja(opoznienie=0.3):
         return [{"firma": "Konkurent 1", "wpisy": [o["id"] for o in lista], "zdanie": "Konkurent 1: nowe wpisy."}] \
             if lista else []
 
-    def zbierz(pid, profil, rej, teraz, uruchom=None, agenci=None, **kw):
+    m.wszystkie = []
+
+    def zbierz(pid, profil, rej, teraz, uruchom=None, agenci=None, wszystkie=False, **kw):
+        m.wszystkie.append(wszystkie)
         time.sleep(opoznienie)
         kod, blad, w = rej.dodaj(pid, "konkurencja", {
             "kiedy": teraz.strftime("%Y-%m-%d"), "firma": "Konkurent 1", "kanal": "strona", "co": "cena",
             "opis": "Nowy cennik", "surowe": "Cennik od 999 zł", "link": "https://example.com/cennik",
             "liczby": None, "zbieranie": teraz.strftime("%Y-%m-%d"), "zrodlo": "zbieranie konkurencji"})
         return {"nowe": 1 if kod == 200 else 0, "duplikaty": 0, "blad": None if kod == 200 else blad,
-                "model": "claude-test"}
-    for f in (waliduj_wpis, zmiany, zbierz):
+                "model": "claude-test", "firmy": ["Konkurent 1", "Konkurent 2"],
+                "brak_dostepu": [{"firma": "Konkurent 2", "kanal": "instagram", "powod": "logowanie"}]}
+    def porownanie_cen(dane, profil):
+        return [{"usluga": "Wygłuszenie drzwi", "nasza_cena": 1590,
+                 "konkurenci": [{"firma": "Konkurent 1", "cena_od": 1400, "kiedy": "2026-12-15"}]}]
+    for f in (waliduj_wpis, zmiany, zbierz, porownanie_cen):
         setattr(m, f.__name__, f)
     return m
 
@@ -479,7 +487,7 @@ class Decyzje(Runda4):
         self.assertEqual(r["propozycje"]["nowe"], 1)
         self.assertEqual(self.w_danych()["propozycje_czeka"], 1)        # od razu, bez drugiej kontroli
         d = self.decyzje()
-        self.assertEqual(set(d), {"ok", "project", "przyklad", "propozycje", "czeka", "decyzje", "kierunek",
+        self.assertEqual(set(d), {"ok", "project", "przyklad", "propozycje", "czeka", "kolejka", "decyzje", "kierunek",
                                   "harmonogram", "analiza"})
         self.assertEqual(d["czeka"], 1)
         self.assertEqual(d["kierunek"]["trend"], "za_malo_danych")
@@ -487,7 +495,9 @@ class Decyzje(Runda4):
         for z in ("kontrola", "analiza", "konkurencja"):
             self.assertEqual(set(d["harmonogram"]["nastepne"][z]), {"kiedy", "stan"})
             self.assertIn(d["harmonogram"]["nastepne"][z]["stan"], ("zalegle", "zaplanowane", "wylaczone"))
-        self.assertIsNone(d["harmonogram"]["ostatnie"]["kontrola"])      # kontrola z panelu nie jest terminem
+        ost = d["harmonogram"]["ostatnie"]["kontrola"]                  # „Sprawdź teraz” w ostatnie.kontrola
+        self.assertEqual((ost["stan"], ost["tryb"]), ("ok", "reczna"))
+        self.assertTrue(ost["kiedy"])
         self.assertFalse(d["harmonogram"]["wlaczony"])                  # testy nie startują harmonogramu
         prop = d["propozycje"][0]
         self.assertEqual(prop["stan"], "czeka")
@@ -524,6 +534,49 @@ class Decyzje(Runda4):
         self.assertEqual(r["decyzja"]["dlaczego"], "Czekam na święta")
         self.assertEqual((r["propozycja"]["stan"], r["propozycja"]["powod_odrzucenia"]), ("odrzucona", "Czekam na święta"))
         self.assertTrue(r["decyzja"]["zgodnosc"])
+
+    def test_zle_typy_powodu_i_id(self):
+        self.kontrola()
+        pid_ = self.decyzje()["propozycje"][0]["id"]
+        for body in ({"id": pid_, "powod": {"a": 1}}, {"id": pid_, "powod": ["x"]}, {"id": [pid_], "powod": "x"}):
+            self.assertEqual(self.post("/api/marketing/propozycja/odrzuc", dict(body, project=PID))[0], 400, body)
+        self.assertEqual(self.post("/api/marketing/propozycja/przyjmij", {"project": PID, "id": [pid_]})[0], 400)
+        self.assertEqual(self.decyzje()["czeka"], 1)
+
+    def test_wykonanie_decyzji(self):
+        code, r = self.post("/api/marketing/wpis", {"project": PID, "rodzaj": "decyzje", "wpis": {
+            "kiedy": "2026-12-16T10:00", "kto": "właściciel", "co": "Nagrać rolkę", "zrodlo": "panel"}})
+        did = r["wpis"]["id"]
+        for body, kod in (({"id": did, "stan": "zrobione"}, 400), ({"id": "d999", "stan": "wykonana"}, 404),
+                          ({"stan": "wykonana"}, 400)):
+            self.assertEqual(self.post("/api/marketing/decyzja/wykonanie", dict(body, project=PID))[0], kod, body)
+        code, r = self.post("/api/marketing/decyzja/wykonanie", {"project": PID, "id": did, "stan": "wykonana"})
+        self.assertEqual(code, 200, r)
+        self.assertEqual((r["decyzja"]["wykonanie"]["stan"], r["decyzja"]["wykonanie"]["zrodlo"]),
+                         ("wykonana", "wlasciciel"))
+        self.assertEqual(self.decyzje()["decyzje"][0]["wykonanie"]["stan"], "wykonana")
+
+    def test_zgodnosc_przy_odczycie_bez_zapisu(self):
+        rej = api._rejestr()
+        kod, _, d = rej.dodaj(PID, "decyzje", {"kiedy": "2026-12-14", "kto": "właściciel", "co": "Stara decyzja",
+                                               "zrodlo": "import"})
+        self.assertEqual(kod, 200)
+        dd = next(x for x in self.decyzje()["decyzje"] if x["id"] == d["id"])
+        self.assertEqual(dd["zgodnosc"][0]["zasada"], "Zmiana budżetu do 20%")
+        self.assertTrue(dd["zgodnosc_przy_odczycie"])
+        self.assertNotIn("zgodnosc", next(x for x in rej.wczytaj(PID)["decyzje"] if x["id"] == d["id"]))
+
+    def test_kolejka_i_priorytet(self):
+        rej = api._rejestr()
+        baza = {"kiedy": "2026-12-16T07:00", "zrodlo_prop": "reczna", "co": "P", "miernik": "inne"}
+        for i, (stan, pr) in enumerate((("kolejka", 4), ("czeka", 2), ("czeka", 1), ("odrzucona", None))):
+            w = dict(baza, co="P%d" % i, klucz="k%d" % i, stan=stan, priorytet=pr)
+            if stan == "odrzucona":
+                w.update(powod_odrzucenia="nie", odpowiedz_kiedy="2026-12-16T08:00")
+            self.assertEqual(rej.dodaj(PID, "propozycje", w)[0], 200)
+        d = self.decyzje()
+        self.assertEqual([x["co"] for x in d["propozycje"]], ["P2", "P1", "P0", "P3"])
+        self.assertEqual((d["czeka"], d["kolejka"]), (2, 1))
 
     def test_wpis_decyzji_dostaje_zgodnosc(self):
         code, r = self.post("/api/marketing/wpis", {"project": PID, "rodzaj": "decyzje", "wpis": {
@@ -583,7 +636,8 @@ class Rynek(Runda4):
         tekst, d = self.rynek()
         self.assertNotIn("SUROWY-ZNACZNIK", tekst)
         self.assertEqual(set(d), {"ok", "project", "przyklad", "konkurenci", "obserwacje", "zmiany", "virale",
-                                  "zbieranie", "bledy"})
+                                  "ceny", "zbieranie", "bledy"})
+        self.assertEqual(d["ceny"][0]["usluga"], "Wygłuszenie drzwi")
         self.assertTrue(d["obserwacje"][0]["ma_surowe"])
         self.assertEqual(d["zmiany"][0]["firma"], "Konkurent 1")
         self.assertEqual(d["virale"][0]["mnoznik"], 4.4)
@@ -606,12 +660,25 @@ class Rynek(Runda4):
         d = self.rynek()[1]
         self.assertEqual(len(d["obserwacje"]), 1)
         self.assertEqual(d["zbieranie"]["ostatnie"]["nowe"], 1)
+        self.assertEqual(self.konk.wszystkie, [True])                      # „Zbierz teraz”: wszystkie firmy
+        o = d["zbieranie"]["ostatnie"]
+        self.assertEqual((o["firmy"], o["brak_dostepu"], o["wszystkie"]), (2, 1, True))
+        self.assertEqual(o["brak_dostepu_gdzie"], [{"firma": "Konkurent 2", "kanal": "instagram"}])
         self.assertEqual(d["zbieranie"]["ostatnie"]["stan"], "gotowe")
         self.assertTrue(d["zbieranie"]["ostatnie"]["kiedy"])
         self.assertEqual(self.get("/api/marketing/decyzje?project=" + PID)[1]["harmonogram"]["ostatnie"]["konkurencja"]
                          ["stan"], "gotowe")
         self.assertEqual(d["konkurenci"][0]["nazwa"], "Konkurent 1")
         self.assertEqual(len(self.konk.od[-1]), 10)                        # „co nowego” od dnia zbierania
+
+    def test_w_toku_po_restarcie_to_przerwane(self):
+        kat = H.katalog(api._rejestr(), PID)
+        H.stan_zmien(kat, lambda s: s["ostatnie"].update(konkurencja={"od": "2026-12-16T06:00", "stan": "w_toku"},
+                                                         analiza={"od": "2026-12-16T07:15", "stan": "uruchomione"}))
+        d = self.rynek()[1]
+        self.assertEqual((d["zbieranie"]["stan"], d["zbieranie"]["ostatnie"]["stan"]), ("przerwane", "przerwane"))
+        h = self.get("/api/marketing/decyzje?project=" + PID)[1]["harmonogram"]["ostatnie"]
+        self.assertEqual((h["analiza"]["stan"], h["konkurencja"]["stan"]), ("przerwane", "przerwane"))
 
     def test_rynek_bez_modulow(self):
         with mock.patch.dict(sys.modules, {"marketing.konkurencja": None, "marketing.virale": None}):

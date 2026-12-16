@@ -5,6 +5,7 @@ Numer telefonu w testach składany z części (to nie jest niczyj numer)."""
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -216,7 +217,8 @@ class Zbieranie(unittest.TestCase):
             {"firma": "Alfa Detailing", "kanal": "facebook", "co": "promocja", "opis": "Promocja świąteczna -15%"},
             {"firma": "Gamma Auto", "kanal": "strona", "co": "cena", "opis": "Spoza listy"},
         ]
-        wynik = K.zbierz("p1", PROFIL, rej, TERAZ, uruchom=self.atrapa(odpowiedz(nowe)), wybor=WYBOR)
+        wynik = K.zbierz("p1", PROFIL, rej, TERAZ, uruchom=self.atrapa(odpowiedz(nowe)), wybor=WYBOR,
+                         wszystkie=True)
         self.assertIsNone(wynik["blad"])
         self.assertEqual((wynik["nowe"], wynik["duplikaty"], wynik["odrzucone"]), (1, 3, 1))
         self.assertEqual(wynik["model"], "claude-opus-5-5")
@@ -261,10 +263,20 @@ class Zbieranie(unittest.TestCase):
             nowe = [{"firma": "Alfa Detailing", "kanal": "instagram", "co": "film", "opis": "Film o PPF",
                      "link": "https://www.instagram.com/reel/x1/", "liczby": {"wyswietlenia": 900}}]
             pierwszy = K.zbierz("p1", PROFIL, rej, TERAZ, uruchom=self.atrapa(odpowiedz(nowe)), wybor=WYBOR)
-            drugi = K.zbierz("p1", PROFIL, rej, TERAZ, uruchom=self.atrapa(odpowiedz(nowe)), wybor=WYBOR)
+            drugi = K.zbierz("p1", PROFIL, rej, TERAZ, uruchom=self.atrapa(odpowiedz(nowe)), wybor=WYBOR,
+                             wszystkie=True)
             self.assertEqual((pierwszy["nowe"], pierwszy["duplikaty"], pierwszy["blad"]), (1, 0, None))
             self.assertEqual((drugi["nowe"], drugi["duplikaty"]), (0, 1))
             self.assertEqual(len(rej.wczytaj("p1")["konkurencja"]), 1)
+            self.assertTrue(rej.wczytaj("p1")["konkurencja"][0]["id"].startswith("o"))
+            # próby zapisane obok rejestru (0600): obie firmy sprawdzone, kolejny przebieg nie ma należnych
+            plik = K.plik_prob(rej, "p1")
+            self.assertEqual(os.stat(plik).st_mode & 0o777, 0o600)
+            self.assertEqual(set(K.proby(rej, "p1")["firmy"]), {"Alfa Detailing", "Wrocław Beta / Król Testu"})
+            n = len(self.wywolania)
+            trzeci = K.zbierz("p1", PROFIL, rej, TERAZ + datetime.timedelta(days=3),
+                              uruchom=self.atrapa(odpowiedz(nowe)), wybor=WYBOR)
+            self.assertEqual((trzeci["firmy"], trzeci["blad"], len(self.wywolania)), ([], None, n))
 
 
 class Zmiany(unittest.TestCase):
@@ -422,6 +434,257 @@ class Virale(unittest.TestCase):
         self.assertEqual(V.ustawienia({"viral": {"mnoznik": "2,5", "okno_dni": -1}})["mnoznik"], 2.5)
 
 
+# ---------- runda 5: rynek ----------
+
+WIEDZA = os.path.join(REPO, "dashboard", "marketing", "wiedza")
+PROMO = re.compile(r"rabat|znizk|upust|gratis|darmow|za darmo|bezplatn|promocj|(?<![\w%])-\s?\d+(?:[.,]\d+)?\s?%")
+PROFIL5 = dict(PROFIL, cennik=[{"usluga": "Wygłuszanie: drzwi przód", "cena_od": 1590},
+                               {"usluga": "Wygłuszanie: drzwi + nadkola przód", "cena_od": 2790},
+                               {"usluga": "Pakiet ceramika", "cena_od": 1990}],
+               zasady_wlasciciela=["Bez gratisów i bez nowych rabatów."],
+               konkurenci=[dict(PROFIL["konkurenci"][0], priorytet="wysoki"),
+                           dict(PROFIL["konkurenci"][1], priorytet="zwykly"),
+                           {"nazwa": "Gamma Wrap", "priorytet": None}])
+
+
+def odwolania_do_wiedzy(tekst):
+    pliki = re.findall(r"wiedza/([\w.-]+\.md)", tekst)
+    return pliki and all(os.path.isfile(os.path.join(WIEDZA, f)) for f in pliki)
+
+
+class RynekRunda5(unittest.TestCase):
+    def test_ceny_i_aktywna_od(self):
+        w, blad = K.waliduj_wpis(obs(co="cena", ceny=[{"usluga": "Wygłuszanie drzwi", "cena_od": "1 490 zł"}],
+                                     aktywna_od="2026-12-12"))
+        self.assertIsNone(blad)
+        self.assertEqual((w["ceny"], w["aktywna_od"]), ([{"usluga": "Wygłuszanie drzwi", "cena_od": 1490}],
+                                                         "2026-12-12"))
+        self.assertIsNone(K.waliduj_wpis(obs())[0]["ceny"])
+        self.assertIn("cena_od", K.waliduj_wpis(obs(ceny=[{"usluga": "X", "cena_od": "dużo"}]))[1])
+        self.assertIn("Ceny", K.waliduj_wpis(obs(ceny="1490"))[1])
+        self.assertIn("Aktywna od", K.waliduj_wpis(obs(aktywna_od="wczoraj"))[1])
+
+    def test_parsowanie_cen_i_braku_dostepu(self):
+        tekst = json.dumps({"obserwacje": [
+            {"firma": "Alfa Detailing", "kanal": "meta", "co": "reklama", "opis": "Reklama wygłuszania",
+             "aktywna_od": "2026-12-10", "ceny": [{"usluga": "Wygłuszanie drzwi", "cena_od": 1490},
+                                                {"usluga": "", "cena_od": 5}, "zle"]},
+            {"firma": "Alfa Detailing", "kanal": "strona", "co": "cena", "opis": "Cennik", "aktywna_od": "2027-01-05"}],
+            "brak_dostepu": [{"firma": "Król Testu", "kanal": "ig", "powod": "Instagram wymaga logowania"},
+                             {"firma": "Gamma Auto", "kanal": "facebook", "powod": "x"}]})
+        lista = K.parsuj_wynik(tekst, PROFIL, TERAZ)
+        self.assertEqual(lista[0]["ceny"], [{"usluga": "Wygłuszanie drzwi", "cena_od": 1490}])
+        self.assertEqual(lista[0]["aktywna_od"], "2026-12-10")
+        self.assertIsNone(lista[1]["aktywna_od"])                       # data w przyszłości: brak
+        self.assertEqual(lista.brak_dostepu, [{"firma": "Wrocław Beta / Król Testu", "kanal": "instagram",
+                                               "powod": "Instagram wymaga logowania"}])
+
+    def test_prompt_rundy_5(self):
+        p = K.prompt_zbierania(PROFIL5, [], TERAZ, firmy=[PROFIL5["konkurenci"][0]])
+        for fragment in ("ścianę logowania", "brak_dostepu", "nie zgaduj", '"aktywna_od"', '"ceny"',
+                         "Wygłuszanie: drzwi przód", "priorytet wysoki", "Alfa Detailing"):
+            self.assertIn(fragment, p)
+        self.assertNotIn("Król Testu", p)
+
+    def test_nalezne(self):
+        dane = {"konkurencja": [dict(obs(zbieranie="2026-12-11"), id="o1"),                     # Alfa: 5,5 dnia temu
+                                dict(obs(firma="Wrocław Beta / Król Testu", zbieranie="2026-11-22"), id="o2")]}
+        self.assertEqual([k["nazwa"] for k in K.nalezne(PROFIL5, dane, TERAZ)], ["Gamma Wrap"])
+        pozniej = TERAZ + datetime.timedelta(days=1)                       # Alfa: 6,5 dnia (zapas 12 h)
+        self.assertEqual([k["nazwa"] for k in K.nalezne(PROFIL5, dane, pozniej)], ["Alfa Detailing", "Gamma Wrap"])
+        duzo_pozniej = datetime.datetime(2026, 12, 19, 12, 0)               # Beta: 27,5 dnia, zwykły
+        self.assertIn("Wrocław Beta / Król Testu", [k["nazwa"] for k in K.nalezne(PROFIL5, dane, duzo_pozniej)])
+        proby_ = {"firmy": {"Gamma Wrap": {"proba": "2026-12-15T06:00", "brak_dostepu": []}}}
+        self.assertEqual(K.nalezne(PROFIL5, dane, TERAZ, proby_), [])       # próba też liczy się jak sprawdzenie
+        self.assertEqual(K.priorytet({"priorytet": "Wysoki"}), "wysoki")
+        self.assertEqual(K.priorytet({}), "zwykly")
+
+    def test_zbierz_tylko_nalezne(self):
+        wywolania = []
+
+        def uruchom(args, wejscie, timeout):
+            wywolania.append(wejscie)
+            return 0, json.dumps({"obserwacje": [
+                {"firma": "Gamma Wrap", "kanal": "strona", "co": "usluga", "opis": "Nowa usługa: wygłuszanie"},
+                {"firma": "Alfa Detailing", "kanal": "strona", "co": "usluga", "opis": "Spoza przebiegu"}],
+                "brak_dostepu": [{"firma": "Gamma Wrap", "kanal": "instagram", "powod": "wymaga logowania"}]}), ""
+        rej = AtrapaRejestru([dict(obs(zbieranie="2026-12-14"), id="o1"),
+                              dict(obs(firma="Wrocław Beta / Król Testu", zbieranie="2026-12-01"), id="o2")])
+        wynik = K.zbierz("p1", PROFIL5, rej, TERAZ, uruchom=uruchom, wybor=WYBOR)
+        self.assertEqual(wynik["firmy"], ["Gamma Wrap"])
+        self.assertEqual((wynik["nowe"], wynik["odrzucone"]), (1, 1))     # Alfa nie była w tym przebiegu
+        self.assertEqual(wynik["brak_dostepu"], [{"firma": "Gamma Wrap", "kanal": "instagram",
+                                                  "powod": "wymaga logowania"}])
+        self.assertNotIn("1. Alfa Detailing", wywolania[0])
+
+    def test_nowe_ceny_na_tej_samej_stronie(self):
+        if "konkurencja" not in getattr(R, "WSZYSTKIE_RODZAJE", R.RODZAJE):
+            self.skipTest("rejestr jeszcze bez rodzaju konkurencja")
+
+        def odp(cena):
+            return lambda a, w, t: (0, json.dumps({"obserwacje": [
+                {"firma": "Alfa Detailing", "kanal": "strona", "co": "cena", "opis": "Cennik wygłuszania",
+                 "link": "https://alfa.example.pl/cennik", "ceny": [{"usluga": "Wygłuszanie drzwi",
+                                                                     "cena_od": cena}]}]}), "")
+        with tempfile.TemporaryDirectory() as tmp:
+            rej = R.Rejestr(katalog=tmp)
+            a = K.zbierz("p1", PROFIL5, rej, TERAZ, uruchom=odp(1490), wybor=WYBOR, wszystkie=True)
+            b = K.zbierz("p1", PROFIL5, rej, TERAZ, uruchom=odp(1490), wybor=WYBOR, wszystkie=True)
+            c = K.zbierz("p1", PROFIL5, rej, TERAZ, uruchom=odp(1290), wybor=WYBOR, wszystkie=True)
+            self.assertEqual([(x["nowe"], x["duplikaty"]) for x in (a, b, c)], [(1, 0), (0, 1), (1, 0)])
+            ceny = K.porownanie_cen(rej.wczytaj("p1"), PROFIL5)
+            self.assertEqual([x["cena_od"] for x in ceny[0]["konkurenci"]], [1290])
+
+    def test_porownanie_cen(self):
+        dane = {"konkurencja": [
+            dict(obs(kiedy="2026-12-01", co="cena", ceny=[{"usluga": "Wygłuszanie drzwi", "cena_od": 1800}]), id="o1"),
+            dict(obs(kiedy="2026-12-10", co="cena", ceny=[{"usluga": "wygłuszanie drzwi", "cena_od": 1500},
+                                                          {"usluga": "PPF maska", "cena_od": 2500}]), id="o2"),
+            dict(obs(firma="Wrocław Beta / Król Testu", co="cena", kiedy="2026-12-05",
+                     ceny=[{"usluga": "Wygłuszanie: drzwi + nadkola przód", "cena_od": 2600}]), id="o3")]}
+        wynik = K.porownanie_cen(dane, PROFIL5)
+        self.assertEqual([r["usluga"] for r in wynik], ["Wygłuszanie: drzwi przód", "Wygłuszanie: drzwi + nadkola przód",
+                                                        "Pakiet ceramika", "PPF maska"])
+        self.assertEqual(wynik[0]["nasza_cena"], 1590)
+        self.assertEqual([(x["firma"], x["cena_od"], x["kiedy"]) for x in wynik[0]["konkurenci"]],
+                         [("Alfa Detailing", 1500, "2026-12-10")])           # ostatnia cena firmy
+        self.assertEqual([x["firma"] for x in wynik[1]["konkurenci"]], ["Wrocław Beta / Król Testu"])
+        self.assertEqual(wynik[2]["konkurenci"], [])
+        self.assertEqual((wynik[3]["nasza_cena"], wynik[3]["konkurenci"][0]["cena_od"]), (None, 2500))
+
+    def test_propozycje_z_rynku(self):
+        dane = {"konkurencja": [
+            dict(obs(firma="Wrocław Beta / Król Testu", kanal="meta_reklamy", co="reklama",
+                     opis="Nowa reklama PPF", kiedy="2026-12-14"), id="o1"),                 # zwykły: pomijana
+            dict(obs(kanal="strona", co="cena", opis="Cennik", kiedy="2026-12-13",
+                     ceny=[{"usluga": "Wygłuszanie drzwi", "cena_od": 1200}]), id="o2"),     # 25% taniej
+            dict(obs(kanal="facebook", co="post", opis="Święta: -15% na wygłuszanie do 24.12", kiedy="2026-12-14",
+                     liczby={"reakcje": 40, "komentarze": 6}), id="o3"),                      # promocja
+            dict(obs(kanal="strona", co="usluga", opis="Nowa usługa: car audio", kiedy="2026-12-12"), id="o4"),
+            dict(obs(opis="Stara promocja -20%", co="promocja", zbieranie="2026-12-01"), id="o5"),  # przed od
+        ]}
+        props = K.propozycje_z_rynku(dane, PROFIL5, {}, TERAZ, "2026-12-15T06:00")
+        self.assertEqual(len(props), 2)
+        self.assertEqual([p["regula"] for p in props], ["rynek_promocja", "rynek_cena"])
+        for p in props:
+            self.assertEqual((p["zrodlo_prop"], p["stan"], p["obiekt"]), ("konkurencja", "czeka", "Alfa Detailing"))
+            self.assertTrue(odwolania_do_wiedzy(p["dlaczego_teoria"]), p["dlaczego_teoria"])
+            self.assertIsNone(PROMO.search(W.norm(p["co"])), p["co"])        # nigdy rabat ani promocja w treści
+            self.assertIn(p["miernik"], R.MIERNIKI)
+            self.assertIsNone(R.waliduj("propozycje", p)[1])
+            for m in W.MYSLNIKI:
+                self.assertNotIn(m, json.dumps(p, ensure_ascii=False))
+        self.assertIn("40 reakcji", props[0]["dlaczego_rynek"])
+        self.assertIn("-15%", props[0]["dlaczego_rynek"])
+        self.assertIn("1200 zł", props[1]["dlaczego_rynek"])
+        self.assertIn("1590 zł", props[1]["dlaczego_rynek"])
+        self.assertIn("25%", props[1]["dlaczego_rynek"])
+        # czekająca propozycja o tym samym kluczu nie wraca, miejsce dostaje następna (nowa usługa)
+        dane["propozycje"] = [dict(props[0], id="p1")]
+        self.assertEqual([p["regula"] for p in K.propozycje_z_rynku(dane, PROFIL5, {}, TERAZ, "2026-12-15T06:00")],
+                         ["rynek_cena", "rynek_usluga"])
+        self.assertEqual(K.propozycje_z_rynku({}, PROFIL5, {}, TERAZ, None), [])
+
+
+class ViraleRunda5(unittest.TestCase):
+    def test_format_osobno(self):
+        zdjecia = [migawka(i + 1, v, 2 + i, obiekt="Post %d (zdjecie)" % i) for i, v in enumerate([100, 110, 90, 100, 105])]
+        rolki = [migawka(i + 10, v, 2 + i, obiekt="Film %d (rolka)" % i) for i, v in enumerate([300, 320, 310, 290, 330])]
+        dane = {"wskazniki": zdjecia + rolki, "leady": [], "kampanie": []}
+        self.assertEqual(V.wykryj(dane, MALE, TERAZ), [])           # razem 330 byłoby 3× mediany 110
+        rolki[-1]["zasieg"] = 1000
+        v = V.wykryj(dane, MALE, TERAZ)
+        self.assertEqual([(x["format"], x["wartosc"], x["mediana"]) for x in v], [("rolka", 1000, 305)])
+        self.assertIn("Nasza rolka", v[0]["zdanie"])
+
+    def zapisz_post(self, katalog, nazwa, kind, zasieg, czas=None, scenariusz=None):
+        k = os.path.join(katalog, "posty", nazwa)
+        os.makedirs(k)
+        with open(os.path.join(k, "wyniki.json"), "w", encoding="utf-8") as f:
+            json.dump({"kanaly": {"instagram": {"kind": kind, "reels": kind == "reels", "error": "",
+                                                "link": "https://www.instagram.com/p/%s/" % nazwa,
+                                                "liczby": {"zasieg": zasieg}}}}, f)
+        with open(os.path.join(k, "post.md"), "w", encoding="utf-8") as f:
+            f.write("# Film · Cisza w aucie\n\n## Post\n\nSłyszysz opony? Tak brzmi auto przed wygłuszeniem. Dalej.\n")
+        if czas:
+            with open(os.path.join(k, "wyslane.json"), "w", encoding="utf-8") as f:
+                json.dump({"stan": "opublikowane", "czas": czas}, f)
+        if scenariusz:
+            with open(os.path.join(k, "scenariusz.md"), "w", encoding="utf-8") as f:
+                f.write(scenariusz)
+
+    def test_karta_jak_i_przypisanie(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, z in enumerate([200, 210, 190, 205, 195]):
+                self.zapisz_post(tmp, "2026-12-%02d-zdjecie" % (2 + i), "post", z)
+            for i, z in enumerate([600, 650, 620, 640]):
+                self.zapisz_post(tmp, "2026-12-%02d-rolka" % (2 + i), "reels", z)
+            self.zapisz_post(tmp, "2026-12-08-rolka", "reels", 2500, czas="2026-12-08 18:30",
+                             scenariusz="## Co nagrać\n\n- [ ] Hak: drzwi zamykane z hukiem, zbliżenie / 2 s\n"
+                                        "- [ ] Ujęcie / 3 s\n\nRazem ok. 18 s po montażu.\n")
+            dane = {"wskazniki": [], "kampanie": [],
+                    "leady": [lead(1, "meta", "2026-12-09T10:00", "klient", 3000)]}   # tylko kanał meta
+            v = V.wykryj(dane, {}, TERAZ, folder=tmp)
+            self.assertEqual(len(v), 1)
+            v = v[0]
+            self.assertEqual((v["format"], v["wartosc"], v["mediana"]), ("rolka", 2500, 630))
+            self.assertEqual(v["jak"], {"format": "rolka", "temat": "Cisza w aucie", "dlugosc_s": 18,
+                                        "godzina": "18:30", "hak": "drzwi zamykane z hukiem, zbliżenie"})
+            s = v["skutek"]
+            self.assertEqual((s["przypisanie"], s["przychod"], s["wynik"], s["zysk_szac"]), ("brak", None, None, None))
+            self.assertIn("Nie da się przypisać leadów do tego posta (brak kodu albo źródła)", v["zdanie"])
+            self.assertNotIn("0 zł", v["zdanie"])
+            # bez scenariusza: hak to pierwsze zdanie posta, długość nieznana
+            jak = [p for p in V.punkty(dane, tmp) if p["kiedy"].day == 2 and p["format"] == "rolka"][0]["jak"]
+            self.assertEqual((jak["hak"], jak["dlugosc_s"], jak["godzina"]), ("Słyszysz opony?", None, None))
+
+    def test_reklama_z_kodem(self):
+        def dane(leady):
+            return {"wskazniki": [migawka(i + 1, v, 2 + i, kanal="meta", poziom="reklama", obiekt="R%d" % i,
+                                          kod="R%d" % i, wydane=40) for i, v in enumerate([500, 400, 450, 500, 2000])],
+                    "kampanie": [], "leady": leady}
+        bez = V.wykryj(dane([lead(1, "meta", "2026-12-07T10:00")]), {}, TERAZ)[0]["skutek"]
+        self.assertEqual((bez["przypisanie"], bez["wynik"]), ("brak", None))
+        z_kodami = V.wykryj(dane([lead(1, "meta", "2026-12-07T10:00", kod="R1")]), {}, TERAZ)[0]
+        self.assertEqual((z_kodami["skutek"]["przypisanie"], z_kodami["skutek"]["kontakty"],
+                          z_kodami["skutek"]["wynik"]), ("kod", 0, -40))   # inne leady mają kody: 0 to pomiar
+        self.assertIn("-40 zł", z_kodami["zdanie"])
+
+    def test_propozycje_z_viralow(self):
+        jak = {"format": "rolka", "temat": "Cisza w aucie", "dlugosc_s": 18, "godzina": "18:30",
+               "hak": "drzwi zamykane z hukiem"}
+        skutek = {"przypisanie": "brak", "przypisanie_opis": V.BRAK_PRZYPISANIA}
+        baza = {"kto": "my", "firma": None, "gdzie": "instagram", "poziom": "post", "miara": "zasieg",
+                "mediana": 630, "punkty": 5, "skutek": skutek, "link": None, "co": "Film"}
+        virale = [dict(baza, id="v1", kiedy="2026-12-08T18:30", format="rolka", jak=jak, wartosc=2500, mnoznik=4.0),
+                  dict(baza, id="v2", kiedy="2026-12-09", format="zdjecie", wartosc=900, mnoznik=4.3,
+                       jak=dict(jak, format="zdjecie", temat="Promocja -10% na wygłuszanie", dlugosc_s=None)),
+                  dict(baza, id="v3", kiedy="2026-12-10", format=None, poziom="reklama", wartosc=9000, mnoznik=9,
+                       jak=None),
+                  dict(baza, id="v4", kiedy="2026-11-20", format="rolka", jak=jak, wartosc=5000, mnoznik=8)]
+        props = V.propozycje_z_viralow(virale, {"kanaly": ["instagram", "tiktok"]}, TERAZ)
+        self.assertEqual([p["regula"] for p in props], ["viral_zdjecie", "viral_rolka"])
+        zdj, rolka = props
+        self.assertIn("Nagraj następną rolkę w tym formacie", rolka["co"])
+        for fragment in ("„Cisza w aucie”", "ok. 18 s", "drzwi zamykane z hukiem", "18:30", "TikTok"):
+            self.assertIn(fragment, rolka["co"])
+        self.assertIn("4× mediany 630", rolka["dlaczego_rynek"])
+        self.assertIn("nie da się przypisać", rolka["dlaczego_rynek"])
+        self.assertEqual(rolka["klucz"], "viral_rolka|instagram rolka")
+        self.assertIsNone(PROMO.search(W.norm(zdj["co"])), zdj["co"])        # temat z rabatem nie trafia do treści
+        for p in props:
+            self.assertEqual((p["zrodlo_prop"], p["miernik"], p["stan"]), ("viral", "zasieg", "czeka"))
+            self.assertTrue(odwolania_do_wiedzy(p["dlaczego_teoria"]), p["dlaczego_teoria"])
+            self.assertIsNone(R.waliduj("propozycje", p)[1])
+        rywal = dict(baza, id="v5", kto="konkurencja", firma="Alfa Detailing", kiedy="2026-12-12", format="rolka",
+                     poziom="film", miara="wyswietlenia", wartosc=9000, mnoznik=5, skutek=None, jak=None,
+                     co="Film o wygłuszaniu")
+        p = V.propozycje_z_viralow([rywal], {}, TERAZ)[0]
+        self.assertEqual((p["regula"], p["obiekt"]), ("viral_konkurencja", "Alfa Detailing"))
+        self.assertIn("Film o wygłuszaniu", p["dlaczego_rynek"])
+        self.assertEqual(V.propozycje_z_viralow([], {}, TERAZ), [])
+
+
 # ---------- dane S&S ----------
 
 class DaneShield(unittest.TestCase):
@@ -439,9 +702,13 @@ class DaneShield(unittest.TestCase):
         self.assertEqual(len(nazwy), 23)
         self.assertEqual(len(set(map(W.norm, nazwy))), len(nazwy))
         self.assertIn("4ohmy", nazwy)
+        self.assertEqual(sorted(x["nazwa"] for x in p["konkurenci"] if x["priorytet"] == "wysoki"),
+                         ["4ohmy", "Decybel Solution", "PC Auto / wyciszaniesamochodu.pl", "PapaDetailer",
+                          "Sound LAB", "TOP Auto Wrocław"])
+        self.assertEqual({x["priorytet"] for x in p["konkurenci"]}, {"wysoki", "zwykly"})
         for x in p["konkurenci"]:
             self.assertEqual(set(x), {"nazwa", "strona", "facebook", "instagram", "tiktok", "youtube", "google",
-                                      "uslugi", "uwagi"})
+                                      "uslugi", "uwagi", "priorytet"})
             for pole in ("strona", "facebook", "instagram", "tiktok", "youtube", "google"):
                 self.assertTrue(x[pole] is None or x[pole].startswith("https://"), (x["nazwa"], pole))
             self.assertFalse(W.ma_telefon(json.dumps(x, ensure_ascii=False)), x["nazwa"])

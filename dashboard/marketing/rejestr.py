@@ -24,7 +24,8 @@ Decyzje szczegółowe:
 - konkurencja (runda 4): walidację robi konkurencja.waliduj_wpis (import leniwy, telefony zamieniane na „[telefon]”);
   duplikat (ta sama firma i link albo firma, kanał i opis) nie powstaje: dodaj daje 200 z istniejącym wpisem
   i polem "duplikat": true (pole tylko w odpowiedzi, nie w pliku).
-- decyzje (runda 4): pola opcjonalne propozycja, obiekt, miernik, zgodnosc, ocena; zgodnosc i ocena wylicza kod
+- propozycje (runda 5): reguly (lista id), priorytet (1 = najważniejsza), stan „kolejka”, ocena_po, zgodnosc.
+- decyzje (runda 4 i 5): pola opcjonalne propozycja, obiekt, miernik, zgodnosc, ocena, wykonanie; zgodnosc i ocena wylicza kod
   (decyzje.py), rejestr sprawdza tylko typy. Pola nowe pojawiają się w wpisie tylko, gdy je podano.
 - transakcja(pid, f): odczyt-zmiana-zapis pod blokadą dla kilku wpisów naraz (np. decyzja i propozycja);
   zmienione i nowe wpisy przechodzą walidację, nowe dostają id.
@@ -72,7 +73,9 @@ KOLEJ = ("wlasciciel", "klient")
 LICZNIKI = ("wyswietlenia", "zasieg", "klikniecia", "wyswietlenia_strony", "rozmowy", "zgloszenia")
 ZRODLA_PROPOZYCJI = ("kontrola", "orkiestrator", "konkurencja", "viral", "reczna")
 MIERNIKI = ("kontakty", "koszt_kontaktu", "wydane", "zasieg", "ogledziny", "klienci", "inne")
-STANY_PROPOZYCJI = ("czeka", "przyjeta", "odrzucona", "wygasla")
+STANY_PROPOZYCJI = ("czeka", "kolejka", "przyjeta", "odrzucona", "wygasla")
+STANY_WYKONANIA = ("czeka", "wykonana", "niewykonana")
+ZRODLA_WYKONANIA = ("rejestr", "wlasciciel")
 SWIATLA_OCENY = ("zielone", "zolte", "czerwone", "za_wczesnie", "brak_danych")
 LIMIT_ZGODNOSCI = 20
 
@@ -387,7 +390,8 @@ def _decyzja(w):
             "obiekt": lambda v: _tekst(v, "Obiekt", nazwa=True) or None,
             "miernik": lambda v: _wybor(v, MIERNIKI, "Miernik", "") or None,
             "zgodnosc": _zgodnosc,
-            "ocena": _ocena}
+            "ocena": _ocena,
+            "wykonanie": _wykonanie}
     for pole, f in nowe.items():
         if pole in w:
             d[pole] = f(w.get(pole))
@@ -405,6 +409,39 @@ def _ma_odwolanie(tekst):
     return "wiedza/" in n or "z kursu" in n
 
 
+def _lista_regul(lista, regula):
+    """Lista id reguł propozycji (runda 5: jedna propozycja z kilku reguł tego samego działania)."""
+    if lista is None:
+        return [regula.strip()] if isinstance(regula, str) and regula.strip() else []
+    if not isinstance(lista, list) or len(lista) > 30:
+        raise Blad("Reguły: lista id reguł (najwyżej 30).")
+    out = []
+    for r in lista:
+        if not isinstance(r, str) or not re.fullmatch(r"[a-z0-9_]{1,60}", r.strip()):
+            raise Blad("Reguły: id reguły małymi literami, np. follow_up.")
+        if r.strip() not in out:
+            out.append(r.strip())
+    return out
+
+
+def _priorytet(v):
+    if v is None or v == "":
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or W.liczba(v) is None or int(v) != v or v < 1:
+        raise Blad("Priorytet: liczba całkowita od 1.")
+    return int(v)
+
+
+def _wykonanie(v):
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        raise Blad("Wykonanie: obiekt {stan, kiedy, zrodlo}.")
+    return {"stan": _wybor(v.get("stan"), STANY_WYKONANIA, "Wykonanie: stan", "czeka"),
+            "kiedy": _kiedy(v.get("kiedy"), "Wykonanie: kiedy"),
+            "zrodlo": _wybor(v.get("zrodlo"), ZRODLA_WYKONANIA, "Wykonanie: źródło", "rejestr")}
+
+
 def _propozycja(w):
     p = {"kiedy": _kiedy(w.get("kiedy"), "Kiedy", True),
          "zrodlo_prop": _wybor(w.get("zrodlo_prop"), ZRODLA_PROPOZYCJI, "Źródło propozycji", "reczna"),
@@ -419,7 +456,11 @@ def _propozycja(w):
          "stan": _wybor(w.get("stan"), STANY_PROPOZYCJI, "Stan", "czeka"),
          "odpowiedz_kiedy": _kiedy(w.get("odpowiedz_kiedy"), "Kiedy odpowiedź"),
          "decyzja": _id_wpisu(w.get("decyzja"), "d", "Decyzja"),
-         "powod_odrzucenia": _tekst(w.get("powod_odrzucenia"), "Powód odrzucenia")}
+         "powod_odrzucenia": _tekst(w.get("powod_odrzucenia"), "Powód odrzucenia"),
+         "reguly": _lista_regul(w.get("reguly"), w.get("regula")),
+         "priorytet": _priorytet(w.get("priorytet")),
+         "ocena_po": _kiedy(w.get("ocena_po"), "Ocena po"),
+         "zgodnosc": _zgodnosc(w.get("zgodnosc")) or []}
     if not p["klucz"]:
         p["klucz"] = klucz_propozycji(p["regula"], p["obiekt"])
     p["klucz"] = p["klucz"].lower()
@@ -427,7 +468,7 @@ def _propozycja(w):
         raise Blad("Dlaczego (wiedza): podaj odwołanie do wiedzy („wiedza/plik.md, reguła”) albo „próg z kursu”.")
     if p["stan"] == "odrzucona" and not p["powod_odrzucenia"]:
         raise Blad("Odrzucona propozycja wymaga powodu.")
-    if p["stan"] == "czeka" and (p["decyzja"] or p["odpowiedz_kiedy"]):
+    if p["stan"] in ("czeka", "kolejka") and (p["decyzja"] or p["odpowiedz_kiedy"]):
         raise Blad("Propozycja czekająca nie ma jeszcze odpowiedzi ani decyzji.")
     _wspolne_pola(w, p)
     return p
@@ -500,7 +541,7 @@ def klucz(rodzaj, w):
     if rodzaj == "propozycje":
         return (w.get("klucz"), w.get("kiedy"))
     if rodzaj == "konkurencja":
-        return klucze_obserwacji(w)[0]
+        return klucze_obserwacji(w)[0] + (ceny_obserwacji(w),)
     return None
 
 
@@ -514,11 +555,27 @@ def klucze_obserwacji(w):
     return out
 
 
+def ceny_obserwacji(w):
+    """Znormalizowana lista cen obserwacji (usługa bez wielkości liter i polskich znaków, cena) albo None."""
+    ceny = (w or {}).get("ceny")
+    if not isinstance(ceny, list) or not ceny:
+        return None
+    out = []
+    for c in ceny:
+        if isinstance(c, dict):
+            v = W.liczba(c.get("cena_od"))
+            out.append((W.norm(c.get("usluga")), round(v, 2) if v is not None else None))
+    return tuple(sorted(out, key=lambda x: (x[0], x[1] if x[1] is not None else -1))) or None
+
+
 def duplikat_obserwacji(lista, w):
-    """Istniejąca obserwacja z tym samym kluczem co w (albo None)."""
+    """Istniejąca obserwacja z tym samym kluczem co w (albo None). Inna lista cen (po normalizacji: usługa i cena)
+    niż w istniejącej obserwacji o tym samym kluczu to nowy fakt, nie duplikat (np. nowy cennik pod tym samym
+    adresem)."""
     kl = set(klucze_obserwacji(w))
+    ceny = ceny_obserwacji(w)
     for x in lista or []:
-        if isinstance(x, dict) and kl & set(klucze_obserwacji(x)):
+        if isinstance(x, dict) and kl & set(klucze_obserwacji(x)) and ceny_obserwacji(x) == ceny:
             return x
     return None
 

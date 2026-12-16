@@ -1574,12 +1574,29 @@ def rozproszenie(ctx):
     for kontakty, koszt, n in sorted(wyniki_k, key=lambda x: (-x[0], x[1] if x[1] is not None else 1e9)):
         dowody.append("%s: %d %s%s." % (n, kontakty, odm(kontakty, "kontakt", "kontakty", "kontaktów"),
                                         ", koszt kontaktu %s" % zl(koszt) if koszt is not None else ""))
-    najl = sorted(wyniki_k, key=lambda x: (-x[0], x[1] if x[1] is not None else 1e9))[0] if wyniki_k else None
-    if najl and najl[0] > 0:
-        liczby["zostaw"] = najl[2]
-        krok = ("Zdecyduj, czy zostawić jedną kampanię kontaktową: zostaw %s, która już daje kontakty (%d%s), "
+    # którą zostawić: według wiedzy wiadomości przed formularzem (niższy próg wejścia: zasady-rynku.md zasada 4,
+    # meta-jak-to-dziala.md sekcja 3 pkt 2), spośród wszystkich kampanii kontaktowych z kontaktami, także wyłączonych
+    kandydaci = []
+    for k in _kampanie(ctx["dane"]):
+        if not kontaktowa(k):
+            continue
+        kk = koszt_kampanii(ctx, k)
+        if kk is None:
+            kandydaci.append((len(indeks(ctx)["leady_kamp"].get(K(k["nazwa"]), [])), None, k))
+        else:
+            kandydaci.append((kk["kontakty"], kk["wydane"] / kk["kontakty"] if kk["kontakty"] else None, k))
+    kandydaci = [x for x in kandydaci if x[0] > 0]
+    kandydaci.sort(key=lambda x: (x[2].get("cel") != "rozmowy", -x[0], x[1] if x[1] is not None else 1e9))
+    najl = kandydaci[0] if kandydaci else None
+    if najl:
+        nazwa = najl[2]["nazwa"]
+        liczby["zostaw"] = nazwa
+        wl_k = {K(n) for n in wl}
+        wiad = " (wiadomości mają niższy próg niż formularz)" if najl[2].get("cel") == "rozmowy" else ""
+        wlacz = "" if K(nazwa) in wl_k else "; jest wyłączona: najpierw włącz ją ponownie"
+        krok = ("Zdecyduj, czy zostawić jedną kampanię kontaktową: zostaw %s%s, która dawała kontakty (%d%s)%s, "
                 "i nie wyłączaj jej, zanim inna się sprawdzi; ogranicz przekazy do 1-2 (decyzja właściciela)."
-                % (najl[2], najl[0], ", %s za kontakt" % zl(najl[1]) if najl[1] is not None else ""))
+                % (nazwa, wiad, najl[0], ", %s za kontakt" % zl(najl[1]) if najl[1] is not None else "", wlacz))
     else:
         krok = "Zdecyduj, czy zostawić jedną kampanię kontaktową i 1-2 przekazy (decyzja właściciela)."
     return wynik(f, "zolte", "Budżet rozproszony: %s jednocześnie. Każda dzieli małą liczbę zdarzeń."

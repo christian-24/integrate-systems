@@ -284,6 +284,18 @@ print(json.dumps({"out": out, "errs": errs}, ensure_ascii=False))
 """
 
 
+class SilnikPanel(unittest.TestCase):
+    """Bez renderu: panel.html ma podzakładki silnika w kolejności umowy i wywołania API rundy 4 i 5."""
+
+    def test_podzakladki_i_api(self):
+        html = Path(DASH, "panel.html").read_text(encoding="utf-8")
+        self.assertIn("const MK_SUBS=[['kr','Kierunek'],['dc','Decyzje'],['rn','Rynek'],['rj','Rejestr'],['pl','Plan'],['dk','Dokumenty']];", html)
+        for s in ("/api/marketing/decyzje", "/api/marketing/rynek", "/api/marketing/obserwacja?project=",
+                  "/api/marketing/propozycja/przyjmij", "/api/marketing/propozycja/odrzuc", "/api/marketing/konkurencja/zbierz",
+                  "/api/marketing/decyzja/wykonanie", "rodzaj:'konkurencja'", 'rel="noopener noreferrer"', "propozycje_czeka"):
+            self.assertIn(s, html)
+
+
 @unittest.skipUnless(PW and not os.environ.get("PANEL_TESTY_BEZ_RENDERU"), "brak Playwright albo PANEL_TESTY_BEZ_RENDERU")
 class Widok(Duzy):
     def setUp(self):

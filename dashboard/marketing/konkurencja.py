@@ -5,8 +5,9 @@ Write, bez MCP (`--strict-mcp-config`), bez zapisu sesji, prompt na standardowym
 środowisko i sprzątanie grupy procesów jak w orkiestratorze (te same funkcje). Silnik tylko czyta publiczne strony:
 nie loguje się, nie komentuje, nie pisze do nikogo.
 
-Wpis (rodzaj `konkurencja` w rejestrze, prefiks `k`), model w dashboard/marketing/UMOWA.md, „Runda 4”:
-{"id","kiedy","firma","kanal","co","opis","surowe","link","liczby","zbieranie","zrodlo","uwagi"}.
+Wpis (rodzaj `konkurencja` w rejestrze, prefiks `o`), model w dashboard/marketing/UMOWA.md, „Runda 4” i „Runda 5”:
+{"id","kiedy","firma","kanal","co","opis","surowe","link","liczby","ceny":[{"usluga","cena_od"}]|null,
+"aktywna_od": kiedy|null,"zbieranie","zrodlo","uwagi"}.
 Telefony w tekstach zamieniane na „[telefon]” (nie odrzucane). Pola z danymi osób odrzucane.
 
 Decyzje szczegółowe:
@@ -17,10 +18,18 @@ Decyzje szczegółowe:
 - Duplikat: ta sama firma + link (po normalizacji adresu: bez www, końcowego „/”, kotwicy i parametrów utm/fbclid)
   albo ta sama firma + kanał + opis (małe litery, bez polskich znaków i interpunkcji). Sprawdza `zbierz` przed
   `Rejestr.dodaj`; duplikat nie trafia do rejestru, liczy się w `duplikaty`.
+- Należność (runda 5): `priorytet` firmy `wysoki` = co 7 dni, `zwykly` (domyślny) = co 28 dni, licząc od ostatniej
+  obserwacji ze zbierania albo ostatniej próby (udany przebieg z tą firmą w prompcie). Próby i brak dostępu (ściana
+  logowania) leżą obok rejestru: `<katalog rejestru>/<pid>/konkurencja-proby.json` (0600), nie w rejestrze.
+- Propozycje z rynku (runda 5): najwyżej 2 na przebieg, z odwołaniem do wiedzy; nigdy rabat ani gratis w odpowiedzi
+  na promocję rywala (zasada właściciela): treść `co` nie zawiera słów rabatu ani promocji.
 """
+import datetime
 import json
+import os
 import re
 import subprocess
+import tempfile
 import urllib.parse
 
 from . import orkiestrator as O
@@ -41,6 +50,9 @@ NARZEDZIA = "WebFetch,WebSearch"       # jedyne narzędzia zbierania
 ZAKAZANE_NARZEDZIA = ("Bash,BashOutput,KillShell,Edit,Write,MultiEdit,NotebookEdit,Read,Glob,Grep,Task,Agent,"
                       "TodoWrite,Skill,SlashCommand")
 TELEFON_ZNAK = "[telefon]"
+MAX_CEN = 30
+LIMIT_USLUGI = 120
+PRIORYTETY = {"wysoki": 7, "zwykly": 28}           # dni między zbieraniami firmy
 
 _ALIASY_KANALOW = {"meta": "meta_reklamy", "reklamy_meta": "meta_reklamy", "biblioteka_reklam": "meta_reklamy",
                    "ads_library": "meta_reklamy", "fb": "facebook", "ig": "instagram", "tt": "tiktok",
@@ -56,9 +68,11 @@ class Blad(ValueError):
 
 
 class Obserwacje(list):
-    """Lista obserwacji z wyniku zbierania; `blad` (tekst|None) i `odrzucone` (liczba pominiętych pozycji)."""
+    """Lista obserwacji z wyniku zbierania; `blad` (tekst|None), `odrzucone` (liczba pominiętych pozycji),
+    `brak_dostepu` ([{"firma","kanal","powod"}]: ściana logowania albo strona bez treści)."""
     blad = None
     odrzucone = 0
+    brak_dostepu = ()
 
 
 # ---------- teksty ----------
@@ -159,6 +173,25 @@ def _liczby(wartosc):
     return out if jest else None
 
 
+def _ceny(wartosc):
+    if wartosc is None or wartosc == []:
+        return None
+    if not isinstance(wartosc, list):
+        raise Blad("Ceny: lista {usluga, cena_od}.")
+    if len(wartosc) > MAX_CEN:
+        raise Blad("Ceny: najwyżej %d pozycji." % MAX_CEN)
+    out = []
+    for i, c in enumerate(wartosc, 1):
+        if not isinstance(c, dict):
+            raise Blad("Ceny, pozycja %d: obiekt {usluga, cena_od}." % i)
+        usluga = _tekst(c.get("usluga"), "Ceny, pozycja %d: usługa" % i, True, LIMIT_USLUGI)
+        cena = W.liczba(c.get("cena_od"))
+        if cena is None or cena < 0:
+            raise Blad("Ceny, pozycja %d: cena_od musi być liczbą nieujemną (zł)." % i)
+        out.append({"usluga": usluga, "cena_od": int(cena) if cena == int(cena) else round(cena, 2)})
+    return out
+
+
 def _kiedy(wartosc, etykieta, wymagany=False, dzien=False):
     if wartosc is None or wartosc == "":
         if wymagany:
@@ -202,6 +235,8 @@ def waliduj_wpis(w, konkurenci=None):
                 "surowe": _tekst(w.get("surowe"), "Surowe", limit=LIMIT_SUROWE, wiersze=True),
                 "link": _link(w.get("link")),
                 "liczby": _liczby(w.get("liczby")),
+                "ceny": _ceny(w.get("ceny")),
+                "aktywna_od": _kiedy(w.get("aktywna_od"), "Aktywna od"),
                 "zbieranie": _kiedy(w.get("zbieranie"), "Zbieranie", dzien=True),
                 "zrodlo": _tekst(w.get("zrodlo"), "Źródło") or "",
                 "uwagi": _tekst(w.get("uwagi"), "Uwagi")}
@@ -261,21 +296,24 @@ def skrot_ostatnich(ostatnie, limit=MAX_OSTATNICH):
     return wiersze
 
 
-def prompt_zbierania(profil, ostatnie, teraz=None):
-    """Polecenie dla modelu po polsku: przejrzyj publiczne źródła konkurentów z profilu i zwróć wyłącznie JSON
-    z obserwacjami. Bez danych osób; pomija to, co jest w `ostatnie`."""
+def prompt_zbierania(profil, ostatnie, teraz=None, firmy=None):
+    """Polecenie dla modelu po polsku: przejrzyj publiczne źródła konkurentów (wszystkich z profilu albo `firmy`)
+    i zwróć wyłącznie JSON z obserwacjami i brakami dostępu. Bez danych osób; pomija to, co jest w `ostatnie`."""
     profil = profil if isinstance(profil, dict) else {}
     firma = profil.get("firma") or "projekt"
-    konkurenci = lista_konkurentow(profil)
+    konkurenci = lista_konkurentow(profil) if firmy is None else [k for k in firmy if isinstance(k, dict)]
     linie = []
     for i, k in enumerate(konkurenci, 1):
         adresy = ["%s: %s" % (pole, k[pole]) for pole in ("strona", "facebook", "instagram", "tiktok", "youtube",
                                                           "google") if isinstance(k.get(pole), str) and k[pole]]
-        linie.append("%d. %s (usługi: %s). %s Biblioteka reklam Meta: %s" % (
+        linie.append("%d. %s (usługi: %s%s). %s Biblioteka reklam Meta: %s" % (
             i, k["nazwa"].strip(), k.get("uslugi") or "brak danych",
+            ", priorytet wysoki" if k.get("priorytet") == "wysoki" else "",
             ("Adresy: " + "; ".join(adresy) + ".") if adresy else "Adresy: brak, wyszukaj profile po nazwie.",
             _biblioteka_reklam(k["nazwa"].split("/")[0].strip())))
-    ostatnie_linie = skrot_ostatnich(ostatnie)
+    nazwy_uslug = [c.get("usluga") for c in profil.get("cennik") or [] if isinstance(c, dict) and c.get("usluga")]
+    ostatnie_linie = skrot_ostatnich([o for o in ostatnie or [] if isinstance(o, dict)
+                                      and (firmy is None or dopasuj_firme(o.get("firma"), konkurenci))])
     dzis = teraz.strftime("%d.%m.%Y") if teraz is not None else None
     wiersze = [
         "Zbierasz publiczne informacje o konkurencji firmy „%s” (%s, %s)%s." % (
@@ -285,17 +323,21 @@ def prompt_zbierania(profil, ostatnie, teraz=None):
         "Zasady (bezwzględne):",
         "- Tylko czytasz publiczne strony (WebSearch, WebFetch). Nie logujesz się nigdzie, nie zakładasz kont,",
         "  nie komentujesz, nie reagujesz, nie obserwujesz profili i nie piszesz do nikogo.",
+        "- Facebook, Instagram, TikTok i Biblioteka reklam Meta często pokazują ścianę logowania albo pustą stronę.",
+        "  Wtedy nie zgaduj treści ani liczb: dopisz pozycję do listy brak_dostepu (firma, kanał, powód) i idź dalej.",
         "- Nie zapisujesz imion ani nazwisk osób (także autorów opinii i komentarzy) ani numerów telefonów:",
         "  piszesz „klient”, „autor opinii”; telefonów nie przepisujesz.",
         "- Nie zmyślasz. Liczby tylko widoczne na stronie (reakcje, komentarze, udostępnienia, wyświetlenia,",
         "  liczba opinii, ocena); brak liczby = null. Gdy strona się nie otwiera, pomiń ją.",
         "- Piszesz po polsku, rzeczowo, bez długich myślników (tylko zwykły łącznik -).",
         "",
-        "Dla każdej firmy sprawdź: aktywne reklamy w Bibliotece reklam Meta, stronę www (oferta, ceny, promocje,",
-        "nowe usługi), profile Facebook, Instagram, TikTok i YouTube (najnowsze posty i filmy z ostatnich 30 dni),",
-        "oceny i liczbę opinii w Google. Zapisz tylko to, co nowe albo zmienione.",
+        "Dla każdej firmy sprawdź: aktywne reklamy w Bibliotece reklam Meta (z datą „aktywna od”, jeśli widoczna),",
+        "stronę www (oferta, ceny, promocje, nowe usługi), profile Facebook, Instagram, TikTok i YouTube (najnowsze",
+        "posty i filmy z ostatnich 30 dni), oceny i liczbę opinii w Google. Zapisz tylko to, co nowe albo zmienione.",
+        "Ceny: gdy strona podaje cennik, wpisz pozycje w polu ceny (cena „od” w zł). Gdy usługa jest tą samą co",
+        "w naszym cenniku, użyj naszej nazwy: %s." % ("; ".join(_krotko(n, 60) for n in nazwy_uslug[:15]) or "brak"),
         "",
-        "Konkurenci (tylko te firmy, nazwa w polu firma dokładnie jak niżej):",
+        "Konkurenci do sprawdzenia w tym przebiegu (nazwa w polu firma dokładnie jak niżej):",
     ] + (linie or ["brak listy"]) + [
         "",
         "Już zapisane obserwacje (firma | kanał | co | dzień | link | opis); nie zwracaj ich ponownie:",
@@ -303,10 +345,13 @@ def prompt_zbierania(profil, ostatnie, teraz=None):
         "",
         "Odpowiedz wyłącznie obiektem JSON, bez innego tekstu (najwyżej %d obserwacji):" % MAX_OBSERWACJI,
         '{"obserwacje": [{"firma": "nazwa z listy", "kanal": "%s", "co": "%s", '
-        '"kiedy": "RRRR-MM-DD (dzień publikacji, gdy widoczny) albo null", "opis": "krótko, do %d znaków", '
+        '"kiedy": "RRRR-MM-DD (dzień publikacji, gdy widoczny) albo null", '
+        '"aktywna_od": "RRRR-MM-DD (start reklamy w Bibliotece reklam) albo null", "opis": "krótko, do %d znaków", '
         '"surowe": "tekst ze strony bez imion i telefonów, do %d znaków", "link": "https://... albo null", '
         '"liczby": {"reakcje": null, "komentarze": null, "udostepnienia": null, "wyswietlenia": null, '
-        '"opinie": null, "ocena": null}}]}' % ("|".join(KANALY), "|".join(CO), LIMIT_OPIS, LIMIT_SUROWE),
+        '"opinie": null, "ocena": null}, "ceny": [{"usluga": "nazwa", "cena_od": 0}] albo null}], '
+        '"brak_dostepu": [{"firma": "nazwa z listy", "kanal": "facebook|instagram|tiktok|meta_reklamy|...", '
+        '"powod": "np. wymaga logowania"}]}' % ("|".join(KANALY), "|".join(CO), LIMIT_OPIS, LIMIT_SUROWE),
     ]
     return W.bez_myslnikow("\n".join(wiersze), " - ")
 
@@ -333,7 +378,9 @@ def polecenie_zbierania(wybor_modelu, prompt=None):
 # ---------- odpowiedź modelu ----------
 
 def _json_obserwacji(tekst):
-    """(lista pozycji|None, błąd). Szuka obiektu z polem „obserwacje” albo listy obiektów (także w bloku ```json)."""
+    """(lista pozycji|None, błąd). Szuka obiektu z polem „obserwacje” albo listy obiektów (także w bloku ```json).
+    Znaleziony obiekt (z polem brak_dostepu) zostaje w `_json_obserwacji.ostatni`."""
+    _json_obserwacji.ostatni = None
     dekoder = json.JSONDecoder()
     lista = None
     for m in re.finditer(r"[\[{]", tekst):
@@ -342,6 +389,7 @@ def _json_obserwacji(tekst):
         except ValueError:
             continue
         if isinstance(obj, dict) and isinstance(obj.get("obserwacje"), list):
+            _json_obserwacji.ostatni = obj
             return obj["obserwacje"], ""
         if lista is None and isinstance(obj, list) and all(isinstance(x, dict) for x in obj):
             lista = obj
@@ -375,6 +423,39 @@ def _kiedy_obserwacji(wartosc, teraz):
     return W.kiedy_tekst(dt, W.sam_dzien(wartosc))
 
 
+def _ceny_z_modelu(ceny):
+    """Poprawne pozycje cen (zła pozycja odpada, reszta zostaje)."""
+    out = []
+    for c in ceny if isinstance(ceny, list) else []:
+        try:
+            out += _ceny([c]) or []
+        except Blad:
+            continue
+    return out[:MAX_CEN] or None
+
+
+def _aktywna_od(wartosc, teraz):
+    dt = W.parse_kiedy(wartosc) if isinstance(wartosc, str) else None
+    return W.kiedy_tekst(dt, W.sam_dzien(wartosc)) if dt is not None and dt <= teraz else None
+
+
+def _brak_dostepu(lista, konkurenci):
+    out = []
+    for b in lista if isinstance(lista, list) else []:
+        if not isinstance(b, dict):
+            continue
+        firma = dopasuj_firme(b.get("firma"), konkurenci) if isinstance(b.get("firma"), str) else None
+        if firma is None:
+            continue
+        try:
+            kanal = _wybor(b.get("kanal"), KANALY, _ALIASY_KANALOW, "Kanał", "inne")
+        except Blad:
+            kanal = "inne"
+        powod = _krotko(re.sub(r"\s+", " ", czysc_telefony(W.bez_myslnikow(str(b.get("powod") or "")))), 160)
+        out.append({"firma": firma, "kanal": kanal, "powod": powod or "brak dostępu bez logowania"})
+    return out[:100]
+
+
 def parsuj_wynik(tekst, profil, teraz):
     """Obserwacje (lista `Obserwacje`) z odpowiedzi modelu. Nigdy nie rzuca: przy złym JSON pusta lista z `blad`.
     Odrzuca firmy spoza profil.konkurenci i pozycje, które nie przechodzą walidacji (liczba w `odrzucone`);
@@ -391,6 +472,7 @@ def parsuj_wynik(tekst, profil, teraz):
             return wynik
         konkurenci = lista_konkurentow(profil)
         dzien = W.kiedy_tekst(teraz, True)
+        wynik.brak_dostepu = _brak_dostepu((_json_obserwacji.ostatni or {}).get("brak_dostepu"), konkurenci)
         for p in pozycje:
             if len(wynik) >= MAX_OBSERWACJI:
                 wynik.odrzucone += 1
@@ -410,6 +492,8 @@ def parsuj_wynik(tekst, profil, teraz):
                       or None,
                       "link": p.get("link") if isinstance(p.get("link"), str) else None,
                       "liczby": p.get("liczby") if isinstance(p.get("liczby"), dict) else None,
+                      "ceny": _ceny_z_modelu(p.get("ceny")),
+                      "aktywna_od": _aktywna_od(p.get("aktywna_od"), teraz),
                       "zbieranie": dzien, "zrodlo": "zbieranie konkurencji %s" % dzien}
             for pole in ("kanal", "co"):            # nieznany kanał albo rodzaj: „inne”, nie odrzucenie
                 try:
@@ -467,22 +551,115 @@ def klucze(w):
     out = []
     link = _norm_link(w.get("link"))
     if link:
-        out.append(("link", firma, link))
+        out.append(("link", firma, link) + ((_sygnatura_cen(w["ceny"]),) if w.get("ceny") else ()))
     opis = _norm_opis(w.get("opis"))
     if opis:
-        out.append(("opis", firma, w.get("kanal") or "inne", opis))
+        out.append(("opis", firma, w.get("kanal") or "inne", opis) +
+                   ((_sygnatura_cen(w["ceny"]),) if w.get("ceny") else ()))
+    return out
+
+
+def _sygnatura_cen(ceny):
+    return tuple(sorted((_norm_opis(c.get("usluga")), c.get("cena_od")) for c in ceny or [] if isinstance(c, dict)))
+
+
+# ---------- należność i próby ----------
+
+def priorytet(konkurent):
+    """„wysoki” albo „zwykly” (domyślny)."""
+    p = W.norm((konkurent or {}).get("priorytet") or "").replace("ł", "l")
+    return "wysoki" if p == "wysoki" else "zwykly"
+
+
+def plik_prob(rejestr, pid):
+    """Ścieżka pliku prób obok rejestru projektu albo None (rejestr bez ścieżki, np. atrapa w testach)."""
+    sciezka = getattr(rejestr, "sciezka", None)
+    if not callable(sciezka):
+        return None
+    try:
+        return os.path.join(os.path.dirname(sciezka(pid)), "konkurencja-proby.json")
+    except Exception:
+        return None
+
+
+def proby(rejestr, pid):
+    """{"firmy": {nazwa: {"proba": kiedy, "brak_dostepu": [{"kanal","powod"}]}}}; pusty, gdy brak pliku."""
+    sciezka = plik_prob(rejestr, pid)
+    if not sciezka:
+        return {"firmy": {}}
+    try:
+        with open(sciezka, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) and isinstance(d.get("firmy"), dict) else {"firmy": {}}
+    except (OSError, ValueError):
+        return {"firmy": {}}
+
+
+def _zapisz_proby(rejestr, pid, dane):
+    sciezka = plik_prob(rejestr, pid)
+    if not sciezka:
+        return
+    katalog = os.path.dirname(sciezka)
+    os.makedirs(katalog, mode=0o700, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".proby-", suffix=".tmp", dir=katalog)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(dane, f, ensure_ascii=False, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, sciezka)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def ostatnie_sprawdzenia(dane, proby_dane=None):
+    """{klucz firmy: datetime} najpóźniejszej obserwacji ze zbierania albo próby."""
+    out = {}
+
+    def dopisz(firma, t):
+        k = _klucz_firmy(firma)
+        if k and t is not None and (k not in out or t > out[k]):
+            out[k] = t
+
+    for o in (dane or {}).get("konkurencja") or []:
+        if isinstance(o, dict) and o.get("zbieranie"):
+            dopisz(o.get("firma"), W.parse_kiedy(o["zbieranie"]))
+    for firma, s in ((proby_dane or {}).get("firmy") or {}).items():
+        if isinstance(s, dict):
+            dopisz(firma, W.parse_kiedy(s.get("proba")))
+    return out
+
+
+def nalezne(profil, dane, teraz, proby_dane=None):
+    """Konkurenci należni w tym przebiegu: `wysoki` po 7 dniach, `zwykly` po 28 dniach od ostatniej obserwacji ze
+    zbierania albo próby (z zapasem 12 h na przesunięcie godziny); firmy bez historii zawsze."""
+    ostatnie = ostatnie_sprawdzenia(dane, proby_dane)
+    out = []
+    for k in lista_konkurentow(profil):
+        t = ostatnie.get(_klucz_firmy(k["nazwa"]))
+        dni = PRIORYTETY[priorytet(k)]
+        if t is None or teraz - t >= datetime.timedelta(days=dni) - datetime.timedelta(hours=12):
+            out.append(k)
+    out.sort(key=lambda k: (priorytet(k) != "wysoki", ostatnie.get(_klucz_firmy(k["nazwa"])) or datetime.datetime.min))
     return out
 
 
 # ---------- zbieranie ----------
 
 def zbierz(pid, profil, rejestr, teraz, uruchom=None, wybor=None, konf=None, limity_stan=None, agenci=None,
-           timeout=TIMEOUT):
-    """{"nowe": n, "duplikaty": n, "odrzucone": n, "blad": tekst|None, "model": id|None, "wpisy": [id], "dlaczego"}.
-    Nigdy nie rzuca. uruchom(args, wejscie, timeout) -> (kod, stdout[, stderr]) do testów (domyślnie proces jak
-    w orkiestratorze: osobna grupa, limit czasu, killpg). wybor: gotowy wybór modelu (domyślnie
-    orkiestrator.wybierz_model z listą modeli i limitami panelu)."""
-    wynik = {"nowe": 0, "duplikaty": 0, "odrzucone": 0, "blad": None, "model": None, "wpisy": [], "dlaczego": ""}
+           timeout=TIMEOUT, wszystkie=False):
+    """{"nowe": n, "duplikaty": n, "odrzucone": n, "blad": tekst|None, "model": id|None, "wpisy": [id], "dlaczego",
+    "firmy": [nazwy sprawdzane], "brak_dostepu": [{"firma","kanal","powod"}]}. Nigdy nie rzuca.
+    Sprawdza tylko firmy należne (`nalezne`), chyba że `wszystkie`; bez należnych nie uruchamia modelu.
+    uruchom(args, wejscie, timeout) -> (kod, stdout[, stderr]) do testów (domyślnie proces jak w orkiestratorze:
+    osobna grupa, limit czasu, killpg). wybor: gotowy wybór modelu (domyślnie orkiestrator.wybierz_model)."""
+    wynik = {"nowe": 0, "duplikaty": 0, "odrzucone": 0, "blad": None, "model": None, "wpisy": [], "dlaczego": "",
+             "firmy": [], "brak_dostepu": []}
     try:
         konkurenci = lista_konkurentow(profil)
         if not konkurenci:
@@ -493,6 +670,12 @@ def zbierz(pid, profil, rejestr, teraz, uruchom=None, wybor=None, konf=None, lim
             wynik["blad"] = str(dane["_blad"])
             return wynik
         obecne = [o for o in dane.get("konkurencja") or [] if isinstance(o, dict)]
+        stan_prob = proby(rejestr, pid)
+        firmy = konkurenci if wszystkie else nalezne(profil, dane, teraz, stan_prob)
+        wynik["firmy"] = [k["nazwa"] for k in firmy]
+        if not firmy:
+            wynik["dlaczego"] = "Żadna firma nie jest należna (wysoki priorytet co 7 dni, zwykły co 28 dni)."
+            return wynik
         if wybor is None:
             wybor = O.wybierz_model(konf or O.modele(),
                                     limity_stan if limity_stan is not None else O.limity(agenci))
@@ -501,7 +684,7 @@ def zbierz(pid, profil, rejestr, teraz, uruchom=None, wybor=None, konf=None, lim
             wynik["blad"] = "Zbieranie bez modelu: %s" % (wybor.get("dlaczego") or "brak dostępnego modelu.")
             return wynik
         wynik["model"] = wybor["model"]
-        tresc = prompt_zbierania(profil, obecne, teraz)
+        tresc = prompt_zbierania(profil, obecne, teraz, firmy=firmy)
         try:
             odp = (uruchom or O._uruchom)(polecenie_zbierania(wybor), tresc, timeout)
         except subprocess.TimeoutExpired:
@@ -512,16 +695,19 @@ def zbierz(pid, profil, rejestr, teraz, uruchom=None, wybor=None, konf=None, lim
             return wynik
         kod, stdout = odp[0], odp[1]
         stderr = odp[2] if len(odp) > 2 else ""
-        obserwacje = parsuj_wynik(stdout, profil, teraz)
+        profil_przebiegu = dict(profil, konkurenci=firmy)        # odpowiedź tylko o firmach z tego przebiegu
+        obserwacje = parsuj_wynik(stdout, profil_przebiegu, teraz)
         wynik["odrzucone"] = obserwacje.odrzucone
         if obserwacje.blad:
             powod = O._blad_powod("%s %s" % (obserwacje.blad, stderr or ""))
             wynik["blad"] = "%s (%s): %s" % (powod, wybor.get("nazwa") or wybor["model"],
                                              _krotko(obserwacje.blad or stderr or "kod %s" % kod, 300))
             return wynik
-        znane = set()
+        wynik["brak_dostepu"] = list(obserwacje.brak_dostepu)
+        znane, bez_cen = set(), set()
         for o in obecne:
             znane.update(klucze(o))
+            bez_cen.update(klucze(dict(o, ceny=None)))
         ids_przed = {o.get("id") for o in obecne}
         bledy = []
         for o in obserwacje:
@@ -531,6 +717,13 @@ def zbierz(pid, profil, rejestr, teraz, uruchom=None, wybor=None, konf=None, lim
                 continue
             o = dict(o, zrodlo=_krotko("%s, model %s" % (o.get("zrodlo") or "zbieranie konkurencji",
                                                          wybor["model"]), LIMIT_TEKSTU))
+            if o.get("ceny") and any(k in bez_cen for k in klucze(dict(o, ceny=None))):
+                # nowe ceny na znanej stronie albo pod znanym opisem: rejestr łączy obserwacje po linku i opisie,
+                # więc link dostaje kotwicę z dniem, a opis ceny (to i tak najważniejsza treść tej obserwacji)
+                if o.get("link"):
+                    o["link"] = o["link"].split("#")[0] + "#ceny-" + W.kiedy_tekst(teraz, True)
+                o["opis"] = _krotko("%s: %s" % (o["opis"].rstrip(". "), "; ".join(
+                    "%s od %s" % (c["usluga"], W.zl(c["cena_od"])) for c in o["ceny"])), LIMIT_OPIS)
             kod_d, blad_d, wpis = rejestr.dodaj(pid, "konkurencja", o)
             if kod_d != 200 or not isinstance(wpis, dict):
                 bledy.append(blad_d or "kod %s" % kod_d)
@@ -541,6 +734,16 @@ def zbierz(pid, profil, rejestr, teraz, uruchom=None, wybor=None, konf=None, lim
                 continue
             wynik["nowe"] += 1
             wynik["wpisy"].append(wpis.get("id"))
+        try:                                          # próba = udany przebieg z firmą w prompcie
+            chwila = W.kiedy_tekst(teraz)
+            stan = proby(rejestr, pid)
+            for k in firmy:
+                stan["firmy"][k["nazwa"]] = {"proba": chwila, "brak_dostepu": [
+                    {"kanal": b["kanal"], "powod": b["powod"]} for b in wynik["brak_dostepu"]
+                    if b["firma"] == k["nazwa"]]}
+            _zapisz_proby(rejestr, pid, stan)
+        except OSError:
+            pass
         if bledy:
             wynik["blad"] = "Nie zapisano %d obserwacji: %s" % (len(bledy), _krotko(bledy[0], 200))
     except Exception as e:
@@ -601,3 +804,236 @@ def zmiany(dane, od):
                     "zdanie": W.bez_myslnikow(zdanie)})
     out.sort(key=lambda z: (-len(z["wpisy"]), W.norm(z["firma"])))
     return out
+
+
+# ---------- ceny ----------
+
+_SLOWA_POMIJANE = {"od", "do", "za", "i", "w", "z", "na", "szt", "zl", "pln", "cena", "ceny", "usluga", "uslugi"}
+
+
+def _slowa_uslugi(nazwa):
+    return frozenset(s for s in _norm_opis(nazwa).split() if s not in _SLOWA_POMIJANE and not s.isdigit())
+
+
+def _dopasuj_usluge(nazwa, nasze):
+    """Indeks naszej usługi pasującej do nazwy konkurenta albo None: te same słowa, a gdy nie ma takiej, najbliższa
+    usługa, której słowa zawierają słowa konkurenta (albo odwrotnie, przy co najmniej 2 słowach)."""
+    s = _slowa_uslugi(nazwa)
+    if not s:
+        return None
+    najlepszy = None
+    for i, (_, o) in enumerate(nasze):
+        if not o:
+            continue
+        if s == o:
+            return i
+        if (len(s) >= 2 and s <= o) or (len(o) >= 2 and o <= s):
+            roznica = len(s ^ o)
+            if najlepszy is None or roznica < najlepszy[0]:
+                najlepszy = (roznica, i)
+    return najlepszy[1] if najlepszy else None
+
+
+def porownanie_cen(dane, profil):
+    """[{"usluga","nasza_cena","konkurenci":[{"firma","cena_od","kiedy","usluga_konkurenta","link"}]}]: ostatnia cena
+    każdej firmy dla usługi. Usługi z naszego cennika najpierw (kolejność cennika), potem usługi konkurentów bez
+    odpowiednika u nas (nasza_cena null). Ceny tylko z obserwacji (pole `ceny`), nic nie jest szacowane."""
+    profil = profil if isinstance(profil, dict) else {}
+    nasze = [(c.get("usluga"), _slowa_uslugi(c.get("usluga"))) for c in profil.get("cennik") or []
+             if isinstance(c, dict) and c.get("usluga")]
+    ceny_nasze = [W.liczba(c.get("cena_od")) for c in profil.get("cennik") or []
+                  if isinstance(c, dict) and c.get("usluga")]
+    ostatnie = {}                                   # (wiersz, firma) -> pozycja
+    obce = {}                                       # klucz usługi spoza cennika -> nazwa
+    obs = sorted([o for o in (dane or {}).get("konkurencja") or [] if isinstance(o, dict) and o.get("ceny")],
+                 key=lambda o: (str(o.get("kiedy") or ""), str(o.get("zbieranie") or "")))
+    for o in obs:
+        for c in o["ceny"]:
+            if not isinstance(c, dict) or W.liczba(c.get("cena_od")) is None:
+                continue
+            i = _dopasuj_usluge(c.get("usluga"), nasze)
+            if i is None:
+                kl = _slowa_uslugi(c.get("usluga"))
+                if not kl:
+                    continue
+                obce.setdefault(kl, c.get("usluga"))
+                wiersz = ("obca", kl)
+            else:
+                wiersz = ("nasza", i)
+            ostatnie[(wiersz, o.get("firma"))] = {"firma": o.get("firma"), "cena_od": W.liczba(c["cena_od"]),
+                                                  "kiedy": o.get("kiedy"), "usluga_konkurenta": c.get("usluga"),
+                                                  "link": o.get("link")}
+    out = []
+    for i, (nazwa, _) in enumerate(nasze):
+        konk = sorted([v for (w, _), v in ostatnie.items() if w == ("nasza", i)], key=lambda v: v["cena_od"])
+        out.append({"usluga": nazwa, "nasza_cena": ceny_nasze[i], "konkurenci": konk})
+    for kl, nazwa in obce.items():
+        konk = sorted([v for (w, _), v in ostatnie.items() if w == ("obca", kl)], key=lambda v: v["cena_od"])
+        out.append({"usluga": nazwa, "nasza_cena": None, "konkurenci": konk})
+    return out
+
+
+# ---------- propozycje z rynku ----------
+
+MAX_PROPOZYCJI = 2
+PROG_TANSZY = 15                       # %: cena rywala o tyle niższa od naszej daje propozycję
+ODSTEP_DNI = 30                        # przyjęta albo odrzucona propozycja o tym kluczu nie wraca przez 30 dni
+_PROMO = re.compile(r"rabat|znizk|upust|gratis|darmow|za darmo|bezplatn|promocj|wyprzedaz|okazj|taniej"
+                    r"|(?<![\w%])-\s?\d+(?:[.,]\d+)?\s?%")
+TEORIA = {
+    "promocja": ("wiedza/zasady-sprzedaz.md, sekcja 2.3 (równanie wartości, gwarancja zamiast obniżki); "
+                 "wiedza/zasady-meta.md, sekcja 2.3 (przy marce premium widełki, nie promocja); zasady właściciela."),
+    "cena": ("wiedza/zasady-sprzedaz.md, reguła 10 i sekcja 2.3 (3 pakiety, wartość zamiast ceny); "
+             "wiedza/zasady-rynku.md, zasada 12 (cena „od” filtruje)."),
+    "usluga": ("wiedza/zasady-rynku.md, Jak mniejszy budżet wygrywa, pkt 1 i 3 (nisza, dowód w kreacji); "
+               "wiedza/zasady-meta.md, reguła 20 (nisza i szybkość, nie aukcja)."),
+    "reklama": ("wiedza/zasady-meta.md, reguły 4 i 9 (kreacja jest targetowaniem, różne koncepty); "
+                "wiedza/zasady-rynku.md, Jak mniejszy budżet wygrywa, pkt 3 (pokaż to, czego nikt nie pokazuje)."),
+}
+EFEKT = {
+    "promocja": "Liczba rozmów w tygodniu po starcie oferty rywala bez spadku i bez obniżki naszych cen.",
+    "cena": "Mniej rozmów kończonych na samej cenie; więcej oględzin z tych samych zapytań.",
+    "usluga": "Wyróżnik studia widoczny w reklamach mimo nowej usługi rywala.",
+    "reklama": "Nasza kreacja odróżniona od rywala; koszt rozmowy bez wzrostu.",
+}
+MIERNIK = {"promocja": "kontakty", "cena": "ogledziny", "usluga": "kontakty", "reklama": "koszt_kontaktu"}
+_KOLEJNOSC = {"promocja": 0, "cena": 1, "usluga": 2, "reklama": 3}
+
+
+def _rodzaj(o):
+    tekst = W.norm("%s %s" % (o.get("opis") or "", o.get("surowe") or ""))
+    if o.get("co") == "promocja" or (o.get("co") in ("reklama", "oferta", "post", "film") and _PROMO.search(tekst)):
+        return "promocja"
+    if o.get("co") == "cena" or o.get("ceny"):
+        return "cena"
+    if o.get("co") in ("usluga", "oferta"):
+        return "usluga"
+    if o.get("co") == "reklama":
+        return "reklama"
+    return None
+
+
+def _w_okresie(o, granica):
+    if granica is None:
+        return True
+    if o.get("zbieranie"):
+        t = W.parse_kiedy(o["zbieranie"])
+        return t is not None and t.date() >= granica.date()
+    t = W.parse_kiedy(o.get("kiedy"))
+    return t is not None and t >= granica
+
+
+def _liczby_tekst(liczby):
+    if not isinstance(liczby, dict):
+        return ""
+    nazwy = (("wyswietlenia", "wyświetleń"), ("reakcje", "reakcji"), ("komentarze", "komentarzy"),
+             ("udostepnienia", "udostępnień"))
+    czesci = ["%s %s" % (W._num_pl(liczby[k], 0), n) for k, n in nazwy if isinstance(liczby.get(k), (int, float))]
+    return ", ".join(czesci)
+
+
+def _zablokowany(dane, klucz, teraz):
+    for p in (dane or {}).get("propozycje") or []:
+        if not isinstance(p, dict) or (p.get("klucz") or "").lower() != klucz:
+            continue
+        if p.get("stan") in ("czeka", "kolejka"):
+            return True
+        t = W.parse_kiedy(p.get("odpowiedz_kiedy") or p.get("kiedy"))
+        if p.get("stan") in ("przyjeta", "odrzucona") and t is not None and teraz - t < datetime.timedelta(
+                days=ODSTEP_DNI):
+            return True
+    return False
+
+
+def _bez_promocji(tekst):
+    """Treść propozycji bez słów rabatu i promocji (zasada właściciela: propozycja nie może wyglądać na obniżkę)."""
+    return not _PROMO.search(W.norm(tekst))
+
+
+def _klucz_propozycji(regula, obiekt):
+    return ("%s|%s" % (W.norm(regula or ""), W.klucz_nazwy(obiekt) if obiekt else "")).lower()[:LIMIT_TEKSTU]
+
+
+def propozycje_z_rynku(dane, profil, kurs, teraz, od):
+    """Najwyżej 2 propozycje (bez id, kształt jak propozycje kontroli, `zrodlo_prop` „konkurencja”) z obserwacji
+    od chwili `od` (jak `zmiany`): promocja rywala (odpowiedź dowodem i gwarancją, nigdy obniżką), cena rywala niższa
+    o co najmniej 15% od naszej (pokaż zakres i pakiety), nowa usługa, nowa reklama (tylko firmy o priorytecie
+    wysokim). Kolejność: priorytet firmy, rodzaj (promocja, cena, usługa, reklama), najnowsze. Pomija klucze, które
+    czekają albo dostały odpowiedź w ostatnich 30 dniach. `kurs` zarezerwowany (martwe okresy w harmonogramie)."""
+    granica = W.parse_kiedy(od) if od is not None else None
+    konkurenci = {_klucz_firmy(k["nazwa"]): k for k in lista_konkurentow(profil)}
+    porownanie = {r["usluga"]: r for r in porownanie_cen(dane, profil) if r["nasza_cena"] is not None}
+    kandydaci = []
+    for o in (dane or {}).get("konkurencja") or []:
+        if not isinstance(o, dict) or not o.get("firma") or not _w_okresie(o, granica):
+            continue
+        rodzaj = _rodzaj(o)
+        k = konkurenci.get(_klucz_firmy(o["firma"])) or {}
+        wysoki = priorytet(k) == "wysoki"
+        if rodzaj is None or (rodzaj == "reklama" and not wysoki):
+            continue
+        kandydaci.append((not wysoki, _KOLEJNOSC[rodzaj], str(o.get("kiedy") or ""), rodzaj, o, k))
+    kandydaci.sort(key=lambda x: x[2], reverse=True)                  # najnowsze najpierw…
+    kandydaci.sort(key=lambda x: (x[0], x[1]))                        # …w ramach priorytetu i rodzaju (sort stabilny)
+    out, klucze_out = [], set()
+    for _, _, _, rodzaj, o, k in kandydaci:
+        p = _propozycja_rynku(rodzaj, o, k, porownanie, teraz)
+        if p is None or p["klucz"] in klucze_out or _zablokowany(dane, p["klucz"], teraz):
+            continue
+        klucze_out.add(p["klucz"])
+        out.append(p)
+        if len(out) >= MAX_PROPOZYCJI:
+            break
+    return out
+
+
+def _propozycja_rynku(rodzaj, o, k, porownanie, teraz):
+    firma = o["firma"]
+    kanal = _NAZWY_KANALOW.get(o.get("kanal"), o.get("kanal") or "inne")
+    opis = _krotko(o.get("opis") or "", 160)
+    dzien = W.dzien_pl(o.get("aktywna_od") or o.get("kiedy")) or "brak daty"
+    liczby = _liczby_tekst(o.get("liczby"))
+    wyroznik = " (%s)" % ("wygłuszanie, priorytet wysoki" if priorytet(k) == "wysoki" else "priorytet zwykły")
+    rynek = "%s%s, %s, %s %s: „%s”%s." % (firma, wyroznik, kanal, "aktywna od" if o.get("aktywna_od") else "z dnia",
+                                         dzien, opis, ("; " + liczby) if liczby else "")
+    if rodzaj == "promocja":
+        co = ("Odpowiedz na ruch %s dowodem, nie ceną: w najbliższej rolce albo reklamie pokaż pomiar dB albo "
+              "nagranie przed i po oraz gwarancję na piśmie; ceny i pakiety bez zmian." % firma)
+    elif rodzaj == "cena":
+        roznice = []
+        for c in o.get("ceny") or []:
+            for r in porownanie.values():
+                for x in r["konkurenci"]:
+                    if x["firma"] == firma and x["usluga_konkurenta"] == c.get("usluga") and r["nasza_cena"] and \
+                            x["cena_od"] <= r["nasza_cena"] * (1 - PROG_TANSZY / 100.0):
+                        roznice.append((r, x))
+        if not roznice:
+            return None
+        r, x = max(roznice, key=lambda rx: 1 - rx[1]["cena_od"] / rx[0]["nasza_cena"])
+        proc = round(100 * (1 - x["cena_od"] / r["nasza_cena"]))
+        co = ("Przy usłudze „%s” pokaż w odpowiedziach i na stronie, co jest w cenie (zakres, materiał, gwarancja, "
+              "pomiar) i trzy pakiety od najwyższego; bez obniżki." % r["usluga"])
+        rynek = "%s%s: „%s” od %s (%s), nasza cena od %s, rywal niżej o %d%%." % (
+            firma, wyroznik, x["usluga_konkurenta"], W.zl(x["cena_od"]), W.dzien_pl(x["kiedy"]) or "brak daty",
+            W.zl(r["nasza_cena"]), proc)
+    elif rodzaj == "usluga":
+        co = ("Sprawdź nową usługę %s i w kolejnym koncepcie reklamy pokaż nasz wyróżnik, którego rywal nie pokazuje "
+              "(pomiar dB, dźwięk przed i po, odbiór auta)." % firma)
+    else:
+        co = ("Porównaj nową reklamę %s z naszymi: przy tym samym kącie przygotuj inny koncept (inny format, osoba "
+              "albo dowód), bez zmian w budżecie." % firma)
+    if not _bez_promocji(co):
+        return None
+    p = {"kiedy": W.kiedy_tekst(teraz), "zrodlo_prop": "konkurencja", "regula": "rynek_%s" % rodzaj, "obiekt": firma,
+         "klucz": _klucz_propozycji("rynek_%s" % rodzaj, firma), "co": W.bez_myslnikow(co, " - "),
+         "dlaczego_teoria": TEORIA[rodzaj], "dlaczego_rynek": W.bez_myslnikow(_krotko(rynek, 480), " - "),
+         "oczekiwany_efekt": EFEKT[rodzaj], "miernik": MIERNIK[rodzaj], "stan": "czeka", "odpowiedz_kiedy": None,
+         "decyzja": None, "powod_odrzucenia": None,
+         "zrodlo": "konkurencja %s, obserwacja %s" % (W.dzien_pl(teraz), o.get("id") or ""), "uwagi": None}
+    try:
+        import importlib
+        rej = importlib.import_module("%s.rejestr" % (__package__ or "marketing"))
+        w, blad = rej.waliduj("propozycje", p)
+        return w if not blad else None
+    except ImportError:
+        return p

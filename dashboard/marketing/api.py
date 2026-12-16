@@ -406,10 +406,34 @@ def _harmonogram_dziala():
     return bool(h is not None and h.dziala())
 
 
+def _w_pamieci(pid, zadanie):
+    """Zadanie w tle trwa w tym procesie (analiza: _ORK, zbieranie: _ZBIER)."""
+    if zadanie == "analiza":
+        return (_orkiestrator_stan(pid) or {}).get("stan") == "w_toku"
+    if zadanie == "konkurencja":
+        return (_zbieranie_stan(pid) or {}).get("stan") == "w_toku"
+    return False
+
+
+def _bez_martwych(pid, ostatnie):
+    """Zapisane „w toku” (analiza, zbieranie) bez pracy w tym procesie = przerwane (restart panelu)."""
+    out = {}
+    for z, o in (ostatnie or {}).items():
+        if isinstance(o, dict) and z in ("analiza", "konkurencja") and o.get("stan") in H.STANY_W_TOKU \
+                and not _w_pamieci(pid, z):
+            o = dict(o, stan="przerwane")
+        out[z] = o
+    return out
+
+
 def harmonogram_widok(pid, kurs, teraz):
     """{"ustawienia","wlaczony","ostatnie","nastepne"} (ostatnie i następne: kontrola, analiza, konkurencja)."""
     st = H.stan_czytaj(H.katalog(_rejestr(), pid))
+    st["ostatnie"] = _bez_martwych(pid, st.get("ostatnie"))
     return H.widok(H.ustawienia(kurs), st, teraz, wlaczony=_harmonogram_dziala())
+
+
+STAN_KOLEJNOSC = {"czeka": 0, "kolejka": 1}
 
 
 def _od_najnowszych(lista):
@@ -424,15 +448,35 @@ def decyzje_widok(pid):
     if not p:
         return _blad(404, "Nie ma takiego projektu.")
     teraz = _teraz()
-    kurs = _m("kurs").wczytaj(p["folder"]).get("kurs") or {}
+    pk = _m("kurs").wczytaj(p["folder"])
+    profil, kurs = pk.get("profil") or {}, pk.get("kurs") or {}
     rej = _rejestr()
-    dane = _bez_osob(rej.wczytaj(p["pid"]))
+    surowe = rej.wczytaj(p["pid"])
+    dane = _bez_osob(surowe)
     prop = _od_najnowszych(dane.get("propozycje"))
-    prop.sort(key=lambda x: x.get("stan") != "czeka")
+    prop.sort(key=lambda x: (STAN_KOLEJNOSC.get(x.get("stan"), 3),) +
+              (H._kolejnosc_propozycji(x) if x.get("stan") in ("czeka", "kolejka") else (99, "")))
+    dec = _decyzje_m()
+    decyzje = _od_najnowszych(dane.get("decyzje"))
+    bez = [d for d in decyzje if not isinstance(d.get("zgodnosc"), list)]
+    if bez and dec is not None:              # starsze decyzje: zgodność wyliczona przy odczycie, bez zapisu
+        try:
+            ctx = _m("kontrola").kontekst(surowe, profil, kurs, teraz)
+            for d in bez:
+                try:
+                    z = dec.zgodnosc(d, ctx)
+                    if isinstance(z, list):
+                        d["zgodnosc"] = z
+                        d["zgodnosc_przy_odczycie"] = True
+                except Exception:  # noqa: BLE001
+                    pass
+        except Exception:  # noqa: BLE001
+            pass
     out = {"ok": True, "project": p["pid"], "przyklad": p["sample"], "propozycje": prop,
            "czeka": sum(1 for x in prop if x.get("stan") == "czeka"),
-           "decyzje": _od_najnowszych(dane.get("decyzje")),
-           "kierunek": H.kierunek(_decyzje_m(), H.katalog(rej, p["pid"]), teraz),
+           "kolejka": sum(1 for x in prop if x.get("stan") == "kolejka"),
+           "decyzje": decyzje,
+           "kierunek": H.kierunek(dec, H.katalog(rej, p["pid"]), teraz, kurs),
            "harmonogram": harmonogram_widok(p["pid"], kurs, teraz), "analiza": _orkiestrator_stan(p["pid"])}
     if dane.get("_blad"):
         out["blad_rejestru"] = _czysty(dane["_blad"])
@@ -443,17 +487,6 @@ def _zbieranie_stan(pid):
     with _zb_lock:
         st = dict(_ZBIER.get(pid) or {})
     return st or None
-
-
-def _od_zbierania(ostatnie, obserwacje, teraz):
-    """Chwila, od której liczymy „co nowego”: ostatnie udane zbieranie, inaczej najnowszy dzień zbierania
-    w obserwacjach, inaczej 7 dni wstecz."""
-    if isinstance(ostatnie, dict) and ostatnie.get("stan") in ("gotowe", "ok") and ostatnie.get("od"):
-        return str(ostatnie["od"])[:10]
-    dni = sorted(str(o.get("zbieranie")) for o in obserwacje if o.get("zbieranie"))
-    if dni:
-        return dni[-1][:10]
-    return (teraz - datetime.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M")
 
 
 def rynek_widok(pid):
@@ -475,7 +508,7 @@ def rynek_widok(pid):
     bledy = []
     zmiany, virale = [], []
     try:
-        zmiany = _m("konkurencja").zmiany(dane, _od_zbierania(ostatnie, obs, teraz)) or []
+        zmiany = _m("konkurencja").zmiany(dane, H.od_zbierania(ostatnie, obs, teraz)) or []
     except Exception as e:  # noqa: BLE001  (część widoku)
         bledy.append(_czysty(str(e) if isinstance(e, Brak) else "Zmiany u konkurencji: błąd (%s)." % type(e).__name__))
     try:
@@ -486,11 +519,22 @@ def rynek_widok(pid):
             virale = vm.wykryj(dane, kurs, teraz, p["folder"]) or []
     except Exception as e:  # noqa: BLE001
         bledy.append(_czysty(str(e) if isinstance(e, Brak) else "Virale: błąd (%s)." % type(e).__name__))
+    ceny = []
+    try:
+        fn = getattr(_m("konkurencja"), "porownanie_cen", None)
+        if callable(fn):
+            ceny = fn(dane, profil) or []
+    except Brak:
+        pass                                   # brak modułu konkurencji: zgłoszony już przy zmianach
+    except Exception as e:  # noqa: BLE001
+        bledy.append(_czysty("Porównanie cen: błąd (%s)." % type(e).__name__))
+    if ostatnie is not None:
+        ostatnie = _bez_martwych(p["pid"], {"konkurencja": ostatnie})["konkurencja"]
     konkurenci = profil.get("konkurenci") if isinstance(profil.get("konkurenci"), list) else []
     out = {"ok": True, "project": p["pid"], "przyklad": p["sample"], "konkurenci": konkurenci,
            "obserwacje": [dict({k: v for k, v in o.items() if k != "surowe"}, ma_surowe=bool(o.get("surowe")))
                           for o in obs],
-           "zmiany": zmiany, "virale": virale,
+           "zmiany": zmiany, "virale": virale, "ceny": ceny,
            "zbieranie": {"ostatnie": H.ostatnie_widok(ostatnie),
                          "nastepne": H.nastepny(H.ustawienia(kurs), "konkurencja", teraz,
                                                 (st.get("sloty") or {}).get("konkurencja")),
@@ -595,16 +639,16 @@ def wpis_zmien(body):
     if not rodzaj or not body.get("id") or not isinstance(body.get("zmiany"), dict):
         return 400, "Podaj rodzaj, id i zmiany."
     zmiany = body["zmiany"]
+    rej = _rejestr()
+    if rodzaj == "decyzje":               # zgodność liczona od nowa (przed blokadą), ocenę wpisuje tylko kontrola
+        dane = rej.wczytaj(p["pid"])
+        stary = next((x for x in dane.get("decyzje") or [] if x.get("id") == str(body["id"])), None)
+        zmiany = {k: v for k, v in zmiany.items() if k not in ("zgodnosc", "ocena")}
+        if stary is not None:
+            z = _ze_zgodnoscia(p, dict(stary, **zmiany), dane).get("zgodnosc")
+            if z is not None:
+                zmiany["zgodnosc"] = z
     with _rlock:
-        rej = _rejestr()
-        if rodzaj == "decyzje":           # zgodność liczona od nowa, ocenę wpisuje tylko harmonogram
-            dane = rej.wczytaj(p["pid"])
-            stary = next((x for x in dane.get("decyzje") or [] if x.get("id") == str(body["id"])), None)
-            zmiany = {k: v for k, v in zmiany.items() if k not in ("zgodnosc", "ocena")}
-            if stary is not None:
-                z = _ze_zgodnoscia(p, dict(stary, **zmiany), dane).get("zgodnosc")
-                if z is not None:
-                    zmiany["zgodnosc"] = z
         kod, blad, nowy = rej.zmien(p["pid"], rodzaj, str(body["id"]), zmiany)
     return (kod, "", {"wpis": _bez_osob(nowy)}) if kod == 200 else (kod, _czysty(blad))
 
@@ -638,14 +682,28 @@ def _zapisz_plik(co):
     return fn
 
 
-def _kontrola(p, teraz):
+def _kontrola(p, teraz, tryb=None):
     """Kontrola projektu jak w harmonogramie (raport, historia, propozycje, ocena decyzji), świeży wynik od razu
-    w /api/data (bez drugiej kontroli). Błąd zapisu raportu: OSError do wołającego."""
+    w /api/data (bez drugiej kontroli). Zapisy przez Rejestr.transakcja, bez _rlock (liczenie nie blokuje zapisów
+    panelu). tryb="reczna": wpis w harmonogram.json ostatnie.kontrola. Błąd zapisu raportu: OSError do wołającego."""
     rej = _rejestr()
     zasil_start(p)   # nowy projekt: dane startowe przed pierwszą kontrolą (kontrola zakłada rejestr)
-    info = H.kontrola_projektu(p, rej, teraz, blokada=_rlock, zapis_lock=_S.get("lock"))
+    if tryb:
+        _ostatnie(p["pid"], "kontrola", {"od": _iso(teraz), "do": None, "stan": "w_toku", "tryb": tryb, "blad": None})
     try:
-        wpis_d = _dane_wpis(p["pid"], info["wynik"], rej.wczytaj(p["pid"]), teraz)
+        info = H.kontrola_projektu(p, rej, teraz, zapis_lock=_S.get("lock"))
+    except Exception as e:
+        if tryb:
+            _ostatnie(p["pid"], "kontrola", {"do": _iso(teraz), "stan": "blad",
+                                             "blad": _czysty("Kontrola nie powiodła się (%s)." % type(e).__name__)})
+        raise
+    if tryb:
+        _ostatnie(p["pid"], "kontrola", {"do": _iso(_teraz()), "stan": "ok", "swiatlo": info["wynik"].get("swiatlo"),
+                                         "nowe_propozycje": len(info.get("nowe") or []),
+                                         "oceny": len(info.get("oceny") or [])})
+    try:
+        kurs = _m("kurs").wczytaj(p["folder"]).get("kurs") or {}
+        wpis_d = _dane_wpis(p["pid"], info["wynik"], rej.wczytaj(p["pid"]), teraz, kurs)
     except Exception:  # noqa: BLE001
         wpis_d = _swiatlo(info["wynik"])
     with _dane_lock:
@@ -660,7 +718,7 @@ def kontrola_teraz(body):
     if err:
         return err
     try:
-        info = _kontrola(p, _teraz())
+        info = _kontrola(p, _teraz(), tryb="reczna")
     except OSError:
         return 400, "Nie udało się zapisać raportu."
     sciezka = info.get("raport")
@@ -779,9 +837,10 @@ def _odpowiedz(body, przyjmij):
     p, err = _do_zapisu(body)
     if err:
         return err
-    id_ = str(body.get("id") or "").strip()
-    if not id_:
+    id_ = body.get("id")
+    if not isinstance(id_, str) or not id_.strip():
         return 400, "Podaj id propozycji."
+    id_ = id_.strip()
     co = sp = powod = None
     if przyjmij:
         co = body.get("co")
@@ -794,9 +853,10 @@ def _odpowiedz(body, przyjmij):
         elif not isinstance(sp, str) or _m("wspolne").parse_kiedy(sp) is None:
             return 400, "Sprawdzić po: data RRRR-MM-DD."
     else:
-        powod = str(body.get("powod") or "").strip()
-        if not powod:
-            return 400, "Podaj powód odrzucenia."
+        powod = body.get("powod")
+        if not isinstance(powod, str) or not powod.strip():
+            return 400, "Podaj powód odrzucenia (tekst)."
+        powod = powod.strip()
     dec, kontrola = _m("decyzje"), _m("kontrola")
     pk = _m("kurs").wczytaj(p["folder"])
     profil, kurs = pk.get("profil") or {}, pk.get("kurs") or {}
@@ -848,8 +908,7 @@ def _odpowiedz(body, przyjmij):
         wynik.update(decyzja=decyzja, propozycja=prop)
         return 200, None, None
 
-    with _rlock:
-        kod, blad, _ = rej.transakcja(p["pid"], f)
+    kod, blad, _ = rej.transakcja(p["pid"], f)       # blokada rejestru; _rlock nie obejmuje liczenia
     if kod != 200:
         return kod, _czysty(blad or "Nie udało się zapisać odpowiedzi.")
     _odswiez_czeka(p["pid"], rej)
@@ -861,6 +920,39 @@ def _przyjmuje_kw(fn, nazwa):
         return nazwa in inspect.signature(fn).parameters
     except (TypeError, ValueError):
         return False
+
+
+WYKONANIE = ("wykonana", "niewykonana")
+
+
+def decyzja_wykonanie(body):
+    """POST /api/marketing/decyzja/wykonanie {"project","id","stan":"wykonana|niewykonana"}: właściciel oznacza,
+    czy decyzję wykonano (pole wykonanie: {"stan","kiedy","zrodlo":"wlasciciel"}), jedną transakcją."""
+    p, err = _do_zapisu(body)
+    if err:
+        return err
+    id_, st = body.get("id"), body.get("stan")
+    if not isinstance(id_, str) or not id_.strip():
+        return 400, "Podaj id decyzji."
+    if st not in WYKONANIE:
+        return 400, "Stan: wykonana albo niewykonana."
+    teraz = _teraz()
+    wynik = {}
+
+    def f(dane):
+        d = next((x for x in dane.get("decyzje") or [] if isinstance(x, dict) and x.get("id") == id_.strip()), None)
+        if d is None:
+            return 404, "Nie ma decyzji %s." % id_.strip(), None
+        d["wykonanie"] = {"stan": st, "kiedy": _iso(teraz), "zrodlo": "wlasciciel"}
+        wynik["decyzja"] = d
+        return 200, None, None
+    rej = _rejestr()
+    if not hasattr(rej, "transakcja"):
+        return 503, "Rejestr marketingu nie obsługuje jeszcze transakcji."
+    kod, blad, _ = rej.transakcja(p["pid"], f)
+    if kod != 200:
+        return kod, _czysty(blad or "Nie udało się zapisać.")
+    return 200, "", {"decyzja": _bez_osob(wynik["decyzja"])}
 
 
 def propozycja_przyjmij(body):
@@ -875,10 +967,12 @@ def _konkurenci(profil):
     return [k for k in (profil or {}).get("konkurenci") or [] if isinstance(k, dict) and k.get("nazwa")]
 
 
-def _zbieranie(p):
+def _zbieranie(p, wszystkie=False):
     try:
         profil = _m("kurs").wczytaj(p["folder"]).get("profil") or {}
-        wynik = _m("konkurencja").zbierz(p["pid"], profil, _rejestr(), _teraz(), agenci=_agenci())
+        km = _m("konkurencja")
+        kw = {"wszystkie": wszystkie} if _przyjmuje_kw(km.zbierz, "wszystkie") else {}
+        wynik = km.zbierz(p["pid"], profil, _rejestr(), _teraz(), agenci=_agenci(), **kw)
         wynik = _bez_osob(dict(wynik or {}))
         st = {"stan": "blad" if wynik.get("blad") else "gotowe", "wynik": wynik,
               "blad": _czysty(wynik["blad"]) if wynik.get("blad") else None}
@@ -888,12 +982,19 @@ def _zbieranie(p):
     with _zb_lock:
         _ZBIER[p["pid"]] = dict(_ZBIER.get(p["pid"]) or {}, **st)
     w = st.get("wynik") or {}
-    _ostatnie(p["pid"], "konkurencja", {"do": _iso(_teraz()), "stan": st["stan"], "blad": st.get("blad"),
-                                        "nowe": w.get("nowe"), "duplikaty": w.get("duplikaty")})
+    firmy = w.get("firmy") if isinstance(w.get("firmy"), list) else []
+    brak = [b for b in w.get("brak_dostepu") or [] if isinstance(b, dict)]
+    _ostatnie(p["pid"], "konkurencja", {
+        "do": _iso(_teraz()), "stan": st["stan"], "blad": st.get("blad"), "nowe": w.get("nowe"),
+        "duplikaty": w.get("duplikaty"), "wszystkie": bool(wszystkie), "firmy": len(firmy),
+        "brak_dostepu": len(brak),
+        "brak_dostepu_gdzie": [{"firma": _czysty(b.get("firma") or "")[:80], "kanal": _czysty(b.get("kanal") or "")[:40]}
+                               for b in brak[:20]]})
 
 
-def konkurencja_start(p):
+def konkurencja_start(p, wszystkie=False):
     """Zbieranie obserwacji konkurencji w wątku w tle (panel i harmonogram): (202, "", stan) albo (kod, błąd, None).
+    Harmonogram: tylko firmy należne (wszystkie=False); „Zbierz teraz” z panelu: wszystkie=True.
     Tylko publiczne strony, wynik do rejestru (konkurencja.zbierz); nic nie jest wysyłane konkurencji."""
     _m("konkurencja")
     with _zb_lock:
@@ -904,7 +1005,7 @@ def konkurencja_start(p):
                             "wynik": cur.get("wynik")}
         st = dict(_ZBIER[p["pid"]])
     _ostatnie(p["pid"], "konkurencja", {"od": _iso(_teraz()), "do": None, "stan": "w_toku", "blad": None})
-    threading.Thread(target=_zbieranie, args=(p,), daemon=True, name="marketing-konkurencja").start()
+    threading.Thread(target=_zbieranie, args=(p, wszystkie), daemon=True, name="marketing-konkurencja").start()
     return 202, "", st
 
 
@@ -914,7 +1015,7 @@ def konkurencja_zbierz(body):
         return err
     if not _konkurenci(_m("kurs").wczytaj(p["folder"]).get("profil") or {}):
         return 400, "Dodaj konkurentów w profilu (konkurenci)."
-    kod, blad, st = konkurencja_start(p)
+    kod, blad, st = konkurencja_start(p, wszystkie=True)   # właściciel klika: sprawdzić wszystkie firmy teraz
     return (202, "", {"zbieranie": st}) if kod == 202 else (kod, blad)
 
 
@@ -961,7 +1062,8 @@ def writes():
          "/api/marketing/modele": modele_zapisz, "/api/marketing/import-wskaznikow": import_wskaznikow,
          "/api/marketing/propozycja/przyjmij": propozycja_przyjmij,
          "/api/marketing/propozycja/odrzuc": propozycja_odrzuc,
-         "/api/marketing/konkurencja/zbierz": konkurencja_zbierz, "/api/marketing/harmonogram": harmonogram_zapisz}
+         "/api/marketing/konkurencja/zbierz": konkurencja_zbierz, "/api/marketing/harmonogram": harmonogram_zapisz,
+         "/api/marketing/decyzja/wykonanie": decyzja_wykonanie}
     return {k: _bezpiecznie(v) for k, v in w.items()}
 
 
@@ -975,12 +1077,13 @@ def _czeka(dane):
     return sum(1 for x in (dane or {}).get("propozycje") or [] if isinstance(x, dict) and x.get("stan") == "czeka")
 
 
-def _dane_wpis(pid, wynik, dane, teraz):
+def _dane_wpis(pid, wynik, dane, teraz, kurs=None):
     """Wpis projektu w /api/data: światło, następny krok, liczba propozycji do decyzji, trend kierunku (same
     liczby i słowa, bez wpisów rejestru)."""
     out = _swiatlo(wynik)
     out["propozycje_czeka"] = _czeka(dane)
-    out["kierunek"] = H.kierunek(_decyzje_m(), H.katalog(_rejestr(), pid), teraz).get("trend") or "za_malo_danych"
+    out["kierunek"] = H.kierunek(_decyzje_m(), H.katalog(_rejestr(), pid), teraz, kurs).get("trend") or \
+        "za_malo_danych"
     return out
 
 
@@ -1023,7 +1126,7 @@ def _licz(zadania):
                 pk = kurs_m.wczytaj(folder)
                 dane = rej.wczytaj(pid)
                 wynik = _dane_wpis(pid, kontrola.uruchom(dane, pk.get("profil") or {}, pk.get("kurs") or {}, teraz),
-                                   dane, teraz)
+                                   dane, teraz, pk.get("kurs") or {})
             except Exception:  # noqa: BLE001  (jeden projekt nie psuje reszty)
                 wynik = None
         with _dane_lock:
@@ -1119,7 +1222,8 @@ def start_harmonogram():
     try:
         h = H.Harmonogram(_projekty_harmonogramu, _powiadom, uruchom_kontrole=_kontrola,
                           uruchom_analize=lambda p, teraz: analiza_start(p),
-                          uruchom_zbieranie=lambda p, teraz: konkurencja_start(p), rejestr=_rejestr)
+                          uruchom_zbieranie=lambda p, teraz: konkurencja_start(p), rejestr=_rejestr,
+                          zapis_lock=_S.get("lock"), w_pamieci=_w_pamieci)
         _HARM["obj"] = h.start()
     except Exception:  # noqa: BLE001  (harmonogram nie może zatrzymać startu panelu)
         return None

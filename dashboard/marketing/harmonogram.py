@@ -24,6 +24,11 @@ import re
 import tempfile
 import threading
 
+try:
+    import fcntl
+except ImportError:  # pragma: no cover  (Windows: tylko blokada w procesie)
+    fcntl = None
+
 from . import wspolne as W
 
 DOMYSLNY = {"kontrola": ["07:00", "15:00"], "analiza": "07:15", "konkurencja": {"dzien": "pon", "godzina": "06:00"},
@@ -35,6 +40,7 @@ DNI_INNE = {"poniedzialek": "pon", "pn": "pon", "wto": "wt", "wtorek": "wt", "sr
             "n": "nd", "nie": "nd", "ndz": "nd", "niedziela": "nd"}
 CO = 60                          # s między tickami wątku
 PLIK = "harmonogram.json"
+BLOKADA = "harmonogram.lock"
 HISTORIA = "historia-kontroli.jsonl"
 HISTORIA_MAX = 2000
 LINK = "#marketing"
@@ -44,6 +50,9 @@ OCENY = {"zielone": "zadziałała", "zolte": "bez wyraźnej zmiany", "czerwone":
 _GODZINA = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
 
 _plik_lock = threading.RLock()   # harmonogram.json i historia w tym procesie
+_watek_blokady = threading.local()
+STANY_W_TOKU = ("w_toku", "uruchomione")
+BEZ_ZMIAN = 204                  # kod z funkcji transakcji: nic do zapisu (Rejestr.transakcja nie zapisuje pliku)
 
 
 class Brak(Exception):
@@ -238,6 +247,33 @@ def _zapisz_0600(sciezka, tekst):
         raise
 
 
+@contextlib.contextmanager
+def _blokada_pliku(kat):
+    """Wyłączny dostęp do harmonogram.json i historii: blokada w procesie i fcntl.flock na harmonogram.lock
+    (między procesami). Ponowne wejście w tym samym wątku nie bierze drugiego flock (ten sam proces by się zablokował)."""
+    with _plik_lock:
+        glebokosc = getattr(_watek_blokady, "n", 0)
+        if glebokosc or fcntl is None:
+            _watek_blokady.n = glebokosc + 1
+            try:
+                yield
+            finally:
+                _watek_blokady.n = glebokosc
+            return
+        _katalog_0700(kat)
+        fd = os.open(os.path.join(kat, BLOKADA), os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            _watek_blokady.n = 1
+            yield
+        finally:
+            _watek_blokady.n = 0
+            try:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            finally:
+                os.close(fd)
+
+
 def stan_czytaj(kat):
     """{"sloty": {zadanie: termin}, "ostatnie": {zadanie: {...}}, "powiadomienie": {...}|None}."""
     try:
@@ -248,13 +284,14 @@ def stan_czytaj(kat):
     d = d if isinstance(d, dict) else {}
     out = {"wersja": 1, "sloty": d.get("sloty") if isinstance(d.get("sloty"), dict) else {},
            "ostatnie": d.get("ostatnie") if isinstance(d.get("ostatnie"), dict) else {},
-           "powiadomienie": d.get("powiadomienie") if isinstance(d.get("powiadomienie"), dict) else None}
+           "powiadomienie": d.get("powiadomienie") if isinstance(d.get("powiadomienie"), dict) else None,
+           "tydzien": d.get("tydzien") if isinstance(d.get("tydzien"), str) else None}
     return out
 
 
 def stan_zmien(kat, fn):
-    """Odczyt, zmiana (fn(stan)), zapis 0600 pod blokadą procesu. Zwraca nowy stan."""
-    with _plik_lock:
+    """Odczyt, zmiana (fn(stan)), zapis 0600 pod blokadą (proces i flock na harmonogram.lock). Zwraca nowy stan."""
+    with _blokada_pliku(kat):
         st = stan_czytaj(kat)
         fn(st)
         _zapisz_0600(os.path.join(kat, PLIK), json.dumps(st, ensure_ascii=False, indent=1) + "\n")
@@ -283,7 +320,7 @@ def historia_czytaj(kat, limit=HISTORIA_MAX):
 
 def historia_dopisz(kat, wpis):
     """Jeden wiersz na kontrolę, plik 0600, najwyżej HISTORIA_MAX wierszy (najstarsze odpadają)."""
-    with _plik_lock:
+    with _blokada_pliku(kat):
         lista = historia_czytaj(kat) + [wpis]
         tekst = "".join(json.dumps(w, ensure_ascii=False) + "\n" for w in lista[-HISTORIA_MAX:])
         _zapisz_0600(os.path.join(kat, HISTORIA), tekst)
@@ -304,10 +341,18 @@ def dopisz_historie(dec, kat, wpis):
         historia_dopisz(kat, wpis)
 
 
-def kierunek(dec, kat, teraz):
-    """decyzje.kierunek(historia, teraz); bez modułu albo historii: za_malo_danych."""
+def _przyjmuje_kw(fn, nazwa):
     try:
-        k = dec.kierunek(czytaj_historie(dec, kat), teraz)
+        return nazwa in inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def kierunek(dec, kat, teraz, kurs=None):
+    """decyzje.kierunek(historia, teraz[, kurs=kurs]); bez modułu albo historii: za_malo_danych."""
+    try:
+        kw = {"kurs": kurs} if kurs is not None and _przyjmuje_kw(dec.kierunek, "kurs") else {}
+        k = dec.kierunek(czytaj_historie(dec, kat), teraz, **kw)
         if isinstance(k, dict) and k.get("trend"):
             return k
     except Exception:  # noqa: BLE001  (kierunek nie blokuje kontroli)
@@ -338,18 +383,67 @@ def nastepne_id(dane, rodzaj, prefiks):
     return prefiks + str(n)
 
 
-def zapisz_propozycje(rej, pid, dec, wynik, teraz):
-    """decyzje.propozycje_z_kontroli i zapis w jednej Rejestr.transakcja (pod blokadą rejestru): nowe propozycje
-    dochodzą (id nadaje rejestr), wygasłe dostają stan „wygasla”. Zakładamy, że zmienione (i ewentualnie wygasłe)
-    funkcja poprawia w `dane` na miejscu, a nowe zwraca jako osobne wpisy (dopisane już do dane albo nie)."""
+def od_zbierania(ostatnie, obserwacje, teraz):
+    """Chwila, od której liczymy „co nowego” u konkurencji: ostatnie udane zbieranie, inaczej najnowszy dzień
+    zbierania w obserwacjach, inaczej 7 dni wstecz."""
+    if isinstance(ostatnie, dict) and ostatnie.get("stan") in ("gotowe", "ok") and ostatnie.get("od"):
+        return str(ostatnie["od"])[:10]
+    dni = sorted(str(o.get("zbieranie")) for o in obserwacje or [] if isinstance(o, dict) and o.get("zbieranie"))
+    if dni:
+        return dni[-1][:10]
+    return _iso(teraz - datetime.timedelta(days=7))
+
+
+def wykryj_virale(dane, kurs, teraz, folder, profil):
+    """virale.wykryj albo None (moduł niegotowy albo błąd: bez virali w propozycjach i powiadomieniu)."""
+    try:
+        vm = _m("virale")
+        try:
+            return list(vm.wykryj(dane, kurs, teraz, folder=folder, profil=profil) or [])
+        except TypeError:
+            return list(vm.wykryj(dane, kurs, teraz, folder) or [])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def propozycje_rynku(dane, profil, kurs, teraz, virale, od):
+    """Propozycje z rynku (bez id): konkurencja.propozycje_z_rynku i virale.propozycje_z_viralow, gdy moduły je mają."""
+    out = []
+    try:
+        fn = getattr(_m("konkurencja"), "propozycje_z_rynku", None)
+        if callable(fn):
+            out += list(fn(dane, profil, kurs, teraz, od) or [])
+    except Exception:  # noqa: BLE001  (rynek nie blokuje propozycji z kontroli)
+        pass
+    try:
+        fn = getattr(_m("virale"), "propozycje_z_viralow", None)
+        if callable(fn) and virale:
+            out += list(fn(virale, profil, teraz) or [])
+    except Exception:  # noqa: BLE001
+        pass
+    return [x for x in out if isinstance(x, dict)]
+
+
+def zapisz_propozycje(rej, pid, dec, wynik, teraz, profil=None, kurs=None, virale=None, od=None):
+    """Propozycje z kontroli (decyzje.propozycje_z_kontroli), połączone z propozycjami z rynku przez
+    decyzje.scal_propozycje (zgodność, sprzeczności, limit 3 czekających), gdy moduł ją ma; zapis w jednej
+    Rejestr.transakcja. Zmienione i wygasłe funkcje poprawiają w `dane` na miejscu, nowe zwracają bez id."""
     wynik_f = {}
 
     def f(dane):
+        przed = json.dumps(dane.get("propozycje") or [], sort_keys=True, ensure_ascii=False, default=str)
         nowe, zmienione, wygasle = dec.propozycje_z_kontroli(dane, wynik, teraz)
+        zmienione, wygasle = list(zmienione or []), list(wygasle or [])
+        scal = getattr(dec, "scal_propozycje", None)
+        if callable(scal):
+            rynek = propozycje_rynku(dane, profil or {}, kurs or {}, teraz, virale, od)
+            nowe, zm2, wyg2 = scal(dane, list(nowe or []), rynek, profil or {}, kurs or {}, teraz)
+            zmienione += [i for i in zm2 or [] if i not in zmienione]
+            wygasle += [i for i in wyg2 or [] if i not in wygasle]
         lista = dane.setdefault("propozycje", [])
         po_id = {x.get("id"): x for x in lista if isinstance(x, dict) and x.get("id")}
-        for i in wygasle or []:
-            if i in po_id and po_id[i].get("stan") in (None, "czeka", "wygasla"):
+        for i in wygasle:
+            if i in po_id and po_id[i].get("stan") in (None, "czeka", "kolejka", "wygasla"):
                 po_id[i]["stan"] = "wygasla"
         dodane = []
         for w in nowe or []:
@@ -359,12 +453,14 @@ def zapisz_propozycje(rej, pid, dec, wynik, teraz):
                 w.pop("id", None)
                 lista.append(w)
             dodane.append(w)
-        wynik_f.update(nowe=dodane, zmienione=[i for i in zmienione or [] if i in po_id],
-                       wygasle=[i for i in wygasle or [] if i in po_id])
+        wynik_f.update(nowe=dodane, zmienione=[i for i in zmienione if i in po_id],
+                       wygasle=[i for i in wygasle if i in po_id])
+        if not dodane and json.dumps(lista, sort_keys=True, ensure_ascii=False, default=str) == przed:
+            return BEZ_ZMIAN, None, None          # nic się nie zmieniło: rejestr bez zapisu
         return 200, None, None
 
     kod, blad, _ = rej.transakcja(pid, f)
-    if kod != 200:
+    if kod not in (200, BEZ_ZMIAN):
         raise RuntimeError(_czysty(blad or "kod %s" % kod))
     return {"nowe": [dict(w) for w in wynik_f.get("nowe") or []], "zmienione": wynik_f.get("zmienione") or [],
             "wygasle": wynik_f.get("wygasle") or [], "bledy": []}
@@ -389,26 +485,47 @@ def _do_oceny(dec, dane, teraz):
     return out
 
 
-def ocen_decyzje(rej, pid, dec, teraz):
-    """Ocena decyzji po `sprawdzic_po` (decyzje.ocena_decyzji), zapis w polu `ocena` decyzji (Rejestr.zmien).
-    [{"id","kiedy","swiatlo"}] ocen nowych albo zmienionych; „za wcześnie” nie jest zapisywane."""
-    dane = rej.wczytaj(pid)
+def _bez_kiedy(o):
+    return {k: v for k, v in o.items() if k != "kiedy"} if isinstance(o, dict) else o
+
+
+def ocen_decyzje(rej, pid, dec, teraz, dane=None):
+    """Ocena decyzji po terminie jedną transakcją: decyzje.zapisz_oceny (zapis tylko zmienionych), inaczej ta sama
+    zasada tutaj (porównanie bez „kiedy”). [{"id","kiedy","kto","swiatlo"}] zmienionych ocen (bez „za wcześnie”)."""
+    zap = getattr(dec, "zapisz_oceny", None)
+    if callable(zap):
+        kod, blad, lista = zap(rej, pid, teraz)
+    else:
+        def f(d):
+            out = []
+            for x in _do_oceny(dec, d, teraz):
+                o = dec.ocena_decyzji(d, x, teraz)
+                if isinstance(o, dict) and _bez_kiedy(o) != _bez_kiedy(x.get("ocena")):
+                    x["ocena"] = o
+                    out.append({"id": x.get("id"), "ocena": o})
+            return (200 if out else BEZ_ZMIAN), None, out
+        kod, blad, lista = rej.transakcja(pid, f)
+    if kod not in (200, BEZ_ZMIAN):
+        raise RuntimeError(_czysty(blad or "kod %s" % kod))
+    po_id = {d.get("id"): d for d in (dane or {}).get("decyzje") or [] if isinstance(d, dict)}
     out = []
-    for d in _do_oceny(dec, dane, teraz):
-        ocena = dec.ocena_decyzji(dane, d, teraz)
-        if not isinstance(ocena, dict) or ocena.get("swiatlo") in (None, "za_wczesnie") or ocena == d.get("ocena"):
+    for x in lista or []:
+        sw = (x.get("ocena") or {}).get("swiatlo") if isinstance(x, dict) else None
+        if sw in (None, "za_wczesnie"):
             continue
-        kod, _, _ = rej.zmien(pid, "decyzje", d["id"], {"ocena": ocena})
-        if kod == 200:
-            out.append({"id": d["id"], "kiedy": d.get("kiedy"), "swiatlo": ocena.get("swiatlo")})
+        if x.get("id") not in po_id:
+            po_id = {d.get("id"): d for d in rej.wczytaj(pid).get("decyzje") or [] if isinstance(d, dict)}
+        d = po_id.get(x.get("id")) or {}
+        out.append({"id": x.get("id"), "kiedy": d.get("kiedy"), "kto": d.get("kto"), "swiatlo": sw})
     return out
 
 
 def kontrola_projektu(p, rej, teraz, blokada=None, zapis_lock=None):
-    """Kontrola projektu p ({"pid","folder","nazwa"}): raport, historia, propozycje, ocena decyzji.
-    blokada: blokada zapisów rejestru panelu (propozycje i oceny pod nią); zapis_lock: blokada zapisu plików
-    projektu (raport). Błąd raportu (OSError) przechodzi do wołającego; błędy pozostałych kroków trafiają do
-    "bledy". {"wynik","raport","historia","nowe","zmienione","wygasle","oceny","kierunek","bledy"}."""
+    """Kontrola projektu p ({"pid","folder","nazwa"}): raport, historia, propozycje (kontrola i rynek), ocena
+    decyzji. Zapisy rejestru przez Rejestr.transakcja (blokada rejestru); `blokada` zostaje dla zgodności i nie
+    obejmuje liczenia. zapis_lock: blokada zapisu plików projektu (raport). Błąd raportu (OSError) przechodzi do
+    wołającego; błędy pozostałych kroków trafiają do "bledy".
+    {"wynik","raport","historia","nowe","zmienione","wygasle","oceny","kierunek","virale","bledy"}."""
     kurs_m, kontrola_m = _m("kurs"), _m("kontrola")
     pid, folder = p["pid"], p["folder"]
     try:   # nowy projekt: dane startowe (marketing/rejestr-start.json) przed pierwszą kontrolą z harmonogramu
@@ -417,11 +534,12 @@ def kontrola_projektu(p, rej, teraz, blokada=None, zapis_lock=None):
         pass
     pk = kurs_m.wczytaj(folder)
     profil, kurs = pk.get("profil") or {}, pk.get("kurs") or {}
-    wynik = kontrola_m.uruchom(rej.wczytaj(pid), profil, kurs, teraz)
+    dane = rej.wczytaj(pid)
+    wynik = kontrola_m.uruchom(dane, profil, kurs, teraz)
     with (zapis_lock or contextlib.nullcontext()):
         raport = kontrola_m.zapisz_raport(folder, wynik, p.get("nazwa") or pid)
     out = {"wynik": wynik, "raport": raport, "historia": None, "nowe": [], "zmienione": [], "wygasle": [],
-           "oceny": [], "kierunek": None, "bledy": []}
+           "oceny": [], "kierunek": None, "virale": None, "bledy": []}
     try:
         dec = _m("decyzje")
     except Brak as e:
@@ -435,18 +553,19 @@ def kontrola_projektu(p, rej, teraz, blokada=None, zapis_lock=None):
         out["historia"] = wpis
     except Exception as e:  # noqa: BLE001  (historia nie zatrzymuje kontroli)
         out["bledy"].append("Historia kontroli nie zapisana (%s)." % type(e).__name__)
-    with (blokada or contextlib.nullcontext()):
-        try:
-            z = zapisz_propozycje(rej, pid, dec, wynik, teraz)
-            out["bledy"] += z.pop("bledy")
-            out.update(z)
-        except Exception as e:  # noqa: BLE001
-            out["bledy"].append("Propozycje nie odświeżone (%s)." % type(e).__name__)
-        try:
-            out["oceny"] = ocen_decyzje(rej, pid, dec, teraz)
-        except Exception as e:  # noqa: BLE001
-            out["bledy"].append("Decyzje nie ocenione (%s)." % type(e).__name__)
-    out["kierunek"] = kierunek(dec, kat, teraz)
+    out["virale"] = wykryj_virale(dane, kurs, teraz, folder, profil)
+    od = od_zbierania((stan_czytaj(kat).get("ostatnie") or {}).get("konkurencja"), dane.get("konkurencja"), teraz)
+    try:
+        z = zapisz_propozycje(rej, pid, dec, wynik, teraz, profil=profil, kurs=kurs, virale=out["virale"], od=od)
+        out["bledy"] += z.pop("bledy")
+        out.update(z)
+    except Exception as e:  # noqa: BLE001
+        out["bledy"].append(_czysty("Propozycje nie odświeżone (%s)." % (str(e)[:200] or type(e).__name__)))
+    try:
+        out["oceny"] = ocen_decyzje(rej, pid, dec, teraz, dane)
+    except Exception as e:  # noqa: BLE001
+        out["bledy"].append(_czysty("Decyzje nie ocenione (%s)." % (str(e)[:200] or type(e).__name__)))
+    out["kierunek"] = kierunek(dec, kat, teraz, kurs)
     return out
 
 
@@ -489,15 +608,56 @@ def _nazwa_reguly(w):
     return n[:1].lower() + n[1:] if n[:2] != n[:2].upper() else n
 
 
-def tekst_powiadomienia(nazwa, info, poprzednie, decyzje):
+def _numer(i, prefiks):
+    i = str(i or "")
+    return int(i[len(prefiks):]) if i.startswith(prefiks) and i[len(prefiks):].isdigit() else 0
+
+
+def _zdania(lista, ile=2, reszta_tekst="innych"):
+    """Po jednym zdaniu na pozycję (do 120 znaków), najwyżej `ile`, dalej „I N innych.”."""
+    out = []
+    for z in lista[:ile]:
+        t = _bez_osob_tekst(z, 120).rstrip(".")
+        if t:
+            out.append(t + ".")
+    if len(lista) > ile:
+        out.append("I %d %s." % (len(lista) - ile, reszta_tekst))
+    return " ".join(out)
+
+
+def _kolejnosc_propozycji(x):
+    pr = x.get("priorytet")
+    return (pr if isinstance(pr, int) and not isinstance(pr, bool) else 99, "")
+
+
+def czekajace(propozycje):
+    """(czeka według priorytetu, liczba w kolejce)."""
+    czeka = [x for x in propozycje or [] if isinstance(x, dict) and x.get("stan") == "czeka"]
+    czeka.sort(key=lambda x: str(x.get("kiedy") or ""), reverse=True)
+    czeka.sort(key=_kolejnosc_propozycji)
+    return czeka, sum(1 for x in propozycje or [] if isinstance(x, dict) and x.get("stan") == "kolejka")
+
+
+def tekst_powiadomienia(nazwa, info, poprzednie, dane, zmiany_konkurencji=None):
     """(tekst albo None, nowy stan powiadomienia). poprzednie: stan z ostatniego powiadomienia albo None
-    (pierwsze: tylko punkt odniesienia dla kierunku i decyzji). decyzje: lista decyzji rejestru."""
+    (pierwsze: punkt odniesienia dla kierunku, decyzji, obserwacji i virali). dane: rejestr po kontroli.
+    zmiany_konkurencji: konkurencja.zmiany(dane, od ostatniego powiadomienia)."""
+    if isinstance(dane, list):              # zgodność: sama lista decyzji
+        dane = {"decyzje": dane}
+    dane = dane or {}
+    decyzje = [d for d in dane.get("decyzje") or [] if isinstance(d, dict)]
     wynik = info.get("wynik") or {}
     czerw = _czerwone(wynik)
     trend = (info.get("kierunek") or {}).get("trend") or "za_malo_danych"
-    ids = [d.get("id") for d in decyzje if isinstance(d, dict) and d.get("id")]
+    ids = [d.get("id") for d in decyzje if d.get("id")]
+    czeka, kolejka = czekajace(dane.get("propozycje"))
+    obs_max = max([0] + [_numer(o.get("id"), "k") for o in dane.get("konkurencja") or [] if isinstance(o, dict)])
+    virale = [v for v in info.get("virale") or [] if isinstance(v, dict) and v.get("id")]
+    pop = poprzednie or {}
+    oceny_znane = dict(pop.get("oceny") or {})
     nowy = {"trend": trend, "czerwone": len(czerw), "reguly_czerwone": sorted(w.get("id") for w in czerw),
-            "decyzje": ids}
+            "decyzje": ids, "top": czeka[0].get("id") if czeka else None, "obs_max": obs_max,
+            "virale": sorted({v["id"] for v in virale} | set(pop.get("virale") or []))[-200:]}
     czesci = []
     if poprzednie is not None:
         przed_n = poprzednie.get("czerwone")
@@ -519,26 +679,147 @@ def tekst_powiadomienia(nazwa, info, poprzednie, decyzje):
                     d = "czerwone %d → %d" % (przed_n, len(czerw)) + (", poprawa: " + _lista(nazwy) if nazwy else "")
                 s = "%s (%s)" % (s, d) if s else d
             czesci.append(s + ".")
-    n = len(info.get("nowe") or [])
-    if n:
-        czesci.append("%d %s do decyzji." % (n, _odmiana(n, "nowa propozycja", "nowe propozycje", "nowych propozycji")))
+    # najważniejsza propozycja: przy nowych propozycjach albo zmianie najważniejszej
+    if czeka and (info.get("nowe") or (poprzednie is not None and nowy["top"] != poprzednie.get("top"))):
+        s = "Do decyzji: %s." % _bez_osob_tekst(czeka[0].get("co"), 120).rstrip(".")
+        reszta = len(czeka) - 1 + kolejka
+        if reszta:
+            s += " Pozostałe propozycje: %d." % reszta
+        czesci.append(s)
+    # oceny: tylko zmiana światła (brak danych raz)
+    oceny = []
     for o in info.get("oceny") or []:
+        sw = o.get("swiatlo")
+        if sw in (None, "za_wczesnie") or oceny_znane.get(o.get("id")) == sw:
+            continue
+        oceny_znane[o.get("id")] = sw
+        oceny.append(o)
+    nowy["oceny"] = {k: v for k, v in oceny_znane.items() if k in set(ids)}
+    if len(oceny) == 1:
+        o = oceny[0]
         czesci.append("Decyzja z %s oceniona: %s." % (_dzien(o.get("kiedy")) or "?",
                                                        OCENY.get(o.get("swiatlo"), "ocena gotowa")))
+    elif oceny:
+        czesci.append("Oceny decyzji: %s." % _lista(["z %s %s" % (_dzien(o.get("kiedy")) or "?",
+                                                                    OCENY.get(o.get("swiatlo"), "ocena gotowa"))
+                                                       for o in oceny]))
     if poprzednie is not None:
         znane = set(poprzednie.get("decyzje") or [])
-        nowe_d = [d for d in decyzje if isinstance(d, dict) and d.get("id") and d["id"] not in znane]
+        nowe_d = [d for d in decyzje if d.get("id") and d["id"] not in znane]
         if nowe_d:
-            opisy = ["%s (%s)" % (_bez_osob_tekst(d.get("co")), _dzien(d.get("kiedy"))) if _dzien(d.get("kiedy"))
-                     else _bez_osob_tekst(d.get("co")) for d in nowe_d]
+            opisy = []
+            for d in nowe_d:
+                dopisek = ", ".join(x for x in (_bez_osob_tekst(d.get("kto"), 20), _dzien(d.get("kiedy"))) if x)
+                opisy.append("%s (%s)" % (_bez_osob_tekst(d.get("co")), dopisek) if dopisek
+                             else _bez_osob_tekst(d.get("co")))
             czesci.append("Nowe decyzje: %s." % _lista(opisy).rstrip("."))
+        przed_obs = poprzednie.get("obs_max")
+        if isinstance(przed_obs, int):
+            zm = [z.get("zdanie") for z in zmiany_konkurencji or [] if isinstance(z, dict) and z.get("zdanie")
+                  and any(_numer(i, "k") > przed_obs for i in z.get("wpisy") or [])]
+            if zm:
+                czesci.append("Konkurencja: %s" % _zdania(zm, 2, "innych firm z nowościami"))
+        znane_v = set(poprzednie.get("virale") or [])
+        if "virale" in poprzednie:
+            nowe_v = [v.get("zdanie") or v.get("co") for v in virale if v["id"] not in znane_v]
+            nowe_v = [x for x in nowe_v if x]
+            if nowe_v:
+                czesci.append("Virale: %s" % _zdania(nowe_v, 2, "innych virali"))
     if not czesci:
         return None, nowy
     tekst = "Marketing %s: %s" % (_bez_osob_tekst(nazwa, 80), " ".join(czesci))
     return _czysty(tekst), nowy
 
 
+# ---------- podsumowanie tygodnia ----------
+
+def _liczba_pl(v):
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return "brak"
+    if float(v).is_integer():
+        return str(int(v))
+    return ("%.2f" % v).rstrip("0").rstrip(".").replace(".", ",")
+
+
+def _cele_tygodnia(dec, kat, teraz, kurs):
+    """[(nazwa, teraz, tydzień wcześniej)]: z kierunek(...)["cele"], gdy moduł je liczy, inaczej z historii."""
+    k = kierunek(dec, kat, teraz, kurs)
+    if isinstance(k.get("cele"), list) and k["cele"]:
+        return [(c.get("nazwa") or c.get("id"), c.get("teraz"), c.get("wczesniej")) for c in k["cele"]
+                if isinstance(c, dict)]
+    hist = czytaj_historie(dec, kat)
+    granica = teraz - datetime.timedelta(days=7)
+    teraz_h = [h for h in hist if (W.parse_kiedy(h.get("kiedy")) or teraz) <= teraz]
+    przed_h = [h for h in teraz_h if (W.parse_kiedy(h.get("kiedy")) or teraz) <= granica]
+    a = (teraz_h[-1].get("cele") if teraz_h else None) or {}
+    b = (przed_h[-1].get("cele") if przed_h else None) or {}
+    nazwy = {c.get("id"): c.get("nazwa") for c in (kurs or {}).get("cele") or [] if isinstance(c, dict)}
+    return [(nazwy.get(i) or i, a.get(i), b.get(i)) for i in a]
+
+
+def podsumowanie_tygodnia(nazwa, dane, dec, kat, teraz, kurs, zmiany_konkurencji=None):
+    """(tekst powiadomienia, markdown) za 7 dni przed `teraz`: cele vs tydzień wcześniej, decyzje tygodnia (kto,
+    ocena), konkurencja. Bez danych osób."""
+    od = teraz - datetime.timedelta(days=7)
+    zakres = "%s-%s" % (_dzien(od), _dzien(teraz - datetime.timedelta(days=1)))
+    cele = _cele_tygodnia(dec, kat, teraz, kurs) if dec is not None else []
+    decyzje = [d for d in dane.get("decyzje") or [] if isinstance(d, dict)
+               and od <= (W.parse_kiedy(d.get("kiedy")) or datetime.datetime.min) < teraz]
+    decyzje.sort(key=lambda d: str(d.get("kiedy") or ""))
+    konk = [z.get("zdanie") for z in zmiany_konkurencji or [] if isinstance(z, dict) and z.get("zdanie")]
+    czeka, kolejka = czekajace(dane.get("propozycje"))
+
+    def ocena(d):
+        o = d.get("ocena") if isinstance(d.get("ocena"), dict) else None
+        return OCENY.get(o.get("swiatlo"), "za wcześnie") if o else "bez oceny"
+    md = ["# Tydzień marketingu: %s, %s" % (_bez_osob_tekst(nazwa, 80), zakres), "", "## Cele (teraz i tydzień wcześniej)", ""]
+    md += ["- %s: %s (tydzień wcześniej %s)" % (n, _liczba_pl(a), _liczba_pl(b)) for n, a, b in cele] or ["- Brak celów w kursie."]
+    md += ["", "## Decyzje tygodnia", ""]
+    md += ["- %s (%s, %s): %s" % (_bez_osob_tekst(d.get("co"), 200), _bez_osob_tekst(d.get("kto"), 20),
+                                  _dzien(d.get("kiedy")), ocena(d)) for d in decyzje] or ["- Brak decyzji."]
+    md += ["", "## Konkurencja", ""]
+    md += ["- %s" % _bez_osob_tekst(z, 300) for z in konk] or ["- Bez nowych obserwacji."]
+    md += ["", "## Propozycje", "", "- Do decyzji: %d, w kolejce: %d." % (len(czeka), kolejka), ""]
+    czesci = ["Marketing %s: tydzień %s." % (_bez_osob_tekst(nazwa, 80), zakres)]
+    if cele:
+        czesci.append("Cele: %s." % _lista(["%s %s (było %s)" % (n, _liczba_pl(a), _liczba_pl(b)) for n, a, b in cele]))
+    ocenione = [d for d in decyzje if isinstance(d.get("ocena"), dict)]
+    czesci.append("Decyzje tygodnia: %d%s." % (len(decyzje), ", ocenione %d (zadziałało %d)" % (
+        len(ocenione), sum(1 for d in ocenione if d["ocena"].get("swiatlo") == "zielone")) if ocenione else ""))
+    if konk:
+        czesci.append("Konkurencja: %s" % _zdania(konk, 1, "innych firm z nowościami"))
+    return _czysty(" ".join(czesci)), _czysty("\n".join(md))
+
+
+def zapisz_tydzien(folder, teraz, tekst):
+    """marketing/raporty/tydzien-RRRR-MM-DD.md (data poniedziałku), nadpisuje ten dzień. Zwraca ścieżkę."""
+    katalog_r = os.path.join(os.path.realpath(folder), "marketing", "raporty")
+    os.makedirs(katalog_r, exist_ok=True)
+    sciezka = os.path.join(katalog_r, "tydzien-%s.md" % teraz.strftime("%Y-%m-%d"))
+    fd, tmp = tempfile.mkstemp(dir=katalog_r, prefix=".tmp-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(tekst)
+        maska = os.umask(0)
+        os.umask(maska)
+        os.chmod(tmp, 0o666 & ~maska)
+        os.replace(tmp, sciezka)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
+    return sciezka
+
+
 # ---------- harmonogram ----------
+
+def _zmiany_konkurencji(dane, od):
+    """konkurencja.zmiany(dane, od) albo [] (moduł niegotowy, błąd)."""
+    try:
+        return list(_m("konkurencja").zmiany(dane, od) or [])
+    except Exception:  # noqa: BLE001
+        return []
+
 
 def _cli_dostepne():
     try:
@@ -560,10 +841,12 @@ class Harmonogram:
     """get_projekty() -> [{"pid","folder","nazwa","aktywny": bool,"sample": bool}]; notify(tekst, link).
     uruchom_kontrole(p, teraz) -> info jak kontrola_projektu (domyślnie kontrola_projektu z rejestrem);
     uruchom_analize(p, teraz) i uruchom_zbieranie(p, teraz): start w tle (wynik nieistotny).
-    rejestr: obiekt Rejestr albo funkcja zwracająca go (domyślnie rejestr.Rejestr()); cli_dostepne() -> bool."""
+    rejestr: obiekt Rejestr albo funkcja zwracająca go (domyślnie rejestr.Rejestr()); cli_dostepne() -> bool.
+    zapis_lock: blokada zapisu plików projektu (raport tygodnia); w_pamieci(pid, zadanie) -> bool: zadanie trwa
+    w tym procesie (start nie oznacza go jako przerwane)."""
 
     def __init__(self, get_projekty, notify, teraz=None, uruchom_kontrole=None, uruchom_analize=None,
-                 uruchom_zbieranie=None, rejestr=None, cli_dostepne=None, co=CO):
+                 uruchom_zbieranie=None, rejestr=None, cli_dostepne=None, co=CO, zapis_lock=None, w_pamieci=None):
         self.get_projekty = get_projekty
         self.notify = notify
         self.teraz = teraz or W.teraz
@@ -573,6 +856,8 @@ class Harmonogram:
         self._rejestr = rejestr
         self.cli_dostepne = cli_dostepne or _cli_dostepne
         self.co = co
+        self.zapis_lock = zapis_lock
+        self.w_pamieci = w_pamieci
         self._tick_lock = threading.Lock()
         self._stop = threading.Event()
         self._watek = None
@@ -593,6 +878,10 @@ class Harmonogram:
         self._stop.clear()
 
         def petla():
+            try:
+                self.oznacz_przerwane()
+            except Exception:  # noqa: BLE001
+                pass
             while not self._stop.is_set():
                 try:
                     self.tick()
@@ -605,6 +894,30 @@ class Harmonogram:
 
     def zatrzymaj(self):
         self._stop.set()
+
+    def oznacz_przerwane(self):
+        """Po starcie procesu: zapisane „w_toku”/„uruchomione” (kontrola, analiza, zbieranie) to praca przerwana
+        restartem, chyba że trwa w tym procesie (w_pamieci). [(pid, zadanie)] oznaczonych."""
+        out = []
+        rej = self.rejestr()
+        for p in list(self.get_projekty() or []):
+            if not isinstance(p, dict) or not p.get("pid"):
+                continue
+            kat = katalog(rej, p["pid"])
+            if not os.path.isfile(os.path.join(kat, PLIK)):
+                continue
+
+            def fn(s, pid=p["pid"]):
+                for z in ZADANIA:
+                    o = (s.get("ostatnie") or {}).get(z)
+                    if not isinstance(o, dict) or o.get("stan") not in STANY_W_TOKU:
+                        continue
+                    if self.w_pamieci is not None and self.w_pamieci(pid, z):
+                        continue
+                    o.update(stan="przerwane", blad="Przerwane przez restart panelu.")
+                    out.append((pid, z))
+            stan_zmien(kat, fn)
+        return out
 
     def tick(self, teraz=None):
         """Jedno przejście: należne zadania aktywnych projektów. [(pid, zadanie, stan)]. Równoległy tick = []."""
@@ -674,7 +987,7 @@ class Harmonogram:
                 if blad:
                     o.update(do=_iso(teraz), stan="blad", blad=blad)
                 elif zad == "kontrola":
-                    o.update(do=_iso(teraz), stan="ok", blad=None)
+                    o.update(do=_iso(teraz), stan="ok", blad=None, tryb="harmonogram")
                     if isinstance(info, dict):
                         o["swiatlo"] = (info.get("wynik") or {}).get("swiatlo")
                         o["nowe_propozycje"] = len(info.get("nowe") or [])
@@ -689,7 +1002,34 @@ class Harmonogram:
                     self._powiadom(p, rej, kat, info, ust)
                 except Exception:  # noqa: BLE001  (powiadomienie nie zatrzymuje harmonogramu)
                     pass
+                try:
+                    self._tydzien(p, rej, kat, ust, kurs, teraz)
+                except Exception:  # noqa: BLE001  (podsumowanie tygodnia nie zatrzymuje harmonogramu)
+                    pass
         return out
+
+    def _tydzien(self, p, rej, kat, ust, kurs, teraz):
+        """Poniedziałek, pierwsza kontrola z harmonogramu: podsumowanie tygodnia (powiadomienie i plik
+        marketing/raporty/tydzien-RRRR-MM-DD.md), raz na poniedziałek. Zwraca tekst albo None."""
+        dzien = teraz.date().isoformat()
+        if teraz.weekday() != 0 or stan_czytaj(kat).get("tydzien") == dzien:
+            return None
+        stan_zmien(kat, lambda s: s.__setitem__("tydzien", dzien))
+        dane = rej.wczytaj(p["pid"])
+        if dane.get("_blad"):
+            return None
+        try:
+            dec = _m("decyzje")
+        except Brak:
+            dec = None
+        zm = _zmiany_konkurencji(dane, _iso(teraz - datetime.timedelta(days=7)))
+        tekst, md = podsumowanie_tygodnia(p.get("nazwa") or p["pid"], dane, dec, kat, teraz, kurs, zm)
+        with (self.zapis_lock or contextlib.nullcontext()):
+            sciezka = zapisz_tydzien(p["folder"], teraz, md)
+        tekst += " Raport: marketing/raporty/%s." % os.path.basename(sciezka)
+        if ust.get("powiadomienia", True) and self.notify is not None:
+            self.notify(tekst, LINK)
+        return tekst
 
     def _pomin(self, zad, profil):
         if zad == "kontrola":
@@ -709,7 +1049,7 @@ class Harmonogram:
         if zad == "kontrola":
             if self.uruchom_kontrole is not None:
                 return self.uruchom_kontrole(p, teraz)
-            return kontrola_projektu(p, self.rejestr(), teraz)
+            return kontrola_projektu(p, self.rejestr(), teraz, zapis_lock=self.zapis_lock)
         fn = self.uruchom_analize if zad == "analiza" else self.uruchom_zbieranie
         return fn(p, teraz) if _przyjmuje(fn, 2) else fn(p)
 
@@ -718,8 +1058,9 @@ class Harmonogram:
         if dane.get("_blad"):
             return None
         st = stan_czytaj(kat)
-        tekst, nowy = tekst_powiadomienia(p.get("nazwa") or p["pid"], info, st.get("powiadomienie"),
-                                          dane.get("decyzje") or [])
+        pop = st.get("powiadomienie")
+        zm = _zmiany_konkurencji(dane, (pop or {}).get("kiedy")) if pop else None
+        tekst, nowy = tekst_powiadomienia(p.get("nazwa") or p["pid"], info, pop, dane, zm)
         nowy["kiedy"] = (info.get("wynik") or {}).get("teraz")
         stan_zmien(kat, lambda s: s.__setitem__("powiadomienie", nowy))
         if tekst and ust.get("powiadomienia", True) and self.notify is not None:

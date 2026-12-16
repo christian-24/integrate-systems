@@ -17,7 +17,7 @@ REPO = os.path.dirname(PANEL)
 if PANEL not in sys.path:
     sys.path.insert(0, PANEL)
 
-from marketing import decyzje, kontrola, kurs as KURS, rejestr, wspolne  # noqa: E402
+from marketing import decyzje, kontrola, kurs as KURS, reguly as R, rejestr, wspolne  # noqa: E402
 
 DANE = os.path.join(TESTY, "dane", "marketing-shield-2026-12.json")
 FOLDER = os.path.join(REPO, "szkice", "shield-silent", "marketing")
@@ -162,6 +162,39 @@ class TestRejestrPropozycje(Baza):
         self.assertEqual(w["decyzja"], "d12")
 
 
+class TestRejestrRunda5(Baza):
+    def test_pola_propozycji_i_wykonanie(self):
+        w = dict(TestRejestrPropozycje.WPIS, stan="kolejka", priorytet=4, reguly=["kanal_wylaczony", "brak_kontaktow"],
+                 ocena_po="2026-12-18", zgodnosc=[{"zasada": "a", "zrodlo": "wiedza/zasady-meta.md, reguła 7"}])
+        kod, blad, x = self.r.dodaj(PID, "propozycje", w)
+        self.assertEqual(kod, 200, blad)
+        self.assertEqual((x["stan"], x["priorytet"], x["reguly"], x["ocena_po"]),
+                         ("kolejka", 4, ["kanal_wylaczony", "brak_kontaktow"], "2026-12-18"))
+        self.assertEqual(self.r.wczytaj(PID)["propozycje"][0]["ocena_po"], "2026-12-18")
+        # ocena_po przechodzi przez transakcję
+        def f(dane):
+            dane["propozycje"].append(dict(TestRejestrPropozycje.WPIS, kiedy="2026-12-16", ocena_po="2026-12-19"))
+            return 200, None, None
+        self.assertEqual(self.r.transakcja(PID, f)[0], 200)
+        self.assertEqual(self.r.wczytaj(PID)["propozycje"][1]["ocena_po"], "2026-12-19")
+        self.assertEqual(rejestr.waliduj("propozycje", dict(TestRejestrPropozycje.WPIS))[0]["reguly"], ["koszt_kontaktu"])
+        for zle in (dict(w, priorytet=0), dict(w, reguly="x"), dict(w, reguly=["Zła"]), dict(w, decyzja="d1")):
+            self.assertIsNotNone(rejestr.waliduj("propozycje", zle)[1], zle)
+        d, blad = rejestr.waliduj("decyzje", {"kiedy": "2026-12-15", "co": "x", "wykonanie": {
+            "stan": "wykonana", "kiedy": "2026-12-16T10:00", "zrodlo": "wlasciciel"}})
+        self.assertIsNone(blad)
+        self.assertEqual(d["wykonanie"]["zrodlo"], "wlasciciel")
+        self.assertIsNotNone(rejestr.waliduj("decyzje", {"kiedy": "2026-12-15", "co": "x",
+                                                         "wykonanie": {"stan": "chyba"}})[1])
+        # zapis oznaczenia właściciela
+        kod, _, dd = self.r.dodaj(PID, "decyzje", {"kiedy": "2026-12-15", "co": "Nowe zdjęcia."})
+        kod, blad, x = decyzje.zapisz_wykonanie(self.r, PID, dd["id"], "niewykonana", T20)
+        self.assertEqual(kod, 200, blad)
+        self.assertEqual(x["wykonanie"], {"stan": "niewykonana", "kiedy": "2026-12-15T20:15", "zrodlo": "wlasciciel"})
+        self.assertEqual(decyzje.zapisz_wykonanie(self.r, PID, "d99", "wykonana")[0], 404)
+        self.assertEqual(decyzje.zapisz_wykonanie(self.r, PID, dd["id"], "może")[0], 400)
+
+
 class TestRejestrDecyzje(Baza):
     def test_stara_decyzja_bez_nowych_pol(self):
         w, blad = rejestr.waliduj("decyzje", {"kiedy": "2026-12-15", "co": "x"})
@@ -222,7 +255,7 @@ class TestRejestrKonkurencja(Baza):
             if not w.get("firma"):
                 return None, "Firma: pole wymagane."
             opis = wspolne.TELEFON.sub("[telefon]", str(w.get("opis") or ""))
-            return {"kiedy": w.get("kiedy"), "firma": w["firma"], "kanal": w.get("kanal") or "inne",
+            return {"kiedy": w.get("kiedy"), "firma": w["firma"], "kanal": w.get("kanal") or "inne", "ceny": w.get("ceny"),
                     "co": w.get("co") or "inne", "opis": opis, "surowe": w.get("surowe"), "link": w.get("link"),
                     "liczby": w.get("liczby"), "zbieranie": w.get("zbieranie"), "zrodlo": w.get("zrodlo") or "",
                     "uwagi": None}, None
@@ -252,6 +285,14 @@ class TestRejestrKonkurencja(Baza):
         self.assertEqual(len(d["konkurencja"]), 2)
         self.assertNotIn("duplikat", d["konkurencja"][0])
         self.assertEqual(self.r.dodaj(PID, "konkurencja", {"opis": "x"})[0], 400)
+        # ten sam link, inny cennik: nowy fakt, nie duplikat; ten sam cennik inaczej zapisany: duplikat
+        c1 = dict(w, ceny=[{"usluga": "Wygłuszanie drzwi", "cena_od": 1500}])
+        kod, _, a = self.r.dodaj(PID, "konkurencja", c1)
+        self.assertNotIn("duplikat", a)
+        kod, _, b = self.r.dodaj(PID, "konkurencja", dict(c1, ceny=[{"usluga": "wygluszanie drzwi", "cena_od": "1 500"}]))
+        self.assertEqual((b["id"], b.get("duplikat")), (a["id"], True))
+        kod, _, c = self.r.dodaj(PID, "konkurencja", dict(c1, ceny=[{"usluga": "Wygłuszanie drzwi", "cena_od": 1600}]))
+        self.assertNotIn("duplikat", c)
         # kampanie mają ten sam prefiks k, ale osobny licznik
         self.assertEqual(self.r.dodaj(PID, "kampanie", {"nazwa": "A", "kanal": "meta", "cel": "rozmowy",
                                                         "start": "2026-12-01"})[2]["id"], "k1")
@@ -271,34 +312,39 @@ class TestPropozycje(SS):
         nowe = {p["regula"]: p for p in wynik["nowe"]}
         self.assertEqual(wynik["zmienione"], [])
         self.assertEqual(wynik["wygasle"], [])
-        for r in ("koszt_kontaktu", "suma_budzetow", "follow_up", "kanal_wylaczony", "brak_kontaktow"):
-            self.assertIn(r, nowe)
+        # grupy działań: domknięcie (follow_up, termin, lejek, ...) i kanał (kanal_wylaczony + brak_kontaktow)
+        self.assertEqual(sum(1 for p in wynik["nowe"] if "follow_up" in p["reguly"]), 1)
+        dom = nowe["follow_up"]
+        self.assertEqual(dom["klucz"], "domkniecie|")
+        for r in ("termin_w_odpowiedzi", "lejek"):
+            self.assertIn(r, dom["reguly"])
+            self.assertNotIn(r, nowe)
+        self.assertTrue(dom["co"].startswith("Wyślij szkice"))
+        self.assertIsNone(dom["obiekt"])
+        self.assertEqual(dom["miernik"], "ogledziny")
+        kan = nowe["kanal_wylaczony"]
+        self.assertEqual((kan["obiekt"], kan["klucz"], kan["reguly"]),
+                         ("Wiadomości - Cisza", "kanal|wiadomosci - cisza", ["kanal_wylaczony", "brak_kontaktow"]))
+        self.assertNotIn("brak_kontaktow", nowe)
         self.assertEqual(nowe["koszt_kontaktu"]["obiekt"], "Formularz - Cisza")
-        self.assertEqual(nowe["koszt_kontaktu"]["miernik"], "koszt_kontaktu")
-        self.assertEqual(nowe["kanal_wylaczony"]["obiekt"], "Wiadomości - Cisza")
-        self.assertEqual(nowe["kanal_wylaczony"]["miernik"], "kontakty")
-        self.assertEqual(nowe["suma_budzetow"]["miernik"], "wydane")
-        self.assertEqual(nowe["follow_up"]["miernik"], "ogledziny")
-        self.assertIn("51 zł", nowe["suma_budzetow"]["dlaczego_rynek"])
         self.assertIn("54,75 zł", nowe["koszt_kontaktu"]["dlaczego_rynek"])
-        # follow_up: jedna propozycja, nie po jednej na leada
-        self.assertEqual(sum(1 for p in wynik["nowe"] if p["regula"] == "follow_up"), 1)
-        self.assertIsNone(nowe["follow_up"]["obiekt"])
-        self.assertTrue(nowe["follow_up"]["co"].startswith("Wyślij szkice"))
+        # żółta suma budżetów (51 zł przy 50 zł, 2% ponad) nie daje propozycji
+        self.assertNotIn("suma_budzetow", {r for p in wynik["nowe"] for r in p["reguly"]})
         # Ruch - bon (B1) ma otwartą decyzję d4 do 19.12: bez propozycji
         self.assertNotIn("strona_docelowa", nowe)
-        # obserwuj / bez zmian / brak danych / zielone nie dają propozycji
-        swiatla = {w["id"]: w["swiatlo"] for w in self.kontrola(T12)["wyniki"]}
-        for r in nowe:
-            self.assertIn(swiatla[r], ("czerwone", "zolte"))
         self.assertNotIn("czas_odpowiedzi", nowe)            # brak_danych
+        # priorytet i limit 3 czekających
+        czeka = sorted((p for p in wynik["nowe"] if p["stan"] == "czeka"), key=lambda p: p["priorytet"])
+        self.assertEqual(len(czeka), 3)
+        self.assertEqual([p["priorytet"] for p in czeka], [1, 2, 3])
+        self.assertEqual(czeka[0]["regula"], "follow_up")
+        self.assertTrue(all(p["stan"] == "kolejka" and p["priorytet"] > 3 for p in wynik["nowe"] if p not in czeka))
         for p in wynik["nowe"]:
             self.assertTrue(p["id"].startswith("p"))
-            self.assertEqual(p["stan"], "czeka")
             self.assertEqual(p["zrodlo_prop"], "kontrola")
             self.assertRegex(p["dlaczego_teoria"], r"^(wiedza/|próg z kursu)")
             self.assertTrue(p["co"] and p["dlaczego_rynek"] and p["oczekiwany_efekt"])
-            self.assertEqual(p["klucz"], rejestr.klucz_propozycji(p["regula"], p["obiekt"]))
+            self.assertIsInstance(p["zgodnosc"], list)
         self.bez_myslnikow(self.dane()["propozycje"])
 
     def test_powtorne_uruchomienie_nie_dubluje(self):
@@ -306,9 +352,8 @@ class TestPropozycje(SS):
         wynik = self.zapisz_propozycje(T12)
         self.assertEqual((wynik["nowe"], wynik["zmienione"], wynik["wygasle"]), ([], [], []))
         self.assertEqual(len(self.dane()["propozycje"]), n)
-        # funkcja czysta: na świeżych danych też bez nowych
         dane = self.dane()
-        nowe, zm, wyg = decyzje.propozycje_z_kontroli(dane, self.kontrola(T12), T12)
+        nowe, zm, wyg = decyzje.propozycje(dane, self.kontrola(T12), None, self.profil, self.kurs, T12)
         self.assertEqual((nowe, zm, wyg), ([], [], []))
 
     def test_wygasanie_15_12_20_15(self):
@@ -319,27 +364,168 @@ class TestPropozycje(SS):
         self.assertIn(przed["kanal_wylaczony"], wynik["wygasle"])
         self.assertIn(przed["koszt_kontaktu"], wynik["wygasle"])
         self.assertNotIn(przed["follow_up"], wynik["wygasle"])
-        self.assertIn(przed["suma_budzetow"], wynik["zmienione"])       # suma 51 → 66 zł: nowe liczby
         dane = self.dane()
         kw = [p for p in dane["propozycje"] if p["id"] == przed["kanal_wylaczony"]][0]
         self.assertEqual(kw["stan"], "wygasla")
         self.assertIn("d8", kw["uwagi"])
-        suma = [p for p in dane["propozycje"] if p["id"] == przed["suma_budzetow"]][0]
-        self.assertIn("66 zł", suma["dlaczego_rynek"])
-        self.assertEqual(suma["kiedy"], "2026-12-15T20:15")
-        self.assertEqual(sum(1 for p in dane["propozycje"] if p["regula"] == "suma_budzetow"), 1)
+        # suma 66 zł (32% ponad limit): czerwona, teraz jest propozycja grupy budżet
+        bud = [p for p in wynik["nowe"] if p["klucz"].startswith("budzet|")]
+        self.assertEqual(len(bud), 1)
+        self.assertIn("66 zł", bud[0]["dlaczego_rynek"])
+        self.assertLessEqual(sum(1 for p in dane["propozycje"] if p["stan"] == "czeka"), 3)
+        # kiedy = chwila powstania (nie zmienia się przy aktualizacji)
+        dom = [p for p in dane["propozycje"] if p["id"] == przed["follow_up"]][0]
+        self.assertEqual(dom["kiedy"], "2026-12-15T12:00")
 
     def test_zielona_regula_wygasza(self):
         self.zapisz_propozycje(T12)
         dane = self.dane()
-        p = self.propozycja("suma_budzetow", dane)
+        p = self.propozycja("kanal_wylaczony", dane)
         wynik = self.kontrola(T12)
         for w in wynik["wyniki"]:
-            if w["id"] == "suma_budzetow":
+            if w["id"] in ("kanal_wylaczony", "brak_kontaktow"):
                 w["swiatlo"] = "zielone"
         nowe, zm, wyg = decyzje.propozycje_z_kontroli(dane, wynik, T12)
         self.assertEqual(wyg, [p["id"]])
         self.assertEqual(p["stan"], "wygasla")
+        self.assertIn("zielona", p["uwagi"])
+
+    def test_wygasa_po_7_dniach_i_kolejka_wchodzi(self):
+        self.zapisz_propozycje(T12)
+        dane = self.dane()
+        stara = self.propozycja("follow_up", dane)
+        stara["kiedy"] = "2026-12-08T12:00"
+        kolejka = [p for p in dane["propozycje"] if p["stan"] == "kolejka"]
+        self.assertTrue(kolejka)
+        nowe, zm, wyg = decyzje.scal_propozycje(dane, [], [], self.profil, self.kurs, T12)
+        self.assertEqual(wyg, [stara["id"]])
+        self.assertIn("bez decyzji", stara["uwagi"])
+        self.assertEqual(sum(1 for p in dane["propozycje"] if p["stan"] == "czeka"), 3)
+        self.assertIn(kolejka[0]["id"], zm)
+        self.assertEqual(kolejka[0]["stan"], "czeka")
+
+    def test_scal_z_rynkiem_zgodnosc_i_sprzecznosci(self):
+        dane = self.dane()
+        nk, _, _ = decyzje.propozycje_z_kontroli(dane, self.kontrola(T12), T12)
+
+        def rynek(co, klucz, **pola):
+            return dict({"kiedy": "2026-12-15T12:00", "zrodlo_prop": "konkurencja", "regula": None, "obiekt": None,
+                         "klucz": klucz, "co": co, "dlaczego_teoria": "wiedza/zasady-sprzedaz.md, sekcja 2.3: oferta.",
+                         "dlaczego_rynek": "Studio A: promocja -20% na wygłuszanie.", "miernik": "kontakty",
+                         "zrodlo": "test"}, **pola)
+        rabat = rynek("Daj rabat 20% na wygłuszanie, jak konkurencja.", "konkurencja|rabat")
+        film = rynek("Nagraj film z pomiarem dB przed i po.", "konkurencja|film")
+        wylacz = rynek("Wyłącz Wiadomości - Cisza i przenieś budżet do formularza.", "konkurencja|wylacz",
+                       obiekt="Wiadomości - Cisza")
+        nowe, zm, wyg = decyzje.scal_propozycje(dane, nk, [rabat, film, wylacz], self.profil, self.kurs, T12)
+        klucze = [p["klucz"] for p in nowe]
+        self.assertNotIn("konkurencja|rabat", klucze)          # łamie zasadę właściciela: nie powstaje
+        self.assertIn("konkurencja|film", klucze)
+        self.assertNotIn("konkurencja|wylacz", klucze)        # sprzeczna z „Włącz z powrotem Wiadomości” (wyższy)
+        self.assertEqual(sum(1 for p in nowe if p["stan"] == "czeka"), 3)
+        self.assertEqual([p["priorytet"] for p in sorted(nowe, key=lambda p: p["priorytet"])],
+                         list(range(1, len(nowe) + 1)))
+        self.assertEqual([p for p in nowe if p["klucz"] == "konkurencja|film"][0]["stan"], "kolejka")
+
+    def test_sprzecznosci_intencji(self):
+        dane = self.dane()
+        stan_k = {R.K(n): (n, s) for n, s in rejestr.stan_kampanii(dane, T12).items()}
+
+        def intencje(co, obiekt=None):
+            return decyzje._intencje(dane, {"co": co, "obiekt": obiekt}, stan_k)
+        wl = intencje("Włącz z powrotem Wiadomości - Cisza.")
+        self.assertTrue(decyzje._sprzeczne(dane, wl, intencje("Wyłącz Wiadomości - Cisza.")))
+        self.assertTrue(decyzje._sprzeczne(dane, wl, intencje("Zostaw jedną kampanię kontaktową: zostaw Formularz "
+                                                              "- Cisza.")))
+        self.assertFalse(decyzje._sprzeczne(dane, wl, intencje("Zostaw jedną kampanię kontaktową: zostaw "
+                                                               "Wiadomości - Cisza.")))
+        self.assertFalse(decyzje._sprzeczne(dane, wl, intencje("Włącz z powrotem Wiadomości - Cisza. Nie wyłączaj "
+                                                               "kanału z kontaktami.", "Wiadomości - Cisza")))
+        self.assertTrue(decyzje._sprzeczne(dane, intencje("Formularz - Cisza z 12 na 15 zł dziennie."),
+                                           intencje("Formularz - Cisza z 42 na 30 zł dziennie.")))
+
+
+class TestSymulacja(SS):
+    """Kontrole 10-15.12 (7:00 i 15:00, potem 15.12 20:15) na danych widocznych w danej chwili (jak sym.py
+    weryfikacji): najwyżej 3 czekające, bez sprzeczności, rozproszenie wskazuje wiadomości."""
+
+    @staticmethod
+    def widoczne(surowe, teraz):
+        d = json.loads(json.dumps(surowe))
+
+        def le(t):
+            t = R.parse(t)
+            return t is not None and t <= teraz
+        d["zdarzenia"] = [z for z in d["zdarzenia"] if le(z["kiedy"])]
+        d["wskazniki"] = [w for w in d["wskazniki"] if le(w["do"])]
+        d["tresci"] = [w for w in d["tresci"] if le(w["kiedy"])]
+        d["decyzje"] = [x for x in d["decyzje"] if le(x["kiedy"])]
+        if teraz < datetime.datetime(2026, 12, 15, 20, 10):
+            for x in d["decyzje"]:
+                if x["id"] in ("d5", "d6"):
+                    x["wynik"] = None
+        leady = []
+        for lead in d["leady"]:
+            if not le(lead.get("pierwszy_kontakt")):
+                continue
+            lead["etapy"] = [e for e in lead.get("etapy") or [] if le(e.get("kiedy"))]
+            for k in ("pierwsza_odpowiedz", "ostatnia_wiadomosc"):
+                if lead.get(k) and not le(lead[k]):
+                    lead[k] = None
+            leady.append(lead)
+        d["leady"] = leady
+        return d
+
+    def test_symulacja_10_15_12(self):
+        terminy = [datetime.datetime(2026, 12, dz, h, 0) for dz in range(10, 16) for h in (7, 15)] + [T20]
+        dzienne = {}
+        for teraz in terminy:
+            stary = self.dane()
+            nowe = self.widoczne(self.surowe, teraz)
+            nowe["propozycje"] = stary["propozycje"]
+            nowe["decyzje"] += [x for x in stary["decyzje"] if x.get("propozycja")]
+            nowe["licznik"] = stary.get("licznik") or {}
+            self.r.zapisz(PID, nowe)
+            kod, blad, _ = decyzje.zapisz_propozycje(self.r, PID, self.kontrola(teraz), teraz, None,
+                                                     self.profil, self.kurs)
+            self.assertEqual(kod, 200, blad)
+            dane = self.dane()
+            czeka = [p for p in dane["propozycje"] if p["stan"] == "czeka"]
+            self.assertLessEqual(len(czeka), 3, teraz)
+            dzienne[teraz.strftime("%d.%m %H:%M")] = len(czeka)
+            stan_k = {R.K(n): (n, s) for n, s in rejestr.stan_kampanii(dane, teraz).items()}
+            intencje = [(p, decyzje._intencje(dane, p, stan_k)) for p in czeka]
+            for i, (p, a) in enumerate(intencje):
+                for q, b in intencje[i + 1:]:
+                    self.assertIsNone(decyzje._sprzeczne(dane, a, b), (teraz, p["co"], q["co"]))
+            for p in czeka:
+                if p["regula"] == "rozproszenie" and "zostaw" in p["co"]:
+                    self.assertIn("zostaw Wiadomości - Cisza", p["co"])
+                if "suma_budzetow" in p["reguly"]:
+                    w = [x for x in self.kontrola(teraz)["wyniki"] if x["id"] == "suma_budzetow"][0]
+                    self.assertEqual(w["swiatlo"], "czerwone", teraz)
+            # jedna propozycja na działanie: reguły domknięcia nigdy w osobnych czekających
+            self.assertLessEqual(sum(1 for p in czeka if set(p["reguly"]) & set(decyzje.GRUPY["domkniecie"])), 1)
+            if teraz == datetime.datetime(2026, 12, 11, 15, 0):      # właściciel przyjmuje najważniejszą
+                kod, blad, _ = decyzje.zapisz_odpowiedz(self.r, PID, min(czeka, key=lambda p: p["priorytet"])["id"],
+                                                        teraz, profil=self.profil, kurs=self.kurs)
+                self.assertEqual(kod, 200, blad)
+        self.assertTrue(all(0 < n <= 3 for n in dzienne.values()), dzienne)
+        # ocena przyjętej decyzji (szkice do leadów) na 22.12: bez oceny skutku, póki nie wiadomo, czy wykonana;
+        # oględziny leada #1 (spoza decyzji) się nie liczą, więc nigdy „zadziałała” 0 → 1
+        kod, blad, oceny = decyzje.zapisz_oceny(self.r, PID, T22)
+        self.assertEqual(kod, 200, blad)
+        for d in self.dane()["decyzje"]:
+            o = d.get("ocena")
+            if o and o["swiatlo"] == "zielone":
+                pole = "ogledziny" if d.get("miernik") == "ogledziny" else "kontakty"
+                self.assertGreaterEqual(o["przed"][pole] + o["po"][pole], 3, d)
+        przyjeta = [d for d in self.dane()["decyzje"] if d.get("propozycja")][0]
+        self.assertEqual(przyjeta["ocena"]["swiatlo"], "zolte")
+        self.assertIn("Nie wiem, czy wykonana", przyjeta["ocena"]["zdanie"])
+        self.assertNotIn("#1,", przyjeta["ocena"]["zdanie"])
+        # drugi zapis tych samych ocen: nic się nie zmienia
+        self.assertEqual(decyzje.zapisz_oceny(self.r, PID, datetime.datetime(2026, 12, 22, 13, 0))[2], [])
 
 
 # ---------------------------------------------------------------- przyjęcie i odrzucenie
@@ -421,8 +607,13 @@ class TestZgodnosc(SS):
         z5 = decyzje.zgodnosc(self.decyzja("d5", dane), self.ctx(T20, dane))
         self.assertTrue(any(z["zasada"].startswith("Nie wyłączaj kanału") and "Wiadomości - Cisza" in z["uwaga"]
                             and "Czego nie robić 1" in z["zrodlo"] for z in z5), z5)
+        # suma budżetów: ostrzeżenie dostaje d7 (włączenie elastomeru podnosi sumę do 81 zł), nie d8 (powrót kanału,
+        # który dawał kontakty: zasady-rynku.md, zasada 4)
         z8 = decyzje.zgodnosc(self.decyzja("d8", dane), self.ctx(T20, dane))
-        self.assertTrue(any("93 zł" in z["uwaga"] and "limit 50 zł" in z["uwaga"] for z in z8), z8)
+        self.assertFalse(any("Suma" in z["zasada"] for z in z8), z8)
+        z7 = decyzje.zgodnosc(self.decyzja("d7", dane), self.ctx(T20, dane))
+        self.assertTrue(any("81 zł" in z["uwaga"] and "limit 50 zł" in z["uwaga"] for z in z7), z7)
+        self.assertTrue(any("reguła 17" in z["zrodlo"] for z in z7), z7)      # „promowanie” = boost
         z9 = decyzje.zgodnosc(self.decyzja("d9", dane), self.ctx(T20, dane))
         self.assertTrue(any("-64%" in z["uwaga"] for z in z9))
         self.assertFalse(any("Suma" in z["zasada"] for z in z9))           # zmniejszenie sumy
@@ -452,6 +643,24 @@ class TestZgodnosc(SS):
         self.assertEqual(self.zg("Darmowego odbioru auta nie ograniczamy kwotą.", profil=profil), [])
         bez_profilu = self.zg("Gratis: wosk do każdego pakietu.", profil={})
         self.assertEqual(bez_profilu[0]["zrodlo"].split(";")[0], "wiedza/zasady-sprzedaz.md, sekcja 2.2 (Obiekcje) i sekcja 5 pkt 4")
+
+    def test_przypadki_z_weryfikacji(self):
+        z = self.zg("Agent ma odpisać klientom #4 i #7.")
+        self.assertTrue(any(decyzje.ZR_WLASCICIEL in x["zrodlo"] and "klient" in x["zasada"] for x in z), z)
+        self.assertEqual(self.zg("Wyślij szkice #4 i #7 (szkice przygotowuje agent, wysyła tylko właściciel)."), [])
+        z = self.zg("Agent ma zmienić budżet Formularz - Cisza na 20 zł.")
+        self.assertTrue(any("tylko odczyt" in x["zasada"] for x in z), z)
+        z = self.zg("Zwiększ budżet o 50%.")
+        self.assertTrue(any("+50%" in x["uwaga"] and "reguła 7" in x["zrodlo"] for x in z), z)
+        z = self.zg("Formularz - Cisza: zmniejsz budżet o 10%.")
+        self.assertFalse(any("20%" in x["zasada"] for x in z), z)
+        z = self.zg("Kod ŚWIĘTA -10% także na pakiety 05.")
+        r = [x for x in z if "rabat" in x["zasada"].lower()]
+        self.assertEqual(len(r), 1, z)
+        self.assertIn("bez łączenia z pakietami", r[0]["uwaga"])
+        z = self.zg("Promowanie elastomeru 30 zł dziennie włączone.")
+        self.assertTrue(any("reguła 17" in x["zrodlo"] for x in z), z)
+        self.bez_myslnikow(z)
 
     def test_nowa_kampania_boost_martwy_okres(self):
         z = self.zg("Nowa kampania na ceramikę, 10 zł dziennie.", kiedy="2026-12-16T10:00")
@@ -542,10 +751,12 @@ class TestOcenaSyntetyczna(Baza):
         self.assertEqual(kod, 200, blad)
         return self.r.wczytaj(PID)
 
+    WYK = {"stan": "wykonana", "kiedy": "2026-12-16T10:00", "zrodlo": "wlasciciel"}
+
     def test_zadzialala(self):
         dane = self.dane()
         d = {"kiedy": "2026-12-16T10:00", "co": "Nowy przekaz w Wiadomości - Test.", "obiekt": "Wiadomości - Test",
-             "miernik": "kontakty", "sprawdzic_po": "2026-12-23"}
+             "miernik": "kontakty", "sprawdzic_po": "2026-12-23", "wykonanie": self.WYK}
         o = decyzje.ocena_decyzji(dane, d, datetime.datetime(2026, 12, 23, 12, 0))
         self.assertEqual(o["swiatlo"], "zielone")
         self.assertEqual(o["zdanie"], "Kontakty (Wiadomości - Test): 0 w 7 dni przed, 3 w 7 dni po. Zadziałała.")
@@ -555,11 +766,50 @@ class TestOcenaSyntetyczna(Baza):
         w = decyzje.ocena_decyzji(dane, dict(d, miernik="wydane"), datetime.datetime(2026, 12, 23, 12, 0))
         self.assertEqual(w["swiatlo"], "zolte")
         self.assertTrue(w["zdanie"].endswith("Bez zmiany."))
+        # niewykonana według właściciela i nieznane wykonanie: bez oceny skutku
+        bez = decyzje.ocena_decyzji(dane, dict(d, wykonanie=None), datetime.datetime(2026, 12, 23, 12, 0))
+        self.assertEqual(bez["swiatlo"], "zolte")
+        self.assertTrue(bez["zdanie"].startswith("Nie wiem, czy wykonana"))
+        nie = dict(d, wykonanie={"stan": "niewykonana", "kiedy": None, "zrodlo": "wlasciciel"})
+        self.assertIn("Niewykonana", decyzje.ocena_decyzji(dane, nie, datetime.datetime(2026, 12, 23, 12, 0))["zdanie"])
+        # przed terminem: za wcześnie
+        self.assertEqual(decyzje.ocena_decyzji(dane, d, datetime.datetime(2026, 12, 20))["swiatlo"], "za_wczesnie")
+
+    def test_minimalna_proba_i_leady_z_decyzji(self):
+        dane = self.dane(po_rozmowy=1)
+        d = {"kiedy": "2026-12-16T10:00", "co": "x", "obiekt": "Wiadomości - Test", "miernik": "kontakty",
+             "wykonanie": self.WYK}
+        o = decyzje.ocena_decyzji(dane, d, datetime.datetime(2026, 12, 23, 12, 0))
+        self.assertEqual(o["swiatlo"], "zolte")                       # 0 → 1: za mało, nie „zadziałała”
+        self.assertTrue(o["zdanie"].endswith("Za mało danych, by ocenić."))
+        # leady wymienione w decyzji: liczy się tylko #5 (bez kontaktu po decyzji), nie #1
+        d2 = dict(d, obiekt=None, co="Odpisz #5 z ceną i terminem.")
+        o2 = decyzje.ocena_decyzji(dane, d2, datetime.datetime(2026, 12, 23, 12, 0))
+        self.assertEqual(o2["po"]["kontakty"], 0)
+        self.assertTrue(o2["zdanie"].startswith("Kontakty (#5): "), o2["zdanie"])
+        # bez obiektu i numerów: cały marketing
+        o3 = decyzje.ocena_decyzji(dane, dict(d, obiekt=None, co="Nowe zdjęcia w reklamach."),
+                                   datetime.datetime(2026, 12, 23, 12, 0))
+        self.assertIn("(cały marketing)", o3["zdanie"])
+
+    def test_wykonanie_z_rejestru(self):
+        dane = self.dane()
+        dane["zdarzenia"] = [{"kiedy": "2026-12-16T11:00", "obiekt": "Wiadomości - Test", "pole": "budzet_dzienny",
+                              "z": 7, "na": 8, "kto": "właściciel"}]
+        d = {"kiedy": "2026-12-16T10:00", "co": "Wiadomości - Test z 7 na 8 zł dziennie."}
+        self.assertEqual(decyzje.wykonanie(dane, d, datetime.datetime(2026, 12, 17)),
+                         {"stan": "wykonana", "kiedy": "2026-12-16T11:00", "zrodlo": "rejestr"})
+        self.assertEqual(decyzje.wykonanie(dane, dict(d, co="Wyłącz Wiadomości - Test."), datetime.datetime(2026, 12, 17))
+                         ["stan"], "czeka")
+        self.assertEqual(decyzje.wykonanie(dane, dict(d, wykonanie=self.WYK, co="Wyłącz Wiadomości - Test."))["stan"],
+                         "wykonana")
 
     def test_bez_zmiany_i_gorzej(self):
         dane = self.dane(po_rozmowy=0)
-        d = {"kiedy": "2026-12-16T10:00", "co": "x", "obiekt": "Wiadomości - Test", "miernik": "kontakty"}
-        self.assertEqual(decyzje.ocena_decyzji(dane, d, datetime.datetime(2026, 12, 23, 12, 0))["swiatlo"], "zolte")
+        d = {"kiedy": "2026-12-16T10:00", "co": "x", "obiekt": "Wiadomości - Test", "miernik": "kontakty",
+             "wykonanie": self.WYK}
+        o = decyzje.ocena_decyzji(dane, d, datetime.datetime(2026, 12, 23, 12, 0))
+        self.assertEqual(o["swiatlo"], "zolte")
         d2 = dict(d, kiedy="2026-12-23T10:00")                 # po decyzji brak migawek
         o = decyzje.ocena_decyzji(dane, d2, datetime.datetime(2026, 12, 31, 12, 0))
         self.assertEqual(o["swiatlo"], "brak_danych")
@@ -602,8 +852,9 @@ class TestHistoria(Baza):
         k = decyzje.kierunek(h, datetime.datetime(2026, 12, 15, 8, 0))
         self.assertEqual(k["trend"], "lepiej")
         # wpis sprzed 7 dni: najnowszy nie później niż 8.12 8:00, czyli 8.12 7:00
-        self.assertEqual(k["zdanie"], "Lepiej niż 8.12 7:00: czerwone 7 → 5, żółte 5 → 5. Poprawa: koszt kontaktu na "
-                                      "tle celu. Pogorszenie: suma budżetów dziennych na tle limitu.")
+        self.assertEqual(k["zdanie_reguly"], "Reguły od 8.12 7:00: czerwone 7 → 5, żółte 5 → 5. Poprawa: koszt "
+                                             "kontaktu na tle celu. Pogorszenie: suma budżetów dziennych na tle limitu.")
+        self.assertTrue(k["zdanie"].startswith("Lepiej niż 8.12 7:00 (reguły)."))
         self.assertEqual(k["zmiany"], [{"regula": "koszt_kontaktu", "z": "czerwone", "na": "zolte"},
                                        {"regula": "suma_budzetow", "z": "zolte", "na": "czerwone"}])
         self.assertEqual(k["punkty"], [{"dzien": "2026-12-08", "czerwone": 7, "zolte": 4, "zielone": 1},
@@ -614,12 +865,40 @@ class TestHistoria(Baza):
                                           datetime.datetime(2026, 12, 15, 8, 0))["trend"], "gorzej")
         bz = decyzje.kierunek([wpis("2026-12-14T07:00", 2, 1), wpis("2026-12-15T07:00", 2, 1)],
                               datetime.datetime(2026, 12, 15, 8, 0))
-        self.assertEqual((bz["trend"], bz["zdanie"]), ("bez_zmian", "Bez zmian od 14.12 7:00: czerwone 2, żółte 1."))
+        self.assertEqual((bz["trend"], bz["zdanie_reguly"]),
+                         ("bez_zmian", "Reguły bez zmian od 14.12 7:00: czerwone 2, żółte 1."))
         # wpisy z przyszłości (po teraz) pomijane
         przed = decyzje.kierunek(h, datetime.datetime(2026, 12, 9))
         self.assertEqual(przed["trend"], "lepiej")          # 8.12 7:00 wobec 8.12 15:00: żółte 5 → 4
-        self.assertIn("czerwone 7 → 7, żółte 5 → 4", przed["zdanie"])
+        self.assertIn("czerwone 7 → 7, żółte 5 → 4", przed["zdanie_reguly"])
         self.assertEqual(len(przed["punkty"]), 1)
+
+    def test_kierunek_z_celow(self):
+        kurs = {"cele": [{"id": "c1", "nazwa": "Rozmowy i zapytania", "kpi": "rozmowy_zapytania", "kierunek": "min"},
+                         {"id": "c2", "nazwa": "Oględziny", "kpi": "ogledziny", "kierunek": "min"},
+                         {"id": "c8", "nazwa": "Koszt rozmowy", "kpi": "koszt_rozmowy", "kierunek": "max"},
+                         {"id": "c4", "nazwa": "Opinie Google", "kpi": "opinie_google", "kierunek": "min"}]}
+
+        def w(kiedy, czerwone, cele, reguly=None):
+            return dict(wpis(kiedy, czerwone, 1, reguly=reguly), cele=cele)
+        h = [w("2026-12-08T07:00", 2, {"c1": 3, "c2": 0, "c8": 12.5, "c4": 1}, {"lejek": "zolte"}),
+             w("2026-12-15T07:00", 6, {"c1": 7, "c2": 1, "c8": 14, "c4": 9},
+               {"lejek": "zolte", "martwy_okres": "czerwone"})]
+        k = decyzje.kierunek(h, datetime.datetime(2026, 12, 15, 8, 0), kurs=kurs)
+        # więcej czerwonych reguł (martwy okres z kalendarza), ale cele: 2 lepiej, 1 gorzej → lepiej
+        self.assertEqual(k["trend"], "lepiej")
+        self.assertEqual([(c["id"], c["zmiana"]) for c in k["cele"]], [("c1", "lepiej"), ("c2", "lepiej"),
+                                                                       ("c8", "gorzej")])   # opinie poza kierunkiem
+        self.assertEqual(k["cele"][0], {"id": "c1", "nazwa": "Rozmowy i zapytania", "teraz": 7, "wczesniej": 3,
+                                        "zmiana": "lepiej"})
+        self.assertIn("rozmowy i zapytania 3 → 7", k["zdanie"])
+        self.assertIn("gorzej: koszt rozmowy 12,5 → 14", k["zdanie"])
+        self.assertIn("Nowe: umówienie przed martwym okresem.", k["zdanie_reguly"])
+        self.assertIn({"regula": "martwy_okres", "z": None, "na": "czerwone"}, k["zmiany"])
+        bez = decyzje.kierunek([w("2026-12-08T07:00", 1, {"c1": None}), w("2026-12-15T07:00", 1, {"c1": None})],
+                               datetime.datetime(2026, 12, 15, 8, 0), kurs=kurs)
+        self.assertEqual(bez["trend"], "za_malo_danych")
+        self.bez_myslnikow(k)
 
 
 class TestHistoriaSS(SS):
