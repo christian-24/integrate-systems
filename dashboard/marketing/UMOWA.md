@@ -269,3 +269,116 @@ Do `/api/data` trafia najwyżej `marketing: {pid: {"swiatlo","nastepny_krok"}}`.
   migawek wydatków, dowód dostaje „suma niepełna: brak migawek dla <kampanie>” (`reguly.luki_migawek`).
 - Źródła: przerwa_tresci = „próg z kursu (przerwa_tresci_dni)” (wiedza ogólna nie podaje progu przerwy); martwy_okres =
   `wiedza/meta-jak-to-dziala.md, sekcja 3 pkt 5`. Źródło reguły zaczyna się od `wiedza/` albo `próg z kursu`.
+
+## Runda 4 (16.12, prośba właściciela): kontrola decyzji, kierunek w czasie, rynek
+
+Cel właściciela: wiedzieć o każdej decyzji i o tym, w którą stronę idzie marketing; marketing ma trzymać się wiedzy
+(teorii) i reagować na rynek (konkurencja, virale). Silnik nadal tylko proponuje i informuje: nic nie wysyła klientom ani
+konkurencji, z Meta, Google i stron konkurencji tylko czyta, niczego nie włącza ani nie zmienia w reklamach.
+
+### Nowe rodzaje w rejestrze (`RODZAJE` += `propozycje`, `konkurencja`)
+
+**Propozycja** (prefiks `p`): `{"id","kiedy","zrodlo_prop":"kontrola|orkiestrator|konkurencja|viral|reczna","regula": id|null,
+"obiekt": nazwa kampanii albo tekst|null,"klucz": tekst (do odróżniania powtórek),"co": zdanie (co zrobić),
+"dlaczego_teoria": "wiedza/plik.md, reguła/sekcja: zdanie" (zawsze z odwołaniem do wiedzy albo „próg z kursu”),
+"dlaczego_rynek": zdanie z liczbami z rejestru,"oczekiwany_efekt","miernik": "kontakty|koszt_kontaktu|wydane|zasieg|
+ogledziny|klienci|inne","stan":"czeka|przyjeta|odrzucona|wygasla","odpowiedz_kiedy": kiedy|null,"decyzja": id|null,
+"powod_odrzucenia": tekst|null,"zrodlo","uwagi"}`.
+Propozycja nigdy niczego nie wykonuje. `klucz` = `regula + "|" + obiekt` (małe litery); nowa propozycja z tym samym kluczem,
+gdy poprzednia `czeka`, nie powstaje (aktualizuje się `dlaczego_rynek` i `kiedy`). Propozycja, której reguła jest już zielona
+albo której obiekt ma otwartą decyzję (`sprawdzic_po` w przyszłości), przechodzi w `wygasla` przy następnej kontroli.
+
+**Obserwacja konkurencji** (prefiks `k`): `{"id","kiedy","firma","kanal":"meta_reklamy|facebook|instagram|tiktok|youtube|
+google|strona|inne","co":"reklama|post|film|oferta|cena|promocja|usluga|opinie|inne","opis": krótko (do 300 znaków),
+"surowe": tekst z publicznego źródła (do 4000 znaków),"link": url|null,"liczby": {"reakcje","komentarze","udostepnienia",
+"wyswietlenia","opinie","ocena"} (wartości liczba|null)|null,"zbieranie": "RRRR-MM-DD"|null (null = wpis ręczny),
+"zrodlo","uwagi"}`. Walidacja w `konkurencja.waliduj_wpis(wpis) -> (wpis, blad)` (rejestr woła ją leniwie). Telefony
+w `opis`/`surowe` są zamieniane na „[telefon]” (nie odrzucane); imion i nazwisk autorów opinii zbieranie nie zapisuje.
+`firma` musi być na liście `profil.konkurenci[].nazwa` albo wpis ręczny. Duplikat (ta sama firma + link, albo ta sama firma
++ kanał + opis) nie powstaje: `dodaj` zwraca 200 z istniejącym wpisem i `"duplikat": true` w liczbach zbierania.
+
+**Decyzja** (rozszerzenie, pola opcjonalne): `"propozycja": id|null`, `"obiekt": tekst|null`, `"miernik"` jak w propozycji,
+`"zgodnosc": [{"zasada","zrodlo","uwaga"}]` (wyliczane przy zapisie przez `decyzje.zgodnosc`, nie wpisywane ręcznie),
+`"ocena": {"kiedy","swiatlo":"zielone|zolte|czerwone|za_wczesnie|brak_danych","zdanie","przed":{},"po":{}}|null`
+(wyliczane, zapisywane po `sprawdzic_po`). Odrzucenie propozycji też jest decyzją: `co` = „Nie robić: …”, `dlaczego` =
+powód właściciela.
+
+**Profil**: `"konkurenci": [{"nazwa","strona","facebook","instagram","tiktok","youtube","google","uslugi","uwagi"}]`
+(adresy publiczne albo null), `"marza_proc": liczba|null` (do szacunku zysku; null = pokazujemy przychód minus koszt reklamy).
+**Kurs**: `"harmonogram": {"kontrola": ["07:00","15:00"], "analiza": "07:15"|null, "konkurencja": {"dzien": "pon",
+"godzina": "06:00"}|null, "powiadomienia": true}`; `"viral": {"mnoznik": 3, "okno_dni": 30, "min_punktow": 5}`.
+Brak pól = te wartości domyślne.
+
+### decyzje.py (moduł „decyzje”)
+```python
+def propozycje_z_kontroli(dane, wynik_kontroli, teraz) -> (nowe:list[Propozycja], zmienione:list[id], wygasle:list[id])
+    # z wyników czerwonych i żółtych z działaniem (nie „obserwuj”, nie brak_danych); bez zapisu, zapis robi wołający
+def przyjmij(dane, id, teraz, zmiana_co=None, sprawdzic_po=None) -> (decyzja, propozycja)   # decyzja kto=właściciel
+def odrzuc(dane, id, teraz, powod) -> (decyzja, propozycja)
+def zgodnosc(decyzja, ctx) -> list   # zasady wiedzy i właściciela: zmiana budżetu > 20% (zasady-meta reg. 7), suma > limit,
+                                     # nowa kampania przy rozproszeniu, rabat/gratis/darmowe poza wyjątkami z profil.zasady_wlasciciela,
+                                     # wyłączenie kanału, który dawał kontakty, decyzja w martwym okresie
+def ocena_decyzji(dane, decyzja, teraz, okno_dni=7) -> Ocena   # miernik przed i po (okno przed `kiedy` i po), światło:
+                                     # poprawa = zielone, bez zmiany = żółte, pogorszenie = czerwone, przed sprawdzic_po = za_wczesnie
+def historia_wpis(wynik_kontroli, postep_celow, teraz) -> dict   # {"kiedy","swiatlo","licz":{"czerwone","zolte","zielone",
+                                     # "brak_danych"},"reguly":{id: swiatlo},"cele":{id: wartość}}
+def kierunek(historia:list, teraz, dni=7) -> {"trend":"lepiej|gorzej|bez_zmian|za_malo_danych","zdanie","zmiany":[
+                                     # {"regula","z","na"}],"punkty":[{"dzien","czerwone","zolte","zielone"}]}
+```
+Historia kontroli: `PANEL_MARKETING_DIR/<pid>/historia-kontroli.jsonl` (0600, jeden wiersz na kontrolę, najwyżej 2000 wierszy).
+
+### konkurencja.py i virale.py (moduł „rynek”)
+```python
+# konkurencja.py
+def waliduj_wpis(w) -> (wpis, blad)
+def prompt_zbierania(profil, ostatnie:list) -> str     # po polsku; tylko publiczne strony; wynik wyłącznie JSON
+def polecenie_zbierania(wybor_modelu, prompt) -> list[str]   # claude -p, narzędzia tylko WebFetch i WebSearch
+                                     # (--allowedTools "WebFetch WebSearch", --disallowedTools reszta, --strict-mcp-config)
+def parsuj_wynik(tekst, profil, teraz) -> list[Obserwacja]   # odrzuca firmy spoza listy, przycina, czyści telefony
+def zbierz(pid, profil, rejestr, teraz, uruchom=None) -> {"nowe":n,"duplikaty":n,"blad":tekst|null,"model"}
+def zmiany(dane, od) -> [{"firma","wpisy":[id],"zdanie"}]   # co nowego od chwili `od`
+# virale.py
+def wykryj(dane, kurs, teraz, folder=None) -> list[Viral]   # własne: migawki poziom post/reklama i wyniki postów projektu
+                                     # (posty/*/wyniki.json, jeśli są); konkurencja: obserwacje z liczbami
+# Viral: {"id": stały skrót,"kto":"my|konkurencja","firma"|null,"kiedy","gdzie": kanał,"co": tytuł/opis,"link",
+#   "liczby":{...},"mediana": liczba,"mnoznik": liczba,"skutek": {"kontakty","leady":[id],"ogledziny","klienci",
+#   "przychod","koszt_reklamy","wynik","zysk_szac"|null,"okno":"7 dni po"}|null,"zdanie"}
+```
+Viral = wartość (zasięg, inaczej wyświetlenia) ≥ `mnoznik` × mediana tego samego kanału z `okno_dni`, przy ≥ `min_punktow`
+punktach; mniej punktów = brak wykrycia (nie zgadujemy). Skutek własnego virala: leady z `pierwszy_kontakt` w 7 dniach po,
+z tego samego kanału (albo kampanii/kodu), przychód = suma `wartosc` leadów na etapie zadatek/klient, wynik = przychód
+minus koszt reklamy obiektu, `zysk_szac` = przychód × marza_proc/100 minus koszt reklamy (tylko gdy marza_proc).
+
+### harmonogram.py i api.py (moduł „harmonogram”)
+- `harmonogram.Harmonogram(get_projekty, notify, teraz=None).start()`: wątek, co 60 s; czas polski. Projekty z
+  `marketing/profil.json`, aktywne (nie wstrzymane, nie wyłączone, nie przykładowe). Zadania: kontrola o godzinach z
+  `kurs.harmonogram.kontrola` (zapis raportu, historia, propozycje, ocena decyzji po `sprawdzic_po`), analiza modelem o
+  `analiza` (gdy CLI dostępne), zbieranie konkurencji w dniu i godzinie z `konkurencja`. Stan
+  `PANEL_MARKETING_DIR/<pid>/harmonogram.json` (ostatnie uruchomienia; po restarcie zaległe zadanie z tego samego dnia
+  rusza raz). Start z `server.py` obok `get_meta_analiza().start()`, nie przy imporcie (testy go nie uruchamiają).
+- Powiadomienie ntfy (jedno na projekt po każdej kontroli z harmonogramu, tylko gdy coś się zmieniło), link `#marketing`:
+  „Marketing <projekt>: kierunek gorzej (czerwone 6 → 7: koszt kontaktu). 2 nowe propozycje do decyzji. Decyzja z 15.12
+  oceniona: zadziałała.” Także: każda nowa decyzja w rejestrze (od dowolnego autora) trafia do najbliższego powiadomienia
+  („Nowe decyzje: …”). Bez danych osób, bez kwot leadów. Powiadomienie przez `get_agents()._send_ntfy(text, link)`.
+- Nowe GET: `/api/marketing/decyzje?project=` → `{"propozycje":[...],"decyzje":[... z ocena i zgodnosc],"kierunek":
+  kierunek(...),"harmonogram":{"ostatnie":{...},"nastepne":{...}}}`; `/api/marketing/rynek?project=` →
+  `{"konkurenci":[...],"obserwacje":[... bez pola surowe; surowe przez /api/marketing/obserwacja?project=&id=],
+  "zmiany": zmiany(od ostatniego zbierania),"virale": wykryj(...),"zbieranie":{"ostatnie","nastepne","stan"}}`.
+- Nowe POST: `/api/marketing/propozycja/przyjmij` `{"project","id","co"?,"sprawdzic_po"?}`, `/propozycja/odrzuc`
+  `{"project","id","powod"}`, `/konkurencja/zbierz` `{"project"}` (202, w tle), `/harmonogram` `{"project","dane"}`
+  (zapis do kurs.harmonogram przez kurs.zapisz z wersją).
+- `/api/data` `marketing[pid]` += `"propozycje_czeka": n`, `"kierunek": "lepiej|gorzej|bez_zmian|za_malo_danych"`.
+
+### Panel (moduł „ui”, `dashboard/panel.html`)
+Podzakładki silnika: Kierunek, **Decyzje**, **Rynek**, Rejestr, Plan, Dokumenty (zamiast osobnych Konkurencja i Virale:
+mniej widoków).
+- Kierunek: na górze „Kierunek w czasie” (zdanie trendu + mały wykres liczby czerwonych/żółtych/zielonych z dni) i
+  „Propozycje do decyzji” (karta: co, dlaczego według wiedzy, dlaczego według rynku, oczekiwany efekt; przyciski Przyjmij,
+  Zmień i przyjmij, Odrzuć z powodem). Pod spodem harmonogram: ostatnia i następna kontrola, analiza, zbieranie.
+- Decyzje: wszystkie decyzje od najnowszej (także odrzucone propozycje): co, kto, kiedy, dlaczego, zgodność z wiedzą
+  (ostrzeżenia), ocena przed/po ze światłem, „sprawdzić po”.
+- Rynek: „Co nowego u konkurencji” (zmiany od ostatniego zbierania), oś czasu obserwacji z filtrem firmy i rodzaju,
+  surowy tekst po rozwinięciu, link; „Virale” (karty: co, gdzie, kiedy, liczby, mnożnik ponad medianę, skutek i wynik);
+  przycisk „Zbierz teraz”.
+- Asystent: przy `propozycje_czeka` > 0 wiersz „Marketing: N propozycji do decyzji (<projekt>)” prowadzący do Kierunku
+  (wzór: istniejący wiersz „Marketing: brakuje grafik …”).
