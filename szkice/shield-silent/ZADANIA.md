@@ -204,13 +204,14 @@ termin: 2026-12-20
   materiał: pakiety-do-auta/01-research.md
   wynik: pakiety-do-auta/02-warianty.md, pakiety-do-auta/warianty.json i pakiety-do-auta/oceny.csv zawierają V1–V8, zakupy dla 50 i 200 aut oraz oceny kroku 02.
   zostało: ceny i minima są szacunkowe, bez potwierdzenia przez dostawców. Brak uprawnień do lokalnego zatwierdzenia zmian.
-- [~] Pakiet do auta, krok 03: iteracja 1, klient po wygłuszeniu i Comfort | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | wymaga: odbiór | po: krok 02
+- [x] Pakiet do auta, krok 03: iteracja 1, klient po wygłuszeniu i Comfort | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 02
   cel: iteracja 1 z perspektywy z BRIEF.md (trzech klientów: Superb, XC60, BMW M po Sound); przejdź każdy wariant produkt po produkcie, wyrzuć to, czego nie użyją, co grzechocze albo pachnie, popraw warianty i oceny uczciwie (mogą spaść)
   gotowe gdy: jest pakiety-do-auta/03-iteracja-1.md (co zmieniono i dlaczego, usunięte produkty, najważniejszy wniosek); warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-02.json; w oceny.csv wiersze kroku 03
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/warianty.json
   materiał: pakiety-do-auta/02-warianty.md
   materiał: pakiety-do-auta/oceny.csv
+  wynik: 03-iteracja-1.md, warianty.json i oceny.csv zapisane 17:39 (Codex); usunięto 7 pozycji, najlepszy V3 „Cisza w kabinie”; zadanie zamknął Claude z Maca, bo Codex nie miał prawa zapisu w ZADANIA.md
 - [ ] Pakiet do auta, krok 04: iteracja 2, klient po ceramice i PPF | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 03
   cel: iteracja 2 z perspektywy z BRIEF.md: chemia bezpieczna dla ceramiki i PPF (także matowej), to, co realnie utrzymuje efekt i warunki gwarancji, sensowne pojemności; dodaj brakującą pielęgnację, usuń szkodliwe
   gotowe gdy: jest pakiety-do-auta/04-iteracja-2.md; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-03.json; w oceny.csv wiersze kroku 04
