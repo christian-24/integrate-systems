@@ -838,3 +838,7 @@ termin: 2027-01-28
   materiał: STYL.md
   materiał: marketing/recenzje.md
   wynik: posty/2026-12-23-post-dnia/ z post.md, wariant-1…3.png, wariant-1…3-story.png, grafika.png i grafika-story.png (= wariant 1); źródła w posty/2026-12-23-post-dnia/zrodla/. We wszystkich wariantach są życzenia, bez bonów i cen, tak jak w planie kampanii. Wariant 1 „Kanapa na prezenty i ciotki” z pytaniem „Dokąd jedziesz na Wigilię?”: zdjęcie z Drive (Mercedess A220/Po/11_tylna_kanapa_siedzisko_po.jpg), tylko przycięte i lekko rozjaśnione. Wariant 2 „Ile km do Wigilii?” do komentarzy: drugie zdjęcie z Drive (Mercedess A220/Po/03_fotel_kierowcy_po.jpg), fotel kierowcy bez znaczka na kierownicy. Wariant 3 „Wujek przy stole: czemu ci tak w aucie szumi?” (luźny ton z Twojej recenzji z 10.12, do oznaczania kumpla): rysunek, bo żadne zdjęcie nie pokazuje Wigilii. W kampanie/zima-bez-kompromisow.md wpis na 23.12 zmieniony z „1 z 4” na „wybierz 1 z 3” z materiałem; decyzja w DECYZJE.md. Kontrola --warianty: 6× OK, bez UWAGA. Nic nie opublikowano.
+- [ ] Wyłącz reklamę F4: 0 rozmów za 60 zł | kto: ty | kiedy: 2026-12-16 | czas: 5 | kampania: kampanie/zima-bez-kompromisow.md
+  cel: reklama F4 wydała 65,36 zł i nie dała rozmowy; wyłącz ją w Menedżerze reklam
+- [ ] Wyłącz reklamę S4: 0 rozmów za 60 zł | kto: ty | kiedy: 2026-12-16 | czas: 5 | kampania: kampanie/zima-bez-kompromisow.md
+  cel: reklama S4 wydała 62,96 zł i nie dała rozmowy; wyłącz ją w Menedżerze reklam
