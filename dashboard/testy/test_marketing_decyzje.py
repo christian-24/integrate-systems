@@ -734,7 +734,9 @@ class TestOcena(SS):
         self.assertIn("d9", ids)
         self.assertNotIn("d5", ids)            # ma wynik: zamknięta
         self.assertEqual(self.decyzja("d8")["ocena"]["swiatlo"], "brak_danych")
-        self.assertEqual(decyzje.zapisz_oceny(self.r, PID, T22)[2], [])     # ta sama ocena: bez zmian
+        przed = os.stat(self.r.sciezka(PID)).st_mtime_ns
+        self.assertEqual(decyzje.zapisz_oceny(self.r, PID, T22), (204, None, []))     # bez zmian: bez zapisu
+        self.assertEqual(os.stat(self.r.sciezka(PID)).st_mtime_ns, przed)
 
 
 class TestOcenaSyntetyczna(Baza):
