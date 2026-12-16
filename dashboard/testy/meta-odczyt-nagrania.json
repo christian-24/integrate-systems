@@ -1,0 +1,524 @@
+{
+ "act_1384744111805763/insights|ad|2026-12-15": {
+  "data": [
+   {
+    "ad_id": "901",
+    "ad_name": "S1 Drzwi od 1590 · 2026-11-28",
+    "adset_name": "Zestaw S1",
+    "campaign_id": "501",
+    "campaign_name": "Wiadomości - Cisza",
+    "spend": "12.34",
+    "impressions": "800",
+    "reach": "610",
+    "frequency": "1.31",
+    "clicks": "10",
+    "inline_link_clicks": "7",
+    "actions": [
+     {
+      "action_type": "onsite_conversion.messaging_conversation_started_7d",
+      "value": "2"
+     },
+     {
+      "action_type": "link_click",
+      "value": "7"
+     }
+    ],
+    "date_start": "x",
+    "date_stop": "x"
+   },
+   {
+    "ad_id": "902",
+    "ad_name": "F1 Drzwi od 1590 formularz",
+    "adset_name": "Zestaw F1",
+    "campaign_id": "502",
+    "campaign_name": "Formularz - Cisza",
+    "spend": "9.50",
+    "impressions": "1200",
+    "reach": "900",
+    "frequency": "1.33",
+    "clicks": "14",
+    "inline_link_clicks": "11",
+    "actions": [
+     {
+      "action_type": "lead",
+      "value": "1"
+     },
+     {
+      "action_type": "onsite_conversion.lead_grouped",
+      "value": "1"
+     },
+     {
+      "action_type": "landing_page_view",
+      "value": "4"
+     }
+    ],
+    "date_start": "x",
+    "date_stop": "x"
+   }
+  ]
+ },
+ "act_1384744111805763/insights|ad|2026-12-14": {
+  "data": [
+   {
+    "ad_id": "901",
+    "ad_name": "S1 Drzwi od 1590 · 2026-11-28",
+    "adset_name": "Zestaw S1",
+    "campaign_id": "501",
+    "campaign_name": "Wiadomości - Cisza",
+    "spend": "11.00",
+    "impressions": "700",
+    "reach": "500",
+    "frequency": "1.4",
+    "clicks": "8",
+    "inline_link_clicks": "5",
+    "actions": [],
+    "date_start": "x",
+    "date_stop": "x"
+   }
+  ]
+ },
+ "act_1384744111805763/insights|ad|2026-12-08": {
+  "data": [
+   {
+    "ad_id": "901",
+    "ad_name": "S1 Drzwi od 1590 · 2026-11-28",
+    "adset_name": "Zestaw S1",
+    "campaign_id": "501",
+    "campaign_name": "Wiadomości - Cisza",
+    "spend": "70.00",
+    "impressions": "5000",
+    "reach": "3000",
+    "frequency": "1.66",
+    "clicks": "43",
+    "inline_link_clicks": "40",
+    "actions": [
+     {
+      "action_type": "onsite_conversion.messaging_conversation_started_7d",
+      "value": "5"
+     }
+    ],
+    "date_start": "x",
+    "date_stop": "x"
+   }
+  ]
+ },
+ "act_1384744111805763/insights|ad|2026-12-01": {
+  "data": [
+   {
+    "ad_id": "901",
+    "ad_name": "S1 Drzwi od 1590 · 2026-11-28",
+    "adset_name": "Zestaw S1",
+    "campaign_id": "501",
+    "campaign_name": "Wiadomości - Cisza",
+    "spend": "60.00",
+    "impressions": "4000",
+    "reach": "2500",
+    "frequency": "1.6",
+    "clicks": "33",
+    "inline_link_clicks": "30",
+    "actions": [
+     {
+      "action_type": "onsite_conversion.messaging_conversation_started_7d",
+      "value": "6"
+     }
+    ],
+    "date_start": "x",
+    "date_stop": "x"
+   }
+  ]
+ },
+ "act_1384744111805763/insights|campaign|2026-12-15": {
+  "data": [
+   {
+    "campaign_id": "501",
+    "campaign_name": "Wiadomości - Cisza",
+    "spend": "12.34",
+    "impressions": "800",
+    "reach": "610",
+    "inline_link_clicks": "7",
+    "actions": [
+     {
+      "action_type": "onsite_conversion.messaging_conversation_started_7d",
+      "value": "2"
+     }
+    ]
+   },
+   {
+    "campaign_id": "502",
+    "campaign_name": "Formularz - Cisza",
+    "spend": "9.50",
+    "impressions": "1200",
+    "reach": "900",
+    "inline_link_clicks": "11",
+    "actions": [
+     {
+      "action_type": "lead",
+      "value": "1"
+     }
+    ]
+   }
+  ]
+ },
+ "act_1384744111805763/campaigns": {
+  "data": [
+   {
+    "id": "501",
+    "name": "Wiadomości - Cisza",
+    "objective": "OUTCOME_ENGAGEMENT",
+    "effective_status": "ACTIVE",
+    "daily_budget": "1200"
+   },
+   {
+    "id": "502",
+    "name": "Formularz - Cisza",
+    "objective": "OUTCOME_LEADS",
+    "effective_status": "ACTIVE"
+   },
+   {
+    "id": "503",
+    "name": "Post: Chcesz mieć święty spokój",
+    "objective": "OUTCOME_ENGAGEMENT",
+    "effective_status": "PAUSED",
+    "daily_budget": "3000"
+   }
+  ]
+ },
+ "act_1384744111805763/adsets": {
+  "data": [
+   {
+    "campaign_id": "502",
+    "effective_status": "ACTIVE",
+    "daily_budget": "1500"
+   },
+   {
+    "campaign_id": "502",
+    "effective_status": "PAUSED",
+    "daily_budget": "4200"
+   }
+  ]
+ },
+ "act_1384744111805763/activities": {
+  "data": [
+   {
+    "event_time": "2026-12-15T16:40:00+0100",
+    "event_type": "update_campaign_budget",
+    "translated_event_type": "Zaktualizowano budżet kampanii",
+    "object_name": "Formularz - Cisza",
+    "object_type": "CAMPAIGN",
+    "actor_name": "Jan Właściciel",
+    "extra_data": "{\"old_value\":4200,\"new_value\":1500}"
+   }
+  ]
+ },
+ "me/accounts": {
+  "data": [
+   {
+    "id": "111",
+    "name": "Shield & Silent",
+    "access_token": "PAGE-TOKEN-SEKRET-0123456789abcdefghij",
+    "instagram_business_account": {
+     "id": "222",
+     "username": "shieldnsilent"
+    }
+   }
+  ]
+ },
+ "111/published_posts": {
+  "data": [
+   {
+    "id": "111_1",
+    "created_time": "2026-12-13T10:00:00+0000",
+    "message": "Co daje wygłuszenie nadkoli? Zadzwoń 600 700 800",
+    "permalink_url": "https://www.facebook.com/111/posts/1",
+    "status_type": "added_photos",
+    "reactions": {
+     "summary": {
+      "total_count": 3
+     }
+    },
+    "comments": {
+     "summary": {
+      "total_count": 1
+     }
+    },
+    "shares": {
+     "count": 1
+    }
+   },
+   {
+    "id": "111_2",
+    "created_time": "2026-12-15T09:00:00+0000",
+    "message": "Nie jesteśmy najtańsi",
+    "permalink_url": "https://www.facebook.com/reel/2",
+    "status_type": "added_video",
+    "reactions": {
+     "summary": {
+      "total_count": 0
+     }
+    },
+    "comments": {
+     "summary": {
+      "total_count": 0
+     }
+    }
+   }
+  ]
+ },
+ "111_1/insights": {
+  "data": [
+   {
+    "name": "post_media_view",
+    "values": [
+     {
+      "value": 40
+     }
+    ]
+   },
+   {
+    "name": "post_total_media_view_unique",
+    "values": [
+     {
+      "value": 30
+     }
+    ]
+   },
+   {
+    "name": "post_clicks",
+    "values": [
+     {
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ "111_2/insights": {
+  "error": {
+   "code": 100,
+   "message": "(#100) The value must be a valid insights metric"
+  }
+ },
+ "222/media": {
+  "data": [
+   {
+    "id": "333",
+    "caption": "Bon E36",
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "timestamp": "2026-12-10T12:00:00+0000",
+    "permalink": "https://www.instagram.com/p/abc/",
+    "like_count": 10,
+    "comments_count": 1
+   },
+   {
+    "id": "334",
+    "caption": "Stary post",
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "timestamp": "2026-11-01T12:00:00+0000",
+    "permalink": "https://www.instagram.com/p/old/"
+   }
+  ]
+ },
+ "333/insights": {
+  "data": [
+   {
+    "name": "reach",
+    "values": [
+     {
+      "value": 141
+     }
+    ]
+   },
+   {
+    "name": "views",
+    "values": [
+     {
+      "value": 279
+     }
+    ]
+   },
+   {
+    "name": "likes",
+    "values": [
+     {
+      "value": 10
+     }
+    ]
+   },
+   {
+    "name": "total_interactions",
+    "values": [
+     {
+      "value": 13
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "values": [
+     {
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ "111": {
+  "followers_count": 9,
+  "id": "111"
+ },
+ "222": {
+  "followers_count": 42,
+  "id": "222"
+ },
+ "111/conversations|messenger": {
+  "data": [
+   {
+    "id": "t_1",
+    "updated_time": "2026-12-15T11:30:00+0000",
+    "message_count": 4,
+    "participants": {
+     "data": [
+      {
+       "id": "777",
+       "name": "Jan Kowalski"
+      },
+      {
+       "id": "111",
+       "name": "Shield & Silent"
+      }
+     ]
+    },
+    "messages": {
+     "data": [
+      {
+       "message": "Dzień dobry, Golf VII, ile za drzwi? Mój numer 601 602 603, mail jan.kowalski@example.com xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "from": {
+        "id": "777",
+        "name": "Jan Kowalski"
+       },
+       "created_time": "2026-12-15T11:30:00+0000"
+      }
+     ]
+    }
+   },
+   {
+    "id": "t_2",
+    "updated_time": "2026-12-13T18:00:00+0000",
+    "message_count": 2,
+    "participants": {
+     "data": [
+      {
+       "id": "778",
+       "name": "Anna Zielińska"
+      },
+      {
+       "id": "111",
+       "name": "Shield & Silent"
+      }
+     ]
+    },
+    "messages": {
+     "data": [
+      {
+       "message": "Zapraszamy w czwartek 17:00",
+       "from": {
+        "id": "111",
+        "name": "Shield & Silent"
+       },
+       "created_time": "2026-12-13T18:00:00+0000"
+      }
+     ]
+    }
+   },
+   {
+    "id": "t_3",
+    "updated_time": "2026-11-20T18:00:00+0000",
+    "message_count": 2,
+    "participants": {
+     "data": [
+      {
+       "id": "779",
+       "name": "Stary Klient"
+      }
+     ]
+    },
+    "messages": {
+     "data": [
+      {
+       "message": "stare",
+       "from": {
+        "id": "779"
+       },
+       "created_time": "2026-11-20T18:00:00+0000"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "111/conversations|instagram": {
+  "error": {
+   "code": 10,
+   "message": "(#10) Application does not have permission for this action"
+  }
+ },
+ "111/leadgen_forms": {
+  "data": [
+   {
+    "id": "444",
+    "name": "Formularz Cisza",
+    "status": "ACTIVE"
+   }
+  ]
+ },
+ "444/leads": {
+  "data": [
+   {
+    "id": "555",
+    "created_time": "2026-12-14T19:00:00+0000",
+    "ad_name": "F1 Drzwi od 1590 formularz",
+    "campaign_name": "Formularz - Cisza",
+    "field_data": [
+     {
+      "name": "full_name",
+      "values": [
+       "Marek Nowak"
+      ]
+     },
+     {
+      "name": "phone_number",
+      "values": [
+       "+48 601 602 604"
+      ]
+     },
+     {
+      "name": "email",
+      "values": [
+       "marek.nowak@example.com"
+      ]
+     },
+     {
+      "name": "jakie_auto_posiadasz?",
+      "values": [
+       "Skoda Octavia 2018"
+      ]
+     },
+     {
+      "name": "last_name",
+      "values": [
+       "Nowak"
+      ]
+     },
+     {
+      "name": "numer_auta",
+      "values": [
+       "DW 12345"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
