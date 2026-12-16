@@ -435,6 +435,8 @@ def zapisz_propozycje(rej, pid, dec, wynik, teraz, profil=None, kurs=None, viral
 
     def f(dane):
         przed = json.dumps(dane.get("propozycje") or [], sort_keys=True, ensure_ascii=False, default=str)
+        weto = getattr(dec, "rozstrzygnij_weto", None)        # runda 6: decyzje silnika po terminie weta
+        auto = weto(dane, teraz) if callable(weto) else []
         nowe, zmienione, wygasle = dec.propozycje_z_kontroli(dane, wynik, teraz)
         zmienione, wygasle = list(zmienione or []), list(wygasle or [])
         scal = getattr(dec, "scal_propozycje", None)
@@ -446,7 +448,7 @@ def zapisz_propozycje(rej, pid, dec, wynik, teraz, profil=None, kurs=None, viral
         lista = dane.setdefault("propozycje", [])
         po_id = {x.get("id"): x for x in lista if isinstance(x, dict) and x.get("id")}
         for i in wygasle:
-            if i in po_id and po_id[i].get("stan") in (None, "czeka", "kolejka", "wygasla"):
+            if i in po_id and po_id[i].get("stan") in (None, "czeka", "czeka_weto", "kolejka", "wygasla"):
                 po_id[i]["stan"] = "wygasla"
         dodane = []
         for w in nowe or []:
@@ -458,7 +460,8 @@ def zapisz_propozycje(rej, pid, dec, wynik, teraz, profil=None, kurs=None, viral
             dodane.append(w)
         wynik_f.update(nowe=dodane, zmienione=[i for i in zmienione if i in po_id],
                        wygasle=[i for i in wygasle if i in po_id])
-        if not dodane and json.dumps(lista, sort_keys=True, ensure_ascii=False, default=str) == przed:
+        wynik_f["auto"] = auto
+        if not dodane and not auto and json.dumps(lista, sort_keys=True, ensure_ascii=False, default=str) == przed:
             return BEZ_ZMIAN, None, None          # nic się nie zmieniło: rejestr bez zapisu
         return 200, None, None
 
@@ -466,7 +469,8 @@ def zapisz_propozycje(rej, pid, dec, wynik, teraz, profil=None, kurs=None, viral
     if kod not in (200, BEZ_ZMIAN):
         raise RuntimeError(_czysty(blad or "kod %s" % kod))
     return {"nowe": [dict(w) for w in wynik_f.get("nowe") or []], "zmienione": wynik_f.get("zmienione") or [],
-            "wygasle": wynik_f.get("wygasle") or [], "bledy": []}
+            "wygasle": wynik_f.get("wygasle") or [], "auto": [d.get("id") for d in wynik_f.get("auto") or []],
+            "bledy": []}
 
 
 def _do_oceny(dec, dane, teraz):

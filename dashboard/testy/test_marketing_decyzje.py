@@ -10,6 +10,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 TESTY = os.path.dirname(os.path.abspath(__file__))
 PANEL = os.path.dirname(TESTY)
@@ -321,6 +322,7 @@ class TestRejestrKonkurencja(Baza):
 # ---------------------------------------------------------------- propozycje z kontroli (dane S&S)
 
 class TestPropozycje(SS):
+    @mock.patch.object(decyzje, "LIMIT_CZEKA", 3)       # kolejka sprawdzana przy limicie z rundy 5
     def test_propozycje_15_12_12_00(self):
         wynik = self.zapisz_propozycje(T12)
         nowe = {p["regula"]: p for p in wynik["nowe"]}
@@ -404,6 +406,7 @@ class TestPropozycje(SS):
         self.assertEqual(p["stan"], "wygasla")
         self.assertIn("zielona", p["uwagi"])
 
+    @mock.patch.object(decyzje, "LIMIT_CZEKA", 3)       # kolejka sprawdzana przy limicie z rundy 5
     def test_wygasa_po_7_dniach_i_kolejka_wchodzi(self):
         self.zapisz_propozycje(T12)
         dane = self.dane()
@@ -418,6 +421,7 @@ class TestPropozycje(SS):
         self.assertIn(kolejka[0]["id"], zm)
         self.assertEqual(kolejka[0]["stan"], "czeka")
 
+    @mock.patch.object(decyzje, "LIMIT_CZEKA", 3)       # kolejka sprawdzana przy limicie z rundy 5
     def test_scal_z_rynkiem_zgodnosc_i_sprzecznosci(self):
         dane = self.dane()
         nk, _, _ = decyzje.propozycje_z_kontroli(dane, self.kontrola(T12), T12)
@@ -1018,3 +1022,89 @@ class TestHistoriaSS(SS):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRunda6(Baza):
+    """Runda 6 A: propozycje rozstrzygnięte (dzialanie), weto dla decyzji wewnętrznych, Tak/Nie dla reszty."""
+    T = datetime.datetime(2026, 12, 16, 10, 0)
+    KAMP = [{"nazwa": "Wiadomości - Cisza", "kanal": "meta", "cel": "rozmowy", "daje_kontakty": True},
+            {"nazwa": "Formularz - Cisza", "kanal": "meta", "cel": "zasieg", "daje_kontakty": False},
+            {"nazwa": "Ruch - bon", "kanal": "meta", "cel": "klikniecia", "daje_kontakty": False}]
+    STAN = {"Wiadomości - Cisza": {"stan": "wl", "budzet_dzienny": 31}, "Formularz - Cisza": {"stan": "wl", "budzet_dzienny": 15},
+            "Ruch - bon": {"stan": "wl", "budzet_dzienny": 20}}
+
+    def dane(self, decyzje_=()):
+        return {"kampanie": [dict(k) for k in self.KAMP], "decyzje": list(decyzje_), "propozycje": [], "leady": [],
+                "wskazniki": [{"od": "2026-12-10", "do": "2026-12-15", "poziom": "kampania", "obiekt": "Formularz - Cisza",
+                               "wydane": 60.0, "narastajaco": False},
+                              {"od": "2026-12-10", "do": "2026-12-15", "poziom": "kampania", "obiekt": "Ruch - bon",
+                               "wydane": 40.0, "narastajaco": False}]}
+
+    def prop(self, **pola):
+        p = {"kiedy": "2026-12-16T09:00", "zrodlo_prop": "kontrola", "regula": "suma_budzetow",
+             "reguly": ["suma_budzetow"], "co": "Zdecyduj, które kampanie zmniejszyć albo wyłączyć.",
+             "dlaczego_teoria": "wiedza/zasady-meta.md, reguła 7", "stan": "czeka"}
+        p.update(pola)
+        return p
+
+    def test_suma_budzetow_rozstrzygnieta(self):
+        p = decyzje.rozstrzygnij(self.prop(), self.dane(), {"stan": self.STAN}, self.T)
+        self.assertEqual(p["co"], "Wyłączyć Formularz - Cisza (15 zł dziennie)? Suma spadnie z 66 do 51 zł.")
+        self.assertEqual(p["dzialanie"], {"typ": "wylacz", "obiekt": "Formularz - Cisza", "z": 15, "na": 0,
+                                          "tresc": "suma budżetów z 66 na 51 zł dziennie"})
+        self.assertNotIn("zdecyduj", p["co"].lower())
+        # otwarta decyzja właściciela o kampanii: silnik jej nie rusza, wybiera następną
+        d = {"id": "d1", "kiedy": "2026-12-15T10:00", "kto": "właściciel", "co": "Formularz - Cisza: elastomer",
+             "obiekt": "Formularz - Cisza", "sprawdzic_po": "2026-12-22", "wynik": None}
+        p = decyzje.rozstrzygnij(self.prop(), self.dane([d]), {"stan": self.STAN}, self.T)
+        self.assertEqual(p["dzialanie"]["obiekt"], "Ruch - bon")
+        self.assertTrue(p["co"].endswith("Suma spadnie z 66 do 46 zł."))
+        self.assertFalse(decyzje.wewnetrzna(p))
+
+    def test_weto_przyjmuje_sie_samo_i_zamyka_leady(self):
+        self.assertEqual(decyzje.termin_weta(self.T), datetime.datetime(2026, 12, 16, 20, 0))
+        self.assertEqual(decyzje.termin_weta(datetime.datetime(2026, 12, 16, 19, 0)), datetime.datetime(2026, 12, 17, 12, 0))
+        dane = self.dane()
+        dane["leady"] = [{"id": "#4", "etap": "zapytanie", "pierwszy_kontakt": "2026-12-01T10:00", "kolej": "klient",
+                          "etapy": []}]
+        zam = {"kiedy": "2026-12-16T09:00", "zrodlo_prop": "kontrola", "regula": "follow_up", "reguly": ["follow_up"],
+               "klucz": "zamknij|leady", "co": "Zamknąć jako stracony (brak odpowiedzi po ostatniej próbie): #4.",
+               "dlaczego_teoria": "wiedza/zasady-sprzedaz.md, reguła 15", "stan": "czeka",
+               "dzialanie": {"typ": "zamknij_lead", "obiekt": "#4", "na": "stracony", "tresc": "brak odpowiedzi"}}
+        nowe, _, _ = decyzje.scal_propozycje(dane, [zam, self.prop()], [], {}, {}, self.T)
+        stany = {p["klucz"]: p["stan"] for p in nowe}
+        self.assertEqual(stany["zamknij|leady"], "czeka_weto")
+        self.assertEqual([p["weto_do"] for p in nowe if p["stan"] == "czeka_weto"], ["2026-12-16T20:00"])
+        self.assertEqual([p["stan"] for p in nowe if p["klucz"] != "zamknij|leady"], ["czeka"])
+        # tryb zgoda: wszystko Tak/Nie
+        n2, _, _ = decyzje.scal_propozycje(self.dane(), [dict(zam)], [], {}, {"autonomia": "zgoda"}, self.T)
+        self.assertEqual(n2[0]["stan"], "czeka")
+        for i, p in enumerate(nowe, 1):
+            p["id"] = "p%d" % i
+        dane["propozycje"] = nowe
+        self.assertEqual(decyzje.rozstrzygnij_weto(dane, datetime.datetime(2026, 12, 16, 19, 59)), [])
+        auto = decyzje.rozstrzygnij_weto(dane, datetime.datetime(2026, 12, 16, 20, 0))
+        self.assertEqual(len(auto), 1)
+        d = auto[0]
+        self.assertEqual((d["kto"], d["przyjeta_auto"], d["wykonanie"]["stan"], d["wykonanie"]["zrodlo"]),
+                         ("silnik", True, "wykonana", "silnik"))
+        self.assertEqual(dane["leady"][0]["etap"], "stracony")
+        self.assertIn("brak odpowiedzi", dane["leady"][0]["powod_utraty"])
+        zp = [p for p in dane["propozycje"] if p["klucz"] == "zamknij|leady"][0]
+        self.assertEqual((zp["stan"], zp["decyzja"]), ("przyjeta", d["id"]))
+        # reklamy: nigdy same, czekają na Tak/Nie
+        self.assertEqual([p["stan"] for p in dane["propozycje"] if p["klucz"] != "zamknij|leady"], ["czeka"])
+        _, blad = rejestr.waliduj("decyzje", d)
+        self.assertIsNone(blad)
+
+    def test_tak_dla_reklamy_czeka_na_wykonanie(self):
+        dane = self.dane()
+        p = decyzje.rozstrzygnij(self.prop(id="p1"), dane, {"stan": self.STAN}, self.T)
+        dane["propozycje"] = [p]
+        d, nowa = decyzje.przyjmij(dane, "p1", self.T)
+        self.assertEqual(d["wykonanie"]["stan"], "czeka")             # wykonawca nie jest zbudowany: czeka
+        self.assertEqual(d["dzialanie"]["typ"], "wylacz")
+        self.assertEqual(decyzje.wykonaj_kolejke(dane, self.T), [])
+        for st in ("w_toku", "blad", "czeka_na_maca", "recznie"):
+            _, blad = rejestr.waliduj("decyzje", dict(d, wykonanie={"stan": st, "zrodlo": "silnik"}))
+            self.assertIsNone(blad, st)

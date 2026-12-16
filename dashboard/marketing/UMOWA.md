@@ -445,3 +445,70 @@ mniej widoków).
   `priorytet`, `kolejka` osobno (`kolejka`: liczba). Nowy POST `/api/marketing/decyzja/wykonanie`
   `{"project","id","stan":"wykonana|niewykonana"}`. `/api/marketing/rynek` += `ceny: porownanie_cen(...)`.
   POST `/propozycja/odrzuc`: `powod` tylko tekst (inaczej 400).
+
+## Runda 6 (16.12 wieczorem, uwagi właściciela po pierwszym użyciu)
+
+Właściciel: „za dużo decyzji, nie wiem, co mam zrobić, a co dzieje się samo”; „panel ma sam decydować więcej”; „jasny cel,
+kiedy jaki lead”; „w Rynku brak cen, a mamy raport z cenami; ma być ranking i co jest u nas słabe”; „czy na pewno pisać
+ponownie do tych ludzi”. Zakazy bez zmian (nic do klientów, Meta/Google tylko odczyt, bez rabatów).
+
+**A. Tryb decyzji (kurs `autonomia`: `"weto"` domyślnie | `"zgoda"`).**
+- `weto`: silnik sam wybiera jedną konkretną decyzję w granicach zasad (budżet ≤ limit, bez rabatów, bez pisania do klientów,
+  wiedza) i zapisuje ją jako propozycję w stanie `czeka_weto` z `weto_do` (domyślnie dziś 20:00, a po 18:00 jutro 12:00).
+  Po `weto_do` bez weta propozycja sama staje się decyzją (`kto: "silnik"`, `przyjeta_auto: true`), z `wykonanie.stan = czeka`,
+  gdy wymaga działania właściciela (reklamy, wiadomości), albo `wykonana`, gdy dotyczy tylko planu. Weto = odrzucenie z powodem.
+- Treść ma być rozstrzygnięta, bez „zdecyduj, które…”: np. suma budżetów → „Wyłącz Formularz - Cisza (15 zł): koszt 4,5×
+  celu; suma spadnie z 66 do 51 zł”; wybór według reguł (najpierw kampania bez kontaktów i najgorszy koszt, nigdy kanał, który
+  daje kontakty; elastomer = decyzja właściciela z 15.12, nie ruszać bez niego → wtedy pytanie, nie decyzja).
+- Lista „Do zrobienia przez Ciebie” = decyzje z `wykonanie.stan = czeka` (konkretna czynność, gdzie, do kiedy) + wiadomości do
+  leadów. Wszystko inne panel robi sam (oceny, kontrole, historia) i tylko informuje.
+- `zgoda` = jak w rundzie 5 (przyciski Przyjmij/Odrzuć).
+
+**B. Plan dostaw leadów (`kurs.plan_leadow`, liczony gdy brak).** Tydzień po tygodniu w okresie kursu: oczekiwane rozmowy
+(budżet kampanii kontaktowych / koszt rozmowy z ostatnich 14 dni, inaczej próg `koszt_rozmowy`), oględziny (× `zapytanie_ogledziny_proc`),
+klienci (× 50%), z datą końca tygodnia, oraz „jest” z rejestru i światło. Funkcja `kurs.plan_leadow(kurs, dane, teraz)` →
+`[{"od","do","rozmowy":{"plan","jest"},"ogledziny":{...},"klienci":{...},"swiatlo"}]` i zdanie „Do 23.12: 6-8 rozmów, 1-2
+oględziny; jest 0 rozmów” (widełki ±25%). Cel okresu = suma tygodni zgodna z celami kursu.
+
+**C. Kolejne próby kontaktu (reguła `follow_up`).** Lead ma `proby: [kiedy]` (wysłane wiadomości studia po pierwszej
+odpowiedzi; wpisuje właściciel albo agent przy imporcie). Ciepły (auto + zakres albo cena podana): rytm 1, 3, 7, 14 dni,
+najwyżej 4 próby. Zimny (bez auta, nie dostał ceny): jedna ostatnia wiadomość z ceną, potem po 7 dniach
+propozycja „zamknąć jako stracony (brak odpowiedzi)”. Lead z odmową w rozmowie → `stracony` z powodem i nigdy w krokach.
+Krok `follow_up` grupuje leady według tego, co mają dostać („#10, #11, #13, #14 nigdy nie dostali ceny: jedna wiadomość z ceną od
+1 590 zł”; „#4, #5, #7: jedno przypomnienie, potem zamknąć”), bez „kolejne próby po 1, 3, 7 i 14 dniach” dla zimnych.
+
+**D. Ceny rynku i ranking (Rynek).** Plik `szkice/shield-silent/marketing/ceny-rynku-2026-12-15.json` (z
+`dokumenty/rynek/01-oferta-ceny-dostepnosc.md`, `firmy.csv`, `08-dossier-firm.md`): `{"stan":"2026-12-15","zrodlo",
+"uslugi":[{"usluga","nasza_cena","nasza_uwaga","ceny":[{"firma","cena_od","netto":bool,"uwaga"}]}],"slabe":[{"obszar","my",
+"rynek","zrodlo"}]}`. Import jednorazowy do rejestru jako obserwacje `konkurencja` (`co: "cena"`, `zbieranie: null`,
+`zrodlo: "raport rynku 15.12.2026"`, `ceny`), firmy dopisane do `profil.konkurenci` (wszystkie 45, `priorytet` jak dotąd).
+`konkurencja.ranking(dane, profil)` → per usługa: nasza cena, mediana, min, max, nasze miejsce („3. najtańszy z 4”), werdykt
+(`za_tanio` < 0,8 mediany | `ponizej` | `w_medianie` ±10% | `powyzej` | `brak_ceny` = „niewidoczni”) i zdanie. „Co u nas słabe”:
+lista z `slabe` (opinie 0, brak gwarancji na stronie, brak cen korekty/PPF, ceramika za tania itd., z liczbami i źródłem).
+
+**E. Panel: co wymaga Ciebie.** Na górze Kierunku jedna sekcja „Do zrobienia przez Ciebie” (najwyżej 5 pozycji, z terminem)
+i „Decyzje silnika do weta” (z `weto_do`); reszta pod „Co silnik zrobił sam” (zwinięte). W Decyzjach przy każdej decyzji
+jasno: „Ocena automatyczna 21.12, nic nie robisz” albo „Do wykonania przez Ciebie”. Przyciski Zmień/Usuń w Rejestrze tylko
+po „Edytuj” (to poprawki danych, nie zadania). Plan dostaw leadów: tabela tygodni w Kierunku. Rynek: „Ranking cen” i
+„Co u nas słabe”.
+
+**Korekta właściciela (ważniejsza niż A i E) i wykonanie rundy 6.**
+- Właściciel tylko decyduje: Tak albo Nie (Nie z powodem). Kierunek na górze: „Do Twojej decyzji” (najwyżej 5,
+  `decyzje.LIMIT_CZEKA`), potem „Claude zdecyduje sam” (`czeka_weto` z `weto_do`, przycisk Nie), „Claude wykonuje”
+  (`wykonanie.stan`: czeka, w_toku, wykonana, blad, czeka_na_maca, recznie) i „Plan dostaw leadów”. Właściciel nie
+  oznacza wykonania (przyciski Wykonana i Nie wykonana usunięte z panelu; endpoint zostaje dla zgodności).
+- Propozycja ma pole `dzialanie` {typ: wylacz|wlacz|budzet|wiadomosc|zamknij_lead|plan|kolejnosc|ocena|inne, obiekt,
+  z, na, tresc} (`decyzje.rozstrzygnij`). Suma budżetów ponad limit: silnik wybiera kampanię
+  (`wybierz_do_wylaczenia`: bez kontaktów w 14 dniach, największy wydatek, nigdy kontaktowa ani z otwartą decyzją
+  właściciela) i pyta „Wyłączyć X (15 zł dziennie)? Suma spadnie z 66 do 51 zł.”.
+- Weto (`kurs.autonomia`, domyślnie `weto`) tylko dla decyzji wewnętrznych (`decyzje.WEWNETRZNE`: plan, kolejnosc,
+  ocena, zamknij_lead). Po `weto_do` `rozstrzygnij_weto` (w kontroli, przed propozycjami) zapisuje decyzję
+  `kto: silnik`, `przyjeta_auto: true`, `wykonanie: wykonana` (źródło `silnik`) i sam zamyka leady w rejestrze.
+  Reklamy i wiadomości do klientów zawsze Tak/Nie; po Tak `wykonanie.stan = czeka`.
+- Wykonawcy nie ma: `decyzje.wykonaj_kolejke` to zaślepka (silnik tylko czyta Meta i Google, nic nie wysyła klientom).
+- C: `reguly.nastepna_proba` (cena | proba | ostatnia | zamknij), krok follow_up grupuje leady; zamknięcia idą osobną
+  propozycją `zamknij|leady` (weto).
+- D: `konkurencja.ceny_rynku`, `ranking`, `slabe`, `import_raportu`; `api.import_cen_rynku` przy kontroli (raz na
+  raport: obserwacje `co: cena`, firmy z firmy.csv do `profil.konkurenci`). GET /api/marketing/rynek: `ranking`,
+  `slabe`, `raport_cen`. GET /api/marketing/decyzje: `autonomia`, `weto`, `plan_leadow`.
+- E: Rejestr: Zmień i Usuń po „Edytuj dane”. Asystent: „Marketing: N do decyzji (projekt)”.

@@ -1052,3 +1052,214 @@ def _propozycja_rynku(rodzaj, o, k, porownanie, teraz):
         return w if not blad else None
     except ImportError:
         return p
+
+
+# ---------- ceny rynku z raportu i ranking (runda 6 D) ----------
+
+PLIK_CEN_WZOR = re.compile(r"^ceny-rynku-(\d{4}-\d{2}-\d{2})\.json$")
+PLIK_FIRM = os.path.join("marketing", "dokumenty", "rynek", "firmy.csv")
+WERDYKTY = {"za_tanio": "za tanio", "ponizej": "poniżej mediany", "w_medianie": "w medianie",
+            "powyzej": "powyżej mediany", "brak_ceny": "niewidoczni (brak ceny)"}
+LIMIT_PLIKU_CEN = 512 * 1024
+
+
+def ceny_rynku(folder):
+    """Najnowszy plik marketing/ceny-rynku-RRRR-MM-DD.json projektu (słownik z polami stan, zrodlo, uslugi, slabe)
+    albo None (brak pliku, zły JSON, zły układ)."""
+    kat = os.path.join(folder or "", "marketing")
+    try:
+        pliki = sorted(n for n in os.listdir(kat) if PLIK_CEN_WZOR.match(n))
+    except OSError:
+        return None
+    for nazwa in reversed(pliki):
+        sciezka = os.path.join(kat, nazwa)
+        try:
+            if os.path.getsize(sciezka) > LIMIT_PLIKU_CEN:
+                continue
+            with open(sciezka, encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict) and isinstance(d.get("uslugi"), list):
+            d.setdefault("stan", PLIK_CEN_WZOR.match(nazwa).group(1))
+            d["plik"] = "marketing/" + nazwa
+            return d
+    return None
+
+
+def zrodlo_raportu(ceny):
+    """„raport rynku 15.12.2026” z pola stan pliku cen."""
+    dt = W.parse_kiedy((ceny or {}).get("stan"))
+    return "raport rynku %d.%02d.%d" % (dt.day, dt.month, dt.year) if dt else "raport rynku"
+
+
+def _zl(x):
+    x = round(float(x))
+    return "{:,}".format(int(x)).replace(",", " ") + " zł"
+
+
+def _ceny_uslugi(u):
+    """{firma: cena brutto} z listy cen usługi w pliku (pozycje bez liczby pominięte)."""
+    out = {}
+    for c in u.get("ceny") or []:
+        if not isinstance(c, dict) or not isinstance(c.get("firma"), str):
+            continue
+        cena = W.liczba(c.get("cena_od"))
+        if cena is not None and cena > 0:
+            out.setdefault(c["firma"].strip(), cena)
+    return out
+
+
+def _nowsze_ceny(dane, uslugi, od):
+    """Ceny z obserwacji późniejszych niż raport: {indeks usługi: {firma: cena}} (najnowsza cena firmy)."""
+    nazwy = [(u.get("usluga"), _slowa_uslugi(u.get("usluga"))) for u in uslugi]
+    out = {}
+    obs = [(chwila_obserwacji(o), i, o) for i, o in enumerate((dane or {}).get("konkurencja") or [])
+           if isinstance(o, dict) and o.get("ceny") and isinstance(o.get("firma"), str)]
+    for t, _, o in sorted(obs, key=lambda x: x[:2]):
+        if od is not None and t <= od:
+            continue
+        for c in o["ceny"]:
+            cena = W.liczba(c.get("cena_od")) if isinstance(c, dict) else None
+            i = _dopasuj_usluge(c.get("usluga"), nazwy) if cena else None
+            if i is not None:
+                out.setdefault(i, {})[o["firma"].strip()] = cena
+    return out
+
+
+def _mediana(lista):
+    s = sorted(lista)
+    n = len(s)
+    return None if not n else s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2.0
+
+
+def werdykt(nasza, mediana):
+    """za_tanio (< 0,8 mediany), ponizej, w_medianie (±10%), powyzej, brak_ceny (nasza cena nieznana)."""
+    if nasza is None:
+        return "brak_ceny"
+    if not mediana:
+        return "w_medianie"
+    r = nasza / mediana
+    return "za_tanio" if r < 0.8 else "ponizej" if r < 0.9 else "w_medianie" if r <= 1.1 else "powyzej"
+
+
+def ranking(dane, profil, ceny=None):
+    """Ranking cen per usługa z pliku cen rynku (i nowszych obserwacji z cenami):
+    [{"usluga","nasza_cena","nasza_uwaga","mediana","min","max","n","miejsce","z","werdykt","zdanie","ceny":[{"firma","cena"}]}].
+    Mediana, min i max z raportu (pole rynek), inaczej z listy cen. Miejsce: pozycja naszej ceny od najtańszej
+    wśród cen podanych wprost („3. najtańszy z 4”). Bez pliku cen: []."""
+    if not isinstance(ceny, dict):
+        return []
+    uslugi = [u for u in ceny.get("uslugi") or [] if isinstance(u, dict) and u.get("usluga")]
+    nowsze = _nowsze_ceny(dane, uslugi, W.parse_kiedy(ceny.get("stan")))
+    cennik = [(c.get("usluga"), _slowa_uslugi(c.get("usluga")), W.liczba(c.get("cena_od")))
+              for c in (profil or {}).get("cennik") or [] if isinstance(c, dict) and c.get("usluga")]
+    out = []
+    for i, u in enumerate(uslugi):
+        firmy = _ceny_uslugi(u)
+        firmy.update(nowsze.get(i) or {})
+        nasza = W.liczba(u.get("nasza_cena"))
+        if nasza is None and "nasza_cena" not in u:
+            j = _dopasuj_usluge(u["usluga"], [(n, s) for n, s, _ in cennik])
+            nasza = cennik[j][2] if j is not None else None
+        wartosci = sorted(firmy.values())
+        rynek = u.get("rynek") if isinstance(u.get("rynek"), dict) else {}
+        med = W.liczba(rynek.get("mediana")) or _mediana(wartosci)
+        mn = W.liczba(rynek.get("min")) or (wartosci[0] if wartosci else None)
+        mx = W.liczba(rynek.get("max")) or (wartosci[-1] if wartosci else None)
+        n = int(W.liczba(rynek.get("n")) or len(wartosci))
+        w = werdykt(nasza, med)
+        miejsce = z = None
+        if nasza is not None and wartosci:
+            miejsce, z = sum(1 for x in wartosci if x < nasza) + 1, len(wartosci) + 1
+        if nasza is None:
+            zdanie = "%s: brak naszej ceny, klient jej nie widzi" % u["usluga"]
+            if med:
+                zdanie += "; rynek od %s, mediana %s" % (_zl(mn), _zl(med))
+        else:
+            zdanie = "%s: %s" % (u["usluga"], _zl(nasza))
+            if med:
+                roz = (nasza / med - 1) * 100
+                zdanie += ", mediana %s (%d %s): %s, %s" % (
+                    _zl(med), n, "firma" if n == 1 else "firmy" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14)
+                    else "firm", "%d%% %s" % (abs(round(roz)), "poniżej" if roz < 0 else "powyżej") if round(roz) else
+                    "tyle samo", WERDYKTY[w])
+            if miejsce:
+                zdanie += "; %d. najtańszy z %d" % (miejsce, z)
+        out.append({"usluga": u["usluga"], "nasza_cena": nasza, "nasza_uwaga": u.get("nasza_uwaga") or None,
+                    "mediana": med, "min": mn, "max": mx, "n": n, "miejsce": miejsce, "z": z, "werdykt": w,
+                    "zdanie": zdanie + ".",
+                    "ceny": [{"firma": f, "cena": c} for f, c in sorted(firmy.items(), key=lambda x: x[1])]})
+    return out
+
+
+def slabe(ceny):
+    """„Co u nas słabe” z pliku cen: [{"obszar","my","rynek","zrodlo"}]."""
+    out = []
+    for s in (ceny or {}).get("slabe") or []:
+        if isinstance(s, dict) and s.get("obszar"):
+            out.append({k: str(s.get(k) or "") for k in ("obszar", "my", "rynek", "zrodlo")})
+    return out
+
+
+def obserwacje_z_raportu(ceny):
+    """Obserwacje `konkurencja` z pliku cen: jedna na firmę (co: cena, zbieranie: null, ceny brutto z raportu)."""
+    zr = zrodlo_raportu(ceny)
+    stan = W.parse_kiedy((ceny or {}).get("stan"))
+    kiedy = stan.strftime("%Y-%m-%d") if stan else None
+    po_firmie = {}
+    for u in (ceny or {}).get("uslugi") or []:
+        if not isinstance(u, dict) or not u.get("usluga"):
+            continue
+        for firma, cena in _ceny_uslugi(u).items():
+            po_firmie.setdefault(firma, []).append({"usluga": u["usluga"][:LIMIT_USLUGI],
+                                                    "cena_od": int(cena) if cena == int(cena) else cena})
+    out = []
+    for firma, lista in po_firmie.items():
+        opis = "Ceny z raportu rynku: " + "; ".join("%s od %s" % (c["usluga"], _zl(c["cena_od"])) for c in lista)
+        out.append({"kiedy": kiedy, "firma": firma[:LIMIT_FIRMA], "kanal": "inne", "co": "cena",
+                    "opis": opis[:LIMIT_OPIS - 1] + "…" if len(opis) > LIMIT_OPIS else opis,
+                    "ceny": lista[:MAX_CEN], "zbieranie": None, "zrodlo": zr, "uwagi": None})
+    return out
+
+
+def firmy_z_csv(folder):
+    """[{"nazwa","strona","uwagi"}] z marketing/dokumenty/rynek/firmy.csv (średnik, nagłówek); brak pliku: []."""
+    import csv
+    try:
+        with open(os.path.join(folder or "", PLIK_FIRM), encoding="utf-8", newline="") as f:
+            wiersze = list(csv.DictReader(f, delimiter=";"))
+    except (OSError, ValueError, csv.Error):
+        return []
+    out = []
+    for w in wiersze:
+        nazwa = (w.get("nazwa") or "").strip()
+        if not nazwa or TELEFON_ZNAK in nazwa:
+            continue
+        strona = (w.get("strona") or "").strip().split(" ")[0]
+        out.append({"nazwa": nazwa[:LIMIT_FIRMA],
+                    "strona": ("https://" + strona) if re.match(r"^[a-z0-9.-]+\.[a-z]{2,}(/\S*)?$", strona) else None,
+                    "uwagi": ("%s; %s" % ((w.get("lokalizacja") or "").strip(), (w.get("uslugi") or "").strip())).strip("; ")[:200]
+                    or None})
+    return out
+
+
+def import_raportu(dane, profil, ceny, firmy=None):
+    """(obserwacje do dopisania, konkurenci do dopisania w profilu). Jednorazowo: gdy w rejestrze jest już
+    obserwacja ze źródłem tego raportu, obserwacji nie ma. Konkurenci: firmy z firmy.csv i z cen raportu, których
+    nie ma w profil.konkurenci (priorytet zwykly)."""
+    if not isinstance(ceny, dict):
+        return [], []
+    zr = zrodlo_raportu(ceny)
+    juz = any(isinstance(o, dict) and o.get("zrodlo") == zr for o in (dane or {}).get("konkurencja") or [])
+    obs = [] if juz else obserwacje_z_raportu(ceny)
+    lista = list(lista_konkurentow(profil))
+    nowi = []
+    kandydaci = list(firmy or []) + [{"nazwa": o["firma"]} for o in obserwacje_z_raportu(ceny)]
+    for f in kandydaci:
+        if dopasuj_firme(f["nazwa"], lista + nowi) is not None:
+            continue
+        nowi.append({"nazwa": f["nazwa"], "strona": f.get("strona"), "facebook": None, "instagram": None,
+                     "tiktok": None, "youtube": None, "google": None, "uslugi": None, "uwagi": f.get("uwagi"),
+                     "priorytet": "zwykly"})
+    return obs, nowi

@@ -1717,6 +1717,66 @@ def _wart(v, pole):
 
 # ---------------------------------------------------------------- 13. follow_up
 
+RYTM_PROB = (1, 3, 7, 14)        # ciepły lead: kolejne próby po 1, 3, 7 i 14 dniach, najwyżej 4
+DNI_DO_ZAMKNIECIA = 7            # po ostatniej próbie bez odpowiedzi: propozycja zamknięcia
+
+
+def cieply(lead, teraz=None):
+    """Ciepły lead: podał auto i zakres albo dostał już cenę (odpowiedź z ceną, etap wycena lub dalej)."""
+    return bool(lead.get("auto_i_zakres") or lead.get("odpowiedz_cena")
+                or _ranga_etapu(etap_na(lead, teraz)) >= 1)
+
+
+def nastepna_proba(lead, teraz):
+    """Co dostaje lead z kolejką klienta (runda 6 C): "cena" (zimny, nigdy nie dostał ceny: jedna wiadomość z ceną),
+    "proba" (ciepły: kolejna próba w rytmie 1, 3, 7, 14 dni), "ostatnia" (ciepły, czwarta próba: ostatnie
+    przypomnienie), "zamknij" (po ostatniej próbie minęło 7 dni) albo None (jeszcze nie czas)."""
+    proby = sorted(t for t in (parse(x) for x in lead.get("proby") or []) if t is not None and t <= teraz)
+    ost = proby[-1] if proby else None
+    baza = [t for t in (parse(lead.get("ostatnia_wiadomosc")), parse(lead.get("nastepny_kontakt")), ost)
+            if t is not None and t <= teraz]
+    od = max(baza) if baza else parse(lead.get("pierwszy_kontakt"))
+    dni_od = (teraz - od).total_seconds() / 86400.0 if od else 0.0
+    if not cieply(lead, teraz):
+        if not proby:
+            return "cena"
+        return "zamknij" if dni_od >= DNI_DO_ZAMKNIECIA else None
+    n = len(proby)
+    if n >= len(RYTM_PROB):
+        return "zamknij" if dni_od >= DNI_DO_ZAMKNIECIA else None
+    przerwa = RYTM_PROB[n] - (RYTM_PROB[n - 1] if n else 0)
+    if n and dni_od < przerwa:
+        return None
+    return "ostatnia" if n == len(RYTM_PROB) - 1 else "proba"
+
+
+def _cena_od(ctx):
+    ceny = [num(c.get("cena_od")) for c in (ctx.get("profil") or {}).get("cennik") or [] if isinstance(c, dict)]
+    ceny = [c for c in ceny if c]
+    return zl(min(ceny)) if ceny else None
+
+
+def krok_prob(ctx, grupy, kiedy):
+    """Krok follow_up z grup leadów (bez zamknięć: te idą osobną propozycją do weta)."""
+    teraz = ctx["teraz"]
+    czesci = []
+    if grupy.get("cena"):
+        cena = _cena_od(ctx)
+        czesci.append("%s nigdy nie %s ceny: jedna wiadomość z ceną%s" % (
+            lista_id(kolejnosc_leadow(grupy["cena"], teraz)), "dostał" if len(grupy["cena"]) == 1 else "dostali",
+            " od %s" % cena if cena else ""))
+    if grupy.get("proba"):
+        czesci.append("%s: kolejna próba z nową wartością (film, przykład, termin)"
+                      % lista_id(kolejnosc_leadow(grupy["proba"], teraz)))
+    if grupy.get("ostatnia"):
+        czesci.append("%s: jedno przypomnienie, potem zamknąć" % lista_id(kolejnosc_leadow(grupy["ostatnia"], teraz)))
+    if not czesci:
+        return ("Zamknij jako stracony (brak odpowiedzi): %s."
+                % lista_id(kolejnosc_leadow(grupy.get("zamknij") or [], teraz)))
+    return "Wyślij %s (wysyła tylko właściciel): %s." % (kiedy, "; ".join(czesci))
+
+
+
 @regula("follow_up", "Kto czeka na odpowiedź i kolejne próby",
         "wiedza/zasady-sprzedaz.md, reguły 3 i 15, sekcja 3.2 (rytm 1/3/7/14 dni); wiedza/zasady-rynku.md, zasada 3")
 def follow_up(ctx):
@@ -1744,6 +1804,7 @@ def follow_up(ctx):
     najn = indeks(ctx)["najnowszy"]
     szkic_aktualny = najn is None or teraz >= najn - DZIEN
     studio, klient, szkice, bez, odlozone = [], [], [], [], []
+    proby_grupy = {}                                     # runda 6 C: cena | proba | ostatnia | zamknij -> leady
     for lead in otwarte_l:
         if odlozony(lead, teraz):
             odlozone.append(lead)                        # uzgodniony późniejszy kontakt: nie ma go w liście do zrobienia
@@ -1766,8 +1827,10 @@ def follow_up(ctx):
                 continue
             od = max(t for t in (ost, nk) if t is not None)
             d = (teraz - od).total_seconds() / 86400.0
-            if d >= 1 or (nk is not None and od == nk and d >= 0):
+            co = nastepna_proba(lead, teraz)
+            if co is not None and (d >= 1 or (nk is not None and od == nk and d >= 0)):
                 klient.append((d, lead))
+                proby_grupy.setdefault(co, []).append(lead)
         elif (lead.get("etap") or "zapytanie") != etap_na(lead, teraz):
             continue                                     # etap zmienił się po teraz (np. stracony później): kolej nieznana
         else:
@@ -1830,8 +1893,11 @@ def follow_up(ctx):
         krok = ("Odpowiedz %s (%s): cena dla tego auta i dwa terminy (%s) do wyboru (odpowiada właściciel)."
                 % (lista_id([l for _, l in studio]), kiedy, spotkanie(ctx)))
     else:
-        krok = ("Wyślij %s kolejną wiadomość z nową wartością (film, przykład, termin) do %s (wysyła tylko właściciel); "
-                "rytm 1, 3, 7 i 14 dni." % (kiedy, lista_id([l for _, l in klient])))
+        krok = krok_prob(ctx, proby_grupy, kiedy)
+    zamknij = kolejnosc_leadow(proby_grupy.get("zamknij") or [], teraz)
+    liczby["do_zamkniecia"] = [l.get("id") for l in zamknij if l.get("id")]
+    liczby["tylko_zamkniecie"] = bool(zamknij) and not studio and not szkice and \
+        not any(proby_grupy.get(g) for g in ("cena", "proba", "ostatnia"))
     if odlozone:
         krok += " %s." % tekst_odlozonych(odlozone)
     liczby["termin_wyslania"] = kiedy
