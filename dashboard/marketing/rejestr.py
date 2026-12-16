@@ -6,7 +6,7 @@ Bez danych osób: pola imie, nazwisko, telefon, email, osoba, mail są odrzucane
 lead to „#4”. Do /api/data wolno tylko podsumowanie() (same liczby).
 
 Decyzje szczegółowe:
-- id nadaje rejestr: prefiks rodzaju (k, z, w, d, t) i kolejny numer; licznik w polu „licznik” pliku, numery nie
+- id nadaje rejestr: prefiks rodzaju (k, z, w, d, t, p; obserwacje konkurencji też k, jak w umowie) i kolejny numer; licznik w polu „licznik” pliku, numery nie
   wracają po usunięciu. Lead ma id podane („#4”) albo nadane „#N”.
 - zasil(zastap=False) łączy: wpis o tym samym id albo tym samym kluczu naturalnym zastępuje istniejący (id zostaje),
   więc ponowny import tych samych danych niczego nie dubluje. zastap=True zastępuje całe listy rodzajów podanych
@@ -18,9 +18,20 @@ Decyzje szczegółowe:
   zapis (dodaj, zmien, usun, zasil, zapisz) odmawia z kodem 500, a plik zostaje; raz powstaje kopia <plik>.bad.
 - zapis: odczyt-zmiana-zapis pod blokadą fcntl.flock na <pid>/rejestr.lock (między procesami) i threading.Lock
   (w procesie); plik tymczasowy z tempfile.mkstemp w tym samym katalogu, potem os.replace.
+- propozycje (runda 4): klucz = regula + "|" + obiekt (małe litery), liczony przez rejestr, gdy go nie podano;
+  dlaczego_teoria z odwołaniem do wiedzy („wiedza/…”) albo progu z kursu (poza propozycjami ręcznymi);
+  stan „odrzucona” wymaga powodu. Propozycja niczego nie wykonuje.
+- konkurencja (runda 4): walidację robi konkurencja.waliduj_wpis (import leniwy, telefony zamieniane na „[telefon]”);
+  duplikat (ta sama firma i link albo firma, kanał i opis) nie powstaje: dodaj daje 200 z istniejącym wpisem
+  i polem "duplikat": true (pole tylko w odpowiedzi, nie w pliku).
+- decyzje (runda 4): pola opcjonalne propozycja, obiekt, miernik, zgodnosc, ocena; zgodnosc i ocena wylicza kod
+  (decyzje.py), rejestr sprawdza tylko typy. Pola nowe pojawiają się w wpisie tylko, gdy je podano.
+- transakcja(pid, f): odczyt-zmiana-zapis pod blokadą dla kilku wpisów naraz (np. decyzja i propozycja);
+  zmienione i nowe wpisy przechodzą walidację, nowe dostają id.
 """
 import contextlib
 import datetime
+import importlib
 import json
 import os
 import re
@@ -34,8 +45,13 @@ except ImportError:  # pragma: no cover  (Windows: tylko blokada w procesie)
 
 from . import wspolne as W
 
+# RODZAJE: rodzaje historii z danych startowych (pliki importu i testy akceptacyjne mają każdy z nich);
+# RODZAJE_RUNDY_4: propozycje i obserwacje konkurencji; WSZYSTKIE_RODZAJE: to, co obsługuje Rejestr.
 RODZAJE = ("kampanie", "zdarzenia", "wskazniki", "leady", "decyzje", "tresci")
-PREFIKSY = {"kampanie": "k", "zdarzenia": "z", "wskazniki": "w", "decyzje": "d", "tresci": "t", "leady": "#"}
+RODZAJE_RUNDY_4 = ("propozycje", "konkurencja")
+WSZYSTKIE_RODZAJE = RODZAJE + RODZAJE_RUNDY_4
+PREFIKSY = {"kampanie": "k", "zdarzenia": "z", "wskazniki": "w", "decyzje": "d", "tresci": "t", "leady": "#",
+            "propozycje": "p", "konkurencja": "o"}   # o = obserwacja (k mają kampanie)
 LIMIT_WPISOW = 20000
 LIMIT_TEKSTU = 500
 
@@ -54,6 +70,11 @@ ETAPY = ("zapytanie", "wycena", "termin", "ogledziny", "zadatek", "klient", "str
 RODZAJE_TRESCI = ("post", "rolka", "relacja")
 KOLEJ = ("wlasciciel", "klient")
 LICZNIKI = ("wyswietlenia", "zasieg", "klikniecia", "wyswietlenia_strony", "rozmowy", "zgloszenia")
+ZRODLA_PROPOZYCJI = ("kontrola", "orkiestrator", "konkurencja", "viral", "reczna")
+MIERNIKI = ("kontakty", "koszt_kontaktu", "wydane", "zasieg", "ogledziny", "klienci", "inne")
+STANY_PROPOZYCJI = ("czeka", "przyjeta", "odrzucona", "wygasla")
+SWIATLA_OCENY = ("zielone", "zolte", "czerwone", "za_wczesnie", "brak_danych")
+LIMIT_ZGODNOSCI = 20
 
 _KATALOG_PANELU = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(_KATALOG_PANELU)
@@ -70,7 +91,7 @@ class Uszkodzony(RuntimeError):
 def pusty():
     """Szkielet rejestru."""
     d = {"wersja": 1}
-    for r in RODZAJE:
+    for r in WSZYSTKIE_RODZAJE:
         d[r] = []
     d["licznik"] = {}
     return d
@@ -297,6 +318,62 @@ def _przed(a, b):
     return da < db
 
 
+def _id_wpisu(wartosc, prefiks, etykieta):
+    if wartosc is None or wartosc == "":
+        return None
+    if not isinstance(wartosc, str) or not re.fullmatch(re.escape(prefiks) + r"\d{1,7}", wartosc.strip()):
+        raise Blad("%s: id w postaci „%s12”." % (etykieta, prefiks))
+    return wartosc.strip()
+
+
+def _prosta_wartosc(v, etykieta):
+    """Wartość liczbowa albo krótki tekst w słownikach przed/po oceny decyzji."""
+    if v is None or isinstance(v, bool):
+        return v
+    if isinstance(v, (int, float)):
+        if W.liczba(v) is None:
+            raise Blad("%s: oczekiwana liczba skończona." % etykieta)
+        return v
+    return _tekst(v, etykieta, nazwa=True, limit=120)
+
+
+def _zgodnosc(lista):
+    if lista is None:
+        return None
+    if not isinstance(lista, list):
+        raise Blad("Zgodność: lista {zasada, zrodlo, uwaga}.")
+    if len(lista) > LIMIT_ZGODNOSCI:
+        raise Blad("Zgodność: najwyżej %d pozycji." % LIMIT_ZGODNOSCI)
+    out = []
+    for z in lista:
+        if not isinstance(z, dict):
+            raise Blad("Zgodność: lista {zasada, zrodlo, uwaga}.")
+        out.append({"zasada": _tekst(z.get("zasada"), "Zgodność: zasada", True),
+                    "zrodlo": _tekst(z.get("zrodlo"), "Zgodność: źródło", True),
+                    "uwaga": _tekst(z.get("uwaga"), "Zgodność: uwaga")})
+    return out
+
+
+def _ocena(o):
+    if o is None:
+        return None
+    if not isinstance(o, dict):
+        raise Blad("Ocena: obiekt {kiedy, swiatlo, zdanie, przed, po}.")
+    out = {"kiedy": _kiedy(o.get("kiedy"), "Ocena: kiedy", True),
+           "swiatlo": _wybor(o.get("swiatlo"), SWIATLA_OCENY, "Ocena: światło"),
+           "zdanie": _tekst(o.get("zdanie"), "Ocena: zdanie", True)}
+    for strona in ("przed", "po"):
+        d = o.get(strona) or {}
+        if not isinstance(d, dict) or len(d) > 30:
+            raise Blad("Ocena: „%s” to słownik (najwyżej 30 pól)." % strona)
+        out[strona] = {}
+        for k, v in d.items():
+            if not isinstance(k, str) or not re.fullmatch(r"[a-z_0-9]{1,40}", k):
+                raise Blad("Ocena: nazwa pola „%s” (małe litery i podkreślenia)." % k)
+            out[strona][k] = _prosta_wartosc(v, "Ocena: %s" % k)
+    return out
+
+
 def _decyzja(w):
     d = {"kiedy": _kiedy(w.get("kiedy"), "Kiedy", True),
          "kto": _tekst(w.get("kto"), "Kto", nazwa=True) or "właściciel",
@@ -305,8 +382,71 @@ def _decyzja(w):
          "oczekiwany_efekt": _tekst(w.get("oczekiwany_efekt"), "Oczekiwany efekt"),
          "sprawdzic_po": _kiedy(w.get("sprawdzic_po"), "Sprawdzić po"),
          "wynik": _tekst(w.get("wynik"), "Wynik")}
+    # runda 4: pola opcjonalne, w wpisie tylko wtedy, gdy podane (stare decyzje bez zmian)
+    nowe = {"propozycja": lambda v: _id_wpisu(v, "p", "Propozycja"),
+            "obiekt": lambda v: _tekst(v, "Obiekt", nazwa=True) or None,
+            "miernik": lambda v: _wybor(v, MIERNIKI, "Miernik", "") or None,
+            "zgodnosc": _zgodnosc,
+            "ocena": _ocena}
+    for pole, f in nowe.items():
+        if pole in w:
+            d[pole] = f(w.get(pole))
     _wspolne_pola(w, d)
     return d
+
+
+def klucz_propozycji(regula, obiekt):
+    """„regula|obiekt” małymi literami (obiekt przez klucz nazwy, bez polskich znaków i różnic w myślnikach)."""
+    return ("%s|%s" % (W.norm(regula or ""), W.klucz_nazwy(obiekt) if obiekt else ""))[:LIMIT_TEKSTU]
+
+
+def _ma_odwolanie(tekst):
+    n = W.norm(tekst)
+    return "wiedza/" in n or "z kursu" in n
+
+
+def _propozycja(w):
+    p = {"kiedy": _kiedy(w.get("kiedy"), "Kiedy", True),
+         "zrodlo_prop": _wybor(w.get("zrodlo_prop"), ZRODLA_PROPOZYCJI, "Źródło propozycji", "reczna"),
+         "regula": _tekst(w.get("regula"), "Reguła", nazwa=True, limit=60) or None,
+         "obiekt": _tekst(w.get("obiekt"), "Obiekt", nazwa=True) or None,
+         "klucz": _tekst(w.get("klucz"), "Klucz", nazwa=True) or None,
+         "co": _tekst(w.get("co"), "Co", True),
+         "dlaczego_teoria": _tekst(w.get("dlaczego_teoria"), "Dlaczego (wiedza)"),
+         "dlaczego_rynek": _tekst(w.get("dlaczego_rynek"), "Dlaczego (rynek)"),
+         "oczekiwany_efekt": _tekst(w.get("oczekiwany_efekt"), "Oczekiwany efekt"),
+         "miernik": _wybor(w.get("miernik"), MIERNIKI, "Miernik", "inne"),
+         "stan": _wybor(w.get("stan"), STANY_PROPOZYCJI, "Stan", "czeka"),
+         "odpowiedz_kiedy": _kiedy(w.get("odpowiedz_kiedy"), "Kiedy odpowiedź"),
+         "decyzja": _id_wpisu(w.get("decyzja"), "d", "Decyzja"),
+         "powod_odrzucenia": _tekst(w.get("powod_odrzucenia"), "Powód odrzucenia")}
+    if not p["klucz"]:
+        p["klucz"] = klucz_propozycji(p["regula"], p["obiekt"])
+    p["klucz"] = p["klucz"].lower()
+    if p["zrodlo_prop"] != "reczna" and not (p["dlaczego_teoria"] and _ma_odwolanie(p["dlaczego_teoria"])):
+        raise Blad("Dlaczego (wiedza): podaj odwołanie do wiedzy („wiedza/plik.md, reguła”) albo „próg z kursu”.")
+    if p["stan"] == "odrzucona" and not p["powod_odrzucenia"]:
+        raise Blad("Odrzucona propozycja wymaga powodu.")
+    if p["stan"] == "czeka" and (p["decyzja"] or p["odpowiedz_kiedy"]):
+        raise Blad("Propozycja czekająca nie ma jeszcze odpowiedzi ani decyzji.")
+    _wspolne_pola(w, p)
+    return p
+
+
+def _konkurencja(w):
+    """Obserwacja konkurencji: walidacja w module konkurencja (import leniwy: moduł pisze osobny agent)."""
+    try:
+        mod = importlib.import_module((__package__ or "marketing") + ".konkurencja")
+    except ImportError:
+        raise Blad("Obserwacje konkurencji: moduł konkurencja niedostępny.")
+    wpis, blad = mod.waliduj_wpis(w)
+    if blad:
+        raise Blad(str(blad))
+    if not isinstance(wpis, dict):
+        raise Blad("Obserwacja konkurencji: zły wynik walidacji.")
+    wpis = dict(wpis)
+    wpis.pop("id", None)
+    return wpis
 
 
 def _tresc(w):
@@ -319,7 +459,7 @@ def _tresc(w):
 
 
 _WALIDATORY = {"kampanie": _kampania, "zdarzenia": _zdarzenie, "wskazniki": _migawka, "leady": _lead,
-               "decyzje": _decyzja, "tresci": _tresc}
+               "decyzje": _decyzja, "tresci": _tresc, "propozycje": _propozycja, "konkurencja": _konkurencja}
 
 
 def waliduj(rodzaj, wpis):
@@ -357,6 +497,29 @@ def klucz(rodzaj, w):
         return (w.get("kiedy"), W.norm(w.get("co")))
     if rodzaj == "tresci":
         return (w.get("kanal"), w.get("kiedy"), W.norm(w.get("tytul")))
+    if rodzaj == "propozycje":
+        return (w.get("klucz"), w.get("kiedy"))
+    if rodzaj == "konkurencja":
+        return klucze_obserwacji(w)[0]
+    return None
+
+
+def klucze_obserwacji(w):
+    """Klucze duplikatu obserwacji konkurencji: (firma, link) gdy link jest, oraz (firma, kanał, opis)."""
+    firma = W.norm(w.get("firma"))
+    out = []
+    if w.get("link"):
+        out.append(("link", firma, str(w.get("link")).strip().rstrip("/").lower()))
+    out.append(("opis", firma, W.norm(w.get("kanal")), W.norm(w.get("opis"))))
+    return out
+
+
+def duplikat_obserwacji(lista, w):
+    """Istniejąca obserwacja z tym samym kluczem co w (albo None)."""
+    kl = set(klucze_obserwacji(w))
+    for x in lista or []:
+        if isinstance(x, dict) and kl & set(klucze_obserwacji(x)):
+            return x
     return None
 
 
@@ -398,11 +561,11 @@ def _normalizuj(d):
     if not isinstance(d, dict):
         d = {}
     out = pusty()
-    for r in RODZAJE:
+    for r in WSZYSTKIE_RODZAJE:
         lista = d.get(r)
         out[r] = [w for w in lista if isinstance(w, dict)] if isinstance(lista, list) else []
     if isinstance(d.get("licznik"), dict):
-        out["licznik"] = {k: v for k, v in d["licznik"].items() if k in RODZAJE and isinstance(v, int)}
+        out["licznik"] = {k: v for k, v in d["licznik"].items() if k in WSZYSTKIE_RODZAJE and isinstance(v, int)}
     return out
 
 
@@ -465,7 +628,7 @@ class Rejestr:
             d = json.loads(tekst, parse_constant=lambda _: None)   # NaN i Infinity ze starych zapisów: brak liczby
             if not isinstance(d, dict):
                 raise ValueError("to nie obiekt")
-            for r in RODZAJE:
+            for r in WSZYSTKIE_RODZAJE:
                 if r in d and not isinstance(d[r], list):
                     raise ValueError("„%s” to nie lista" % r)
         except ValueError as e:
@@ -537,6 +700,10 @@ class Rejestr:
                 return 400, "Limit %d wpisów w „%s”." % (LIMIT_WPISOW, rodzaj), None
             if rodzaj == "kampanie" and powtorzone_nazwy(dane["kampanie"] + [w]):
                 return 400, _blad_nazwy([w["nazwa"]]), None
+            if rodzaj == "konkurencja":
+                stary = duplikat_obserwacji(dane["konkurencja"], w)
+                if stary is not None:
+                    return 200, None, dict(stary, duplikat=True)
             if rodzaj == "leady" and w.get("id"):
                 if any(x.get("id") == w["id"] for x in dane["leady"]):
                     return 409, "Lead %s już jest w rejestrze." % w["id"], None
@@ -550,7 +717,7 @@ class Rejestr:
 
     def zmien(self, pid, rodzaj, id_, zmiany):
         """Zmiana pól wpisu (pozostałe zostają); id nie zmienia się. (200, None, wpis) albo (kod, błąd, None)."""
-        if rodzaj not in RODZAJE:
+        if rodzaj not in WSZYSTKIE_RODZAJE:
             return 400, "Nieznany rodzaj wpisu: %s." % rodzaj, None
         if not isinstance(zmiany, dict):
             return 400, "Zmiany muszą być obiektem.", None
@@ -581,7 +748,7 @@ class Rejestr:
 
     def usun(self, pid, rodzaj, id_):
         """(200, None) albo (404|500, błąd)."""
-        if rodzaj not in RODZAJE:
+        if rodzaj not in WSZYSTKIE_RODZAJE:
             return 400, "Nieznany rodzaj wpisu: %s." % rodzaj
         with self._blokada(pid):
             try:
@@ -595,13 +762,62 @@ class Rejestr:
             self._zapisz_plik(pid, dane)
         return 200, None
 
+    def transakcja(self, pid, f):
+        """Odczyt-zmiana-zapis pod blokadą: f(dane) zmienia dane w miejscu i zwraca (kod, blad, wynik).
+        Przy kodzie 200 nowe i zmienione wpisy (porównanie z odczytem po id) przechodzą walidację, nowe bez id
+        dostają id; błąd walidacji = 400 i nic nie jest zapisane. (kod, blad, wynik)."""
+        with self._blokada(pid):
+            try:
+                dane = self._czytaj(pid)
+            except Uszkodzony as e:
+                return 500, str(e), None
+            przed = {r: {w.get("id"): json.dumps(w, sort_keys=True, ensure_ascii=False) for w in dane[r]}
+                     for r in WSZYSTKIE_RODZAJE}
+            kod, blad, wynik = f(dane)
+            if kod != 200:
+                return kod, blad, wynik
+            for r in WSZYSTKIE_RODZAJE:
+                lista = dane.get(r)
+                if not isinstance(lista, list):
+                    return 400, "„%s”: oczekiwana lista." % r, None
+                if len(lista) > LIMIT_WPISOW:
+                    return 400, "Limit %d wpisów w „%s”." % (LIMIT_WPISOW, r), None
+                for i, w in enumerate(lista):
+                    if not isinstance(w, dict):
+                        return 400, "„%s”: wpis musi być obiektem." % r, None
+                    id_ = w.get("id")
+                    if id_ in przed[r] and przed[r][id_] == json.dumps(w, sort_keys=True, ensure_ascii=False):
+                        continue
+                    nowy, blad = waliduj(r, w)
+                    if blad:
+                        return 400, "%s %s: %s" % (r, id_ or "(nowy)", blad), None
+                    if r == "leady":
+                        if not nowy.get("id"):
+                            nowy["id"] = _nowe_id(dane, r)
+                        _zajmij_id(dane, r, nowy["id"])
+                    elif id_:
+                        nowy["id"] = id_
+                        _zajmij_id(dane, r, id_)
+                    else:
+                        nowy["id"] = _nowe_id(dane, r)
+                    nowy = _z_id_na_poczatku(nowy)
+                    w.clear()
+                    w.update(nowy)          # ten sam obiekt: wynik f widzi nadane id
+                ids = [w.get("id") for w in lista]
+                if len(set(ids)) != len(ids):
+                    return 400, "„%s”: powtórzone id." % r, None
+            if powtorzone_nazwy(dane["kampanie"]):
+                return 400, "kampanie: " + _blad_nazwy(powtorzone_nazwy(dane["kampanie"])), None
+            self._zapisz_plik(pid, dane)
+        return 200, None, wynik
+
     def zasil(self, pid, dane, zastap=False):
         """Import całego zestawu {rodzaj: [wpisy]}. Najpierw walidacja wszystkiego (błąd = nic nie zapisane).
         (200, None, {"dodane", "zmienione", "rodzaje": {rodzaj: {"dodane", "zmienione"}}}) albo (400|500, błąd, {})."""
         if not isinstance(dane, dict):
             return 400, "Dane importu muszą być obiektem.", {}
         nowe = {}
-        for r in RODZAJE:
+        for r in WSZYSTKIE_RODZAJE:
             if r not in dane:
                 continue
             if not isinstance(dane[r], list):

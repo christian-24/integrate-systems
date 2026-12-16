@@ -288,7 +288,7 @@ Propozycja nigdy niczego nie wykonuje. `klucz` = `regula + "|" + obiekt` (małe 
 gdy poprzednia `czeka`, nie powstaje (aktualizuje się `dlaczego_rynek` i `kiedy`). Propozycja, której reguła jest już zielona
 albo której obiekt ma otwartą decyzję (`sprawdzic_po` w przyszłości), przechodzi w `wygasla` przy następnej kontroli.
 
-**Obserwacja konkurencji** (prefiks `k`): `{"id","kiedy","firma","kanal":"meta_reklamy|facebook|instagram|tiktok|youtube|
+**Obserwacja konkurencji** (prefiks `o`; `k` mają kampanie): `{"id","kiedy","firma","kanal":"meta_reklamy|facebook|instagram|tiktok|youtube|
 google|strona|inne","co":"reklama|post|film|oferta|cena|promocja|usluga|opinie|inne","opis": krótko (do 300 znaków),
 "surowe": tekst z publicznego źródła (do 4000 znaków),"link": url|null,"liczby": {"reakcje","komentarze","udostepnienia",
 "wyswietlenia","opinie","ocena"} (wartości liczba|null)|null,"zbieranie": "RRRR-MM-DD"|null (null = wpis ręczny),
@@ -306,7 +306,7 @@ powód właściciela.
 **Profil**: `"konkurenci": [{"nazwa","strona","facebook","instagram","tiktok","youtube","google","uslugi","uwagi"}]`
 (adresy publiczne albo null), `"marza_proc": liczba|null` (do szacunku zysku; null = pokazujemy przychód minus koszt reklamy).
 **Kurs**: `"harmonogram": {"kontrola": ["07:00","15:00"], "analiza": "07:15"|null, "konkurencja": {"dzien": "pon",
-"godzina": "06:00"}|null, "powiadomienia": true}`; `"viral": {"mnoznik": 3, "okno_dni": 30, "min_punktow": 5}`.
+"godzina": "06:00"}|null, "powiadomienia": true}`; `"viral": {"mnoznik": 3, "okno_dni": 30, "min_punktow": 5, "min_wartosc": 500}`.
 Brak pól = te wartości domyślne.
 
 ### decyzje.py (moduł „decyzje”)
@@ -345,7 +345,7 @@ def wykryj(dane, kurs, teraz, folder=None) -> list[Viral]   # własne: migawki p
 #   "przychod","koszt_reklamy","wynik","zysk_szac"|null,"okno":"7 dni po"}|null,"zdanie"}
 ```
 Viral = wartość (zasięg, inaczej wyświetlenia) ≥ `mnoznik` × mediana tego samego kanału z `okno_dni`, przy ≥ `min_punktow`
-punktach; mniej punktów = brak wykrycia (nie zgadujemy). Skutek własnego virala: leady z `pierwszy_kontakt` w 7 dniach po,
+punktach i wartości ≥ `min_wartosc`; mniej punktów = brak wykrycia (nie zgadujemy). Skutek własnego virala: leady z `pierwszy_kontakt` w 7 dniach po,
 z tego samego kanału (albo kampanii/kodu), przychód = suma `wartosc` leadów na etapie zadatek/klient, wynik = przychód
 minus koszt reklamy obiektu, `zysk_szac` = przychód × marza_proc/100 minus koszt reklamy (tylko gdy marza_proc).
 

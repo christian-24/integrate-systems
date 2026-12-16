@@ -5841,6 +5841,7 @@ if __name__ == "__main__":
     threading.Thread(target=migrate_sent, daemon=True).start()   # wysłane posty: warianty do stare/ (wyslane.py)
     get_wyniki().start()
     get_meta_analiza().start()                  # skrzynka wysyłek analizy Meta, co minutę
+    marketing_api.start_harmonogram()           # Marketing: silnik: kontrola o stałych porach, powiadomienia (PANEL_MARKETING_HARMONOGRAM=0 wyłącza)
     get_versions().start()                      # numer wersji i zmiany z historii git, w tle
     kopie_robocze.start(DEV_REPO)               # kopie wt-* po scaleniu i co 15 min; tylko proces z prawem zapisu w repozytorium
     try:

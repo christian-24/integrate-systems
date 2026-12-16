@@ -331,5 +331,23 @@
    "stan": "otwarty"
   }
  ],
+ "harmonogram": {
+  "kontrola": [
+   "07:00",
+   "15:00"
+  ],
+  "analiza": "07:15",
+  "konkurencja": {
+   "dzien": "pon",
+   "godzina": "06:00"
+  },
+  "powiadomienia": true
+ },
+ "viral": {
+  "mnoznik": 3,
+  "okno_dni": 30,
+  "min_punktow": 5,
+  "min_wartosc": 500
+ },
  "zrodlo": "~/MarketingShield/rynek-wroclaw/00-OCENA-RYNKU.md, sekcja 8 (plan 30 dni i cel na 15.01.2027); progi i ich uzasadnienie: dashboard/marketing/dane_zrodla.md"
 }

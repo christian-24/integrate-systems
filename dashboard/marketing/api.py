@@ -2,7 +2,9 @@
 
 Wpięcie w server.py: api.polacz(load_projects, _write_lock, projekt.write_atomic, project_file, szukaj) przy imporcie,
 GET przez api.api_get(ścieżka, zapytanie) (None = nie ta ścieżka), POST przez WRITES.update(api.writes()),
-/api/data przez api.do_danych(projekty, index) (najwyżej światło i następny krok na projekt, bez wpisów rejestru).
+/api/data przez api.do_danych(projekty, index) (światło, następny krok, liczba propozycji do decyzji i kierunek na
+projekt, bez wpisów rejestru). Harmonogram (kontrola o stałych porach, analiza, zbieranie konkurencji, powiadomienia):
+api.start_harmonogram() ze startu server.py, nigdy przy imporcie; PANEL_MARKETING_HARMONOGRAM=0 wyłącza.
 
 Zasady: silnik nic nie wysyła klientom, Meta i Google tylko do odczytu, w odpowiedziach nie ma danych osób ani tokenów.
 Projekty przykładowe (bez rejestru projektów) dają 409 przy każdym zapisie.
@@ -15,9 +17,12 @@ import os
 import threading
 import time
 
+from . import harmonogram as H
+
 GET_PATHS = ("/api/marketing", "/api/marketing/rejestr", "/api/marketing/dokumenty", "/api/marketing/wiedza",
-             "/api/marketing/dokument", "/api/marketing/prywatny")
-RODZAJE = ("kampanie", "zdarzenia", "wskazniki", "leady", "decyzje", "tresci")
+             "/api/marketing/dokument", "/api/marketing/prywatny", "/api/marketing/decyzje", "/api/marketing/rynek",
+             "/api/marketing/obserwacja")
+RODZAJE = ("kampanie", "zdarzenia", "wskazniki", "leady", "decyzje", "tresci", "propozycje", "konkurencja")
 ETAPY = ("zapytanie", "wycena", "termin", "ogledziny", "zadatek", "klient", "stracony")
 # pola osób: nigdy w odpowiedzi rejestru (rejestr ich nie przyjmuje, to druga zapora)
 POLA_OSOB = ("imie", "nazwisko", "telefon", "email", "osoba")
@@ -35,10 +40,11 @@ _ORK = {}                        # pid → {"stan": "w_toku|gotowe|blad", "od", 
 _SYNC = {}                       # pid → czas ostatniej synchronizacji wskaźników
 _DANE = {"at": 0.0, "out": {}, "kiedy": {}, "watek": None}   # kiedy: pid → time.time() ostatniej kontroli
 _dane_lock = threading.Lock()
+_zb_lock = threading.Lock()
+_ZBIER = {}                      # pid → {"stan": "w_toku|gotowe|blad", "od", "do", "wynik", "blad"} (konkurencja)
+_HARM = {"obj": None}            # harmonogram (jeden na proces, start z server.py)
 
-
-class Brak(Exception):
-    """Moduł silnika jeszcze niegotowy."""
+Brak = H.Brak                    # moduł silnika jeszcze niegotowy (ta sama klasa w api i harmonogramie)
 
 
 def polacz(load_projects, lock, write_atomic, project_file=None, szukaj=None):
@@ -370,6 +376,131 @@ def prywatny_tekst(pid, nazwa):
                  "rodzaj": "csv" if nazwa.lower().endswith(".csv") else "md"}
 
 
+# ---------- decyzje, kierunek, harmonogram, rynek (Runda 4) ----------
+
+def _iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M") if dt else None
+
+
+def _decyzje_m():
+    try:
+        return _m("decyzje")
+    except Brak:
+        return None
+
+
+def _harmonogram_dziala():
+    h = _HARM.get("obj")
+    return bool(h is not None and h.dziala())
+
+
+def harmonogram_widok(pid, kurs, teraz):
+    """{"ustawienia","wlaczony","ostatnie","nastepne"} (ostatnie i następne: kontrola, analiza, konkurencja)."""
+    st = H.stan_czytaj(H.katalog(_rejestr(), pid))
+    return H.widok(H.ustawienia(kurs), st, teraz, wlaczony=_harmonogram_dziala())
+
+
+def _od_najnowszych(lista):
+    return sorted((x for x in lista or [] if isinstance(x, dict)), key=lambda x: str(x.get("kiedy") or ""),
+                  reverse=True)
+
+
+def decyzje_widok(pid):
+    """GET /api/marketing/decyzje: propozycje (czekające najpierw), decyzje od najnowszej (z oceną i zgodnością),
+    kierunek w czasie, harmonogram."""
+    p = _projekt(pid)
+    if not p:
+        return _blad(404, "Nie ma takiego projektu.")
+    teraz = _teraz()
+    kurs = _m("kurs").wczytaj(p["folder"]).get("kurs") or {}
+    rej = _rejestr()
+    dane = _bez_osob(rej.wczytaj(p["pid"]))
+    prop = _od_najnowszych(dane.get("propozycje"))
+    prop.sort(key=lambda x: x.get("stan") != "czeka")
+    out = {"ok": True, "project": p["pid"], "przyklad": p["sample"], "propozycje": prop,
+           "czeka": sum(1 for x in prop if x.get("stan") == "czeka"),
+           "decyzje": _od_najnowszych(dane.get("decyzje")),
+           "kierunek": H.kierunek(_decyzje_m(), H.katalog(rej, p["pid"]), teraz),
+           "harmonogram": harmonogram_widok(p["pid"], kurs, teraz), "analiza": _orkiestrator_stan(p["pid"])}
+    if dane.get("_blad"):
+        out["blad_rejestru"] = _czysty(dane["_blad"])
+    return 200, out
+
+
+def _zbieranie_stan(pid):
+    with _zb_lock:
+        st = dict(_ZBIER.get(pid) or {})
+    return st or None
+
+
+def _od_zbierania(ostatnie, obserwacje, teraz):
+    """Chwila, od której liczymy „co nowego”: ostatnie udane zbieranie, inaczej najnowszy dzień zbierania
+    w obserwacjach, inaczej 7 dni wstecz."""
+    if isinstance(ostatnie, dict) and ostatnie.get("stan") in ("gotowe", "ok") and ostatnie.get("od"):
+        return str(ostatnie["od"])[:10]
+    dni = sorted(str(o.get("zbieranie")) for o in obserwacje if o.get("zbieranie"))
+    if dni:
+        return dni[-1][:10]
+    return (teraz - datetime.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M")
+
+
+def rynek_widok(pid):
+    """GET /api/marketing/rynek: konkurenci z profilu, obserwacje (bez pola surowe), co nowego od ostatniego
+    zbierania, virale, stan zbierania. Błąd jednej części: pusta lista i opis w "bledy"."""
+    p = _projekt(pid)
+    if not p:
+        return _blad(404, "Nie ma takiego projektu.")
+    teraz = _teraz()
+    pk = _m("kurs").wczytaj(p["folder"])
+    profil, kurs = pk.get("profil") or {}, pk.get("kurs") or {}
+    rej = _rejestr()
+    dane = rej.wczytaj(p["pid"])
+    obs = _od_najnowszych(dane.get("konkurencja"))
+    kat = H.katalog(rej, p["pid"])
+    st = H.stan_czytaj(kat)
+    ostatnie = (st.get("ostatnie") or {}).get("konkurencja")
+    zb = _zbieranie_stan(p["pid"]) or {}
+    bledy = []
+    zmiany, virale = [], []
+    try:
+        zmiany = _m("konkurencja").zmiany(dane, _od_zbierania(ostatnie, obs, teraz)) or []
+    except Exception as e:  # noqa: BLE001  (część widoku)
+        bledy.append(_czysty(str(e) if isinstance(e, Brak) else "Zmiany u konkurencji: błąd (%s)." % type(e).__name__))
+    try:
+        vm = _m("virale")
+        try:
+            virale = vm.wykryj(dane, kurs, teraz, folder=p["folder"], profil=profil) or []
+        except TypeError:
+            virale = vm.wykryj(dane, kurs, teraz, p["folder"]) or []
+    except Exception as e:  # noqa: BLE001
+        bledy.append(_czysty(str(e) if isinstance(e, Brak) else "Virale: błąd (%s)." % type(e).__name__))
+    konkurenci = profil.get("konkurenci") if isinstance(profil.get("konkurenci"), list) else []
+    out = {"ok": True, "project": p["pid"], "przyklad": p["sample"], "konkurenci": konkurenci,
+           "obserwacje": [dict({k: v for k, v in o.items() if k != "surowe"}, ma_surowe=bool(o.get("surowe")))
+                          for o in obs],
+           "zmiany": zmiany, "virale": virale,
+           "zbieranie": {"ostatnie": H.ostatnie_widok(ostatnie),
+                         "nastepne": H.nastepny(H.ustawienia(kurs), "konkurencja", teraz,
+                                                (st.get("sloty") or {}).get("konkurencja")),
+                         "stan": zb.get("stan") or (ostatnie or {}).get("stan"), "wynik": zb.get("wynik")},
+           "bledy": bledy}
+    if dane.get("_blad"):
+        out["blad_rejestru"] = _czysty(dane["_blad"])
+    return 200, _bez_osob(out)
+
+
+def obserwacja_widok(pid, oid):
+    """GET /api/marketing/obserwacja?project=&id=: jedna obserwacja konkurencji z polem surowe."""
+    p = _projekt(pid)
+    if not p:
+        return _blad(404, "Nie ma takiego projektu.")
+    oid = str(oid or "").strip()
+    for o in _rejestr().wczytaj(p["pid"]).get("konkurencja") or []:
+        if isinstance(o, dict) and oid and o.get("id") == oid:
+            return 200, {"ok": True, "project": p["pid"], "obserwacja": _bez_osob(o)}
+    return _blad(404, "Nie ma takiej obserwacji.")
+
+
 def api_get(path, query):
     """GET: (kod, obiekt) albo None, gdy ścieżka nie należy do silnika marketingu. query z parse_qs."""
     if path not in GET_PATHS:
@@ -386,6 +517,12 @@ def api_get(path, query):
             return wiedza_tekst(one("nazwa"))
         if path == "/api/marketing/dokument":
             return dokument_tekst(one("project"), one("sciezka"))
+        if path == "/api/marketing/decyzje":
+            return decyzje_widok(one("project"))
+        if path == "/api/marketing/rynek":
+            return rynek_widok(one("project"))
+        if path == "/api/marketing/obserwacja":
+            return obserwacja_widok(one("project"), one("id"))
         return prywatny_tekst(one("project"), one("nazwa"))
     except Brak as e:
         return _blad(503, str(e))
@@ -408,6 +545,23 @@ def _rodzaj(body):
     return r if r in RODZAJE else None
 
 
+def _ze_zgodnoscia(p, decyzja, dane=None, teraz=None):
+    """Decyzja bez ręcznych pól zgodnosc i ocena, z zgodnością wyliczoną przez decyzje.zgodnosc(decyzja, ctx)
+    (ctx = kontrola.kontekst). Bez modułu decyzji albo przy błędzie: bez pola zgodnosc."""
+    w = {k: v for k, v in decyzja.items() if k not in ("zgodnosc", "ocena")}
+    try:
+        dec = _m("decyzje")
+        pk = _m("kurs").wczytaj(p["folder"])
+        dane = dane if dane is not None else _rejestr().wczytaj(p["pid"])
+        ctx = _m("kontrola").kontekst(dane, pk.get("profil") or {}, pk.get("kurs") or {}, teraz or _teraz())
+        z = dec.zgodnosc(w, ctx)
+        if isinstance(z, list):
+            w["zgodnosc"] = z
+    except Exception:  # noqa: BLE001  (zgodność nie blokuje zapisu decyzji)
+        pass
+    return w
+
+
 def wpis(body):
     p, err = _do_zapisu(body)
     if err:
@@ -415,8 +569,9 @@ def wpis(body):
     rodzaj = _rodzaj(body)
     if not rodzaj or not isinstance(body.get("wpis"), dict):
         return 400, "Podaj rodzaj i wpis."
+    nowy_wpis = _ze_zgodnoscia(p, body["wpis"]) if rodzaj == "decyzje" else body["wpis"]
     with _rlock:
-        kod, blad, nowy = _rejestr().dodaj(p["pid"], rodzaj, body["wpis"])
+        kod, blad, nowy = _rejestr().dodaj(p["pid"], rodzaj, nowy_wpis)
     return (kod, "", {"wpis": _bez_osob(nowy)}) if kod == 200 else (kod, _czysty(blad))
 
 
@@ -427,8 +582,18 @@ def wpis_zmien(body):
     rodzaj = _rodzaj(body)
     if not rodzaj or not body.get("id") or not isinstance(body.get("zmiany"), dict):
         return 400, "Podaj rodzaj, id i zmiany."
+    zmiany = body["zmiany"]
     with _rlock:
-        kod, blad, nowy = _rejestr().zmien(p["pid"], rodzaj, str(body["id"]), body["zmiany"])
+        rej = _rejestr()
+        if rodzaj == "decyzje":           # zgodność liczona od nowa, ocenę wpisuje tylko harmonogram
+            dane = rej.wczytaj(p["pid"])
+            stary = next((x for x in dane.get("decyzje") or [] if x.get("id") == str(body["id"])), None)
+            zmiany = {k: v for k, v in zmiany.items() if k not in ("zgodnosc", "ocena")}
+            if stary is not None:
+                z = _ze_zgodnoscia(p, dict(stary, **zmiany), dane).get("zgodnosc")
+                if z is not None:
+                    zmiany["zgodnosc"] = z
+        kod, blad, nowy = rej.zmien(p["pid"], rodzaj, str(body["id"]), zmiany)
     return (kod, "", {"wpis": _bez_osob(nowy)}) if kod == 200 else (kod, _czysty(blad))
 
 
@@ -461,27 +626,66 @@ def _zapisz_plik(co):
     return fn
 
 
+def _kontrola(p, teraz):
+    """Kontrola projektu jak w harmonogramie (raport, historia, propozycje, ocena decyzji), świeży wynik od razu
+    w /api/data (bez drugiej kontroli). Błąd zapisu raportu: OSError do wołającego."""
+    rej = _rejestr()
+    info = H.kontrola_projektu(p, rej, teraz, blokada=_rlock, zapis_lock=_S.get("lock"))
+    try:
+        wpis_d = _dane_wpis(p["pid"], info["wynik"], rej.wczytaj(p["pid"]), teraz)
+    except Exception:  # noqa: BLE001
+        wpis_d = _swiatlo(info["wynik"])
+    with _dane_lock:
+        _DANE["out"] = dict(_DANE["out"], **{p["pid"]: wpis_d})
+        _DANE["kiedy"][p["pid"]] = time.time()
+    return info
+
+
 def kontrola_teraz(body):
+    """„Sprawdź teraz”: to samo co kontrola z harmonogramu (historia, propozycje, ocena decyzji), bez powiadomienia."""
     p, err = _do_zapisu(body)
     if err:
         return err
-    pk = _m("kurs").wczytaj(p["folder"])
-    kontrola = _m("kontrola")
-    wynik = kontrola.uruchom(_rejestr().wczytaj(p["pid"]), pk.get("profil") or {}, pk.get("kurs") or {}, _teraz())
-    lock = _S.get("lock") or threading.Lock()
     try:
-        with lock:
-            sciezka = kontrola.zapisz_raport(p["folder"], wynik, p["nazwa"])
+        info = _kontrola(p, _teraz())
     except OSError:
         return 400, "Nie udało się zapisać raportu."
+    sciezka = info.get("raport")
     rel = os.path.relpath(sciezka, p["folder"]).replace(os.sep, "/") if sciezka else ""
-    with _dane_lock:             # świeży wynik od razu w /api/data, bez drugiej kontroli
-        _DANE["out"] = dict(_DANE["out"], **{p["pid"]: _swiatlo(wynik)})
-        _DANE["kiedy"][p["pid"]] = time.time()
-    return 200, "", {"kontrola": wynik, "raport": rel}
+    return 200, "", {"kontrola": info["wynik"], "raport": rel,
+                     "propozycje": {"nowe": len(info.get("nowe") or []), "wygasle": len(info.get("wygasle") or [])},
+                     "oceny": info.get("oceny") or [], "kierunek": info.get("kierunek"),
+                     "uwagi": [_czysty(b) for b in info.get("bledy") or []]}
+
+
+def _agenci():
+    """Zarządca agentów serwera (stan limitów) albo None."""
+    szukaj = _S.get("szukaj")
+    getter = szukaj("get_agents") if szukaj else None
+    if callable(getter):
+        try:
+            return getter()
+        except Exception:  # noqa: BLE001  (bez stanu limitów orkiestrator czyta stan.json)
+            return None
+    return None
+
+
+def _ostatnie(pid, zadanie, zmiany):
+    """Stan ostatniego uruchomienia zadania w harmonogram.json projektu (termin z harmonogramu zostaje)."""
+    try:
+        kat = H.katalog(_rejestr(), pid)
+
+        def fn(s):
+            o = dict((s.get("ostatnie") or {}).get(zadanie) or {})
+            o.update(zmiany)
+            s["ostatnie"][zadanie] = o
+        H.stan_zmien(kat, fn)
+    except Exception:  # noqa: BLE001  (stan harmonogramu nie blokuje zadania)
+        pass
 
 
 def _analiza(pid, folder, nazwa):
+    _ostatnie(pid, "analiza", {"od": _iso(_teraz()), "do": None, "stan": "w_toku", "blad": None})
     try:
         teraz = _teraz()
         pk = _m("kurs").wczytaj(folder)
@@ -489,15 +693,8 @@ def _analiza(pid, folder, nazwa):
         dane = _rejestr().wczytaj(pid)
         kontrola = _m("kontrola").uruchom(dane, profil, kurs, teraz)
         podsumowanie = _m("rejestr").podsumowanie(dane)
-        szukaj = _S.get("szukaj")
-        getter = szukaj("get_agents") if szukaj else None
-        agenci = None
-        if callable(getter):
-            try:
-                agenci = getter()
-            except Exception:  # noqa: BLE001  (bez stanu limitów orkiestrator czyta stan.json)
-                agenci = None
-        wynik = _m("orkiestrator").analizuj(pid, nazwa, kontrola, kurs, podsumowanie, folder=folder, agenci=agenci)
+        wynik = _m("orkiestrator").analizuj(pid, nazwa, kontrola, kurs, podsumowanie, folder=folder,
+                                            agenci=_agenci())
         wynik = dict(wynik or {})
         r = wynik.get("raport")
         if isinstance(r, str) and os.path.isabs(r):
@@ -508,6 +705,22 @@ def _analiza(pid, folder, nazwa):
     st["do"] = datetime.datetime.now().isoformat(timespec="seconds")
     with _ork_lock:
         _ORK[pid] = dict(_ORK.get(pid) or {}, **st)
+    _ostatnie(pid, "analiza", {"do": _iso(_teraz()), "stan": st["stan"], "blad": st.get("blad"),
+                               "model": (st.get("wynik") or {}).get("model")})
+
+
+def analiza_start(p):
+    """Analiza modelu w wątku w tle (panel i harmonogram): (202, "", stan) albo (409, błąd, None)."""
+    _m("orkiestrator")
+    with _ork_lock:
+        cur = _ORK.get(p["pid"]) or {}
+        if cur.get("stan") == "w_toku":
+            return 409, "Analiza już trwa.", None
+        _ORK[p["pid"]] = {"stan": "w_toku", "od": datetime.datetime.now().isoformat(timespec="seconds"),
+                          "wynik": cur.get("wynik")}
+        st = dict(_ORK[p["pid"]])
+    threading.Thread(target=_analiza, args=(p["pid"], p["folder"], p["nazwa"]), daemon=True).start()
+    return 202, "", st
 
 
 def orkiestrator_start(body):
@@ -515,16 +728,8 @@ def orkiestrator_start(body):
     p, err = _do_zapisu(body)
     if err:
         return err
-    _m("orkiestrator")
-    with _ork_lock:
-        cur = _ORK.get(p["pid"]) or {}
-        if cur.get("stan") == "w_toku":
-            return 409, "Analiza już trwa."
-        _ORK[p["pid"]] = {"stan": "w_toku", "od": datetime.datetime.now().isoformat(timespec="seconds"),
-                          "wynik": cur.get("wynik")}
-        st = dict(_ORK[p["pid"]])
-    threading.Thread(target=_analiza, args=(p["pid"], p["folder"], p["nazwa"]), daemon=True).start()
-    return 202, "", {"orkiestrator": st}
+    kod, blad, st = analiza_start(p)
+    return (202, "", {"orkiestrator": st}) if kod == 202 else (kod, blad)
 
 
 def modele_zapisz(body):
@@ -555,6 +760,177 @@ def import_wskaznikow(body):
     return (200, "", {"liczby": licz}) if kod == 200 else (kod, _czysty(blad))
 
 
+def _odpowiedz(body, przyjmij):
+    """Przyjęcie albo odrzucenie propozycji: decyzja (kto = właściciel, z zgodnością) i odpowiedź w propozycji
+    w jednej Rejestr.transakcja (pod blokadą rejestru i zapisów panelu). Odrzucenie też jest decyzją."""
+    p, err = _do_zapisu(body)
+    if err:
+        return err
+    id_ = str(body.get("id") or "").strip()
+    if not id_:
+        return 400, "Podaj id propozycji."
+    co = sp = powod = None
+    if przyjmij:
+        co = body.get("co")
+        if co is not None and not isinstance(co, str):
+            return 400, "Co: tekst."
+        co = (co or "").strip() or None
+        sp = body.get("sprawdzic_po")
+        if sp in (None, ""):
+            sp = None
+        elif not isinstance(sp, str) or _m("wspolne").parse_kiedy(sp) is None:
+            return 400, "Sprawdzić po: data RRRR-MM-DD."
+    else:
+        powod = str(body.get("powod") or "").strip()
+        if not powod:
+            return 400, "Podaj powód odrzucenia."
+    dec, kontrola = _m("decyzje"), _m("kontrola")
+    pk = _m("kurs").wczytaj(p["folder"])
+    profil, kurs = pk.get("profil") or {}, pk.get("kurs") or {}
+    teraz = _teraz()
+    rej = _rejestr()
+    if not hasattr(rej, "transakcja"):
+        return 503, "Rejestr marketingu nie obsługuje jeszcze transakcji."
+    wynik = {}
+
+    def f(dane):
+        prop = next((x for x in dane.get("propozycje") or [] if isinstance(x, dict) and x.get("id") == id_), None)
+        if prop is None:
+            return 404, "Nie ma propozycji %s." % id_, None
+        if prop.get("stan") != "czeka":
+            return 409, "Propozycja %s ma już odpowiedź (%s)." % (id_, prop.get("stan")), None
+        ctx = kontrola.kontekst(dane, profil, kurs, teraz)
+        try:
+            if przyjmij:
+                kw = {"profil": profil, "kurs": kurs} if _przyjmuje_kw(dec.przyjmij, "kurs") else {}
+                decyzja, propozycja = dec.przyjmij(dane, id_, teraz, zmiana_co=co, sprawdzic_po=sp, **kw)
+            else:
+                decyzja, propozycja = dec.odrzuc(dane, id_, teraz, powod)
+        except (ValueError, LookupError) as e:
+            kod = getattr(e, "kod", 400)
+            return (kod if kod in (400, 404, 409) else 400), str(e), None
+        if not isinstance(decyzja, dict):
+            return 500, "Moduł decyzji nie zwrócił decyzji.", None
+        lista = dane.setdefault("decyzje", [])
+        if not any(x is decyzja for x in lista):
+            lista.append(decyzja)
+        if not decyzja.get("id"):
+            decyzja["id"] = H.nastepne_id(dane, "decyzje", "d")
+        decyzja.setdefault("propozycja", id_)
+        decyzja.pop("ocena", None)
+        if not isinstance(decyzja.get("zgodnosc"), list):     # moduł decyzji zwykle liczy ją sam (z profilem i kursem)
+            try:
+                z = dec.zgodnosc({k: v for k, v in decyzja.items() if k != "zgodnosc"}, ctx)
+                if isinstance(z, list):
+                    decyzja["zgodnosc"] = z
+            except Exception:  # noqa: BLE001  (zgodność nie blokuje decyzji)
+                pass
+        if isinstance(propozycja, dict) and propozycja is not prop:
+            prop.update({k: v for k, v in propozycja.items() if k != "id"})
+        prop["stan"] = "przyjeta" if przyjmij else "odrzucona"
+        prop["odpowiedz_kiedy"] = prop.get("odpowiedz_kiedy") or _iso(teraz)
+        prop["decyzja"] = decyzja["id"]
+        if not przyjmij:
+            prop["powod_odrzucenia"] = prop.get("powod_odrzucenia") or powod
+        wynik.update(decyzja=decyzja, propozycja=prop)
+        return 200, None, None
+
+    with _rlock:
+        kod, blad, _ = rej.transakcja(p["pid"], f)
+    if kod != 200:
+        return kod, _czysty(blad or "Nie udało się zapisać odpowiedzi.")
+    _odswiez_czeka(p["pid"], rej)
+    return 200, "", {"decyzja": _bez_osob(wynik["decyzja"]), "propozycja": _bez_osob(wynik["propozycja"])}
+
+
+def _przyjmuje_kw(fn, nazwa):
+    try:
+        return nazwa in inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def propozycja_przyjmij(body):
+    return _odpowiedz(body, True)
+
+
+def propozycja_odrzuc(body):
+    return _odpowiedz(body, False)
+
+
+def _konkurenci(profil):
+    return [k for k in (profil or {}).get("konkurenci") or [] if isinstance(k, dict) and k.get("nazwa")]
+
+
+def _zbieranie(p):
+    try:
+        profil = _m("kurs").wczytaj(p["folder"]).get("profil") or {}
+        wynik = _m("konkurencja").zbierz(p["pid"], profil, _rejestr(), _teraz(), agenci=_agenci())
+        wynik = _bez_osob(dict(wynik or {}))
+        st = {"stan": "blad" if wynik.get("blad") else "gotowe", "wynik": wynik,
+              "blad": _czysty(wynik["blad"]) if wynik.get("blad") else None}
+    except Exception as e:  # noqa: BLE001  (błąd zbierania pokazany w panelu)
+        st = {"stan": "blad", "blad": _czysty("Zbieranie nie powiodło się (%s)." % type(e).__name__)}
+    st["do"] = datetime.datetime.now().isoformat(timespec="seconds")
+    with _zb_lock:
+        _ZBIER[p["pid"]] = dict(_ZBIER.get(p["pid"]) or {}, **st)
+    w = st.get("wynik") or {}
+    _ostatnie(p["pid"], "konkurencja", {"do": _iso(_teraz()), "stan": st["stan"], "blad": st.get("blad"),
+                                        "nowe": w.get("nowe"), "duplikaty": w.get("duplikaty")})
+
+
+def konkurencja_start(p):
+    """Zbieranie obserwacji konkurencji w wątku w tle (panel i harmonogram): (202, "", stan) albo (kod, błąd, None).
+    Tylko publiczne strony, wynik do rejestru (konkurencja.zbierz); nic nie jest wysyłane konkurencji."""
+    _m("konkurencja")
+    with _zb_lock:
+        cur = _ZBIER.get(p["pid"]) or {}
+        if cur.get("stan") == "w_toku":
+            return 409, "Zbieranie już trwa.", None
+        _ZBIER[p["pid"]] = {"stan": "w_toku", "od": datetime.datetime.now().isoformat(timespec="seconds"),
+                            "wynik": cur.get("wynik")}
+        st = dict(_ZBIER[p["pid"]])
+    _ostatnie(p["pid"], "konkurencja", {"od": _iso(_teraz()), "do": None, "stan": "w_toku", "blad": None})
+    threading.Thread(target=_zbieranie, args=(p,), daemon=True, name="marketing-konkurencja").start()
+    return 202, "", st
+
+
+def konkurencja_zbierz(body):
+    p, err = _do_zapisu(body)
+    if err:
+        return err
+    if not _konkurenci(_m("kurs").wczytaj(p["folder"]).get("profil") or {}):
+        return 400, "Dodaj konkurentów w profilu (konkurenci)."
+    kod, blad, st = konkurencja_start(p)
+    return (202, "", {"zbieranie": st}) if kod == 202 else (kod, blad)
+
+
+def harmonogram_zapisz(body):
+    """Ustawienia harmonogramu do kurs.harmonogram przez kurs.zapisz z wersją (bez wersji: bieżąca)."""
+    p, err = _do_zapisu(body)
+    if err:
+        return err
+    ust, blad = H.waliduj(body.get("dane"))
+    if blad:
+        return 400, blad
+    kurs_m = _m("kurs")
+    lock = _S.get("lock") or threading.Lock()
+    try:
+        with lock:
+            pk = kurs_m.wczytaj(p["folder"])
+            if pk.get("bledy"):
+                return 409, _czysty("Popraw najpierw plik kursu: %s" % "; ".join(pk["bledy"]))
+            kurs = dict(pk.get("kurs") or {}, harmonogram=ust)
+            wersja = body.get("wersja")
+            wersja = str(wersja) if wersja is not None else (pk.get("wersja") or {}).get("kurs") or ""
+            kod, blad, nowa = kurs_m.zapisz(p["folder"], "kurs", kurs, wersja)
+    except OSError:
+        return 400, "Nie udało się zapisać zmiany."
+    if kod != 200:
+        return kod, _czysty(blad)
+    return 200, "", {"wersja": nowa, "harmonogram": harmonogram_widok(p["pid"], kurs, _teraz())}
+
+
 def _bezpiecznie(fn):
     def wrap(body):
         try:
@@ -569,7 +945,10 @@ def writes():
     w = {"/api/marketing/wpis": wpis, "/api/marketing/wpis/zmien": wpis_zmien, "/api/marketing/wpis/usun": wpis_usun,
          "/api/marketing/profil": _zapisz_plik("profil"), "/api/marketing/kurs": _zapisz_plik("kurs"),
          "/api/marketing/kontrola": kontrola_teraz, "/api/marketing/orkiestrator": orkiestrator_start,
-         "/api/marketing/modele": modele_zapisz, "/api/marketing/import-wskaznikow": import_wskaznikow}
+         "/api/marketing/modele": modele_zapisz, "/api/marketing/import-wskaznikow": import_wskaznikow,
+         "/api/marketing/propozycja/przyjmij": propozycja_przyjmij,
+         "/api/marketing/propozycja/odrzuc": propozycja_odrzuc,
+         "/api/marketing/konkurencja/zbierz": konkurencja_zbierz, "/api/marketing/harmonogram": harmonogram_zapisz}
     return {k: _bezpiecznie(v) for k, v in w.items()}
 
 
@@ -577,6 +956,31 @@ def writes():
 
 def _swiatlo(w):
     return {"swiatlo": (w or {}).get("swiatlo"), "nastepny_krok": _czysty((w or {}).get("nastepny_krok") or "")}
+
+
+def _czeka(dane):
+    return sum(1 for x in (dane or {}).get("propozycje") or [] if isinstance(x, dict) and x.get("stan") == "czeka")
+
+
+def _dane_wpis(pid, wynik, dane, teraz):
+    """Wpis projektu w /api/data: światło, następny krok, liczba propozycji do decyzji, trend kierunku (same
+    liczby i słowa, bez wpisów rejestru)."""
+    out = _swiatlo(wynik)
+    out["propozycje_czeka"] = _czeka(dane)
+    out["kierunek"] = H.kierunek(_decyzje_m(), H.katalog(_rejestr(), pid), teraz).get("trend") or "za_malo_danych"
+    return out
+
+
+def _odswiez_czeka(pid, rej):
+    """Po odpowiedzi na propozycję: nowa liczba czekających od razu w /api/data (bez ponownej kontroli)."""
+    try:
+        n = _czeka(rej.wczytaj(pid))
+    except Exception:  # noqa: BLE001
+        return
+    with _dane_lock:
+        cur = _DANE["out"].get(pid)
+        if cur is not None:
+            _DANE["out"] = dict(_DANE["out"], **{pid: dict(cur, propozycje_czeka=n)})
 
 
 def _folder(index, pid):
@@ -604,7 +1008,9 @@ def _licz(zadania):
         if kurs_m is not None:
             try:
                 pk = kurs_m.wczytaj(folder)
-                wynik = _swiatlo(kontrola.uruchom(rej.wczytaj(pid), pk.get("profil") or {}, pk.get("kurs") or {}, teraz))
+                dane = rej.wczytaj(pid)
+                wynik = _dane_wpis(pid, kontrola.uruchom(dane, pk.get("profil") or {}, pk.get("kurs") or {}, teraz),
+                                   dane, teraz)
             except Exception:  # noqa: BLE001  (jeden projekt nie psuje reszty)
                 wynik = None
         with _dane_lock:
@@ -623,7 +1029,8 @@ def wyczysc_dane():
 
 
 def do_danych(projekty, index, czekaj=None):
-    """{pid: {"swiatlo","nastepny_krok"}} dla projektów z marketing/profil.json. Bez wpisów rejestru.
+    """{pid: {"swiatlo","nastepny_krok","propozycje_czeka","kierunek"}} dla projektów z marketing/profil.json.
+    Bez wpisów rejestru.
     Kontrola projektu najwyżej raz na DANE_TTL s; liczona w wątku w tle, build_data czeka najwyżej DANE_CZEKAJ s,
     potem dostaje poprzednią wartość (nowa trafi do następnego /api/data)."""
     teraz = time.time()
@@ -652,3 +1059,55 @@ def do_danych(projekty, index, czekaj=None):
     with _dane_lock:
         out = _DANE["out"]
     return {pid: out[pid] for pid in z_profilem if pid in out}
+
+
+# ---------- harmonogram (start z server.py) ----------
+
+def _projekty_harmonogramu():
+    """[{"pid","folder","nazwa","sample","aktywny"}] projektów z marketing/profil.json. Aktywny = nie zatrzymany
+    według projekt.is_quiet (wstrzymany, wyłączony, backlog); przykładowe (bez rejestru projektów) = sample."""
+    if _S["load_projects"] is None:
+        return []
+    data, index = _S["load_projects"](resolve=False)
+    sample = data.get("projectsSource") != "registry"
+    try:
+        cichy = importlib.import_module("projekt").is_quiet
+    except (ImportError, AttributeError):
+        def cichy(p):
+            return True                  # bez standardu projektu nie wiemy, czy projekt działa: nic nie ruszamy
+    out = []
+    for p in data.get("projects") or []:
+        pid = p.get("id")
+        if not pid or pid not in index:
+            continue
+        folder = _folder(index, pid)
+        if not _ma_profil(folder):
+            continue
+        out.append({"pid": pid, "folder": folder, "nazwa": p.get("name") or pid, "sample": sample,
+                    "aktywny": not cichy(p)})
+    return out
+
+
+def _powiadom(tekst, link=H.LINK):
+    """ntfy tylko do właściciela (agents._send_ntfy); bez serwera: nic."""
+    szukaj = _S.get("szukaj")
+    getter = szukaj("get_agents") if szukaj else None
+    if callable(getter):
+        getter()._send_ntfy(tekst, link)
+
+
+def start_harmonogram():
+    """Wątek harmonogramu (jeden na proces). PANEL_MARKETING_HARMONOGRAM=0 wyłącza. Nigdy nie rzuca."""
+    if os.environ.get("PANEL_MARKETING_HARMONOGRAM", "").strip() == "0":
+        return None
+    h = _HARM.get("obj")
+    if h is not None and h.dziala():
+        return h
+    try:
+        h = H.Harmonogram(_projekty_harmonogramu, _powiadom, uruchom_kontrole=_kontrola,
+                          uruchom_analize=lambda p, teraz: analiza_start(p),
+                          uruchom_zbieranie=lambda p, teraz: konkurencja_start(p), rejestr=_rejestr)
+        _HARM["obj"] = h.start()
+    except Exception:  # noqa: BLE001  (harmonogram nie może zatrzymać startu panelu)
+        return None
+    return _HARM["obj"]

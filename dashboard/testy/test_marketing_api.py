@@ -8,6 +8,7 @@ import json
 import os
 import shutil
 import stat
+import sys
 import time
 import types
 import unittest
@@ -21,6 +22,8 @@ from wspolne import Baza, server
 
 from marketing import api  # noqa: E402  (dashboard/ na ścieżce przez wspolne)
 from marketing import orkiestrator  # noqa: E402
+from marketing import kontrola as kontrola_m  # noqa: E402
+from test_marketing_harmonogram import atrapa_decyzje, wynik_kontroli  # noqa: E402
 
 PID = "projekt-testowy"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +35,7 @@ PROFIL = {"firma": "Firma testowa", "branza": "usługi", "miasto": "Wrocław", "
           "kanaly": ["meta"], "limit_budzetu_mies": 1500}
 KURS = {"okres": {"od": "2026-12-16", "do": "2027-01-15"}, "budzet": {"dzienny_limit": 50},
         "progi": {"koszt_zgloszenia": 25}, "cele": [], "kamienie": [], "plan": []}
+DANE_KLUCZE = {"swiatlo", "nastepny_krok", "propozycje_czeka", "kierunek"}
 
 
 class Wspolne(Serwer):
@@ -192,7 +196,7 @@ class Zapis(Wspolne):
             self.assertNotIn(znak, body)
         m = json.loads(bodies[-1])["marketing"]
         self.assertIn(PID, m)
-        self.assertEqual(set(m[PID]), {"swiatlo", "nastepny_krok"})
+        self.assertEqual(set(m[PID]), DANE_KLUCZE)
 
     def test_import_wskaznikow_idempotentny_i_duzy(self):
         code, r = self.post("/api/marketing/import-wskaznikow", {"project": PID, "csv": CSV})
@@ -299,7 +303,11 @@ class Przyklad(Serwer):
         for path, body in (("/api/marketing/wpis", {"rodzaj": "decyzje", "wpis": {"kiedy": "2026-12-15", "co": "x"}}),
                            ("/api/marketing/kurs", {"dane": {}, "wersja": ""}),
                            ("/api/marketing/kontrola", {}), ("/api/marketing/orkiestrator", {}),
-                           ("/api/marketing/import-wskaznikow", {"csv": CSV})):
+                           ("/api/marketing/import-wskaznikow", {"csv": CSV}),
+                           ("/api/marketing/propozycja/przyjmij", {"id": "p1"}),
+                           ("/api/marketing/propozycja/odrzuc", {"id": "p1", "powod": "x"}),
+                           ("/api/marketing/konkurencja/zbierz", {}),
+                           ("/api/marketing/harmonogram", {"dane": {}})):
             code, _ = self.post(path, dict(body, project=pid))
             self.assertEqual(code, 409, path)
 
@@ -307,7 +315,7 @@ class Przyklad(Serwer):
 class Bezposrednio(Baza):
     def test_writes_i_sciezki(self):
         w = api.writes()
-        self.assertEqual(len(w), 9)
+        self.assertEqual(len(w), 13)
         self.assertTrue(all(k in server.WRITES for k in w))
         self.assertIsNone(api.api_get("/api/inne", {}))
         self.assertEqual(api.api_get("/api/marketing/wiedza", {"nazwa": ["../x.md"]})[0], 400)
@@ -343,7 +351,7 @@ class SwiatloWDanych(Wspolne):
             api.do_danych(projekty, index)                       # liczenie trwa: bez drugiego wątku
             self.assertLess(time.monotonic() - start, 0.5)
             self.wait_for(lambda: PID in api.do_danych(projekty, index, czekaj=0))
-            self.assertEqual(set(api.do_danych(projekty, index)[PID]), {"swiatlo", "nastepny_krok"})
+            self.assertEqual(set(api.do_danych(projekty, index)[PID]), DANE_KLUCZE)
             for _ in range(5):
                 api.do_danych(projekty, index)
         self.assertEqual(len(wywolania), 1)                      # raz na DANE_TTL s
@@ -393,6 +401,258 @@ class PostepCelow(unittest.TestCase):
                                                 "kierunek": "min", "do_dnia": "2027-01-15"}],
                                       "okres": {"od": "2026-12-16", "do": "2027-01-15"}}, {"zgloszenia": 3}, self.TERAZ)
         self.assertEqual(out[0]["wartosc"], 3)
+
+
+# ---------- Runda 4: decyzje, kierunek, harmonogram, rynek (atrapy modułów decyzje, konkurencja, virale) ----------
+
+def atrapa_konkurencja(opoznienie=0.3):
+    m = types.ModuleType("marketing.konkurencja")
+    m.od = []
+
+    def waliduj_wpis(w, konkurenci=None):
+        if not isinstance(w, dict) or not w.get("firma"):
+            return None, "Podaj firmę."
+        return dict(w), None
+
+    def zmiany(dane, od):
+        m.od.append(od)
+        lista = [o for o in dane.get("konkurencja") or []]
+        return [{"firma": "Konkurent 1", "wpisy": [o["id"] for o in lista], "zdanie": "Konkurent 1: nowe wpisy."}] \
+            if lista else []
+
+    def zbierz(pid, profil, rej, teraz, uruchom=None, agenci=None, **kw):
+        time.sleep(opoznienie)
+        kod, blad, w = rej.dodaj(pid, "konkurencja", {
+            "kiedy": teraz.strftime("%Y-%m-%d"), "firma": "Konkurent 1", "kanal": "strona", "co": "cena",
+            "opis": "Nowy cennik", "surowe": "Cennik od 999 zł", "link": "https://example.com/cennik",
+            "liczby": None, "zbieranie": teraz.strftime("%Y-%m-%d"), "zrodlo": "zbieranie konkurencji"})
+        return {"nowe": 1 if kod == 200 else 0, "duplikaty": 0, "blad": None if kod == 200 else blad,
+                "model": "claude-test"}
+    for f in (waliduj_wpis, zmiany, zbierz):
+        setattr(m, f.__name__, f)
+    return m
+
+
+def atrapa_virale():
+    m = types.ModuleType("marketing.virale")
+
+    def wykryj(dane, kurs, teraz, folder=None, profil=None):
+        return [{"id": "v1", "kto": "my", "firma": None, "kiedy": "2026-12-10", "gdzie": "instagram",
+                 "co": "Rolka z warsztatu", "link": None, "liczby": {"zasieg": 4000}, "mediana": 900, "mnoznik": 4.4,
+                 "skutek": None, "zdanie": "Rolka z warsztatu: zasięg 4,4 razy ponad medianę."}]
+    m.wykryj = wykryj
+    return m
+
+
+class Runda4(Wspolne):
+    def setUp(self):
+        super().setUp()
+        self.dec = atrapa_decyzje()
+        self.konk = atrapa_konkurencja()
+        self.czerwone = ("koszt_kontaktu",)
+        p1 = mock.patch.dict(sys.modules, {"marketing.decyzje": self.dec, "marketing.konkurencja": self.konk,
+                                           "marketing.virale": atrapa_virale()})
+        p2 = mock.patch.object(kontrola_m, "uruchom",
+                               side_effect=lambda dane, profil, kurs, teraz: wynik_kontroli(teraz, self.czerwone))
+        for p in (p1, p2):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def decyzje(self):
+        code, d = self.get("/api/marketing/decyzje?project=" + PID)
+        self.assertEqual(code, 200, d)
+        return d
+
+    def w_danych(self):
+        data, index = server.load_projects(resolve=False)
+        return api.do_danych(data["projects"], index, czekaj=2).get(PID)
+
+    def kontrola(self):
+        code, r = self.post("/api/marketing/kontrola", {"project": PID})
+        self.assertEqual(code, 200, r)
+        return r
+
+
+class Decyzje(Runda4):
+    def test_kontrola_propozycja_i_przyjecie(self):
+        r = self.kontrola()
+        self.assertEqual(r["propozycje"]["nowe"], 1)
+        self.assertEqual(self.w_danych()["propozycje_czeka"], 1)        # od razu, bez drugiej kontroli
+        d = self.decyzje()
+        self.assertEqual(set(d), {"ok", "project", "przyklad", "propozycje", "czeka", "decyzje", "kierunek",
+                                  "harmonogram", "analiza"})
+        self.assertEqual(d["czeka"], 1)
+        self.assertEqual(d["kierunek"]["trend"], "za_malo_danych")
+        self.assertEqual(set(d["harmonogram"]["nastepne"]), {"kontrola", "analiza", "konkurencja"})
+        for z in ("kontrola", "analiza", "konkurencja"):
+            self.assertEqual(set(d["harmonogram"]["nastepne"][z]), {"kiedy", "stan"})
+            self.assertIn(d["harmonogram"]["nastepne"][z]["stan"], ("zalegle", "zaplanowane", "wylaczone"))
+        self.assertIsNone(d["harmonogram"]["ostatnie"]["kontrola"])      # kontrola z panelu nie jest terminem
+        self.assertFalse(d["harmonogram"]["wlaczony"])                  # testy nie startują harmonogramu
+        prop = d["propozycje"][0]
+        self.assertEqual(prop["stan"], "czeka")
+        self.kontrola()                                                 # ta sama reguła: bez nowej propozycji
+        d = self.decyzje()
+        self.assertEqual((d["czeka"], d["kierunek"]["trend"]), (1, "bez_zmian"))
+
+        for body, kod in (({}, 400), ({"id": "p999"}, 404), ({"id": prop["id"], "sprawdzic_po": "jutro"}, 400)):
+            self.assertEqual(self.post("/api/marketing/propozycja/przyjmij", dict(body, project=PID))[0], kod, body)
+        code, r = self.post("/api/marketing/propozycja/przyjmij", {"project": PID, "id": prop["id"],
+                                                                   "co": "Budżet formularza 10 zł",
+                                                                   "sprawdzic_po": "2026-12-23"})
+        self.assertEqual(code, 200, r)
+        dec = r["decyzja"]
+        self.assertEqual(dec["co"], "Budżet formularza 10 zł")
+        self.assertEqual(dec["propozycja"], prop["id"])
+        self.assertEqual(dec["sprawdzic_po"], "2026-12-23")
+        self.assertEqual(dec["zgodnosc"][0]["zrodlo"], "wiedza/zasady-meta.md, reguła 7")
+        self.assertEqual((r["propozycja"]["stan"], r["propozycja"]["decyzja"]), ("przyjeta", dec["id"]))
+        self.assertEqual(self.post("/api/marketing/propozycja/przyjmij", {"project": PID, "id": prop["id"]})[0], 409)
+        self.assertEqual(self.w_danych()["propozycje_czeka"], 0)
+        d = self.decyzje()
+        self.assertEqual(d["czeka"], 0)
+        self.assertEqual(d["decyzje"][0]["id"], dec["id"])
+
+    def test_odrzucenie_to_decyzja(self):
+        self.kontrola()
+        pid_ = self.decyzje()["propozycje"][0]["id"]
+        self.assertEqual(self.post("/api/marketing/propozycja/odrzuc", {"project": PID, "id": pid_})[0], 400)
+        code, r = self.post("/api/marketing/propozycja/odrzuc", {"project": PID, "id": pid_,
+                                                                 "powod": "Czekam na święta"})
+        self.assertEqual(code, 200, r)
+        self.assertTrue(r["decyzja"]["co"].startswith("Nie robić: "))
+        self.assertEqual(r["decyzja"]["dlaczego"], "Czekam na święta")
+        self.assertEqual((r["propozycja"]["stan"], r["propozycja"]["powod_odrzucenia"]), ("odrzucona", "Czekam na święta"))
+        self.assertTrue(r["decyzja"]["zgodnosc"])
+
+    def test_wpis_decyzji_dostaje_zgodnosc(self):
+        code, r = self.post("/api/marketing/wpis", {"project": PID, "rodzaj": "decyzje", "wpis": {
+            "kiedy": "2026-12-16T10:00", "kto": "właściciel", "co": "Budżet 15 zł", "zrodlo": "panel",
+            "zgodnosc": [{"zasada": "wpisana ręcznie", "zrodlo": "x", "uwaga": ""}],
+            "ocena": {"kiedy": "2026-12-16", "swiatlo": "zielone", "zdanie": "ręczna", "przed": {}, "po": {}}}})
+        self.assertEqual(code, 200, r)
+        self.assertEqual(r["wpis"]["zgodnosc"][0]["zasada"], "Zmiana budżetu do 20%")
+        self.assertNotIn("ocena", r["wpis"])
+        code, r = self.post("/api/marketing/wpis/zmien", {"project": PID, "rodzaj": "decyzje", "id": r["wpis"]["id"],
+                                                          "zmiany": {"co": "Budżet 12 zł", "zgodnosc": []}})
+        self.assertEqual(code, 200, r)
+        self.assertEqual(r["wpis"]["zgodnosc"][0]["zasada"], "Zmiana budżetu do 20%")
+        self.assertEqual(self.dec.wywolania["zgodnosc"], 2)
+
+    def test_bez_modulu_decyzji(self):
+        with mock.patch.dict(sys.modules, {"marketing.decyzje": None}):
+            d = self.decyzje()
+            self.assertEqual(d["kierunek"]["trend"], "za_malo_danych")
+            self.assertEqual(self.post("/api/marketing/propozycja/przyjmij", {"project": PID, "id": "p1"})[0], 503)
+            code, r = self.post("/api/marketing/wpis", {"project": PID, "rodzaj": "decyzje", "wpis": {
+                "kiedy": "2026-12-16", "kto": "właściciel", "co": "Bez modułu", "zrodlo": "panel"}})
+            self.assertEqual(code, 200, r)
+            self.assertNotIn("zgodnosc", r["wpis"])
+            self.assertEqual(self.kontrola()["propozycje"]["nowe"], 0)
+
+    def test_harmonogram_zapis(self):
+        self.assertEqual(self.post("/api/marketing/harmonogram", {"project": PID, "dane": {"kontrola": ["25:00"]}})[0], 400)
+        self.assertEqual(self.post("/api/marketing/harmonogram", {"project": PID, "dane": []})[0], 400)
+        code, r = self.post("/api/marketing/harmonogram", {"project": PID, "dane": {
+            "kontrola": ["8:00"], "analiza": None, "konkurencja": {"dzien": "pt", "godzina": "05:30"}}})
+        self.assertEqual(code, 200, r)
+        with open(os.path.join(self.folder, "marketing", "kurs.json"), encoding="utf-8") as f:
+            kurs = json.load(f)
+        self.assertEqual(kurs["harmonogram"]["kontrola"], ["08:00"])
+        self.assertEqual(kurs["okres"], KURS["okres"])                   # reszta kursu bez zmian
+        self.assertEqual(self.decyzje()["harmonogram"]["ustawienia"]["konkurencja"], {"dzien": "pt", "godzina": "05:30"})
+        self.assertEqual(self.post("/api/marketing/harmonogram", {"project": PID, "dane": {}, "wersja": "zla-wersja00"})[0],
+                         409)
+        self.assertEqual(self.post("/api/marketing/harmonogram", {"project": PID, "dane": {}, "wersja": r["wersja"]})[0],
+                         200)
+
+
+class Rynek(Runda4):
+    def rynek(self):
+        status, _, text = self.request("GET", "/api/marketing/rynek?project=" + PID)
+        self.assertEqual(status, 200, text)
+        return text, json.loads(text)
+
+    def test_obserwacje_bez_surowego(self):
+        code, r = self.post("/api/marketing/wpis", {"project": PID, "rodzaj": "konkurencja", "wpis": {
+            "kiedy": "2026-12-15", "firma": "Konkurent 1", "kanal": "facebook", "co": "promocja",
+            "opis": "Promocja -10%", "surowe": "SUROWY-ZNACZNIK pełny tekst posta", "link": None, "liczby": None,
+            "zbieranie": None, "zrodlo": "ręcznie"}})
+        self.assertEqual(code, 200, r)
+        oid = r["wpis"]["id"]
+        tekst, d = self.rynek()
+        self.assertNotIn("SUROWY-ZNACZNIK", tekst)
+        self.assertEqual(set(d), {"ok", "project", "przyklad", "konkurenci", "obserwacje", "zmiany", "virale",
+                                  "zbieranie", "bledy"})
+        self.assertTrue(d["obserwacje"][0]["ma_surowe"])
+        self.assertEqual(d["zmiany"][0]["firma"], "Konkurent 1")
+        self.assertEqual(d["virale"][0]["mnoznik"], 4.4)
+        self.assertEqual(d["bledy"], [])
+        self.assertEqual(set(d["zbieranie"]), {"ostatnie", "nastepne", "stan", "wynik"})
+        code, o = self.get("/api/marketing/obserwacja?project=%s&id=%s" % (PID, oid))
+        self.assertEqual(code, 200, o)
+        self.assertIn("SUROWY-ZNACZNIK", o["obserwacja"]["surowe"])
+        self.assertEqual(self.get("/api/marketing/obserwacja?project=%s&id=k999" % PID)[0], 404)
+
+    def test_zbieranie_w_tle(self):
+        self.assertEqual(self.post("/api/marketing/konkurencja/zbierz", {"project": PID})[0], 400)   # brak konkurentów
+        with open(os.path.join(self.folder, "marketing", "profil.json"), "w", encoding="utf-8") as f:
+            json.dump(dict(PROFIL, konkurenci=[{"nazwa": "Konkurent 1", "strona": "https://example.com"}]), f)
+        code, r = self.post("/api/marketing/konkurencja/zbierz", {"project": PID})
+        self.assertEqual(code, 202, r)
+        self.assertEqual(r["zbieranie"]["stan"], "w_toku")
+        self.assertEqual(self.post("/api/marketing/konkurencja/zbierz", {"project": PID})[0], 409)
+        self.wait_for(lambda: self.rynek()[1]["zbieranie"]["stan"] == "gotowe")
+        d = self.rynek()[1]
+        self.assertEqual(len(d["obserwacje"]), 1)
+        self.assertEqual(d["zbieranie"]["ostatnie"]["nowe"], 1)
+        self.assertEqual(d["zbieranie"]["ostatnie"]["stan"], "gotowe")
+        self.assertTrue(d["zbieranie"]["ostatnie"]["kiedy"])
+        self.assertEqual(self.get("/api/marketing/decyzje?project=" + PID)[1]["harmonogram"]["ostatnie"]["konkurencja"]
+                         ["stan"], "gotowe")
+        self.assertEqual(d["konkurenci"][0]["nazwa"], "Konkurent 1")
+        self.assertEqual(len(self.konk.od[-1]), 10)                        # „co nowego” od dnia zbierania
+
+    def test_rynek_bez_modulow(self):
+        with mock.patch.dict(sys.modules, {"marketing.konkurencja": None, "marketing.virale": None}):
+            d = self.rynek()[1]
+        self.assertEqual((d["zmiany"], d["virale"]), ([], []))
+        self.assertEqual(len(d["bledy"]), 2)
+
+
+class PrawdziwyModulDecyzji(Wspolne):
+    def test_kontrola_i_widoki_bez_bledow(self):
+        try:
+            __import__("marketing.decyzje")
+        except ImportError:
+            self.skipTest("moduł decyzji jeszcze niegotowy")
+        r = self.post("/api/marketing/kontrola", {"project": PID})[1]
+        self.assertEqual(r["uwagi"], [])
+        code, d = self.get("/api/marketing/decyzje?project=" + PID)
+        self.assertEqual(code, 200, d)
+        self.assertIn(d["kierunek"]["trend"], ("lepiej", "gorzej", "bez_zmian", "za_malo_danych"))
+        for prop in d["propozycje"][:1]:
+            code, r = self.post("/api/marketing/propozycja/przyjmij", {"project": PID, "id": prop["id"]})
+            self.assertEqual(code, 200, r)
+            self.assertIsInstance(r["decyzja"]["zgodnosc"], list)
+
+
+class Harmonogram(Baza):
+    def test_nie_startuje_w_testach_i_wylaczany(self):
+        self.assertIsNone(api._HARM["obj"])                 # import server.py i testy serwera go nie startują
+        with mock.patch.dict(os.environ, {"PANEL_MARKETING_HARMONOGRAM": "0"}):
+            self.assertIsNone(api.start_harmonogram())
+        self.assertIsNone(api._HARM["obj"])
+
+    def test_projekty_harmonogramu(self):
+        mk = os.path.join(self.folder, "marketing")
+        os.makedirs(mk, exist_ok=True)
+        with open(os.path.join(mk, "profil.json"), "w", encoding="utf-8") as f:
+            json.dump(PROFIL, f)
+        lista = api._projekty_harmonogramu()
+        self.assertEqual([(p["pid"], p["aktywny"], p["sample"]) for p in lista], [(PID, True, False)])
+        server.projekt.set_card_fields(self.folder, {"state": "wstrzymany"})
+        self.assertEqual([(p["pid"], p["aktywny"]) for p in api._projekty_harmonogramu()], [(PID, False)])
 
 
 if __name__ == "__main__":
