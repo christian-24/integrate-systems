@@ -5,7 +5,7 @@
    "kind": "post",
    "id": "18508566781128452",
    "reels": false,
-   "at": "2026-12-16T14:06:29",
+   "at": "2026-12-16T16:06:42",
    "liczby": {
     "zasieg": 130,
     "wyswietlenia": 234,
@@ -167,19 +167,29 @@
      "zapisania": 0,
      "interakcje": 16,
      "at": "2026-12-16T14:06:29"
+    },
+    {
+     "zasieg": 130,
+     "wyswietlenia": 234,
+     "reakcje": 9,
+     "komentarze": 2,
+     "udostepnienia": 1,
+     "zapisania": 0,
+     "interakcje": 16,
+     "at": "2026-12-16T16:06:42"
     }
    ],
    "postep": {
-    "przyrost": 3,
+    "przyrost": 0,
     "stan": "stoi",
-    "od": "2026-12-16T12:06:15"
+    "od": "2026-12-16T14:06:29"
    }
   },
   "facebook": {
    "link": "https://www.facebook.com/1370101546190686_122132526987502924",
    "kind": "post",
    "id": "1370101546190686_122132526987502924",
-   "at": "2026-12-16T14:06:29",
+   "at": "2026-12-16T16:06:42",
    "liczby": {
     "wyswietlenia": 1,
     "zasieg": 0,
@@ -341,12 +351,22 @@
      "udostepnienia": 0,
      "interakcje": 0,
      "at": "2026-12-16T14:06:29"
+    },
+    {
+     "wyswietlenia": 1,
+     "zasieg": 0,
+     "klikniecia": 0,
+     "reakcje": 0,
+     "komentarze": 0,
+     "udostepnienia": 0,
+     "interakcje": 0,
+     "at": "2026-12-16T16:06:42"
     }
    ],
    "postep": {
     "przyrost": 0,
     "stan": "stoi",
-    "od": "2026-12-16T12:06:15"
+    "od": "2026-12-16T14:06:29"
    }
   }
  }
