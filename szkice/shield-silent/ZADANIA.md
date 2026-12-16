@@ -263,13 +263,12 @@ termin: 2026-12-20
   materiał: pakiety-do-auta/warianty.json
   materiał: pakiety-do-auta/09-iteracja-7.md
   materiał: pakiety-do-auta/01-research.md
-- [!] Pakiet do auta, realny wygląd zestawów (wizualizacje) | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: combo dla każdego pakietu usług | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
-  cel: 4-6 realistycznych wizualizacji najważniejszych combo z combo.md przez $imagegen: zestaw na fotelu pasażera, w schowku, w bagażniku, w ręce przy wydaniu; czarne opakowania, biel, czerwony akcent, minimalizm premium; bez napisów i logo z generatora, logo nałożone z pakiety-do-auta/logo.png; bez tablic rejestracyjnych, twarzy i znaczków marek aut; to wizualizacja do decyzji właściciela, nie do reklam
-  gotowe gdy: w pakiety-do-auta/wizualizacje/ są pliki combo-<pakiet>.png (1600×1200) i pakiety-do-auta/wizualizacje/opis.md (który plik to które combo, co widać, co jest uproszczone względem realnego produktu); nic nie opublikowano
+- [~] Pakiet do auta, realny wygląd zestawów (wizualizacje) | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | wymaga: odbiór
+  cel: 3 realistyczne zdjęcia polecanych pakietów przez $imagegen, 1600×1200, styl marki: czarne matowe opakowania, biel, cienki czerwony akcent, białe heksagony LED w odbiciach, minimalizm premium. 1) combo-03-05.png: V3 „Cisza w kabinie”, miękka czarna koperta A6 w otwartym schowku auta, w środku biała karta ze schematem auta i zaznaczonymi strefami wygłuszenia, szary ręcznik waflowy i mała czarna ściereczka do ekranu. 2) combo-07-08.png: V4 „Historia ochrony”, czarny karton z przegrodą na czarnym skórzanym fotelu pasażera: dwie czarne butelki 500 ml z pustymi białymi etykietami, gruba ciemnoszara mikrofibra, czarne etui A6 z białym certyfikatem. 3) combo-02.png: V2 „Pierwsze mycie”, ręka w czarnej rękawiczce podaje czarny karton z uchwytem w ciemnym studiu: rękawica do mycia, ręcznik twisted loop, czarna butelka 500 ml, biała karta. Bez napisów i logo z generatora; na każdym opakowaniu nałóż małe logo z pakiety-do-auta/logo-biale.png. Bez twarzy, tablic rejestracyjnych i znaczków marek aut. To wizualizacja do decyzji właściciela, nie do reklam
+  gotowe gdy: pliki zapisane pod ścieżką bezwzględną /home/panel/IntegrateSystems/szkice/shield-silent/pakiety-do-auta/wizualizacje/ (nie na gałęzi projektu): pakiety-do-auta/wizualizacje/combo-03-05.png, pakiety-do-auta/wizualizacje/combo-07-08.png, pakiety-do-auta/wizualizacje/combo-02.png i pakiety-do-auta/wizualizacje/opis.md (co widać, co jest uproszczone względem realnego produktu); nic nie opublikowano
   materiał: pakiety-do-auta/BRIEF.md
-  materiał: pakiety-do-auta/combo.md
+  materiał: pakiety-do-auta/warianty.json
   materiał: STYL.md
-  materiał: marketing/wyglad-grafik.md
 - [!] Pakiet do auta, sprawdzenie cen w sieci (robi Claude na Macu, zamknie sam) | kto: ty | kiedy: 2026-12-16 | czas: 5 | po: realny wygląd zestawów | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
   cel: agenci w panelu nie mają internetu, więc Claude z sesji na Macu sprawdza w sieci ceny, minimalne ilości i dostawców z końcowego warianty.json; sprawdza też ceny znakowania ze znakowanie.csv i przelicza combo.json; nic nie zamawia; Ty nic tu nie robisz, zadanie zamknie Claude
   gotowe gdy: jest pakiety-do-auta/ceny-sprawdzone.md (produkt, cena szacowana, cena sprawdzona, źródło z adresem, data sprawdzenia) i warianty.json ma przeliczone koszty

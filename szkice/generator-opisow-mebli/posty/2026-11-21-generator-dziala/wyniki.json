@@ -2,7 +2,7 @@
  "kanaly": {
   "facebook": {
    "link": "https://www.facebook.com/1416011748262183_122115016131539109",
-   "at": "2026-12-15T22:16:49",
+   "at": "2026-12-16T22:18:35",
    "error": "",
    "stop": false,
    "conn": "2026-11-19T19:30:50",
@@ -217,12 +217,22 @@
      "udostepnienia": 0,
      "interakcje": 0,
      "at": "2026-12-15T22:16:49"
+    },
+    {
+     "wyswietlenia": 4,
+     "zasieg": 0,
+     "klikniecia": 2,
+     "reakcje": 0,
+     "komentarze": 0,
+     "udostepnienia": 0,
+     "interakcje": 0,
+     "at": "2026-12-16T22:18:35"
     }
    ],
    "postep": {
     "przyrost": 0,
     "stan": "stoi",
-    "od": "2026-12-14T22:18:20"
+    "od": "2026-12-15T22:16:49"
    }
   }
  }
