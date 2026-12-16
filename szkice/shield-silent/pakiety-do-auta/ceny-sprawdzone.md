@@ -53,3 +53,17 @@ Sprawdził Claude z sesji na Macu (3 agenty z internetem). Ceny brutto za sztuk�
 - minimum i cena dla 50 szt. przy etui ASZL21 i osłonie ASZL28 (cennik podaje 100 szt.),
 - rabat na mikrofibry przy 200 szt. (detailstore.pl, detailing-house.pl),
 - miękkiej czarnej koperty z materiału (jak na wizualizacji V3) nie wyceniono; w tabeli jest papierowa koperta Letica.
+
+## Wersja Start: 10 aut, do 20 zł za pakiet (prośba właściciela 16.12)
+
+Jeden pakiet dla każdej usługi. Logo tylko na papierze (karta i koperta), bez haftu i bez chemii. Wersja premium (tabela wyżej) zostaje bez zmian.
+
+| Pozycja | Sklep | Za sztukę | Na 10 aut |
+|---|---|---|---|
+| Czarna karta A6, biały druk: logo, zakres prac, QR do opinii | Versoprint, nakład min. 50 | 1,40 | 70,11 (40 kart zapasu) |
+| Czarna koperta C6 z białym logo | Letica, od 10 szt. | 2,80 | 28,00 |
+| Ręcznik waflowy 40x60 | jednoslady.sklep.pl | 8,47 | 84,70 |
+| Ściereczka do ekranu bez logo | Videodruk albo Allegro | ok. 2,41 | ok. 24,10 |
+| Razem | | 15,08 | ok. 207 zł + dostawa |
+
+Wariant: mikrofibra 40x40 (8,99) zamiast ściereczki daje 21,66 zł, czyli ponad limit.
