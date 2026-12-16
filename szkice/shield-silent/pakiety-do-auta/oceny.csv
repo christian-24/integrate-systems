@@ -1,0 +1,17 @@
+krok,id,nazwa,przydatnosc,styl,wartosc_biznesowa,koszt_50_szt,werdykt
+02,V1,Pod ręką,9,8,8,28.00,POLECANY
+02,V2,Pierwsze mycie,9,8,9,105.00,WARUNKOWO
+02,V3,Cisza w kabinie,9,9,9,37.00,POLECANY
+02,V4,Historia ochrony,9,9,10,89.00,POLECANY
+02,V5,Po odbiorze,6,7,8,18.50,WARUNKOWO
+02,V6,Poranek bez szronu,8,7,6,52.00,WARUNKOWO
+02,V7,Po myciu,6,6,4,10.20,NIE POLECANY
+02,V8,Czarne pudełko,7,10,6,89.00,WARUNKOWO
+03,V1,Pod ręką,8,8,7,28.00,WARUNKOWO
+03,V2,Pierwsze mycie,5,7,6,71.00,WARUNKOWO
+03,V3,Cisza w kabinie,9,9,10,37.00,POLECANY
+03,V4,Historia ochrony,7,9,9,54.00,WARUNKOWO
+03,V5,Po odbiorze,5,7,6,14.50,WARUNKOWO
+03,V6,Poranek bez szronu,6,7,5,52.00,WARUNKOWO
+03,V7,Po myciu,5,6,4,9.50,NIE POLECANY
+03,V8,Czarne pudełko,5,8,4,39.00,NIE POLECANY

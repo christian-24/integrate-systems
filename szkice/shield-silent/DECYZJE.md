@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-16: Pakiet do auta w kolorach z BRIEF-u, nie z grafik postów
+
+- Kontekst: pakiety-do-auta/BRIEF.md podaje styl pakietu: prawie czarny #080909, biel #f6f4ef, czerwony akcent #ff2638, bez złota, beżu i kursyw szeryfowych. marketing/wyglad-grafik.md (grafiki postów) używa kości słoniowej #F5F3EF, złota #9A7B4F i Playfair Display.
+- Decyzja: fizyczny pakiet do auta (pudełko, karty, znakowanie) idzie za BRIEF-em: czerń, biel, czerwony akcent, biały lub srebrny hot-stamping. Zasady grafik postów zostają bez zmian.
+- Skutki: kroki 02-10 pakietu do auta używają palety z BRIEF-u; pakiety-do-auta/01-research.md ma tę uwagę na górze.
+- Kto: agent
+
 ## 2026-12-16: Post dnia 23.12: życzenia we wszystkich 3 wariantach, bez oferty
 
 - Kontekst: wpis kampanii na 23.12 planował spokojny post z życzeniami i pytaniem o trasę na święta, bez bonów, „1 z 4”. Właściciel w recenzji z 10.12 chce luźniej i młodzieżowo („dudni jak rozklekotana e36”). Zasada grafik z 1.12: najpierw zdjęcie z Drive.

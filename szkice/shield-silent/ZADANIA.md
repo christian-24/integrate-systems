@@ -189,22 +189,28 @@ termin: 2027-01-28
 ## Etap: Pakiet do auta po usłudze: 8 wariantów i 7 iteracji agentów
 termin: 2026-12-20
 
-- [~] Pakiet do auta, krok 01: research produktów, dostawców i konkurencji | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40
+- [x] Pakiet do auta, krok 01: research produktów, dostawców i konkurencji | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40
   cel: lista 35-50 produktów, które studio może włożyć klientowi do auta przy wydaniu (pielęgnacja po ceramice i PPF, mikrofibry, wnętrze, akcesoria, papier: karta pielęgnacji, certyfikat powłoki, QR do opinii Google, drobne premium, żywność), z ceną detal i hurt, dostawcą w Polsce, znakowaniem logo i ryzykami; dostawcy hurtowi (chemia private label, mikrofibry z haftem, czarne pudełka z nadrukiem, karty premium, gadżety z grawerem) z min. ilościami i kosztami matryc; wzorce z welcome packów studiów detailingu i salonów premium; 10 rzeczy, które kierowcy naprawdę używają, i 10, które lądują w koszu
   gotowe gdy: jest pakiety-do-auta/01-research.md z tymi czterema częściami; każda cena ma źródło „szacunek” albo „cennik producenta (z pamięci, do sprawdzenia)”; nic nie zamówiono
   materiał: pakiety-do-auta/BRIEF.md
   materiał: STYL.md
   materiał: marketing/wyglad-grafik.md
-- [ ] Pakiet do auta, krok 02: 8 wariantów z kosztami i zakupem hurtowym | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: krok 01
+  wynik: pakiety-do-auta/01-research.md: 46 produktów w 7 grupach (cena detal i hurt, dostawca w PL, znakowanie, ryzyka), 13 typów dostawców hurtowych z min. ilościami i kosztami matryc, 6 wzorców welcome packów, 10 rzeczy używanych i 10 do kosza; każda cena ma źródło; nic nie zamówiono ani nie wysłano
+  zostało: ceny, min. ilości i oferty dostawców są z pamięci, bez sprawdzenia w sieci (najmniej pewne: chemia pod własną marką, karty NFC, pudełka sztywne na zamówienie, jakość etui Faraday); listę do sprawdzenia zbiera krok 10
+- [x] Pakiet do auta, krok 02: 8 wariantów z kosztami i zakupem hurtowym | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: krok 01
   cel: 8 realnie różnych wariantów (V1-V8) pakietu do auta na podstawie researchu, np. minimalny karta + mikrofibra, pielęgnacja po ceramice, po wygłuszeniu, premium dla pakietów 07-08, pod opinię Google, zimowy, dla szybkich usług (mycie), czarne pudełko „unboxing”; każdy 3-8 produktów z ceną detal i hurt, dostawcą, znakowaniem, opakowaniem, kosztem przy 50 i 200 szt., kosztem jednorazowym, % ceny zlecenia, oceną 1-10 (przydatność, styl, wartość biznesowa) i ryzykami
   gotowe gdy: są pakiety-do-auta/02-warianty.md (tabela porównawcza i opis każdego wariantu) i pakiety-do-auta/warianty.json w formacie z BRIEF.md; w pakiety-do-auta/oceny.csv są nagłówek i wiersze kroku 02
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/01-research.md
-- [ ] Pakiet do auta, krok 03: iteracja 1, klient po wygłuszeniu i Comfort | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 02
+  wynik: pakiety-do-auta/02-warianty.md, pakiety-do-auta/warianty.json i pakiety-do-auta/oceny.csv zawierają V1–V8, zakupy dla 50 i 200 aut oraz oceny kroku 02.
+  zostało: ceny i minima są szacunkowe, bez potwierdzenia przez dostawców. Brak uprawnień do lokalnego zatwierdzenia zmian.
+- [~] Pakiet do auta, krok 03: iteracja 1, klient po wygłuszeniu i Comfort | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | wymaga: odbiór | po: krok 02
   cel: iteracja 1 z perspektywy z BRIEF.md (trzech klientów: Superb, XC60, BMW M po Sound); przejdź każdy wariant produkt po produkcie, wyrzuć to, czego nie użyją, co grzechocze albo pachnie, popraw warianty i oceny uczciwie (mogą spaść)
   gotowe gdy: jest pakiety-do-auta/03-iteracja-1.md (co zmieniono i dlaczego, usunięte produkty, najważniejszy wniosek); warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-02.json; w oceny.csv wiersze kroku 03
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/warianty.json
+  materiał: pakiety-do-auta/02-warianty.md
+  materiał: pakiety-do-auta/oceny.csv
 - [ ] Pakiet do auta, krok 04: iteracja 2, klient po ceramice i PPF | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 03
   cel: iteracja 2 z perspektywy z BRIEF.md: chemia bezpieczna dla ceramiki i PPF (także matowej), to, co realnie utrzymuje efekt i warunki gwarancji, sensowne pojemności; dodaj brakującą pielęgnację, usuń szkodliwe
   gotowe gdy: jest pakiety-do-auta/04-iteracja-2.md; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-03.json; w oceny.csv wiersze kroku 04
