@@ -411,6 +411,10 @@ def kontrola_projektu(p, rej, teraz, blokada=None, zapis_lock=None):
     "bledy". {"wynik","raport","historia","nowe","zmienione","wygasle","oceny","kierunek","bledy"}."""
     kurs_m, kontrola_m = _m("kurs"), _m("kontrola")
     pid, folder = p["pid"], p["folder"]
+    try:   # nowy projekt: dane startowe (marketing/rejestr-start.json) przed pierwszą kontrolą z harmonogramu
+        _m("api").zasil_start(p)
+    except Exception:  # noqa: BLE001  (api niepołączone, np. w testach modułu)
+        pass
     pk = kurs_m.wczytaj(folder)
     profil, kurs = pk.get("profil") or {}, pk.get("kurs") or {}
     wynik = kontrola_m.uruchom(rej.wczytaj(pid), profil, kurs, teraz)

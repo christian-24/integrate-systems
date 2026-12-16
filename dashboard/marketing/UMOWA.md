@@ -382,3 +382,66 @@ mniej widoków).
   przycisk „Zbierz teraz”.
 - Asystent: przy `propozycje_czeka` > 0 wiersz „Marketing: N propozycji do decyzji (<projekt>)” prowadzący do Kierunku
   (wzór: istniejący wiersz „Marketing: brakuje grafik …”).
+
+## Runda 5 (16.12, po weryfikacji rundy 4): mniej, trafniej, rynek w propozycjach
+
+**Propozycje (decyzje.py, reguly.py):**
+- Grupy działań: propozycje z reguł o tym samym działaniu łączą się w jedną (pole `reguly`: lista id). Grupy:
+  `domkniecie` = follow_up, termin_w_odpowiedzi, lejek, koszt_klienta, czas_odpowiedzi, martwy_okres;
+  `budzet` = suma_budzetow, rozproszenie, czeste_zmiany; `kanal` = kanal_wylaczony, brak_kontaktow; reszta osobno.
+  `klucz` = grupa (albo reguła) + obiekt. Treść `co` bierze krok reguły o najwyższym PRIORYTECIE w grupie.
+- Przed zapisem każda propozycja przechodzi przez `zgodnosc` (jak decyzja); propozycja z ostrzeżeniem o złamaniu zasady
+  właściciela nie powstaje, inne ostrzeżenia trafiają do pola `zgodnosc` propozycji. Sprzeczność z inną czekającą
+  (włącz/wyłącz albo zwiększ/zmniejsz ten sam obiekt, „zostaw jedną kampanię X” przy „włącz Y”) = zostaje ta o wyższym
+  priorytecie, druga nie powstaje. `rozproszenie` wskazuje do zostawienia kampanię zgodną z wiedzą (wiadomości przed
+  formularzem: zasady-rynku zasada 4, meta-jak-to-dziala 3.2), nie tę, która akurat jest włączona.
+- Bez propozycji: żółte `suma_budzetow` (≤ 20% ponad), `wlaczona_bez_emisji` przed 24 h od włączenia.
+- Pole `priorytet` (1 = najważniejsza); `stan` `czeka` mają najwyżej 3 propozycje, kolejne dostają stan `kolejka`
+  (wchodzą, gdy zwolni się miejsce). Wygasanie: `czeka`/`kolejka` starsze niż 7 dni → `wygasla` z `uwagi` „bez decyzji”.
+- Pole propozycji `ocena_po` (kiedy|null) zapisywane w rejestrze (prognoza progu oceny z reguły).
+- Rynek: `konkurencja.propozycje_z_rynku(dane, profil, kurs, teraz, od)` i `virale.propozycje_z_viralow(virale, profil,
+  teraz)` zwracają propozycje (bez id) w tym samym kształcie, `zrodlo_prop` `konkurencja`/`viral`, z odwołaniem do wiedzy;
+  nigdy rabat ani gratis w odpowiedzi na promocję konkurencji (zasada właściciela); harmonogram łączy je z propozycjami
+  kontroli przed zapisem (te same zasady: zgodność, sprzeczności, limit 3).
+
+**Decyzje (decyzje.py):**
+- Pole `wykonanie`: `{"stan":"czeka|wykonana|niewykonana","kiedy","zrodlo":"rejestr|wlasciciel"}`. Decyzja o kampanii
+  (stan, budżet) jest `wykonana`, gdy w rejestrze jest zdarzenie na tym obiekcie po `kiedy` zgodne z decyzją; inne
+  oznacza właściciel w panelu. Ocena „zadziałała/nie” tylko dla `wykonana`; `czeka` po terminie → światło `zolte`
+  „Nie wiem, czy wykonana”.
+- Ocena: liczy tylko leady wymienione w decyzji (`#N` w `co`) albo z obiektu decyzji; bez obiektu i numerów: całość z
+  dopiskiem „cały marketing”. Minimalna próba: co najmniej 3 zdarzenia miernika w sumie przed+po albo zmiana ≥ 50%;
+  inaczej `zolte` „Za mało danych, by ocenić”. Decyzje bez `sprawdzic_po` oceniane po `kiedy` + 7 dni.
+  `zapisz_oceny` zapisuje tylko zmienione oceny (porównanie bez `kiedy`), jedną transakcją.
+- Zgodność: kampania rozpoznawana także po słowie przekazu (np. „elastomer”), „promowanie/promowany” = boost
+  (zasady-meta reg. 17); ostrzeżenie o sumie budżetów tylko dla decyzji, która sumę podnosi; zmiany w procentach;
+  wyjątek z zasad właściciela z warunkiem („bez łączenia z pakietami”) nie obejmuje decyzji, która ten warunek łamie;
+  decyzja, w której agent/silnik pisze do klientów albo zmienia reklamy bez prośby właściciela = ostrzeżenie (zasady 1 i 4).
+- Kierunek: `kierunek(historia, teraz, dni=7, kurs=None)` liczy trend z celów kursu (`cele` w historii: kontakty,
+  koszt kontaktu, oględziny, klienci; wartość teraz vs 7 dni temu z kierunkiem min/max); pole `cele`:
+  `[{"id","nazwa","teraz","wczesniej","zmiana":"lepiej|gorzej|bez_zmian"}]`; światła reguł jako drugi wiersz
+  (`zdanie_reguly`). `zmiany` z `z` = null dla reguły, której wcześniej nie było (tekst „nowe”).
+
+**Rynek (konkurencja.py, virale.py):**
+- Obserwacja: `ceny: [{"usluga","cena_od"}]|null` i `aktywna_od: kiedy|null` (start reklamy). `porownanie_cen(dane,
+  profil)` → `[{"usluga","nasza_cena","konkurenci":[{"firma","cena_od","kiedy"}]}]` (ostatnia cena każdej firmy).
+- `profil.konkurenci[].priorytet`: `wysoki` (wygłuszanie: co tydzień) | `zwykly` (co 4 tygodnie); `zbierz` w danym
+  przebiegu bierze firmy należne; prompt mówi wprost, że FB/IG/TikTok/Ad Library mogą wymagać logowania: wtedy zapisz,
+  że nie było dostępu, bez zgadywania.
+- Virale: mediana osobno dla formatu (rolka/film vs zdjęcie/karuzela, z `wyniki.json` `kind`); karta ma `jak`:
+  `{"format","temat","dlugosc_s","godzina","hak"}` (z danych, null gdy brak); skutek bez dopasowanych leadów =
+  `"przypisanie": "brak"` i zdanie „Nie da się przypisać leadów do tego posta (brak kodu albo źródła)” zamiast 0 zł.
+
+**Harmonogram i API (harmonogram.py, api.py):**
+- Powiadomienie: najważniejsza propozycja z treścią (do 120 znaków), liczba pozostałych; nowe decyzje z `kto`;
+  oceny tylko przy zmianie światła (brak danych raz); zmiany u konkurencji i nowe virale (po jednym zdaniu); listy
+  skrócone („i N innych”). Raz w tygodniu (poniedziałek po kontroli 7:00) podsumowanie tygodnia: wynik celów vs
+  poprzedni tydzień, decyzje tygodnia (kto, ocena), konkurencja; też plik `marketing/raporty/tydzien-RRRR-MM-DD.md`.
+- Oceny jedną transakcją (`decyzje.zapisz_oceny`), bez zapisu niezmienionych; nic ciężkiego pod `_rlock` poza zapisem.
+- Start harmonogramu: zapisane `w_toku` (konkurencja, analiza) → `przerwane`; `rynek_widok` `w_toku` tylko przy
+  wpisie w pamięci procesu. `harmonogram.json` z `fcntl.flock` na `harmonogram.lock`.
+- „Sprawdź teraz” zapisuje się w `ostatnie.kontrola` (`"tryb":"reczna"`).
+- `/api/marketing/decyzje`: decyzje bez `zgodnosc` dostają ją wyliczoną przy odczycie (bez zapisu); propozycje z
+  `priorytet`, `kolejka` osobno (`kolejka`: liczba). Nowy POST `/api/marketing/decyzja/wykonanie`
+  `{"project","id","stan":"wykonana|niewykonana"}`. `/api/marketing/rynek` += `ceny: porownanie_cen(...)`.
+  POST `/propozycja/odrzuc`: `powod` tylko tekst (inaczej 400).

@@ -168,17 +168,29 @@ def synchronizuj_wskazniki(pid, teraz=None):
 START = os.path.join("marketing", "rejestr-start.json")
 
 
+def _rejestr_pusty(rej, pid, plik):
+    """Brak rejestr.json albo rejestr bez żadnego wpisu (np. założony przez kontrolę przed pierwszym otwarciem
+    widoku: propozycje i historia nie są danymi startowymi)."""
+    if not os.path.exists(plik):
+        return True
+    try:
+        dane = rej.wczytaj(pid)
+    except Exception:  # noqa: BLE001  (uszkodzony rejestr: nie zasilamy, zapis i tak odmówi)
+        return False
+    return not any(dane.get(r) for r in RODZAJE[:6])   # propozycje i obserwacje zakłada sama kontrola
+
+
 def zasil_start(p):
     """Raz na projekt: gdy rejestru jeszcze nie ma (brak rejestr.json), a w folderze projektu leży
     marketing/rejestr-start.json, Rejestr.zasil(pid, dane, zastap=False). Znacznik <pid>/zasilono.json (0600) obok
     rejestru: po usunięciu wpisów zasilenie się nie powtarza. Zwraca liczby albo None."""
-    if p["sample"]:
+    if p.get("sample"):
         return None
     rej = _rejestr()
     plik = rej.sciezka(p["pid"])
     znacznik = os.path.join(os.path.dirname(plik), "zasilono.json")
     start = os.path.join(p["folder"], START)
-    if os.path.exists(znacznik) or os.path.exists(plik) or not os.path.isfile(start):
+    if os.path.exists(znacznik) or not os.path.isfile(start) or not _rejestr_pusty(rej, p["pid"], plik):
         return None
     try:
         with open(start, encoding="utf-8") as f:
@@ -188,7 +200,7 @@ def zasil_start(p):
     if not isinstance(dane, dict):
         return None
     with _rlock:
-        if os.path.exists(plik):
+        if not _rejestr_pusty(rej, p["pid"], plik):
             return None
         kod, _, licz = rej.zasil(p["pid"], {k: v for k, v in dane.items() if k in RODZAJE})
         if kod != 200:
@@ -630,6 +642,7 @@ def _kontrola(p, teraz):
     """Kontrola projektu jak w harmonogramie (raport, historia, propozycje, ocena decyzji), świeży wynik od razu
     w /api/data (bez drugiej kontroli). Błąd zapisu raportu: OSError do wołającego."""
     rej = _rejestr()
+    zasil_start(p)   # nowy projekt: dane startowe przed pierwszą kontrolą (kontrola zakłada rejestr)
     info = H.kontrola_projektu(p, rej, teraz, blokada=_rlock, zapis_lock=_S.get("lock"))
     try:
         wpis_d = _dane_wpis(p["pid"], info["wynik"], rej.wczytaj(p["pid"]), teraz)
