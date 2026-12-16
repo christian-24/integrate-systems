@@ -1213,8 +1213,11 @@ def _powiadom(tekst, link=H.LINK):
 
 
 def start_harmonogram():
-    """Wątek harmonogramu (jeden na proces). PANEL_MARKETING_HARMONOGRAM=0 wyłącza. Nigdy nie rzuca."""
-    if os.environ.get("PANEL_MARKETING_HARMONOGRAM", "").strip() == "0":
+    """Wątek harmonogramu (jeden na proces). Domyślnie tylko na serwerze (PANEL_MACHINE=cloud), żeby panel na Macu
+    albo PC nie dublował kontroli i powiadomień; PANEL_MARKETING_HARMONOGRAM=1 włącza gdzie indziej, =0 wyłącza.
+    Nigdy nie rzuca."""
+    wl = os.environ.get("PANEL_MARKETING_HARMONOGRAM", "").strip()
+    if wl == "0" or (wl != "1" and os.environ.get("PANEL_MACHINE", "").strip().lower() != "cloud"):
         return None
     h = _HARM.get("obj")
     if h is not None and h.dziala():

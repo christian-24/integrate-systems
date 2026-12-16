@@ -711,6 +711,18 @@ class Harmonogram(Baza):
             self.assertIsNone(api.start_harmonogram())
         self.assertIsNone(api._HARM["obj"])
 
+    def test_tylko_na_serwerze(self):
+        # Mac i PC (PANEL_MACHINE inny niż cloud) nie dublują kontroli ani powiadomień serwera
+        for env in ({"PANEL_MACHINE": "mac", "PANEL_MARKETING_HARMONOGRAM": ""}, {"PANEL_MACHINE": "", "PANEL_MARKETING_HARMONOGRAM": ""},
+                    {"PANEL_MACHINE": "cloud", "PANEL_MARKETING_HARMONOGRAM": "0"}):
+            with mock.patch.dict(os.environ, env), mock.patch.object(api.H, "Harmonogram") as H:
+                self.assertIsNone(api.start_harmonogram(), env)
+                H.assert_not_called()
+        with mock.patch.dict(os.environ, {"PANEL_MACHINE": "cloud", "PANEL_MARKETING_HARMONOGRAM": ""}), \
+                mock.patch.object(api.H, "Harmonogram") as H, mock.patch.dict(api._HARM, {"obj": None}):
+            api.start_harmonogram()
+            H.assert_called_once()
+
     def test_projekty_harmonogramu(self):
         mk = os.path.join(self.folder, "marketing")
         os.makedirs(mk, exist_ok=True)
