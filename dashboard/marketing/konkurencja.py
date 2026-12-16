@@ -15,9 +15,11 @@ Decyzje szczegółowe:
   zbierania.
 - Firma z wyniku zbierania musi pasować do `profil.konkurenci[].nazwa` (porównanie bez wielkości liter i polskich
   znaków; pasuje też część nazwy rozdzielonej „/”, np. „Król Połysku”); w wpisie zostaje nazwa z listy.
-- Duplikat: ta sama firma + link (po normalizacji adresu: bez www, końcowego „/”, kotwicy i parametrów utm/fbclid)
-  albo ta sama firma + kanał + opis (małe litery, bez polskich znaków i interpunkcji). Sprawdza `zbierz` przed
-  `Rejestr.dodaj`; duplikat nie trafia do rejestru, liczy się w `duplikaty`.
+- Duplikat: najnowsza obserwacja o tym samym kluczu, ta sama firma + link (po normalizacji adresu: bez www, końcowego
+  „/”, kotwicy i parametrów utm/fbclid) albo ta sama firma + kanał + opis (małe litery, bez polskich znaków
+  i interpunkcji), ma te same ceny. Porównanie tylko z najnowszą (chwila = późniejsza z `kiedy` i `zbieranie`, potem
+  kolejność dopisania), więc powrót ceny po promocji jest nowym faktem. Sprawdza `zbierz` przed `Rejestr.dodaj`;
+  duplikat nie trafia do rejestru, liczy się w `duplikaty`.
 - Należność (runda 5): `priorytet` firmy `wysoki` = co 7 dni, `zwykly` (domyślny) = co 28 dni, licząc od ostatniej
   obserwacji ze zbierania albo ostatniej próby (udany przebieg z tą firmą w prompcie). Próby i brak dostępu (ściana
   logowania) leżą obok rejestru: `<katalog rejestru>/<pid>/konkurencja-proby.json` (0600), nie w rejestrze.
@@ -551,16 +553,37 @@ def klucze(w):
     out = []
     link = _norm_link(w.get("link"))
     if link:
-        out.append(("link", firma, link) + ((_sygnatura_cen(w["ceny"]),) if w.get("ceny") else ()))
+        out.append(("link", firma, link))
     opis = _norm_opis(w.get("opis"))
     if opis:
-        out.append(("opis", firma, w.get("kanal") or "inne", opis) +
-                   ((_sygnatura_cen(w["ceny"]),) if w.get("ceny") else ()))
+        out.append(("opis", firma, w.get("kanal") or "inne", opis))
     return out
 
 
 def _sygnatura_cen(ceny):
-    return tuple(sorted((_norm_opis(c.get("usluga")), c.get("cena_od")) for c in ceny or [] if isinstance(c, dict)))
+    return tuple(sorted((_norm_opis(c.get("usluga")), W.liczba(c.get("cena_od")))
+                        for c in ceny or [] if isinstance(c, dict)))
+
+
+def chwila_obserwacji(o):
+    """Chwila, od której obserwacja jest najnowszym faktem: późniejsza z `kiedy` i `zbieranie`."""
+    czasy = [t for t in (W.parse_kiedy(o.get("kiedy")), W.parse_kiedy(o.get("zbieranie"))) if t is not None]
+    return max(czasy) if czasy else datetime.datetime.min
+
+
+def _zapamietaj(najnowsze, o, kolejnosc):
+    """Dla każdego klucza bez cen zostaje najnowsza obserwacja (chwila, potem kolejność dopisania)."""
+    stan = (chwila_obserwacji(o), kolejnosc, _sygnatura_cen(o.get("ceny")))
+    for k in klucze(o):
+        if k not in najnowsze or stan[:2] >= najnowsze[k][:2]:
+            najnowsze[k] = stan
+
+
+def _duplikat(najnowsze, o):
+    """Duplikat = najnowsza obserwacja o tym samym kluczu (firma + link albo firma + kanał + opis) ma te same ceny.
+    Porównanie tylko z najnowszą: powrót ceny (1590, promocja 1190, znowu 1590) to nowy fakt."""
+    sygnatura = _sygnatura_cen(o.get("ceny"))
+    return any(k in najnowsze and najnowsze[k][2] == sygnatura for k in klucze(o))
 
 
 # ---------- należność i próby ----------
@@ -704,31 +727,23 @@ def zbierz(pid, profil, rejestr, teraz, uruchom=None, wybor=None, konf=None, lim
                                              _krotko(obserwacje.blad or stderr or "kod %s" % kod, 300))
             return wynik
         wynik["brak_dostepu"] = list(obserwacje.brak_dostepu)
-        znane, bez_cen = set(), set()
-        for o in obecne:
-            znane.update(klucze(o))
-            bez_cen.update(klucze(dict(o, ceny=None)))
+        najnowsze = {}                    # klucz bez cen -> (chwila, kolejność, sygnatura cen) najnowszej obserwacji
+        for i, o in enumerate(obecne):
+            _zapamietaj(najnowsze, o, i)
         ids_przed = {o.get("id") for o in obecne}
-        bledy = []
+        bledy, dopisane = [], 0
         for o in obserwacje:
-            ks = klucze(o)
-            if any(k in znane for k in ks):
+            if _duplikat(najnowsze, o):
                 wynik["duplikaty"] += 1
                 continue
             o = dict(o, zrodlo=_krotko("%s, model %s" % (o.get("zrodlo") or "zbieranie konkurencji",
                                                          wybor["model"]), LIMIT_TEKSTU))
-            if o.get("ceny") and any(k in bez_cen for k in klucze(dict(o, ceny=None))):
-                # nowe ceny na znanej stronie albo pod znanym opisem: rejestr łączy obserwacje po linku i opisie,
-                # więc link dostaje kotwicę z dniem, a opis ceny (to i tak najważniejsza treść tej obserwacji)
-                if o.get("link"):
-                    o["link"] = o["link"].split("#")[0] + "#ceny-" + W.kiedy_tekst(teraz, True)
-                o["opis"] = _krotko("%s: %s" % (o["opis"].rstrip(". "), "; ".join(
-                    "%s od %s" % (c["usluga"], W.zl(c["cena_od"])) for c in o["ceny"])), LIMIT_OPIS)
             kod_d, blad_d, wpis = rejestr.dodaj(pid, "konkurencja", o)
             if kod_d != 200 or not isinstance(wpis, dict):
                 bledy.append(blad_d or "kod %s" % kod_d)
                 continue
-            znane.update(ks)
+            dopisane += 1
+            _zapamietaj(najnowsze, o, len(obecne) + dopisane)
             if wpis.get("id") in ids_przed or wpis.get("duplikat"):
                 wynik["duplikaty"] += 1               # rejestr sam rozpoznał duplikat i oddał istniejący wpis
                 continue
@@ -845,9 +860,9 @@ def porownanie_cen(dane, profil):
                   if isinstance(c, dict) and c.get("usluga")]
     ostatnie = {}                                   # (wiersz, firma) -> pozycja
     obce = {}                                       # klucz usługi spoza cennika -> nazwa
-    obs = sorted([o for o in (dane or {}).get("konkurencja") or [] if isinstance(o, dict) and o.get("ceny")],
-                 key=lambda o: (str(o.get("kiedy") or ""), str(o.get("zbieranie") or "")))
-    for o in obs:
+    obs = [(chwila_obserwacji(o), i, o) for i, o in enumerate((dane or {}).get("konkurencja") or [])
+           if isinstance(o, dict) and o.get("ceny")]
+    for _, _, o in sorted(obs, key=lambda x: x[:2]):              # najnowsza cena firmy nadpisuje starsze
         for c in o["ceny"]:
             if not isinstance(c, dict) or W.liczba(c.get("cena_od")) is None:
                 continue

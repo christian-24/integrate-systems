@@ -535,6 +535,38 @@ class RynekRunda5(unittest.TestCase):
             ceny = K.porownanie_cen(rej.wczytaj("p1"), PROFIL5)
             self.assertEqual([x["cena_od"] for x in ceny[0]["konkurenci"]], [1290])
 
+    def test_powrot_ceny_po_promocji(self):
+        """Porównanie tylko z najnowszą obserwacją o tym samym kluczu: 1590 → 1190 → 1590 to trzy fakty."""
+        def odp(cena):
+            return lambda a, w, t: (0, json.dumps({"obserwacje": [
+                {"firma": "Alfa Detailing", "kanal": "strona", "co": "cena", "opis": "Cennik wygłuszania",
+                 "link": "https://alfa.example.pl/cennik", "ceny": [{"usluga": "Wygłuszanie drzwi",
+                                                                     "cena_od": cena}]}]}), "")
+        rej = AtrapaRejestru()
+        wyniki = []
+        for dzien, cena in ((1, 1590), (8, 1190), (9, 1190), (15, 1590), (16, 1590)):
+            teraz = datetime.datetime(2026, 12, dzien, 6, 0)
+            wyniki.append(K.zbierz("p1", PROFIL5, rej, teraz, uruchom=odp(cena), wybor=WYBOR, wszystkie=True))
+        self.assertEqual([(w["nowe"], w["duplikaty"]) for w in wyniki], [(1, 0), (1, 0), (0, 1), (1, 0), (0, 1)])
+        dane = rej.wczytaj("p1")
+        self.assertEqual([o["ceny"][0]["cena_od"] for o in dane["konkurencja"]], [1590, 1190, 1590])
+        self.assertEqual([o["link"] for o in dane["konkurencja"]], ["https://alfa.example.pl/cennik"] * 3)
+        ceny = K.porownanie_cen(dane, PROFIL5)
+        self.assertEqual([(x["cena_od"], x["kiedy"]) for x in ceny[0]["konkurenci"]], [(1590, "2026-12-15")])
+        # najnowsza według chwili obserwacji, nie kolejności na liście
+        dane["konkurencja"].reverse()
+        self.assertEqual(K.porownanie_cen(dane, PROFIL5)[0]["konkurenci"][0]["cena_od"], 1590)
+        # obserwacja bez cen o tym samym kluczu nadal jest duplikatem
+        nowa = K.zbierz("p1", PROFIL5, rej, datetime.datetime(2026, 12, 17, 6, 0), wybor=WYBOR, wszystkie=True,
+                        uruchom=lambda a, w, t: (0, json.dumps({"obserwacje": [
+                            {"firma": "Alfa Detailing", "kanal": "instagram", "co": "post", "opis": "Film o ceramice",
+                             "link": "https://www.instagram.com/p/x/"}]}), ""))
+        powtorka = K.zbierz("p1", PROFIL5, rej, datetime.datetime(2026, 12, 18, 6, 0), wybor=WYBOR, wszystkie=True,
+                            uruchom=lambda a, w, t: (0, json.dumps({"obserwacje": [
+                                {"firma": "Alfa Detailing", "kanal": "instagram", "co": "post",
+                                 "opis": "Inny opis", "link": "https://instagram.com/p/x"}]}), ""))
+        self.assertEqual((nowa["nowe"], powtorka["nowe"], powtorka["duplikaty"]), (1, 0, 1))
+
     def test_porownanie_cen(self):
         dane = {"konkurencja": [
             dict(obs(kiedy="2026-12-01", co="cena", ceny=[{"usluga": "Wygłuszanie drzwi", "cena_od": 1800}]), id="o1"),

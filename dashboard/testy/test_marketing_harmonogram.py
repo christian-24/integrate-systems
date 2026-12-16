@@ -427,11 +427,12 @@ class Powiadomienia(Baza):
     def test_konkurencja_i_virale_w_powiadomieniu(self):
         info = {"wynik": wynik_kontroli(o(7, 0)), "nowe": [], "oceny": [], "kierunek": {"trend": "bez_zmian"},
                 "virale": [{"id": "v1", "zdanie": "Rolka z warsztatu: zasięg 4,4 razy ponad medianę."}]}
-        dane = {"konkurencja": [{"id": "k1", "firma": "Firma 1"}, {"id": "k2"}, {"id": "k3"}]}
+        self.assertEqual(rejestr.PREFIKSY["konkurencja"], "o")       # numery obserwacji z rejestru
+        dane = {"konkurencja": [{"id": "o1", "firma": "Firma 1"}, {"id": "o2"}, {"id": "o3"}]}
         _, stan = H.tekst_powiadomienia("P", dict(info, virale=[]), None, {})      # punkt odniesienia (k0)
-        zm = [{"firma": "Firma 1", "wpisy": ["k1"], "zdanie": "Firma 1: 1 nowa obserwacja (cena strona)."},
-              {"firma": "Firma 2", "wpisy": ["k2"], "zdanie": "Firma 2: x."},
-              {"firma": "Firma 3", "wpisy": ["k3"], "zdanie": "Firma 3: y."}]
+        zm = [{"firma": "Firma 1", "wpisy": ["o1"], "zdanie": "Firma 1: 1 nowa obserwacja (cena strona)."},
+              {"firma": "Firma 2", "wpisy": ["o2"], "zdanie": "Firma 2: x."},
+              {"firma": "Firma 3", "wpisy": ["o3"], "zdanie": "Firma 3: y."}]
         tekst, stan = H.tekst_powiadomienia("P", info, stan, dane, zm)
         self.assertIn("Konkurencja: Firma 1: 1 nowa obserwacja (cena strona). Firma 2: x. I 1 innych firm z nowościami.",
                       tekst)
@@ -473,7 +474,8 @@ class Runda5(Baza):
         self.assertEqual(wywolania["scal"], [(1, ["konkurencja", "viral"])])
         self.assertEqual(wywolania["oceny"], 1)
         self.assertEqual(self.dec.wywolania["ocena"], 0)              # ocenę liczy zapisz_oceny (jedna transakcja)
-        self.assertEqual(info["oceny"], [{"id": "d1", "kiedy": "2026-12-01", "kto": "właściciel", "swiatlo": "zielone"}])
+        self.assertEqual(info["oceny"], [{"id": "d1", "kiedy": "2026-12-01", "kto": "właściciel", "swiatlo": "zielone",
+                                         "tekst": "zadziałała"}])
         self.assertEqual(sorted(x["zrodlo_prop"] for x in self.rej.wczytaj("projekt-a")["propozycje"]),
                          ["konkurencja", "kontrola", "viral"])
         self.assertEqual(info["virale"][0]["id"], "v1")
@@ -501,7 +503,9 @@ class Runda5(Baza):
         tyg = [t for t, _ in self.powiadomienia if "tydzień" in t]
         self.assertEqual(len(tyg), 1)
         self.assertIn("Marketing Projekt A: tydzień 14.12-20.12.", tyg[0])
-        self.assertIn("Decyzje tygodnia: 1.", tyg[0])
+        self.assertIn("Decyzje tygodnia: 1 (agent 1).", tyg[0])
+        self.assertIn("Do decyzji: 1.", tyg[0])
+        self.assertNotIn("Cele:", tyg[0])                         # cele bez wartości pominięte
         self.assertIn("Raport: marketing/raporty/tydzien-2026-12-21.md.", tyg[0])
         plik = os.path.join(self.projekty[0]["folder"], "marketing", "raporty", "tydzien-2026-12-21.md")
         with open(plik, encoding="utf-8") as f:
@@ -536,6 +540,64 @@ class Runda5(Baza):
         w.start()
         w.join(5)
         self.assertEqual(gotowe, [1])
+
+
+class Runda6(Baza):
+    def test_ocena_z_powodu_i_bez_zasad(self):
+        self.assertEqual(H.ocena_tekst({"swiatlo": "zolte", "zdanie": "Nie wiem, czy wykonana: w rejestrze ..."}),
+                         "nie wiem, czy wykonana")
+        self.assertEqual(H.ocena_tekst({"swiatlo": "zolte", "zdanie": "Kontakty: 1 przed, 1 po. Za mało danych, by ocenić."}),
+                         "za mało danych")
+        self.assertEqual(H.ocena_tekst({"swiatlo": "zolte", "zdanie": "Niewykonana (oznaczenie właściciela): ..."}),
+                         "niewykonana")
+        self.assertEqual(H.ocena_tekst({"swiatlo": "zolte", "zdanie": "Kontakty 2 i 2. Bez zmiany."}), "bez zmiany")
+        lista = [{"id": "d1", "ocena": {"swiatlo": "nie_dotyczy", "zdanie": "Zasada, nie działanie."}},
+                 {"id": "d2", "ocena": {"swiatlo": "zolte", "zdanie": "To zasada właściciela: bez oceny skutku."}},
+                 {"id": "d3", "ocena": {"swiatlo": "zolte", "zdanie": "Nie wiem, czy wykonana."}}]
+        self.dec.zapisz_oceny = lambda rej, pid, teraz=None, okno_dni=7: (200, None, lista)
+        oceny = H.ocen_decyzje(self.rej, "projekt-a", self.dec, o(7, 0),
+                               {"decyzje": [{"id": "d3", "kiedy": "2026-12-15", "kto": "agent"}]})
+        self.assertEqual([(x["id"], x["tekst"]) for x in oceny], [("d3", "nie wiem, czy wykonana")])
+        info = {"wynik": wynik_kontroli(o(7, 0)), "nowe": [], "kierunek": {}, "oceny": oceny}
+        tekst, _ = H.tekst_powiadomienia("P", info, None, {"decyzje": [{"id": "d3"}]})
+        self.assertIn("Decyzja z 15.12 oceniona: nie wiem, czy wykonana.", tekst)
+
+    def test_ciecie_na_granicy_slowa(self):
+        t = H._bez_osob_tekst("Wyślij odpowiedzi z ceną i dwoma terminami oględzin do wszystkich otwartych "
+                              "zapytań bez terminu w pierwszej odpowiedzi jeszcze dziś", 60)
+        self.assertTrue(t.endswith("..."))
+        self.assertLessEqual(len(t), 60)
+        self.assertEqual(t, "Wyślij odpowiedzi z ceną i dwoma terminami oględzin do...")
+        info = {"wynik": wynik_kontroli(o(7, 0)), "oceny": [], "kierunek": {},
+                "nowe": [{"id": "p1"}]}
+        dane = {"propozycje": [{"id": "p1", "stan": "czeka", "co": "słowo " * 40}]}
+        tekst, _ = H.tekst_powiadomienia("P", info, None, dane)
+        self.assertIn("słowo...", tekst)
+        self.assertNotIn("słowo.. ", tekst)
+
+    def test_najwazniejsza_z_nowych(self):
+        dane = {"propozycje": [{"id": "p1", "stan": "czeka", "priorytet": 1, "co": "Stara ważna"},
+                               {"id": "p2", "stan": "czeka", "priorytet": 2, "co": "Nowa"},
+                               {"id": "p3", "stan": "kolejka", "priorytet": 4, "co": "Nowa w kolejce"}]}
+        info = {"wynik": wynik_kontroli(o(7, 0)), "oceny": [], "kierunek": {}, "nowe": [{"id": "p2"}, {"id": "p3"}]}
+        tekst, stan = H.tekst_powiadomienia("P", info, {"top": "p1", "decyzje": []}, dane)
+        self.assertIn("Do decyzji: Nowa. Pozostałe propozycje: 2.", tekst)
+        self.assertNotIn("Stara ważna", tekst)
+        tekst, _ = H.tekst_powiadomienia("P", dict(info, nowe=[{"id": "p3"}]), stan, dane)
+        self.assertIn("Nowe propozycje w kolejce: 1.", tekst)
+
+    def test_tydzien_przed_okresem_kursu(self):
+        dane = {"decyzje": [{"id": "d1", "kiedy": "2026-12-15T10:00", "kto": "właściciel", "co": "A"},
+                            {"id": "d2", "kiedy": "2026-12-16T10:00", "kto": "właściciel", "co": "B"},
+                            {"id": "d3", "kiedy": "2026-12-17T10:00", "kto": "agent", "co": "C"}],
+                "propozycje": [{"id": "p1", "stan": "czeka", "co": "X"}]}
+        tekst, md = H.podsumowanie_tygodnia("P", dane, self.dec, H.katalog(self.rej, "projekt-a"),
+                                            o(7, 0, DZIEN + datetime.timedelta(days=5)),
+                                            {"okres": {"od": "2026-12-28"}, "cele": []})
+        self.assertIn("Okres kursu od 28.12.", tekst)
+        self.assertIn("Decyzje tygodnia: 3 (właściciel 2, agent 1).", tekst)
+        self.assertIn("Do decyzji: 1.", tekst)
+        self.assertIn("- Okres kursu od 28.12.", md)
 
 
 def prawdziwy_modul_decyzji():

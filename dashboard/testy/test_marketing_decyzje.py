@@ -255,7 +255,7 @@ class TestRejestrKonkurencja(Baza):
             if not w.get("firma"):
                 return None, "Firma: pole wymagane."
             opis = wspolne.TELEFON.sub("[telefon]", str(w.get("opis") or ""))
-            return {"kiedy": w.get("kiedy"), "firma": w["firma"], "kanal": w.get("kanal") or "inne", "ceny": w.get("ceny"),
+            return {"kiedy": w.get("kiedy") or "2026-12-16", "firma": w["firma"], "kanal": w.get("kanal") or "inne", "ceny": w.get("ceny"),
                     "co": w.get("co") or "inne", "opis": opis, "surowe": w.get("surowe"), "link": w.get("link"),
                     "liczby": w.get("liczby"), "zbieranie": w.get("zbieranie"), "zrodlo": w.get("zrodlo") or "",
                     "uwagi": None}, None
@@ -293,6 +293,20 @@ class TestRejestrKonkurencja(Baza):
         self.assertEqual((b["id"], b.get("duplikat")), (a["id"], True))
         kod, _, c = self.r.dodaj(PID, "konkurencja", dict(c1, ceny=[{"usluga": "Wygłuszanie drzwi", "cena_od": 1600}]))
         self.assertNotIn("duplikat", c)
+
+    def test_powrot_ceny_to_nowa_obserwacja(self):
+        w = {"firma": "Studio B", "kanal": "strona", "co": "cena", "opis": "Cennik", "link": "https://example.com/c"}
+        ids = []
+        for kiedy, cena in (("2026-12-01", 1590), ("2026-12-08", 1190), ("2026-12-15", 1590)):
+            kod, blad, x = self.r.dodaj(PID, "konkurencja", dict(w, kiedy=kiedy,
+                                                                 ceny=[{"usluga": "Drzwi", "cena_od": cena}]))
+            self.assertEqual(kod, 200, blad)
+            self.assertNotIn("duplikat", x, kiedy)          # porównanie tylko z najnowszą obserwacją
+            ids.append(x["id"])
+        self.assertEqual(len(set(ids)), 3)
+        kod, _, x = self.r.dodaj(PID, "konkurencja", dict(w, kiedy="2026-12-16", ceny=[{"usluga": "Drzwi",
+                                                                                          "cena_od": 1590}]))
+        self.assertEqual((x["id"], x.get("duplikat")), (ids[2], True))
         # kampanie mają ten sam prefiks k, ale osobny licznik
         self.assertEqual(self.r.dodaj(PID, "kampanie", {"nazwa": "A", "kanal": "meta", "cel": "rozmowy",
                                                         "start": "2026-12-01"})[2]["id"], "k1")
@@ -426,6 +440,23 @@ class TestPropozycje(SS):
         self.assertEqual([p["priorytet"] for p in sorted(nowe, key=lambda p: p["priorytet"])],
                          list(range(1, len(nowe) + 1)))
         self.assertEqual([p for p in nowe if p["klucz"] == "konkurencja|film"][0]["stan"], "kolejka")
+
+    def test_kanal_przy_otwartej_decyzji_i_laczenie(self):
+        # 15.12 20:15: d8 (włączyć Wiadomości, ocena 22.12) otwarta: grupa kanał nie daje propozycji
+        kand = decyzje.kandydaci_z_kontroli(self.dane(), self.kontrola(T20), T20)
+        self.assertFalse([p for p in kand if p["klucz"].startswith("kanal|")], [p["klucz"] for p in kand])
+        # dwie propozycje o tym samym działaniu („włącz Wiadomości”) łączą się w jedną
+        dane = self.dane()
+        teoria = "wiedza/zasady-rynku.md, zasada 4: kanał."
+        a = {"kiedy": "2026-12-15T12:00", "zrodlo_prop": "kontrola", "regula": "kanal_wylaczony",
+             "reguly": ["kanal_wylaczony"], "obiekt": "Wiadomości - Cisza", "klucz": "kanal|wiadomosci - cisza",
+             "co": "Włącz z powrotem Wiadomości - Cisza.", "dlaczego_teoria": teoria, "zrodlo": "t"}
+        b = dict(a, regula="rozproszenie", reguly=["rozproszenie"], obiekt=None, klucz="budzet|",
+                 co="Zdecyduj, czy zostawić jedną kampanię kontaktową: zostaw Wiadomości - Cisza, która dawała kontakty;"
+                    " jest wyłączona: najpierw włącz ją ponownie.")
+        nowe, zm, wyg = decyzje.scal_propozycje(dane, [a, b], [], self.profil, self.kurs, T12)
+        self.assertEqual(len(nowe), 1, [p["klucz"] for p in nowe])
+        self.assertEqual(nowe[0]["reguly"], ["kanal_wylaczony", "rozproszenie"])
 
     def test_sprzecznosci_intencji(self):
         dane = self.dane()
@@ -726,6 +757,25 @@ class TestOcena(SS):
         self.assertTrue(o["zdanie"].startswith("Kontakty (Wiadomości - Cisza): "))
         self.assertTrue(o["zdanie"].endswith("Nie zadziałała."))
 
+    def test_zasady_i_wykonanie_do_oznaczenia(self):
+        dane = self.dane()
+        for i in ("d1", "d2"):                                 # budżet miesięczny, bez gratisów: zasady
+            o = decyzje.ocena_decyzji(dane, self.decyzja(i, dane), T22)
+            self.assertEqual((o["swiatlo"], o["zdanie"]), ("nie_dotyczy", "Zasada, nie działanie: bez oceny skutku."))
+            self.assertIsNone(rejestr.waliduj("decyzje", dict(self.decyzja(i, dane), ocena=o))[1])
+        self.assertFalse(decyzje.zasada_nie_dzialanie(dane, self.decyzja("d9", dane)))
+        self.assertFalse(decyzje.zasada_nie_dzialanie(dane, {"kiedy": "2026-12-16", "co": "Bez zmian: wyłącz "
+                                                                                       "Formularz - Cisza."}))
+        kod, blad, _ = decyzje.zapisz_oceny(self.r, PID, datetime.datetime(2026, 12, 20, 12, 0))
+        self.assertEqual(kod, 200, blad)
+        d = self.dane()
+        self.assertEqual(self.decyzja("d1", d)["ocena"]["swiatlo"], "nie_dotyczy")
+        self.assertNotIn("wykonanie", self.decyzja("d1", d))
+        d4 = self.decyzja("d4", d)                             # reklama bonów: rejestr nie potwierdza wykonania
+        self.assertTrue(d4["ocena"]["zdanie"].startswith("Nie wiem, czy wykonana"))
+        self.assertEqual(d4["wykonanie"], {"stan": "czeka", "kiedy": None, "zrodlo": "rejestr"})
+        self.assertEqual(self.decyzja("d8", d)["wykonanie"]["kiedy"], "2026-12-15T16:19")
+
     def test_zapisz_oceny(self):
         kod, blad, oceny = decyzje.zapisz_oceny(self.r, PID, T22)
         self.assertEqual(kod, 200, blad)
@@ -794,6 +844,20 @@ class TestOcenaSyntetyczna(Baza):
                                    datetime.datetime(2026, 12, 23, 12, 0))
         self.assertIn("(cały marketing)", o3["zdanie"])
 
+    def test_okno_po_od_wykonania_i_3_dni(self):
+        dane = self.dane()
+        dane["zdarzenia"] = [{"kiedy": "2026-12-16T10:00", "obiekt": "Wiadomości - Test", "pole": "budzet_dzienny",
+                              "z": 7, "na": 8, "kto": "właściciel"}]
+        d = {"kiedy": "2026-12-12T10:00", "co": "Wiadomości - Test z 7 na 8 zł dziennie.", "miernik": "kontakty",
+             "obiekt": "Wiadomości - Test"}
+        # zmiana 4 dni po decyzji: nie potwierdza jej (dopasowanie do 3 dni)
+        self.assertEqual(decyzje.wykonanie(dane, d, datetime.datetime(2026, 12, 23))["stan"], "czeka")
+        d2 = dict(d, kiedy="2026-12-14T10:00")
+        self.assertEqual(decyzje.wykonanie(dane, d2, datetime.datetime(2026, 12, 23))["kiedy"], "2026-12-16T10:00")
+        o = decyzje.ocena_decyzji(dane, d2, datetime.datetime(2026, 12, 23, 12, 0))
+        self.assertEqual(o["po"]["od"], "2026-12-16T10:00")    # okno „po” od wykonania
+        self.assertEqual(o["przed"]["do"], "2026-12-14T10:00")
+
     def test_wykonanie_z_rejestru(self):
         dane = self.dane()
         dane["zdarzenia"] = [{"kiedy": "2026-12-16T11:00", "obiekt": "Wiadomości - Test", "pole": "budzet_dzienny",
@@ -854,9 +918,10 @@ class TestHistoria(Baza):
         k = decyzje.kierunek(h, datetime.datetime(2026, 12, 15, 8, 0))
         self.assertEqual(k["trend"], "lepiej")
         # wpis sprzed 7 dni: najnowszy nie później niż 8.12 8:00, czyli 8.12 7:00
-        self.assertEqual(k["zdanie_reguly"], "Reguły od 8.12 7:00: czerwone 7 → 5, żółte 5 → 5. Poprawa: koszt "
-                                             "kontaktu na tle celu. Pogorszenie: suma budżetów dziennych na tle limitu.")
-        self.assertTrue(k["zdanie"].startswith("Lepiej niż 8.12 7:00 (reguły)."))
+        self.assertEqual(k["zdanie_reguly"], "Reguły lepiej niż 8.12 7:00: czerwone 7 → 5, żółte 5 → 5. Poprawa: "
+                                             "koszt kontaktu na tle celu. Pogorszenie: suma budżetów dziennych na tle "
+                                             "limitu.")
+        self.assertEqual(k["zdanie"], k["zdanie_reguly"])
         self.assertEqual(k["zmiany"], [{"regula": "koszt_kontaktu", "z": "czerwone", "na": "zolte"},
                                        {"regula": "suma_budzetow", "z": "zolte", "na": "czerwone"}])
         self.assertEqual(k["punkty"], [{"dzien": "2026-12-08", "czerwone": 7, "zolte": 4, "zielone": 1},
@@ -875,32 +940,61 @@ class TestHistoria(Baza):
         self.assertIn("czerwone 7 → 7, żółte 5 → 4", przed["zdanie_reguly"])
         self.assertEqual(len(przed["punkty"]), 1)
 
-    def test_kierunek_z_celow(self):
-        kurs = {"cele": [{"id": "c1", "nazwa": "Rozmowy i zapytania", "kpi": "rozmowy_zapytania", "kierunek": "min"},
-                         {"id": "c2", "nazwa": "Oględziny", "kpi": "ogledziny", "kierunek": "min"},
-                         {"id": "c8", "nazwa": "Koszt rozmowy", "kpi": "koszt_rozmowy", "kierunek": "max"},
-                         {"id": "c4", "nazwa": "Opinie Google", "kpi": "opinie_google", "kierunek": "min"}]}
+    KURS = {"okres": {"od": "2026-12-01", "do": "2027-01-15"},
+            "cele": [{"id": "c1", "nazwa": "Rozmowy i zapytania", "kpi": "rozmowy_zapytania", "kierunek": "min"},
+                     {"id": "c2", "nazwa": "Oględziny", "kpi": "ogledziny", "kierunek": "min"},
+                     {"id": "c8", "nazwa": "Koszt rozmowy", "kpi": "koszt_rozmowy", "kierunek": "max"},
+                     {"id": "c4", "nazwa": "Opinie Google", "kpi": "opinie_google", "kierunek": "min"}]}
 
-        def w(kiedy, czerwone, cele, reguly=None):
-            return dict(wpis(kiedy, czerwone, 1, reguly=reguly), cele=cele)
-        h = [w("2026-12-08T07:00", 2, {"c1": 3, "c2": 0, "c8": 12.5, "c4": 1}, {"lejek": "zolte"}),
-             w("2026-12-15T07:00", 6, {"c1": 7, "c2": 1, "c8": 14, "c4": 9},
-               {"lejek": "zolte", "martwy_okres": "czerwone"})]
-        k = decyzje.kierunek(h, datetime.datetime(2026, 12, 15, 8, 0), kurs=kurs)
-        # więcej czerwonych reguł (martwy okres z kalendarza), ale cele: 2 lepiej, 1 gorzej → lepiej
-        self.assertEqual(k["trend"], "lepiej")
-        self.assertEqual([(c["id"], c["zmiana"]) for c in k["cele"]], [("c1", "lepiej"), ("c2", "lepiej"),
-                                                                       ("c8", "gorzej")])   # opinie poza kierunkiem
-        self.assertEqual(k["cele"][0], {"id": "c1", "nazwa": "Rozmowy i zapytania", "teraz": 7, "wczesniej": 3,
-                                        "zmiana": "lepiej"})
-        self.assertIn("rozmowy i zapytania 3 → 7", k["zdanie"])
-        self.assertIn("gorzej: koszt rozmowy 12,5 → 14", k["zdanie"])
+    @staticmethod
+    def wc(kiedy, czerwone, cele, reguly=None):
+        return dict(wpis(kiedy, czerwone, 1, reguly=reguly), cele=cele)
+
+    def test_kierunek_z_celow_przyrost(self):
+        h = [self.wc("2026-12-01T07:00", 1, {"c1": 0, "c2": 0, "c8": None}),
+             self.wc("2026-12-08T07:00", 2, {"c1": 6, "c2": 0, "c8": 12.5, "c4": 1}, {"lejek": "zolte"}),
+             self.wc("2026-12-15T07:00", 6, {"c1": 8, "c2": 1, "c8": 14, "c4": 9},
+                     {"lejek": "zolte", "martwy_okres": "czerwone"})]
+        k = decyzje.kierunek(h, datetime.datetime(2026, 12, 15, 8, 0), kurs=self.KURS)
+        # cele narastające: przyrost 7 dni (2 rozmowy) wobec poprzednich 7 dni (6): gorzej, mimo że suma rośnie
+        self.assertEqual([(c["id"], c["wczesniej"], c["teraz"], c["zmiana"]) for c in k["cele"]],
+                         [("c1", 6, 2, "gorzej"), ("c2", 0, 1, "lepiej"), ("c8", 12.5, 14, "gorzej")])
+        self.assertEqual(k["trend"], "gorzej")
+        self.assertEqual(k["trend_reguly"], "gorzej")
+        self.assertIn("Cele gorzej (ostatnie 7 dni wobec poprzednich 7)", k["zdanie"])
+        self.assertIn("rozmowy i zapytania 6 → 2", k["zdanie"])
+        self.assertIn("Reguły gorzej niż 8.12 7:00: czerwone 2 → 6", k["zdanie"])
         self.assertIn("Nowe: umówienie przed martwym okresem.", k["zdanie_reguly"])
         self.assertIn({"regula": "martwy_okres", "z": None, "na": "czerwone"}, k["zmiany"])
-        bez = decyzje.kierunek([w("2026-12-08T07:00", 1, {"c1": None}), w("2026-12-15T07:00", 1, {"c1": None})],
-                               datetime.datetime(2026, 12, 15, 8, 0), kurs=kurs)
-        self.assertEqual(bez["trend"], "za_malo_danych")
         self.bez_myslnikow(k)
+
+    def test_kierunek_cele_i_reguly_w_rozne_strony(self):
+        h = [self.wc("2026-12-01T07:00", 1, {"c1": 0}), self.wc("2026-12-08T07:00", 4, {"c1": 1}),
+             self.wc("2026-12-15T07:00", 6, {"c1": 9})]
+        k = decyzje.kierunek(h, datetime.datetime(2026, 12, 15, 8, 0), kurs=self.KURS)
+        self.assertEqual((k["trend"], k["trend_reguly"]), ("lepiej", "gorzej"))
+        self.assertTrue(k["zdanie"].startswith("Cele lepiej"))
+        self.assertIn("Reguły gorzej niż 8.12 7:00: czerwone 4 → 6", k["zdanie"])
+
+    def test_kierunek_przed_startem_kursu(self):
+        kurs = dict(self.KURS, okres={"od": "2026-12-16", "do": "2027-01-15"})
+        h = [self.wc("2026-12-08T07:00", 3, {"c1": None}), self.wc("2026-12-15T07:00", 7, {"c1": None})]
+        k = decyzje.kierunek(h, datetime.datetime(2026, 12, 15, 8, 0), kurs=kurs)
+        self.assertEqual(k["trend"], "gorzej")
+        self.assertTrue(k["zdanie"].startswith("Okres kursu zaczyna się 16.12, do tego czasu kierunek z reguł. "
+                                               "Reguły gorzej niż 8.12 7:00: czerwone 3 → 7"), k["zdanie"])
+        self.assertEqual(k["cele"], [])
+
+    def test_kierunek_z_rejestru(self):
+        leady = [{"id": "#%d" % i, "kanal": "meta", "zrodlo": "wiadomosci", "pierwszy_kontakt": t, "etap": "zapytanie"}
+                 for i, t in enumerate(["2026-12-03T10:00", "2026-12-04T10:00", "2026-12-05T10:00",
+                                        "2026-12-12T10:00"], 1)]
+        self.assertEqual(self.r.zasil(PID, {"leady": leady})[0], 200)
+        dane = self.r.wczytaj(PID)
+        h = [self.wc("2026-12-08T07:00", 1, {}), self.wc("2026-12-15T07:00", 1, {})]
+        k = decyzje.kierunek(h, datetime.datetime(2026, 12, 15, 8, 0), kurs=self.KURS, dane=dane)
+        c1 = [c for c in k["cele"] if c["id"] == "c1"][0]
+        self.assertEqual((c1["wczesniej"], c1["teraz"], c1["zmiana"]), (3, 1, "gorzej"))
 
 
 class TestHistoriaSS(SS):

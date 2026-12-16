@@ -7623,7 +7623,7 @@ function mkModele(pid,M){
    najwyżej 3 propozycje (reszta w kolejce), cele w kierunku, wykonanie decyzji, ceny konkurencji. Silnik tylko
    proponuje; brak pól = „Za mało danych” albo „brak danych”. ---------- */
 const MK_TREND={lepiej:['green','Lepiej'],gorzej:['red','Gorzej'],bez_zmian:['out','Bez zmian'],za_malo_danych:['grey','Za mało danych']};
-const MK_OC={zielone:['green','Zadziałała'],zolte:['yellow','Bez zmian'],czerwone:['red','Pogorszenie'],za_wczesnie:['out','Za wcześnie'],brak_danych:['grey','Brak danych']};
+const MK_OC={zielone:['green','Zadziałała'],zolte:['yellow','Bez zmian'],czerwone:['red','Pogorszenie'],za_wczesnie:['out','Za wcześnie'],brak_danych:['grey','Brak danych'],nie_dotyczy:['out','Zasada']};
 const MK_WYK={czeka:['out','Czeka na wykonanie'],wykonana:['blue','Wykonana'],niewykonana:['grey','Niewykonana']};
 const MK_ZB={w_toku:['blue','w toku'],gotowe:['green','gotowe'],blad:['red','błąd'],przerwane:['yellow','przerwane']};
 const MK_MIER={kontakty:'Kontakty',koszt_kontaktu:'Koszt kontaktu',wydane:'Wydane',zasieg:'Zasięg',ogledziny:'Oględziny',klienci:'Klienci',inne:'Inne'};
@@ -7669,6 +7669,12 @@ function mkWykres(P){
   return '<svg class="mke-ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc('Reguły według światła z '+n+' dni; ostatni dzień: czerwone '+v(L,'czerwone')+', żółte '+v(L,'zolte')+', zielone '+v(L,'zielone'))+'">'+g+'</svg>'+
     '<p class="mke-lg" aria-hidden="true"><span><i class="r"></i>czerwone '+v(L,'czerwone')+'</span><span><i class="y"></i>żółte '+v(L,'zolte')+'</span><span><i class="g"></i>zielone '+v(L,'zielone')+'</span><span class="muted">ostatni dzień</span></p>';
 }
+/* wartość celu z jednostką: pole jednostka celu, inaczej z kpi (koszt = zł, proc = %, czas/min = min) */
+function mkJedn(c,v){
+  if(v==null||v==='')return '<span class="muted">brak danych</span>';if(typeof v!=='number')return esc(String(v));
+  const j=String(c.jednostka||'').trim(),k=String(c.kpi||'').toLowerCase(),u=j||(/koszt|wydane|przychod|cena/.test(k)?'zł':/proc/.test(k)?'%':/czas|_min|min$/.test(k)?'min':'');
+  return u==='zł'?mkZl(v):esc(mkN(v)+(u?(u==='%'?'%':' '+u):''));
+}
 /* propozycje i decyzje wczytane ponownie, gdy /api/data zmieni liczbę czekających propozycji projektu */
 function mkDcSync(pid){
   const pc=((D&&D.marketing||{})[pid]||{}).propozycje_czeka;if(pc==null)return;
@@ -7686,8 +7692,7 @@ function mkTrend(pid,X){
   const sw=x=>(MK_L[x]?MK_L[x][1]:String(x||'brak danych')).toLowerCase();
   h+='<div class="sg-top"><h2>Kierunek w czasie</h2>'+mkTag(MK_TREND,tr)+'</div>'+
     '<p class="sg-big">'+esc(KR.zdanie||'Za mało danych: potrzebne są kontrole z kilku dni.')+'</p>';
-  if(CE.length)h+='<ul class="mke-ce">'+CE.map(c=>{const k=String(c.id||c.nazwa||'');
-    return '<li><b>'+esc(c.nazwa||c.id||'')+'</b> '+mkTag(MK_TREND,c.zmiana)+'<span class="muted">teraz '+mkNum(k,c.teraz)+', 7 dni temu '+mkNum(k,c.wczesniej)+'</span></li>'}).join('')+'</ul>';
+  if(CE.length)h+='<ul class="mke-ce">'+CE.map(c=>'<li><b>'+esc(c.nazwa||c.id||'')+'</b> '+mkTag(MK_TREND,c.zmiana)+'<span class="muted">teraz '+mkJedn(c,c.teraz)+', 7 dni temu '+mkJedn(c,c.wczesniej)+'</span></li>').join('')+'</ul>';
   if(KR.zdanie_reguly)h+='<p class="sg-m">'+esc(KR.zdanie_reguly)+'</p>';
   h+=mkWykres(KR.punkty);
   if(ZM.length)h+='<details class="sg-more" data-pvdet="mk-zm:'+esc(pid)+'"'+(PF.more['mk-zm:'+pid]?' open':'')+'><summary>Zmiany reguł ('+ZM.length+')</summary><ul class="sg-l">'+
@@ -7740,7 +7745,7 @@ function mkHarm(pid,X){
    do oceny = bez oceny, gdy minął sprawdzic_po (dzień) albo kiedy + 7 dni */
 const mkOcenione=d=>!!(d&&d.ocena&&['zielone','zolte','czerwone'].includes(d.ocena.swiatlo));
 function mkDoOceny(d,teraz){
-  if(!d||mkOcenione(d))return false;
+  if(!d||mkOcenione(d)||(d.ocena&&d.ocena.swiatlo==='nie_dotyczy'))return false;
   if(d.sprawdzic_po){const s=String(d.sprawdzic_po);return s.length<=10?s.slice(0,10)<teraz.slice(0,10):s<teraz}
   const k=String(d.kiedy||'');if(!isDay(k.slice(0,10)))return false;
   const t=fromKey(k.slice(0,10));t.setDate(t.getDate()+7);
@@ -7764,23 +7769,25 @@ function mkPrzedPo(o){
   const K=Object.keys(o).filter(k=>o[k]!=null&&typeof o[k]!=='object');
   return K.length?K.map(k=>esc(MK_MIER[k]||mkEt(k))+' '+(typeof o[k]==='number'?mkNum(k,o[k]):esc(/^\d{4}-\d\d-\d\d/.test(o[k])?mkDt(o[k]):o[k]))).join(', '):'<span class="muted">brak danych</span>';
 }
-/* etykieta oceny; żółta z „Za mało danych” albo „Nie wiem, czy wykonana” pokazuje zdanie zamiast „Bez zmian” */
+/* etykieta oceny; żółta ze zdania oceny: Nie wiem, czy wykonana / Za mało danych / Niewykonana / Bez zmian */
+const mkZolta=z=>{z=String(z||'');return /nie wiem/i.test(z)?'Nie wiem, czy wykonana':/za mało danych/i.test(z)?'Za mało danych':/niewykonan|nie wykonan/i.test(z)?'Niewykonana':'Bez zmian'};
 function mkOcTag(O){
-  if(O.swiatlo==='zolte'&&O.zdanie&&/za mało danych|nie wiem/i.test(O.zdanie))return '<span class="lz yellow mke-oz">'+esc(shortT(String(O.zdanie),70))+'</span>';
+  if(O.swiatlo==='zolte')return '<span class="lz yellow">'+mkZolta(O.zdanie)+'</span>';
   return mkTag(MK_OC,O.swiatlo);
 }
 function mkDecKarta(pid,d){
   const O=d.ocena&&typeof d.ocena==='object'?d.ocena:null,nie=/^nie robić/i.test(String(d.co||'')),W=d.wykonanie&&typeof d.wykonanie==='object'?d.wykonanie:null,
-    t=shortT(String(d.co||'decyzja'),60),zd=O&&O.zdanie&&!(O.swiatlo==='zolte'&&/za mało danych|nie wiem/i.test(O.zdanie)&&String(O.zdanie).length<=70);
+    t=shortT(String(d.co||'decyzja'),60),zd=O&&O.zdanie&&!(O.swiatlo==='zolte'&&String(O.zdanie).replace(/[.,]+$/,'').toLowerCase()===mkZolta(O.zdanie).toLowerCase()),
+    zas=!!(O&&O.swiatlo==='nie_dotyczy');
   const kv=(l,v,c)=>'<div'+(c?' class="'+c+'"':'')+'><dt>'+esc(l)+'</dt><dd>'+v+'</dd></div>';
   let h='<li><div class="mke-lh"><small class="muted">'+esc(mkDt(d.kiedy))+'</small>'+(d.kto?'<span class="lz out">'+esc(d.kto)+'</span>':'')+
-    (nie?'<span class="lz grey">odrzucona propozycja</span>':'')+(W?mkTag(MK_WYK,W.stan):'')+(O?mkOcTag(O):'')+'</div><b class="mke-co">'+esc(d.co||'')+'</b>'+
+    (nie?'<span class="lz grey">odrzucona propozycja</span>':'')+(W&&!(W.stan==='niewykonana'&&O&&O.swiatlo==='zolte'&&mkZolta(O.zdanie)==='Niewykonana')?mkTag(MK_WYK,W.stan):'')+(O?mkOcTag(O):'')+'</div><b class="mke-co">'+esc(d.co||'')+'</b>'+
     (d.dlaczego?'<p class="sg-m">'+esc(d.dlaczego)+'</p>':'')+mkZgod(d.zgodnosc);
   if(O)h+=(zd?'<p class="sg-m">'+esc(O.zdanie)+'</p>':'')+(O.przed!=null||O.po!=null?'<dl class="mke-kn">'+kv('Przed',mkPrzedPo(O.przed),'mke-wide')+kv('Po',mkPrzedPo(O.po),'mke-wide')+'</dl>':'');
   const M=[d.sprawdzic_po?kv('Sprawdzić po',esc(mkDt(d.sprawdzic_po))):'',O&&O.kiedy?kv('Oceniono',esc(mkDt(O.kiedy))):'',W&&W.kiedy&&W.stan!=='czeka'?kv(W.stan==='wykonana'?'Wykonana':'Oznaczono',esc(mkDt(W.kiedy)+(W.zrodlo==='rejestr'?' (z rejestru)':''))):'',
     d.miernik?kv('Miernik',esc(MK_MIER[d.miernik]||d.miernik)):'',d.obiekt?kv('Obiekt',esc(d.obiekt)):'',d.oczekiwany_efekt?kv('Oczekiwany efekt',esc(d.oczekiwany_efekt),'mke-wide'):'',d.wynik?kv('Wynik',esc(d.wynik),'mke-wide'):''].join('');
   h+=M?'<dl class="mke-kn">'+M+'</dl>':'';
-  if(W&&W.stan==='czeka'&&d.id){const a=' data-pid="'+esc(pid)+'" data-arg="'+esc(d.id)+'"';
+  if(d.id&&!zas&&!nie&&(!W||!W.stan||W.stan==='czeka')){const a=' data-pid="'+esc(pid)+'" data-arg="'+esc(d.id)+'"';
     h+='<div class="row mke-pb"><button type="button" class="btn sec sm" data-mka="wyk" data-stan="wykonana"'+a+' aria-label="Wykonana: '+esc(t)+'"'+(MK.busy?' disabled':'')+'>Wykonana</button>'+
       '<button type="button" class="btn sec sm" data-mka="wyk" data-stan="niewykonana"'+a+' aria-label="Nie wykonana: '+esc(t)+'"'+(MK.busy?' disabled':'')+'>Nie wykonana</button></div>'}
   return h+'</li>';
@@ -7793,11 +7800,11 @@ function mkRynek(pid,X){
   if(Q.err)return '<section class="panel sg-p"><p class="err">'+esc(Q.err)+'</p></section>';
   const Z=Q.zbieranie||{},ZO=Z.ostatnie&&typeof Z.ostatnie==='object'?Z.ostatnie:{},s0=mkZbStan(Z),st=s0!=='w_toku'&&ZO.stan==='blad'?'blad':s0,run=st==='w_toku',
     bl=Z.blad||ZO.blad||(Z.wynik&&typeof Z.wynik==='object'?Z.wynik.blad:'')||(Z.stan&&typeof Z.stan==='object'?Z.stan.blad:'')||'',KN=(Array.isArray(Q.konkurenci)?Q.konkurenci:[]).filter(Boolean);
-  const ile=[ZO.nowe!=null?'nowe '+ZO.nowe:'',ZO.duplikaty!=null?'powtórzone '+ZO.duplikaty:''].filter(Boolean).join(', ');
+  const nf=Array.isArray(ZO.firmy)?ZO.firmy.length:ZO.firmy,ile=[nf!=null?'sprawdzone firmy '+nf:'',ZO.nowe!=null?'nowe '+ZO.nowe:'',ZO.duplikaty!=null?'powtórzone '+ZO.duplikaty:''].filter(Boolean).join(', ');
   let h='<section class="panel sg-p mke-p" aria-label="Konkurencja"><div class="sg-top"><h2>Konkurencja</h2>'+mkTag(MK_ZB,st)+
     '<button type="button" class="btn" data-mka="zbierz" data-pid="'+esc(pid)+'" data-k="mk:zbierz"'+(run||MK.busy?' disabled':'')+'>'+(run?'Zbieram…':'Zbierz teraz')+'</button></div>'+
     '<p class="sg-m">'+esc([Z.ostatnie?'ostatnie zbieranie '+mkKiedy(Z.ostatnie)+(ile?' ('+ile+')':''):'jeszcze nie zbierano',Z.nastepne?'następne '+mkKiedy(Z.nastepne):'',KN.length?KN.length+' '+pl(KN.length,'firma','firmy','firm')+' na liście':''].filter(Boolean).join(' · '))+'</p>'+
-    (bl&&!run?'<p class="warn">'+esc(bl)+'</p>':'')+(KN.length?'':'<p class="note">Profil nie ma listy konkurentów. Zbieranie potrzebuje nazw firm i ich publicznych adresów.</p>');
+    (bl&&!run?'<p class="warn">'+esc(bl)+'</p>':'')+mkDostep(pid,ZO)+(KN.length?'':'<p class="note">Profil nie ma listy konkurentów. Zbieranie potrzebuje nazw firm i ich publicznych adresów.</p>');
   const ZM=Array.isArray(Q.zmiany)?Q.zmiany.filter(Boolean):[];
   h+='<h3 class="sg-sub">Co nowego u konkurencji <span class="muted">'+ZM.length+'</span></h3>'+(ZM.length?'<ul class="sg-l">'+ZM.map(z=>{const n=(z.wpisy||[]).length;
     return '<li><b>'+esc(z.firma||'')+'</b>: '+esc(z.zdanie||'')+(n?' <small class="muted">('+n+' '+pl(n,'wpis','wpisy','wpisów')+')</small>':'')+'</li>'}).join('')+'</ul>':sgEmpty('Brak zmian od ostatniego zbierania.'));
@@ -7817,6 +7824,15 @@ function mkRynek(pid,X){
       (VK.min_wartosc!=null?', wartość co najmniej '+esc(mkN(VK.min_wartosc)):'')+'.</p>'+
     (VI.length?'<div class="sg-grid">'+VI.map(v=>mkViral(v,X)).join('')+'</div>':sgEmpty('Brak wpisów ponad próg.'));
   return h+'</section>';
+}
+/* brak dostępu przy ostatnim zbieraniu (logowanie FB, IG, TikTok): liczba i rozwijana lista firma, kanał */
+function mkDostep(pid,ZO){
+  const L=(Array.isArray(ZO.brak_dostepu_gdzie)?ZO.brak_dostepu_gdzie:[]).filter(Boolean),n=typeof ZO.brak_dostepu==='number'?ZO.brak_dostepu:Array.isArray(ZO.brak_dostepu)?ZO.brak_dostepu.length:L.length,k='mk-bd:'+pid;
+  if(!n&&!L.length)return '';
+  const kan=[...new Set(L.map(x=>x.kanal).filter(Boolean))].map(x=>MK_KANR[x]||x);
+  return '<details class="sg-more" data-pvdet="'+esc(k)+'"'+(PF.more[k]?' open':'')+'><summary><span class="lz yellow">brak dostępu: '+n+'</span></summary>'+
+    (L.length?'<ul class="sg-l">'+L.map(x=>'<li><b>'+esc(x.firma||'')+'</b>'+(x.kanal?': '+esc(MK_KANR[x.kanal]||x.kanal):'')+(x.powod?' <small class="muted">('+esc(x.powod)+')</small>':'')+'</li>').join('')+'</ul>':'')+
+    '<p class="note">'+esc((kan.length?kan.join(' i ')+(kan.length>1?' wymagają':' wymaga'):'Te strony wymagają')+' logowania. Dodaj obserwację ręcznie niżej.')+'</p></details>';
 }
 /* ceny: nasza cena od i ostatnia cena każdej firmy, różnica w zł */
 function mkCeny(C){
@@ -7839,8 +7855,10 @@ function mkObsForm(pid,FI){
     '<label class="mke-f"><span>Kanał</span><select class="fi" name="kanal">'+opt(Object.keys(MK_KANR).map(x=>[x,MK_KANR[x]]),'facebook')+'</select></label>'+
     '<label class="mke-f"><span>Rodzaj</span><select class="fi" name="co">'+opt(Object.keys(MK_CO).map(x=>[x,MK_CO[x]]),'reklama')+'</select></label>'+
     '<label class="mke-f"><span>Kiedy</span><input class="fi" name="kiedy" type="date" value="'+esc(mkTeraz().slice(0,10))+'"></label>'+
+    '<label class="mke-f"><span>Aktywna od (start reklamy)</span><input class="fi" name="aktywna_od" type="date"></label>'+
     '<label class="mke-f mke-lng"><span>Opis (krótko)</span><input class="fi" name="opis" type="text" maxlength="300" required></label>'+
     '<label class="mke-f mke-lng"><span>Link (publiczny adres)</span><input class="fi" name="link" type="url" maxlength="500" placeholder="https://"></label>'+
+    '<label class="mke-f mke-lng"><span>Ceny (wiersz: usługa; cena od w zł, do 10 wierszy)</span><textarea class="fi" name="ceny" rows="3" placeholder="Wygłuszenie drzwi; 1390"></textarea></label>'+
     '<label class="mke-f mke-lng"><span>Wklejony tekst (opcjonalnie)</span><textarea class="fi" name="surowe" rows="4" maxlength="4000"></textarea></label></div>'+
     '<p class="note">Telefony w tekście zamienią się na [telefon]. Bez imion i nazwisk autorów opinii.</p>'+
     '<div class="row"><button type="submit" class="btn sm"'+(MK.busy?' disabled':'')+'>Dodaj obserwację</button></div></form></details>';
@@ -8118,7 +8136,12 @@ document.addEventListener('submit',ev=>{
     return mkSend(pid,'/api/marketing/propozycja/przyjmij',B,()=>{MK.pf='';return 'Przyjęto propozycję'+(B.co?' ze zmianą':'')+'. Decyzja jest w rejestrze.'})}
   if(k==='k-dodaj'){const g=n=>{const x=f.querySelector('[name='+n+']');return x?x.value.trim():''},firma=g('firma_inna')||g('firma'),opis=g('opis'),link=g('link');
     if(!firma){say('Wybierz firmę albo wpisz inną.');return}if(!opis){say('Wpisz krótki opis.');return}if(link&&!mkHref(link)){say('Link musi zaczynać się od https:// albo http://.');return}
+    const CR=g('ceny').split('\n').map(x=>x.trim()).filter(Boolean);if(CR.length>10){say('Najwyżej 10 wierszy cen.');return}let zla='';
+    const ceny=CR.map(x=>{const i=x.lastIndexOf(';'),us=(i<0?'':x.slice(0,i)).trim(),c=(i<0?x:x.slice(i+1)).replace(/zł/i,'').replace(/\s/g,'').replace(',','.');
+      if(!us||c===''||!isFinite(+c)){zla=x;return null}return {usluga:us,cena_od:+c}});
+    if(zla){say('Popraw wiersz cen: „'+zla+'” (usługa; cena od).');return}
     const w={firma:firma,kanal:g('kanal')||'inne',co:g('co')||'inne',opis:opis,link:link||null,surowe:g('surowe')||null,zbieranie:null,zrodlo:'panel'};if(g('kiedy'))w.kiedy=g('kiedy');
+    if(ceny.length)w.ceny=ceny;if(g('aktywna_od'))w.aktywna_od=g('aktywna_od');
     return mkSend(pid,'/api/marketing/wpis',{rodzaj:'konkurencja',wpis:w},d=>d.duplikat||(d.liczby||{}).duplikat||(d.wpis||{}).duplikat?'Taka obserwacja już jest w rejestrze.':'Dodano obserwację'+(d.wpis&&d.wpis.id?' '+d.wpis.id:'')+'.')}
   if(k==='p-odrzuc'){const t=f.querySelector('[name=powod]'),pw=t.value.trim();if(!pw){say('Podaj powód odrzucenia.');t.focus();return}
     return mkSend(pid,'/api/marketing/propozycja/odrzuc',{id:f.dataset.id,powod:pw},()=>{MK.pf='';return 'Odrzucono propozycję. Zapisano decyzję „Nie robić”.'})}

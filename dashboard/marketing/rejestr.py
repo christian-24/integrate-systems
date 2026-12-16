@@ -76,7 +76,7 @@ MIERNIKI = ("kontakty", "koszt_kontaktu", "wydane", "zasieg", "ogledziny", "klie
 STANY_PROPOZYCJI = ("czeka", "kolejka", "przyjeta", "odrzucona", "wygasla")
 STANY_WYKONANIA = ("czeka", "wykonana", "niewykonana")
 ZRODLA_WYKONANIA = ("rejestr", "wlasciciel")
-SWIATLA_OCENY = ("zielone", "zolte", "czerwone", "za_wczesnie", "brak_danych")
+SWIATLA_OCENY = ("zielone", "zolte", "czerwone", "za_wczesnie", "brak_danych", "nie_dotyczy")
 LIMIT_ZGODNOSCI = 20
 
 _KATALOG_PANELU = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -541,7 +541,7 @@ def klucz(rodzaj, w):
     if rodzaj == "propozycje":
         return (w.get("klucz"), w.get("kiedy"))
     if rodzaj == "konkurencja":
-        return klucze_obserwacji(w)[0] + (ceny_obserwacji(w),)
+        return klucze_obserwacji(w)[0] + (ceny_obserwacji(w), w.get("kiedy"))
     return None
 
 
@@ -570,13 +570,18 @@ def ceny_obserwacji(w):
 
 def duplikat_obserwacji(lista, w):
     """Istniejąca obserwacja z tym samym kluczem co w (albo None). Inna lista cen (po normalizacji: usługa i cena)
-    niż w istniejącej obserwacji o tym samym kluczu to nowy fakt, nie duplikat (np. nowy cennik pod tym samym
-    adresem)."""
+    niż w najnowszej istniejącej obserwacji o tym samym kluczu to nowy fakt, nie duplikat (np. nowy cennik pod tym
+    samym adresem); starsze obserwacje nie są brane pod uwagę."""
     kl = set(klucze_obserwacji(w))
-    ceny = ceny_obserwacji(w)
-    for x in lista or []:
-        if isinstance(x, dict) and kl & set(klucze_obserwacji(x)) and ceny_obserwacji(x) == ceny:
-            return x
+    najnowsza = None
+    for i, x in enumerate(lista or []):
+        if isinstance(x, dict) and kl & set(klucze_obserwacji(x)):
+            znak = (W.parse_kiedy(x.get("kiedy")) or datetime.datetime.min, i)
+            if najnowsza is None or znak >= najnowsza[0]:
+                najnowsza = (znak, x)
+    # porównanie tylko z najnowszą obserwacją o tym kluczu: powrót ceny 1590 → 1190 → 1590 to nowy fakt
+    if najnowsza is not None and ceny_obserwacji(najnowsza[1]) == ceny_obserwacji(w):
+        return najnowsza[1]
     return None
 
 

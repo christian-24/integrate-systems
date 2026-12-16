@@ -476,7 +476,7 @@ def decyzje_widok(pid):
            "czeka": sum(1 for x in prop if x.get("stan") == "czeka"),
            "kolejka": sum(1 for x in prop if x.get("stan") == "kolejka"),
            "decyzje": decyzje,
-           "kierunek": H.kierunek(dec, H.katalog(rej, p["pid"]), teraz, kurs),
+           "kierunek": H.kierunek(dec, H.katalog(rej, p["pid"]), teraz, kurs, dane),
            "harmonogram": harmonogram_widok(p["pid"], kurs, teraz), "analiza": _orkiestrator_stan(p["pid"])}
     if dane.get("_blad"):
         out["blad_rejestru"] = _czysty(dane["_blad"])
@@ -1082,7 +1082,7 @@ def _dane_wpis(pid, wynik, dane, teraz, kurs=None):
     liczby i słowa, bez wpisów rejestru)."""
     out = _swiatlo(wynik)
     out["propozycje_czeka"] = _czeka(dane)
-    out["kierunek"] = H.kierunek(_decyzje_m(), H.katalog(_rejestr(), pid), teraz, kurs).get("trend") or \
+    out["kierunek"] = H.kierunek(_decyzje_m(), H.katalog(_rejestr(), pid), teraz, kurs, dane).get("trend") or \
         "za_malo_danych"
     return out
 

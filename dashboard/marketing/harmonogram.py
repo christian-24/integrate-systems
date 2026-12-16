@@ -45,7 +45,7 @@ HISTORIA = "historia-kontroli.jsonl"
 HISTORIA_MAX = 2000
 LINK = "#marketing"
 TRENDY = {"lepiej": "lepiej", "gorzej": "gorzej", "bez_zmian": "bez zmian"}
-OCENY = {"zielone": "zadziałała", "zolte": "bez wyraźnej zmiany", "czerwone": "nie zadziałała",
+OCENY = {"zielone": "zadziałała", "zolte": "bez zmiany", "czerwone": "nie zadziałała",
          "brak_danych": "brak danych do oceny"}
 _GODZINA = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
 
@@ -348,10 +348,13 @@ def _przyjmuje_kw(fn, nazwa):
         return False
 
 
-def kierunek(dec, kat, teraz, kurs=None):
-    """decyzje.kierunek(historia, teraz[, kurs=kurs]); bez modułu albo historii: za_malo_danych."""
+def kierunek(dec, kat, teraz, kurs=None, dane=None):
+    """decyzje.kierunek(historia, teraz[, kurs=kurs, dane=dane]); z `dane` cele liczone dokładnie z rejestru (okno
+    7 dni wobec poprzednich 7); bez modułu albo historii: za_malo_danych."""
     try:
         kw = {"kurs": kurs} if kurs is not None and _przyjmuje_kw(dec.kierunek, "kurs") else {}
+        if dane is not None and _przyjmuje_kw(dec.kierunek, "dane"):
+            kw["dane"] = dane
         k = dec.kierunek(czytaj_historie(dec, kat), teraz, **kw)
         if isinstance(k, dict) and k.get("trend"):
             return k
@@ -510,13 +513,15 @@ def ocen_decyzje(rej, pid, dec, teraz, dane=None):
     po_id = {d.get("id"): d for d in (dane or {}).get("decyzje") or [] if isinstance(d, dict)}
     out = []
     for x in lista or []:
-        sw = (x.get("ocena") or {}).get("swiatlo") if isinstance(x, dict) else None
-        if sw in (None, "za_wczesnie"):
+        o = x.get("ocena") if isinstance(x, dict) else None
+        sw = (o or {}).get("swiatlo")
+        if sw in (None, "za_wczesnie") or _zasada(o):
             continue
         if x.get("id") not in po_id:
             po_id = {d.get("id"): d for d in rej.wczytaj(pid).get("decyzje") or [] if isinstance(d, dict)}
         d = po_id.get(x.get("id")) or {}
-        out.append({"id": x.get("id"), "kiedy": d.get("kiedy"), "kto": d.get("kto"), "swiatlo": sw})
+        out.append({"id": x.get("id"), "kiedy": d.get("kiedy"), "kto": d.get("kto"), "swiatlo": sw,
+                    "tekst": ocena_tekst(o)})
     return out
 
 
@@ -565,7 +570,11 @@ def kontrola_projektu(p, rej, teraz, blokada=None, zapis_lock=None):
         out["oceny"] = ocen_decyzje(rej, pid, dec, teraz, dane)
     except Exception as e:  # noqa: BLE001
         out["bledy"].append(_czysty("Decyzje nie ocenione (%s)." % (str(e)[:200] or type(e).__name__)))
-    out["kierunek"] = kierunek(dec, kat, teraz, kurs)
+    try:
+        dane_k = rej.wczytaj(pid)
+    except Exception:  # noqa: BLE001
+        dane_k = None
+    out["kierunek"] = kierunek(dec, kat, teraz, kurs, dane_k)
     return out
 
 
@@ -596,7 +605,54 @@ def _bez_osob_tekst(tekst, limit=60):
     t = re.sub(r"\s+", " ", _LEADY.sub("leady", _czysty(tekst))).strip()
     if W.ma_telefon(t):
         return "[opis z numerem pominięty]"
-    return t if len(t) <= limit else t[:limit - 3].rstrip() + "..."
+    return _skroc(t, limit)
+
+
+def _skroc(t, limit):
+    """Tekst do `limit` znaków, cięty na granicy słowa, z wielokropkiem."""
+    if len(t) <= limit:
+        return t
+    cut = t[:limit - 3]
+    spacja = cut.rfind(" ")
+    if spacja >= limit // 2:
+        cut = cut[:spacja]
+    return cut.rstrip(" ,;:.-") + "..."
+
+
+def _kropka(t):
+    """Zdanie zakończone kropką; wielokropek i inne znaki końca zostają."""
+    t = (t or "").strip()
+    return t if not t or t.endswith((".", "!", "?")) else t + "."
+
+
+def _prefiks_obserwacji():
+    try:
+        return _m("rejestr").PREFIKSY.get("konkurencja") or "o"
+    except Exception:  # noqa: BLE001
+        return "o"
+
+
+def _zasada(o):
+    """Ocena decyzji, która jest zasadą (np. „Bez gratisów”), a nie działaniem: bez zgłaszania."""
+    if not isinstance(o, dict):
+        return False
+    return o.get("swiatlo") == "nie_dotyczy" or o.get("zasada") is True or "zasada" in W.norm(o.get("zdanie") or "")
+
+
+def ocena_tekst(o):
+    """Krótki powód oceny: z `zdanie` (nie wiem, czy wykonana; niewykonana; za mało danych), inaczej ze światła."""
+    if not isinstance(o, dict):
+        return "bez oceny"
+    z = W.norm(o.get("zdanie") or "")
+    if "nie wiem, czy wykonana" in z:
+        return "nie wiem, czy wykonana"
+    if z.startswith("niewykonana"):
+        return "niewykonana"
+    if "za malo" in z:
+        return "za mało danych"
+    if o.get("swiatlo") == "za_wczesnie":
+        return "za wcześnie"
+    return OCENY.get(o.get("swiatlo"), "ocena gotowa")
 
 
 def _czerwone(wynik):
@@ -617,9 +673,9 @@ def _zdania(lista, ile=2, reszta_tekst="innych"):
     """Po jednym zdaniu na pozycję (do 120 znaków), najwyżej `ile`, dalej „I N innych.”."""
     out = []
     for z in lista[:ile]:
-        t = _bez_osob_tekst(z, 120).rstrip(".")
+        t = _kropka(_bez_osob_tekst(z, 120))
         if t:
-            out.append(t + ".")
+            out.append(t)
     if len(lista) > ile:
         out.append("I %d %s." % (len(lista) - ile, reszta_tekst))
     return " ".join(out)
@@ -651,7 +707,8 @@ def tekst_powiadomienia(nazwa, info, poprzednie, dane, zmiany_konkurencji=None):
     trend = (info.get("kierunek") or {}).get("trend") or "za_malo_danych"
     ids = [d.get("id") for d in decyzje if d.get("id")]
     czeka, kolejka = czekajace(dane.get("propozycje"))
-    obs_max = max([0] + [_numer(o.get("id"), "k") for o in dane.get("konkurencja") or [] if isinstance(o, dict)])
+    pref = _prefiks_obserwacji()
+    obs_max = max([0] + [_numer(o.get("id"), pref) for o in dane.get("konkurencja") or [] if isinstance(o, dict)])
     virale = [v for v in info.get("virale") or [] if isinstance(v, dict) and v.get("id")]
     pop = poprzednie or {}
     oceny_znane = dict(pop.get("oceny") or {})
@@ -680,28 +737,33 @@ def tekst_powiadomienia(nazwa, info, poprzednie, dane, zmiany_konkurencji=None):
                 s = "%s (%s)" % (s, d) if s else d
             czesci.append(s + ".")
     # najważniejsza propozycja: przy nowych propozycjach albo zmianie najważniejszej
-    if czeka and (info.get("nowe") or (poprzednie is not None and nowy["top"] != poprzednie.get("top"))):
-        s = "Do decyzji: %s." % _bez_osob_tekst(czeka[0].get("co"), 120).rstrip(".")
+    nowe_ids = {x.get("id") for x in info.get("nowe") or [] if isinstance(x, dict)}
+    czeka_nowe = [x for x in czeka if x.get("id") in nowe_ids]
+    glowna = czeka_nowe[0] if czeka_nowe else (czeka[0] if czeka and poprzednie is not None
+                                               and nowy["top"] != poprzednie.get("top") else None)
+    if glowna is not None:
+        s = "Do decyzji: %s" % _kropka(_bez_osob_tekst(glowna.get("co"), 120))
         reszta = len(czeka) - 1 + kolejka
         if reszta:
             s += " Pozostałe propozycje: %d." % reszta
         czesci.append(s)
+    elif nowe_ids:
+        czesci.append("Nowe propozycje w kolejce: %d." % len(nowe_ids))
     # oceny: tylko zmiana światła (brak danych raz)
     oceny = []
     for o in info.get("oceny") or []:
         sw = o.get("swiatlo")
-        if sw in (None, "za_wczesnie") or oceny_znane.get(o.get("id")) == sw:
+        tekst_o = o.get("tekst") or OCENY.get(sw, "ocena gotowa")
+        if sw in (None, "za_wczesnie", "nie_dotyczy") or o.get("zasada") or oceny_znane.get(o.get("id")) == tekst_o:
             continue
-        oceny_znane[o.get("id")] = sw
-        oceny.append(o)
+        oceny_znane[o.get("id")] = tekst_o
+        oceny.append(dict(o, tekst=tekst_o))
     nowy["oceny"] = {k: v for k, v in oceny_znane.items() if k in set(ids)}
     if len(oceny) == 1:
         o = oceny[0]
-        czesci.append("Decyzja z %s oceniona: %s." % (_dzien(o.get("kiedy")) or "?",
-                                                       OCENY.get(o.get("swiatlo"), "ocena gotowa")))
+        czesci.append("Decyzja z %s oceniona: %s." % (_dzien(o.get("kiedy")) or "?", o["tekst"]))
     elif oceny:
-        czesci.append("Oceny decyzji: %s." % _lista(["z %s %s" % (_dzien(o.get("kiedy")) or "?",
-                                                                    OCENY.get(o.get("swiatlo"), "ocena gotowa"))
+        czesci.append("Oceny decyzji: %s." % _lista(["z %s %s" % (_dzien(o.get("kiedy")) or "?", o["tekst"])
                                                        for o in oceny]))
     if poprzednie is not None:
         znane = set(poprzednie.get("decyzje") or [])
@@ -712,11 +774,11 @@ def tekst_powiadomienia(nazwa, info, poprzednie, dane, zmiany_konkurencji=None):
                 dopisek = ", ".join(x for x in (_bez_osob_tekst(d.get("kto"), 20), _dzien(d.get("kiedy"))) if x)
                 opisy.append("%s (%s)" % (_bez_osob_tekst(d.get("co")), dopisek) if dopisek
                              else _bez_osob_tekst(d.get("co")))
-            czesci.append("Nowe decyzje: %s." % _lista(opisy).rstrip("."))
+            czesci.append("Nowe decyzje: %s" % _kropka(_lista(opisy)))
         przed_obs = poprzednie.get("obs_max")
         if isinstance(przed_obs, int):
             zm = [z.get("zdanie") for z in zmiany_konkurencji or [] if isinstance(z, dict) and z.get("zdanie")
-                  and any(_numer(i, "k") > przed_obs for i in z.get("wpisy") or [])]
+                  and any(_numer(i, pref) > przed_obs for i in z.get("wpisy") or [])]
             if zm:
                 czesci.append("Konkurencja: %s" % _zdania(zm, 2, "innych firm z nowościami"))
         znane_v = set(poprzednie.get("virale") or [])
@@ -762,7 +824,10 @@ def podsumowanie_tygodnia(nazwa, dane, dec, kat, teraz, kurs, zmiany_konkurencji
     ocena), konkurencja. Bez danych osób."""
     od = teraz - datetime.timedelta(days=7)
     zakres = "%s-%s" % (_dzien(od), _dzien(teraz - datetime.timedelta(days=1)))
-    cele = _cele_tygodnia(dec, kat, teraz, kurs) if dec is not None else []
+    cele = [c for c in (_cele_tygodnia(dec, kat, teraz, kurs) if dec is not None else [])
+            if isinstance(c[1], (int, float)) and not isinstance(c[1], bool)]
+    okres_od = W.parse_kiedy(((kurs or {}).get("okres") or {}).get("od"))
+    przed_okresem = okres_od is not None and teraz < okres_od
     decyzje = [d for d in dane.get("decyzje") or [] if isinstance(d, dict)
                and od <= (W.parse_kiedy(d.get("kiedy")) or datetime.datetime.min) < teraz]
     decyzje.sort(key=lambda d: str(d.get("kiedy") or ""))
@@ -771,9 +836,15 @@ def podsumowanie_tygodnia(nazwa, dane, dec, kat, teraz, kurs, zmiany_konkurencji
 
     def ocena(d):
         o = d.get("ocena") if isinstance(d.get("ocena"), dict) else None
-        return OCENY.get(o.get("swiatlo"), "za wcześnie") if o else "bez oceny"
+        if _zasada(o):
+            return "zasada, bez oceny"
+        return ocena_tekst(o) if o else "bez oceny"
     md = ["# Tydzień marketingu: %s, %s" % (_bez_osob_tekst(nazwa, 80), zakres), "", "## Cele (teraz i tydzień wcześniej)", ""]
-    md += ["- %s: %s (tydzień wcześniej %s)" % (n, _liczba_pl(a), _liczba_pl(b)) for n, a, b in cele] or ["- Brak celów w kursie."]
+    if przed_okresem:
+        md += ["- Okres kursu od %s." % _dzien(okres_od)]
+    else:
+        md += ["- %s: %s (tydzień wcześniej %s)" % (n, _liczba_pl(a), _liczba_pl(b)) for n, a, b in cele] or \
+            ["- Brak wartości celów."]
     md += ["", "## Decyzje tygodnia", ""]
     md += ["- %s (%s, %s): %s" % (_bez_osob_tekst(d.get("co"), 200), _bez_osob_tekst(d.get("kto"), 20),
                                   _dzien(d.get("kiedy")), ocena(d)) for d in decyzje] or ["- Brak decyzji."]
@@ -781,11 +852,26 @@ def podsumowanie_tygodnia(nazwa, dane, dec, kat, teraz, kurs, zmiany_konkurencji
     md += ["- %s" % _bez_osob_tekst(z, 300) for z in konk] or ["- Bez nowych obserwacji."]
     md += ["", "## Propozycje", "", "- Do decyzji: %d, w kolejce: %d." % (len(czeka), kolejka), ""]
     czesci = ["Marketing %s: tydzień %s." % (_bez_osob_tekst(nazwa, 80), zakres)]
-    if cele:
-        czesci.append("Cele: %s." % _lista(["%s %s (było %s)" % (n, _liczba_pl(a), _liczba_pl(b)) for n, a, b in cele]))
-    ocenione = [d for d in decyzje if isinstance(d.get("ocena"), dict)]
-    czesci.append("Decyzje tygodnia: %d%s." % (len(decyzje), ", ocenione %d (zadziałało %d)" % (
-        len(ocenione), sum(1 for d in ocenione if d["ocena"].get("swiatlo") == "zielone")) if ocenione else ""))
+    if przed_okresem:
+        czesci.append("Okres kursu od %s." % _dzien(okres_od))
+    elif cele:
+        czesci.append("Cele: %s." % _lista(["%s %s (było %s)" % (n, _liczba_pl(a), _liczba_pl(b)) if
+                                            isinstance(b, (int, float)) and not isinstance(b, bool) else
+                                            "%s %s" % (n, _liczba_pl(a)) for n, a, b in cele]))
+    kto = {}
+    for d in decyzje:
+        k = _bez_osob_tekst(d.get("kto") or "inne", 20)
+        kto[k] = kto.get(k, 0) + 1
+    ocenione = [d for d in decyzje if isinstance(d.get("ocena"), dict) and not _zasada(d["ocena"])
+                and d["ocena"].get("swiatlo") not in ("za_wczesnie",)]
+    s = "Decyzje tygodnia: %d" % len(decyzje)
+    if kto:
+        s += " (%s)" % ", ".join("%s %d" % (k, n) for k, n in sorted(kto.items(), key=lambda x: -x[1]))
+    if ocenione:
+        s += ", ocenione %d (zadziałało %d)" % (len(ocenione),
+                                               sum(1 for d in ocenione if d["ocena"].get("swiatlo") == "zielone"))
+    czesci.append(s + ".")
+    czesci.append("Do decyzji: %d." % len(czeka))
     if konk:
         czesci.append("Konkurencja: %s" % _zdania(konk, 1, "innych firm z nowościami"))
     return _czysty(" ".join(czesci)), _czysty("\n".join(md))

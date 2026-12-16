@@ -292,7 +292,8 @@ class SilnikPanel(unittest.TestCase):
         self.assertIn("const MK_SUBS=[['kr','Kierunek'],['dc','Decyzje'],['rn','Rynek'],['rj','Rejestr'],['pl','Plan'],['dk','Dokumenty']];", html)
         for s in ("/api/marketing/decyzje", "/api/marketing/rynek", "/api/marketing/obserwacja?project=",
                   "/api/marketing/propozycja/przyjmij", "/api/marketing/propozycja/odrzuc", "/api/marketing/konkurencja/zbierz",
-                  "/api/marketing/decyzja/wykonanie", "rodzaj:'konkurencja'", 'rel="noopener noreferrer"', "propozycje_czeka"):
+                  "/api/marketing/decyzja/wykonanie", "rodzaj:'konkurencja'", 'rel="noopener noreferrer"', "propozycje_czeka",
+                  "nie_dotyczy:['out','Zasada']", "brak_dostepu_gdzie", "w.ceny=ceny", "w.aktywna_od="):
             self.assertIn(s, html)
 
 

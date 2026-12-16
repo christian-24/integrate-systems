@@ -69,6 +69,9 @@ AKTYWNE = ("czeka", "kolejka")
 LIMIT_CZEKA = 3
 DNI_WAZNOSCI = 7
 DOBA_EMISJI = datetime.timedelta(hours=24)
+OKNO_WYKONANIA = datetime.timedelta(days=3)     # zmiana w rejestrze potwierdza decyzję, gdy jest do 3 dni po niej
+_ZASADA = re.compile(r"^(bez |nigdy|zawsze|zasada|nie dawac|nie dajemy|nie robimy)|\bbudzet\w*( reklam\w*)? (ok\. |okolo )?"
+                     r"[\d ]+ ?zl (miesiecznie|na miesiac|mies)")
 RANGA = {"czerwone": 3, "zolte": 2, "brak_danych": 1, "zielone": 0}
 WERDYKT = {"zielone": "Zadziałała.", "zolte": "Bez zmiany.", "czerwone": "Nie zadziałała."}
 
@@ -344,14 +347,35 @@ def _wygas_stare(dane, teraz, wygasle):
                 _wygas(p, teraz, "bez decyzji przez %d dni" % DNI_WAZNOSCI, wygasle)
 
 
+def _otwarta_decyzja_kanalu(dane, teraz):
+    """Otwarta decyzja (bez wyniku, kiedy <= teraz < sprawdzic_po) o włączeniu albo wyłączeniu kampanii
+    kontaktowej: wtedy grupa „kanal” (brak kontaktów, wyłączony kanał) nie daje propozycji."""
+    for d in (dane or {}).get("decyzje") or []:
+        if not isinstance(d, dict) or d.get("wynik"):
+            continue
+        t, sp = R.parse(d.get("kiedy")), R.parse(d.get("sprawdzic_po"))
+        if t is None or sp is None or t > teraz or sp <= teraz:
+            continue
+        n = W.norm(d.get("co"))
+        if n.startswith("nie robic"):
+            continue
+        stan_k = {R.K(nazwa): (nazwa, s) for nazwa, s in _stan_przed({"dane": dane, "teraz": t}, t).items()}
+        if any((dz["wlacz"] or dz["wylacz"]) and R.kontaktowa(dz["k"]) for dz in _dzialania(dane, d, n, stan_k)):
+            return d
+    return None
+
+
 def kandydaci_z_kontroli(dane, wynik_kontroli, teraz):
     """Propozycje z wyniku kontroli przed porównaniem z rejestrem: reguły z działaniem, bez obiektów z otwartą
     decyzją, połączone w grupy działań (GRUPY). [propozycja bez id]."""
     wyniki = [w for w in (wynik_kontroli or {}).get("wyniki") or [] if isinstance(w, dict) and w.get("id")]
     grupy = {}
+    kanal_w_toku = _otwarta_decyzja_kanalu(dane, teraz)
     for w in sorted(wyniki, key=lambda w: R.priorytet(w["id"])):
         if not _ma_dzialanie(w, dane, teraz):
             continue
+        if kanal_w_toku and GRUPA_REGULY.get(w["id"]) == "kanal":
+            continue                # decyzja o włączeniu albo wyłączeniu kampanii kontaktowej czeka na ocenę
         ob = _obiekt_wyniku(dane, w)
         if ob and otwarta_decyzja(dane, ob, teraz):
             continue
@@ -388,7 +412,10 @@ def propozycje_z_kontroli(dane, wynik_kontroli, teraz=None):
             continue
         reg = [r for r in (p.get("reguly") or [p.get("regula")]) if r in znane]
         powod = None
-        if reg and not set(reg) & dzialajace:
+        dk = _otwarta_decyzja_kanalu(dane, teraz) if set(reg) & set(GRUPY["kanal"]) else None
+        if dk is not None:
+            powod = "otwarta decyzja %s o kanale (ocena %s)" % (dk.get("id") or "", W.dzien_pl(dk.get("sprawdzic_po")))
+        elif reg and not set(reg) & dzialajace:
             zielone = all(po_id.get(r, {}).get("swiatlo") in ("zielone", None) for r in reg)
             powod = ("reguła %s zielona" if zielone else "reguła %s bez działania") % ", ".join(reg)
         elif p.get("obiekt"):
@@ -436,6 +463,15 @@ def _intencje(dane, p, stan_k):
         if re.search(r"\bzostaw", z):
             for k in _kampanie_w_tekscie(dane, z)[:1]:
                 out.add(("zostaw", R.K(k["nazwa"])))
+    return out
+
+
+def _akcje(intencje, stan_k):
+    """Działania z intencji: {(kampania, "+"|"-")}; „zostaw X”, gdy X jest wyłączona, znaczy „włącz X”."""
+    out = {(kn, z) for kn, z in intencje if kn != "zostaw"}
+    for kn, x in intencje:
+        if kn == "zostaw" and (stan_k.get(x) or (None, {}))[1].get("stan") == "wyl":
+            out.add((x, "+"))
     return out
 
 
@@ -509,6 +545,19 @@ def scal_propozycje(dane, nowe_z_kontroli, nowe_z_rynku, profil=None, kurs=None,
     zostaja = []
     for p in sorted(aktywne + kandydaci, key=_klucz_kolejnosci):
         intencje = _intencje(dane, p, stan_k)
+        akcje = _akcje(intencje, stan_k)
+        wspolna = next((q for q, iq in zostaja if akcje and _akcje(iq, stan_k) == akcje), None)
+        if wspolna is not None:
+            # to samo działanie (np. „włącz Wiadomości” z kanału i „zostaw wyłączone Wiadomości” z rozproszenia):
+            # jedna propozycja, reguły drugiej dopisane do pierwszej
+            dodane = [r for r in p.get("reguly") or [] if r not in (wspolna.get("reguly") or [])]
+            if dodane and wspolna.get("zrodlo_prop") == "kontrola":
+                wspolna["reguly"] = list(wspolna.get("reguly") or []) + dodane
+                if wspolna.get("id"):
+                    zmienione.append(wspolna.get("id"))
+            if p.get("id"):
+                _wygas(p, t, "połączona z %s (to samo działanie)" % (wspolna.get("id") or "nową propozycją"), wygasle)
+            continue
         kolizja = next((q for q, iq in zostaja if _sprzeczne(dane, intencje, iq)), None)
         if kolizja is not None:
             if p.get("id"):
@@ -1132,7 +1181,7 @@ def wykonanie(dane, decyzja, teraz=None):
     zdarzenia = []
     for z in (dane or {}).get("zdarzenia") or []:
         kz = R.parse(z.get("kiedy")) if isinstance(z, dict) else None
-        if kz is not None and t <= kz <= teraz:
+        if kz is not None and t <= kz <= min(teraz, t + OKNO_WYKONANIA):
             zdarzenia.append((kz, z))
     ostatnie = None
     for dz in dzialania:
@@ -1184,6 +1233,20 @@ def _ctx_oceny(dane, teraz):
     return ctx
 
 
+def zasada_nie_dzialanie(dane, decyzja):
+    """True dla decyzji, która jest zasadą, a nie działaniem („Bez gratisów i rabatów”, „Budżet reklam ok. 1 500 zł
+    miesięcznie”): bez działania na kampanii (włącz, wyłącz, budżet dzienny), treść w postaci zasady."""
+    n = W.norm((decyzja or {}).get("co"))
+    if not n or n.startswith("nie robic") or not _ZASADA.search(n):
+        return False
+    t = R.parse((decyzja or {}).get("kiedy"))
+    stan_k = {}
+    if t is not None:
+        stan_k = {R.K(nazwa): (nazwa, s) for nazwa, s in _stan_przed({"dane": dane or {}, "teraz": t}, t).items()}
+    return not any(dz["wylacz"] or dz["wlacz"] or dz["b"] is not None
+                   for dz in _dzialania(dane or {}, decyzja, n, stan_k))
+
+
 def ocena_decyzji(dane, decyzja, teraz=None, okno_dni=7):
     """{"kiedy","swiatlo","zdanie","przed","po"}: miernik decyzji w oknie przed `kiedy` i po nim (tej samej długości,
     najwyżej okno_dni, do chwili ostatnich danych). Przed sprawdzic_po (bez niego: kiedy + okno) = za_wczesnie.
@@ -1197,6 +1260,10 @@ def ocena_decyzji(dane, decyzja, teraz=None, okno_dni=7):
     if t is None:
         out["zdanie"] = "Decyzja bez daty: nie da się jej ocenić."
         return out
+    if zasada_nie_dzialanie(dane, decyzja):
+        out["swiatlo"] = "nie_dotyczy"
+        out["zdanie"] = "Zasada, nie działanie: bez oceny skutku."
+        return out
     okno = datetime.timedelta(days=okno_dni)
     sp = R.parse(decyzja.get("sprawdzic_po")) or t + okno
     wczesnie = teraz < sp
@@ -1207,7 +1274,10 @@ def ocena_decyzji(dane, decyzja, teraz=None, okno_dni=7):
     ctx = _ctx_oceny(dane, teraz)
     kn = R.K(k["nazwa"]) if k else None
     dd = _dane_do(ctx, kn, teraz)
-    koniec = min(t + okno, teraz, dd) if dd is not None else None
+    wyk = wykonanie(dane, decyzja, teraz)
+    tw = R.parse(wyk.get("kiedy")) if wyk.get("stan") == "wykonana" else None
+    t0 = tw if tw is not None and t <= tw <= teraz else t        # okno „po” od wykonania, gdy znane
+    koniec = min(t0 + okno, teraz, dd) if dd is not None else None
     nazwa = NAZWY_MIERNIKOW[miernik] + {"kampania": " (%s)" % k["nazwa"] if k else "",
                                         "leady": " (%s)" % R.lista_tekst(sorted(
                                             set(_LEAD.findall(decyzja.get("co") or "")),
@@ -1215,16 +1285,15 @@ def ocena_decyzji(dane, decyzja, teraz=None, okno_dni=7):
                                         "calosc": " (cały marketing)"}[zakres]
     termin = "sprawdzić po %s" % W.dzien_pl(decyzja.get("sprawdzic_po")) if decyzja.get("sprawdzic_po") else \
         "ocena po %s" % R.dz(sp)
-    wyk = wykonanie(dane, decyzja, teraz)
-    if koniec is None or koniec <= t:
+    if koniec is None or koniec <= t0:
         out["swiatlo"] = "za_wczesnie" if wczesnie else "brak_danych"
         out["zdanie"] = ("Za wcześnie na ocenę (%s): brak danych po decyzji." % termin if wczesnie else
                          "Brak danych po decyzji (ostatnie dane: %s). Uzupełnij rejestr (migawki, leady) i oceń "
                          "ponownie." % (R.dz(dd) if dd else "brak"))
         return out
-    L = koniec - t
+    L = koniec - t0
     przed = _pomiar(ctx, k, leady, zakres, t - L, t)
-    po = _pomiar(ctx, k, leady, zakres, t, t + L)
+    po = _pomiar(ctx, k, leady, zakres, t0, t0 + L)
     out["przed"], out["po"] = przed, po
     dni_txt = R.dni(L.total_seconds() / 86400.0)
     a, b = przed[miernik], po[miernik]
@@ -1251,7 +1320,7 @@ def ocena_decyzji(dane, decyzja, teraz=None, okno_dni=7):
         return out
     migawkowy = miernik in ("koszt_kontaktu", "wydane", "zasieg") or (miernik == "kontakty" and zakres != "leady")
     if po["migawki"] == 0 and (migawkowy or (po["kontakty_leady"] == 0 and po["ogledziny"] == 0)):
-        out["zdanie"] = "Brak migawek po decyzji (od %s): uzupełnij rejestr i oceń ponownie." % R.dz(t)
+        out["zdanie"] = "Brak migawek po decyzji (od %s): uzupełnij rejestr i oceń ponownie." % R.dz(t0)
         return out
     if przed["migawki"] == 0 and migawkowy:
         out["zdanie"] = "Brak migawek przed decyzją: nie ma z czym porównać. %s" % porownanie
@@ -1310,6 +1379,7 @@ def _nazwy_regul():
 
 KPI_KIERUNKU = ("rozmowy_zapytania", "kontakty_7_dni", "koszt_kontaktu", "koszt_rozmowy", "koszt_zgloszenia",
                 "ogledziny", "klienci_zadatek")
+KPI_KOSZT = ("koszt_kontaktu", "koszt_rozmowy", "koszt_zgloszenia")
 
 
 def _liczba_pl(v):
@@ -1319,34 +1389,107 @@ def _liczba_pl(v):
     return t.rstrip("0").rstrip(",") if "," in t else t
 
 
-def _zdanie_regul(ref, ost, t_ref, rc, rz, zmiany):
+def _trend_regul(rc, rz):
+    if rc[1] != rc[0]:
+        return "lepiej" if rc[1] < rc[0] else "gorzej"
+    if rz[1] != rz[0]:
+        return "lepiej" if rz[1] < rz[0] else "gorzej"
+    return "bez_zmian"
+
+
+def _zdanie_regul(t_ref, rc, rz, zmiany):
     nazwy = _nazwy_regul()
     lepsze = [_male(nazwy.get(z["regula"], z["regula"])) for z in zmiany
               if z["z"] in RANGA and z["na"] in RANGA and RANGA[z["na"]] < RANGA[z["z"]]]
     gorsze = [_male(nazwy.get(z["regula"], z["regula"])) for z in zmiany
               if z["z"] in RANGA and z["na"] in RANGA and RANGA[z["na"]] > RANGA[z["z"]]]
     nowe = [_male(nazwy.get(z["regula"], z["regula"])) for z in zmiany if z["z"] is None and z["na"] is not None]
+    trend = _trend_regul(rc, rz)
     od = R.dz(t_ref)
-    if rc[0] == rc[1] and rz[0] == rz[1]:
+    if trend == "bez_zmian":
         zdanie = "Reguły bez zmian od %s: czerwone %d, żółte %d." % (od, rc[1], rz[1])
     else:
-        zdanie = "Reguły od %s: czerwone %d → %d, żółte %d → %d." % (od, rc[0], rc[1], rz[0], rz[1])
+        zdanie = "Reguły %s niż %s: czerwone %d → %d, żółte %d → %d." % (trend, od, rc[0], rc[1], rz[0], rz[1])
     if lepsze:
         zdanie += " Poprawa: %s." % R.lista_tekst(lepsze, 4)
     if gorsze:
         zdanie += " Pogorszenie: %s." % R.lista_tekst(gorsze, 4)
     if nowe:
         zdanie += " Nowe: %s." % R.lista_tekst(nowe, 4)
-    return _czysc(zdanie)
+    return trend, _czysc(zdanie)
 
 
-def kierunek(historia, teraz=None, dni=7, kurs=None):
-    """{"trend":"lepiej|gorzej|bez_zmian|za_malo_danych","zdanie","zdanie_reguly","cele":[{"id","nazwa","teraz",
-    "wczesniej","zmiana"}],"zmiany":[{"regula","z","na"}],"punkty":[{"dzien","czerwone","zolte","zielone"}]}.
-    Ostatni wpis wobec wpisu sprzed `dni` (najnowszy nie później niż teraz - dni, inaczej najstarszy).
-    Z kursem: trend z celów (kontakty, koszt kontaktu, oględziny, klienci; kierunek min/max celu), światła reguł
-    tylko w zdanie_reguly; cele bez wartości do porównania = za_malo_danych. Bez kursu: trend z liczby czerwonych,
-    potem żółtych reguł (jak w rundzie 4). Reguła, której wcześniej nie było: z = null („nowe”)."""
+def _wartosc_okna(dane, kpi, od, do, ctx):
+    """Wartość celu w oknie [od, do) z rejestru: kontakty, oględziny i klienci jako przyrost w oknie, koszt
+    kontaktu jako wydane w oknie / kontakty w oknie (None bez kontaktów)."""
+    leady = [l for l in (dane or {}).get("leady") or [] if isinstance(l, dict)]
+    kontakty = sum(1 for l in leady if od <= (R.parse(l.get("pierwszy_kontakt")) or datetime.datetime.min) < do)
+    if kpi in ("rozmowy_zapytania", "kontakty_7_dni"):
+        return kontakty
+    if kpi == "ogledziny":
+        return sum(1 for l in leady if _doszedl_w(l, R.PO_OGLEDZINACH, od, do))
+    if kpi == "klienci_zadatek":
+        return sum(1 for l in leady if _doszedl_w(l, ("zadatek", "klient"), od, do))
+    wyd, _ = R.wydatki_w(ctx, od, do)
+    return round(wyd / kontakty, 2) if kontakty else None
+
+
+def _punkt(wpisy, chwila):
+    """Najnowszy wpis historii nie później niż chwila (albo None)."""
+    lista = [h for t, h in wpisy if t <= chwila]
+    return lista[-1] if lista else None
+
+
+def _cele_kierunku(kurs, wpisy, teraz, dni, dane, od_kursu):
+    """[{"id","nazwa","teraz","wczesniej","zmiana"}, ...]: wartość celu w ostatnich `dni` dniach wobec poprzednich
+    `dni` dni. Z rejestrem (dane): liczone z rejestru w oknach. Bez rejestru: z historii jako przyrost wartości
+    narastającej (teraz - 7 dni wobec 7 - 14 dni; przed startem kursu wartość 0), koszt: wartość teraz wobec 7 dni temu."""
+    okno = datetime.timedelta(days=dni)
+    ctx = _ctx_oceny(dane, teraz) if dane else None
+    h0, h1, h2 = _punkt(wpisy, teraz), _punkt(wpisy, teraz - okno), _punkt(wpisy, teraz - 2 * okno)
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)  # noqa: E731
+
+    def z_historii(h, chwila, cid):
+        if h is not None and num((h.get("cele") or {}).get(cid)):
+            return h["cele"][cid]
+        return 0 if od_kursu is not None and chwila < od_kursu else None
+    out = []
+    for c in (kurs or {}).get("cele") or []:
+        if not isinstance(c, dict) or c.get("kpi") not in KPI_KIERUNKU or not c.get("id"):
+            continue
+        koszt = c["kpi"] in KPI_KOSZT
+        if dane:
+            b = _wartosc_okna(dane, c["kpi"], teraz - okno, teraz, ctx)
+            a = _wartosc_okna(dane, c["kpi"], teraz - 2 * okno, teraz - okno, ctx)
+        elif koszt:
+            b, a = z_historii(h0, teraz, c["id"]), z_historii(h1, teraz - okno, c["id"])
+        else:
+            v0, v1, v2 = (z_historii(h0, teraz, c["id"]), z_historii(h1, teraz - okno, c["id"]),
+                          z_historii(h2, teraz - 2 * okno, c["id"]))
+            b = v0 - v1 if num(v0) and num(v1) else None
+            a = v1 - v2 if num(v1) and num(v2) else None
+        if not (num(a) and num(b)):
+            zmiana = None
+        elif abs(b - a) < 1e-9:
+            zmiana = "bez_zmian"
+        else:
+            nizej = koszt or c.get("kierunek") == "max"
+            zmiana = "lepiej" if (b < a if nizej else b > a) else "gorzej"
+        out.append({"id": c["id"], "nazwa": c.get("nazwa") or c["id"], "teraz": b if num(b) else None,
+                    "wczesniej": a if num(a) else None, "zmiana": zmiana})
+    return out
+
+
+def kierunek(historia, teraz=None, dni=7, kurs=None, dane=None):
+    """{"trend":"lepiej|gorzej|bez_zmian|za_malo_danych","trend_reguly","zdanie","zdanie_reguly","cele":[{"id",
+    "nazwa","teraz","wczesniej","zmiana"}],"zmiany":[{"regula","z","na"}],"punkty":[{"dzien","czerwone","zolte",
+    "zielone"}]}.
+    Reguły: ostatni wpis wobec wpisu sprzed `dni` (najnowszy nie później niż teraz - dni, inaczej najstarszy);
+    reguła, której wcześniej nie było: z = null („Nowe”).
+    Z kursem i po starcie jego okresu: trend z celów (kontakty, koszt kontaktu, oględziny, klienci) jako wartość
+    w ostatnich `dni` dniach wobec poprzednich `dni` dni (z rejestru `dane`, gdy podany, inaczej z historii);
+    zdanie podaje cele i reguły, także gdy idą w różne strony. Przed startem okresu kursu i bez kursu: trend
+    z reguł (liczba czerwonych, potem żółtych)."""
     teraz = _chwila(teraz)
     wpisy = []
     for h in historia or []:
@@ -1363,7 +1506,8 @@ def kierunek(historia, teraz=None, dni=7, kurs=None):
     punkty = [{"dzien": d.strftime("%Y-%m-%d"), "czerwone": licz(h, "czerwone"), "zolte": licz(h, "zolte"),
                "zielone": licz(h, "zielone")} for d, h in sorted(po_dniu.items())]
     if len(wpisy) < 2:
-        return {"trend": "za_malo_danych", "zdanie": "Za mało kontroli w historii, żeby ocenić kierunek (%d)." % len(wpisy),
+        return {"trend": "za_malo_danych", "trend_reguly": "za_malo_danych",
+                "zdanie": "Za mało kontroli w historii, żeby ocenić kierunek (%d)." % len(wpisy),
                 "zdanie_reguly": "", "cele": [], "zmiany": [], "punkty": punkty}
     t_ost, ost = wpisy[-1]
     granica = teraz - datetime.timedelta(days=dni)
@@ -1374,53 +1518,41 @@ def kierunek(historia, teraz=None, dni=7, kurs=None):
     r_ref, r_ost = ref.get("reguly") or {}, ost.get("reguly") or {}
     zmiany = [{"regula": rid, "z": r_ref.get(rid), "na": r_ost.get(rid)}
               for rid in sorted(set(r_ref) | set(r_ost), key=R.priorytet) if r_ref.get(rid) != r_ost.get(rid)]
-    zdanie_reguly = _zdanie_regul(ref, ost, t_ref, rc, rz, zmiany)
-    od = R.dz(t_ref)
+    trend_r, zdanie_reguly = _zdanie_regul(t_ref, rc, rz, zmiany)
+    wynik = {"trend": trend_r, "trend_reguly": trend_r, "zdanie": zdanie_reguly, "zdanie_reguly": zdanie_reguly,
+             "cele": [], "zmiany": zmiany, "punkty": punkty}
     if kurs is None:
-        if rc[1] != rc[0]:
-            trend = "lepiej" if rc[1] < rc[0] else "gorzej"
-        elif rz[1] != rz[0]:
-            trend = "lepiej" if rz[1] < rz[0] else "gorzej"
-        else:
-            trend = "bez_zmian"
-        zdanie = {"lepiej": "Lepiej niż %s (reguły)." % od, "gorzej": "Gorzej niż %s (reguły)." % od,
-                  "bez_zmian": "Bez zmian od %s (reguły)." % od}[trend]
-        return {"trend": trend, "zdanie": zdanie + " " + zdanie_reguly, "zdanie_reguly": zdanie_reguly, "cele": [],
-                "zmiany": zmiany, "punkty": punkty}
-    cele = []
-    c_ref, c_ost = ref.get("cele") or {}, ost.get("cele") or {}
-    for c in (kurs or {}).get("cele") or []:
-        if not isinstance(c, dict) or c.get("kpi") not in KPI_KIERUNKU or not c.get("id"):
-            continue
-        a, b = c_ref.get(c["id"]), c_ost.get(c["id"])
-        num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)  # noqa: E731
-        if not (num(a) and num(b)):
-            zmiana = None
-        elif abs(b - a) < 1e-9:
-            zmiana = "bez_zmian"
-        else:
-            zmiana = "lepiej" if (b < a if c.get("kierunek") == "max" else b > a) else "gorzej"
-        cele.append({"id": c["id"], "nazwa": c.get("nazwa") or c["id"], "teraz": b if num(b) else None,
-                     "wczesniej": a if num(a) else None, "zmiana": zmiana or "bez_zmian", "_porownywalny": zmiana})
-    porown = [c for c in cele if c["_porownywalny"]]
+        return wynik
+    od_kursu = R.parse(((kurs or {}).get("okres") or {}).get("od"))
+    if od_kursu is not None and teraz < od_kursu:
+        wynik["zdanie"] = _czysc("Okres kursu zaczyna się %s, do tego czasu kierunek z reguł. %s"
+                                 % (R.dzien(od_kursu), zdanie_reguly))
+        return wynik
+    cele = _cele_kierunku(kurs, wpisy, teraz, dni, dane, od_kursu)
+    porown = [c for c in cele if c["zmiana"]]
     for c in cele:
-        c.pop("_porownywalny")
+        c["zmiana"] = c["zmiana"] or "bez_zmian"
+    wynik["cele"] = cele
     if not porown:
-        return {"trend": "za_malo_danych", "zdanie": "Cele kursu bez wartości do porównania z %s." % od,
-                "zdanie_reguly": zdanie_reguly, "cele": cele, "zmiany": zmiany, "punkty": punkty}
+        wynik["trend"] = "za_malo_danych"
+        wynik["zdanie"] = _czysc("Cele kursu bez wartości do porównania (ostatnie %d dni wobec poprzednich). %s"
+                                 % (dni, zdanie_reguly))
+        return wynik
     lep = [c for c in porown if c["zmiana"] == "lepiej"]
     gor = [c for c in porown if c["zmiana"] == "gorzej"]
     trend = "lepiej" if len(lep) > len(gor) else "gorzej" if len(gor) > len(lep) else "bez_zmian"
     opis = lambda c: "%s %s → %s" % (_male(c["nazwa"]), _liczba_pl(c["wczesniej"]), _liczba_pl(c["teraz"]))  # noqa
-    zdanie = {"lepiej": "Lepiej niż %s" % od, "gorzej": "Gorzej niż %s" % od, "bez_zmian": "Bez zmian od %s" % od}[trend]
     czesci = []
     if lep:
         czesci.append("lepiej: %s" % R.lista_tekst([opis(c) for c in lep], 4, "; "))
     if gor:
         czesci.append("gorzej: %s" % R.lista_tekst([opis(c) for c in gor], 4, "; "))
-    zdanie += (": " + "; ".join(czesci) if czesci else ": cele bez zmian") + "."
-    return {"trend": trend, "zdanie": _czysc(zdanie), "zdanie_reguly": zdanie_reguly, "cele": cele, "zmiany": zmiany,
-            "punkty": punkty}
+    slowo = {"lepiej": "lepiej", "gorzej": "gorzej", "bez_zmian": "bez zmian"}[trend]
+    zdanie = "Cele %s (ostatnie %d dni wobec poprzednich %d): %s." % (slowo, dni, dni,
+                                                                      "; ".join(czesci) or "bez zmian")
+    wynik["trend"] = trend
+    wynik["zdanie"] = _czysc("%s %s" % (zdanie, zdanie_reguly))
+    return wynik
 
 
 def katalog_projektu(rejestr, pid):
@@ -1596,6 +1728,10 @@ def zapisz_oceny(rejestr, pid, teraz=None, okno_dni=7):
             o = ocena_decyzji(dane, d, teraz, okno_dni)
             if _bez_kiedy(d.get("ocena")) != _bez_kiedy(o):
                 d["ocena"] = o
+                zmienione[d.get("id")] = d
+            if d.get("wykonanie") is None and o["swiatlo"] == "zolte" and o["zdanie"].startswith("Nie wiem"):
+                # panel pokazuje przyciski wykonana / niewykonana tylko przy polu wykonanie
+                d["wykonanie"] = {"stan": "czeka", "kiedy": None, "zrodlo": "rejestr"}
                 zmienione[d.get("id")] = d
         if not zmienione:
             return 204, None, []                       # nic się nie zmieniło: transakcja nie zapisuje pliku
