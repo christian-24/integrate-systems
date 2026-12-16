@@ -842,3 +842,15 @@ termin: 2027-01-28
   cel: reklama F4 wydała 65,36 zł i nie dała rozmowy; wyłącz ją w Menedżerze reklam
 - [ ] Wyłącz reklamę S4: 0 rozmów za 60 zł | kto: ty | kiedy: 2026-12-16 | czas: 5 | kampania: kampanie/zima-bez-kompromisow.md
   cel: reklama S4 wydała 62,96 zł i nie dała rozmowy; wyłącz ją w Menedżerze reklam
+- [!] Nowe zdjęcie z Drive: IMG_6065.DNG → post 2026-12-17 | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | blokada: Zdjęcie nie ilustruje hałasu w kabinie.
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Polerka /IMG_6065.DNG: dołóż do posta 2026-12-17 (posty/2026-12-17-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Polerka)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-17-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Polerka)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-17-post-dnia/post.md
+  wynik: IMG_6065.DNG pokazuje rysy na błyszczącym elemencie oklejonym taśmą. Zdjęcie nie pasuje do żadnego z trzech tematów w posty/2026-12-17-post-dnia/post.md. Wszystkie sześć istniejących grafik przeszło kontrolę bez uwag. Nic nie opublikowano.
+  zostało: Pominięto nowy podpis i oba kadry z powodu niedopasowania zdjęcia.
+- [ ] Nowe zdjęcie z Drive: IMG_6058.DNG → post 2026-12-17 | kto: codex | gdzie: chmura | kiedy: 2026-12-16
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Przed /IMG_6058.DNG: dołóż do posta 2026-12-17 (posty/2026-12-17-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Przed)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-17-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Przed)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-17-post-dnia/post.md
