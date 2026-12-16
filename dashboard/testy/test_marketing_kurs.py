@@ -1,4 +1,5 @@
 import hashlib
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -212,3 +213,55 @@ class TestKurs(unittest.TestCase):
         wynik = kurs.wczytaj(self.folder)
         self.assertIn("profil.json: zły JSON (kodowanie inne niż UTF-8)", wynik["bledy"])
         self.assertEqual(wynik["wersja"]["profil"], hashlib.sha1(surowe).hexdigest()[:12])
+
+
+class TestPlanLeadow(unittest.TestCase):
+    """Plan dostaw leadów (runda 6 B): tygodnie okresu, cel kursu rozłożony na dni albo budżet / koszt rozmowy."""
+    KURS = {"okres": {"od": "2026-12-16", "do": "2027-01-15"}, "progi": {"koszt_rozmowy": 15},
+            "cele": [{"id": "c1", "kpi": "rozmowy_zapytania", "cel": 31, "kierunek": "min"},
+                     {"id": "c2", "kpi": "ogledziny", "cel": 8, "kierunek": "min"}]}
+    LEADY = [{"id": "#1", "pierwszy_kontakt": "2026-12-17T10:00",
+              "etapy": [{"etap": "zapytanie", "kiedy": "2026-12-17T10:00"}, {"etap": "ogledziny", "kiedy": "2026-12-19"}]},
+             {"id": "#2", "pierwszy_kontakt": "2026-12-18T10:00", "etapy": []},
+             {"id": "#3", "pierwszy_kontakt": "2026-12-10T10:00", "etapy": []}]
+
+    def test_tygodnie_i_suma_celu(self):
+        plan = kurs.plan_leadow(self.KURS, {"leady": self.LEADY}, datetime(2026, 12, 24, 12, 0))
+        self.assertEqual([(w["od"], w["do"]) for w in plan][:2], [("2026-12-16", "2026-12-22"), ("2026-12-23", "2026-12-29")])
+        self.assertEqual(plan[-1]["do"], "2027-01-15")
+        self.assertAlmostEqual(sum(w["rozmowy"]["plan"] for w in plan), 31, delta=0.3)
+        self.assertAlmostEqual(sum(w["ogledziny"]["plan"] for w in plan), 8, delta=0.3)
+        self.assertEqual([w["stan"] for w in plan[:3]], ["przeszly", "biezacy", "przyszly"])
+        pierwszy = plan[0]
+        self.assertEqual((pierwszy["rozmowy"]["jest"], pierwszy["ogledziny"]["jest"]), (2, 1))   # #3 przed okresem
+        self.assertEqual((pierwszy["rozmowy"]["od"], pierwszy["rozmowy"]["do"]), (5, 9))      # 7 rozmów ±25%
+        self.assertEqual(pierwszy["swiatlo"], "czerwone")
+        self.assertEqual(pierwszy["zdanie"], "Do 22.12: 5-9 rozmów, 1-2 oględziny; jest 2 rozmowy, 1 oględziny.")
+        self.assertIsNone(plan[2]["rozmowy"]["jest"])
+        self.assertEqual(plan[2]["swiatlo"], "brak_danych")
+        for w in plan:
+            self.assertNotIn("\u2013", w["zdanie"])
+
+    def test_bez_celu_budzet_przez_koszt(self):
+        dane = {"kampanie": [{"nazwa": "Wiadomości", "kanal": "meta", "cel": "rozmowy", "daje_kontakty": True,
+                              "start": "2026-12-01", "budzet_dzienny": 20, "stan": "wl"}],
+                "wskazniki": [{"od": "2026-12-12", "do": "2026-12-15", "poziom": "kampania", "obiekt": "Wiadomości",
+                               "wydane": 40.0, "narastajaco": False},
+                              {"od": "2026-12-13", "do": "2026-12-14", "poziom": "kampania", "obiekt": "Wiadomości",
+                               "wydane": 13.0, "narastajaco": False}],      # nakłada się: pominięta
+                "leady": [{"pierwszy_kontakt": "2026-12-13T10:00"}, {"pierwszy_kontakt": "2026-12-14T10:00"}]}
+        k = {"okres": {"od": "2026-12-16", "do": "2026-12-22"}, "progi": {"zapytanie_ogledziny_proc": 50}}
+        plan = kurs.plan_leadow(k, dane, datetime(2026, 12, 16, 8, 0))
+        self.assertEqual(len(plan), 1)
+        self.assertEqual(plan[0]["rozmowy"]["plan"], 7.0)           # 20 zł × 7 dni / (40 zł / 2 leady)
+        self.assertEqual(plan[0]["ogledziny"]["plan"], 3.5)
+        self.assertEqual(plan[0]["klienci"]["plan"], 1.8)
+        bez_danych = kurs.plan_leadow(dict(k, budzet={"dzienny_limit": 30}), {}, datetime(2026, 12, 16, 8, 0))
+        self.assertEqual(bez_danych[0]["rozmowy"]["plan"], 14.0)    # limit 30 zł / próg 15 zł
+
+    def test_bez_okresu_i_autonomia(self):
+        self.assertEqual(kurs.plan_leadow({}, {}), [])
+        self.assertEqual(kurs.autonomia({}), "weto")
+        self.assertEqual(kurs.autonomia({"autonomia": "zgoda"}), "zgoda")
+        self.assertIsNotNone(kurs.waliduj_kurs({"autonomia": "inna"})[1])
+        self.assertIsNone(kurs.waliduj_kurs({"autonomia": "zgoda"})[1])

@@ -25,6 +25,8 @@ Decyzje szczegółowe:
   duplikat (ta sama firma i link albo firma, kanał i opis) nie powstaje: dodaj daje 200 z istniejącym wpisem
   i polem "duplikat": true (pole tylko w odpowiedzi, nie w pliku).
 - propozycje (runda 5): reguly (lista id), priorytet (1 = najważniejsza), stan „kolejka”, ocena_po, zgodnosc.
+- runda 6: propozycja w stanie „czeka_weto” z weto_do (silnik decyduje, właściciel może zawetować); decyzja
+  przyjeta_auto (bool); lead proby (lista chwil, nie wcześniej niż pierwszy kontakt) i auto_i_zakres (bool|null).
 - decyzje (runda 4 i 5): pola opcjonalne propozycja, obiekt, miernik, zgodnosc, ocena, wykonanie; zgodnosc i ocena wylicza kod
   (decyzje.py), rejestr sprawdza tylko typy. Pola nowe pojawiają się w wpisie tylko, gdy je podano.
 - transakcja(pid, f): odczyt-zmiana-zapis pod blokadą dla kilku wpisów naraz (np. decyzja i propozycja);
@@ -73,7 +75,8 @@ KOLEJ = ("wlasciciel", "klient")
 LICZNIKI = ("wyswietlenia", "zasieg", "klikniecia", "wyswietlenia_strony", "rozmowy", "zgloszenia")
 ZRODLA_PROPOZYCJI = ("kontrola", "orkiestrator", "konkurencja", "viral", "reczna")
 MIERNIKI = ("kontakty", "koszt_kontaktu", "wydane", "zasieg", "ogledziny", "klienci", "inne")
-STANY_PROPOZYCJI = ("czeka", "kolejka", "przyjeta", "odrzucona", "wygasla")
+STANY_PROPOZYCJI = ("czeka", "czeka_weto", "kolejka", "przyjeta", "odrzucona", "wygasla")
+LIMIT_PROB = 50
 STANY_WYKONANIA = ("czeka", "wykonana", "niewykonana")
 ZRODLA_WYKONANIA = ("rejestr", "wlasciciel")
 SWIATLA_OCENY = ("zielone", "zolte", "czerwone", "za_wczesnie", "brak_danych", "nie_dotyczy")
@@ -309,6 +312,16 @@ def _lead(w):
         raise Blad("Ostatnia wiadomość przed pierwszym kontaktem.")
     if l["nastepny_kontakt"] and _przed(l["nastepny_kontakt"], l["pierwszy_kontakt"]):
         raise Blad("Następny kontakt przed pierwszym kontaktem.")
+    # runda 6: próby kontaktu studia po pierwszej odpowiedzi i „podał auto i zakres” (pola tylko, gdy podane)
+    if "proby" in w and w.get("proby") is not None:
+        proby = w.get("proby")
+        if not isinstance(proby, list) or len(proby) > LIMIT_PROB:
+            raise Blad("Próby: lista chwil (najwyżej %d)." % LIMIT_PROB)
+        l["proby"] = sorted({_kiedy(x, "Próba", True) for x in proby}, key=W.parse_kiedy)
+        if any(_przed(x, l["pierwszy_kontakt"]) for x in l["proby"]):
+            raise Blad("Próba kontaktu przed pierwszym kontaktem.")
+    if "auto_i_zakres" in w:
+        l["auto_i_zakres"] = _tak_nie(w.get("auto_i_zakres"), "Auto i zakres")
     _wspolne_pola(w, l)
     return l
 
@@ -391,7 +404,8 @@ def _decyzja(w):
             "miernik": lambda v: _wybor(v, MIERNIKI, "Miernik", "") or None,
             "zgodnosc": _zgodnosc,
             "ocena": _ocena,
-            "wykonanie": _wykonanie}
+            "wykonanie": _wykonanie,
+            "przyjeta_auto": lambda v: _tak_nie(v, "Przyjęta automatycznie")}
     for pole, f in nowe.items():
         if pole in w:
             d[pole] = f(w.get(pole))
@@ -460,7 +474,10 @@ def _propozycja(w):
          "reguly": _lista_regul(w.get("reguly"), w.get("regula")),
          "priorytet": _priorytet(w.get("priorytet")),
          "ocena_po": _kiedy(w.get("ocena_po"), "Ocena po"),
-         "zgodnosc": _zgodnosc(w.get("zgodnosc")) or []}
+         "zgodnosc": _zgodnosc(w.get("zgodnosc")) or [],
+         "weto_do": _kiedy(w.get("weto_do"), "Weto do")}
+    if p["stan"] == "czeka_weto" and not p["weto_do"]:
+        raise Blad("Propozycja do weta wymaga terminu weta (weto_do).")
     if not p["klucz"]:
         p["klucz"] = klucz_propozycji(p["regula"], p["obiekt"])
     p["klucz"] = p["klucz"].lower()
@@ -468,7 +485,7 @@ def _propozycja(w):
         raise Blad("Dlaczego (wiedza): podaj odwołanie do wiedzy („wiedza/plik.md, reguła”) albo „próg z kursu”.")
     if p["stan"] == "odrzucona" and not p["powod_odrzucenia"]:
         raise Blad("Odrzucona propozycja wymaga powodu.")
-    if p["stan"] in ("czeka", "kolejka") and (p["decyzja"] or p["odpowiedz_kiedy"]):
+    if p["stan"] in ("czeka", "czeka_weto", "kolejka") and (p["decyzja"] or p["odpowiedz_kiedy"]):
         raise Blad("Propozycja czekająca nie ma jeszcze odpowiedzi ani decyzji.")
     _wspolne_pola(w, p)
     return p

@@ -1,0 +1,733 @@
+{
+ "stan": "2026-12-15",
+ "zrodlo": "dokumenty/rynek/01-oferta-ceny-dostepnosc.md (sekcje 3 i 7), 08-dossier-firm.md, firmy.csv, 00-OCENA-RYNKU.md (sekcje 2.3 i 6.2); odczyt stron 15.12.2026",
+ "uwagi": "Ceny „od” brutto; netto przeliczone ×1,23 (netto: true, kwota netto w uwadze). „rynek” = n, min, mediana i max z tabeli 3.1 raportu (bez Shield & Silent); lista „ceny” zawiera tylko firmy, których cenę dla tej usługi raport podaje wprost, więc bywa krótsza niż n. szacunek: true = cena wyliczona w raporcie, poza medianą.",
+ "uslugi": [
+  {
+   "usluga": "Korekta 1-etapowa",
+   "nasza_cena": null,
+   "nasza_uwaga": "brak ceny dla klienta; B2B od 700 zł netto (861 zł)",
+   "rynek": {
+    "n": 21,
+    "min": 500,
+    "mediana": 740,
+    "max": 1400,
+    "uwaga": "raport: min Auto na Glanc, max Ultra Detailing"
+   },
+   "ceny": [
+    {
+     "firma": "Auto na Glanc",
+     "cena_od": 500,
+     "netto": false,
+     "uwaga": "korekta od 500"
+    },
+    {
+     "firma": "NOVA Detailing",
+     "cena_od": 600,
+     "netto": false,
+     "uwaga": "one step, Booksy"
+    },
+    {
+     "firma": "Elite Studio / Elite Car Design",
+     "cena_od": 700,
+     "netto": false,
+     "uwaga": "korekta od 700"
+    },
+    {
+     "firma": "AUTOLAB Detailing & AutoSpa",
+     "cena_od": 700,
+     "netto": false,
+     "uwaga": "one step"
+    },
+    {
+     "firma": "GT Studio",
+     "cena_od": 738,
+     "netto": true,
+     "uwaga": "netto 600 zł; korekta od 600 netto"
+    },
+    {
+     "firma": "Fabryka Detailingu",
+     "cena_od": 800,
+     "netto": false,
+     "uwaga": "korekta od 800"
+    },
+    {
+     "firma": "WILCZYNSKY Auto Detailing",
+     "cena_od": 984,
+     "netto": true,
+     "uwaga": "netto 800 zł; korekta od 800 netto; w reklamie od 600 netto"
+    },
+    {
+     "firma": "Wrocławska Kopalnia Połysku",
+     "cena_od": 999,
+     "netto": false,
+     "uwaga": "One Step"
+    },
+    {
+     "firma": "Bielany Car Lab",
+     "cena_od": 1000,
+     "netto": false,
+     "uwaga": "korekta 1 000 / 2 000"
+    },
+    {
+     "firma": "Crystal Detailing",
+     "cena_od": 1200,
+     "netto": false,
+     "uwaga": "www; na Booksy 800"
+    },
+    {
+     "firma": "Ultra Detailing",
+     "cena_od": 1400,
+     "netto": false,
+     "uwaga": "korekta od 1 400"
+    }
+   ]
+  },
+  {
+   "usluga": "Korekta 2-etapowa",
+   "nasza_cena": null,
+   "nasza_uwaga": "brak ceny dla klienta; B2B od 1 600 zł netto (1 968 zł)",
+   "rynek": {
+    "n": 15,
+    "min": 800,
+    "mediana": 1500,
+    "max": 2210,
+    "uwaga": "raport: min Auto na Glanc, max Wilczynsky 1 800 netto"
+   },
+   "ceny": [
+    {
+     "firma": "Ecoshine Car Care",
+     "cena_od": 900,
+     "netto": false,
+     "uwaga": "korekta 2-etapowa od 900"
+    },
+    {
+     "firma": "Dwa Wiadra",
+     "cena_od": 1000,
+     "netto": false,
+     "uwaga": "korekta 2-etapowa"
+    },
+    {
+     "firma": "NOVA Detailing",
+     "cena_od": 1196,
+     "netto": false,
+     "uwaga": "pełna korekta, Booksy"
+    },
+    {
+     "firma": "Wrocławska Kopalnia Połysku",
+     "cena_od": 1500,
+     "netto": false,
+     "uwaga": "korekta 2-etapowa"
+    },
+    {
+     "firma": "Bielany Car Lab",
+     "cena_od": 2000,
+     "netto": false,
+     "uwaga": "korekta 1 000 / 2 000"
+    },
+    {
+     "firma": "Crystal Detailing",
+     "cena_od": 2200,
+     "netto": false,
+     "uwaga": "www"
+    },
+    {
+     "firma": "WILCZYNSKY Auto Detailing",
+     "cena_od": 2214,
+     "netto": true,
+     "uwaga": "netto 1 800 zł; pełna korekta od 1 800 netto"
+    }
+   ]
+  },
+  {
+   "usluga": "Ceramika, najtańsza wieloletnia",
+   "nasza_cena": null,
+   "nasza_uwaga": "tylko w pakietach",
+   "rynek": {
+    "n": 16,
+    "min": 1100,
+    "mediana": 1800,
+    "max": 2500,
+    "uwaga": "raport: min Auto na Glanc (2 lata), max Ultra Detailing i FCD Cars"
+   },
+   "ceny": [
+    {
+     "firma": "Auto na Glanc",
+     "cena_od": 1100,
+     "netto": false,
+     "uwaga": "ceramika 2 lata"
+    },
+    {
+     "firma": "GT Studio",
+     "cena_od": 1230,
+     "netto": true,
+     "uwaga": "netto 1 000 zł; ceramika 1 000 netto, trwałość 2 lata"
+    },
+    {
+     "firma": "Ecoshine Car Care",
+     "cena_od": 1600,
+     "netto": false,
+     "uwaga": "ceramika 3 lata od 1 600"
+    },
+    {
+     "firma": "Elite Studio / Elite Car Design",
+     "cena_od": 1600,
+     "netto": false,
+     "uwaga": "ceramika od 1 600-1 722"
+    },
+    {
+     "firma": "Dwa Wiadra",
+     "cena_od": 1800,
+     "netto": false,
+     "uwaga": "ceramika od 1 800"
+    },
+    {
+     "firma": "Fabryka Detailingu",
+     "cena_od": 1800,
+     "netto": false,
+     "uwaga": "ceramika od 1 800 z gratisami; powłoki 1-7 lat"
+    },
+    {
+     "firma": "Lux Detailing Studio",
+     "cena_od": 1800,
+     "netto": false,
+     "uwaga": "ceramika 1-5 lat 1 800-3 200"
+    },
+    {
+     "firma": "Ultra Detailing",
+     "cena_od": 2500,
+     "netto": false,
+     "uwaga": "ceramika od 2 500"
+    },
+    {
+     "firma": "FCD Cars",
+     "cena_od": 2500,
+     "netto": false,
+     "uwaga": "ceramika 2 500-5 000"
+    }
+   ]
+  },
+  {
+   "usluga": "Ceramika 5 lat",
+   "nasza_cena": 1990,
+   "nasza_uwaga": "tylko w pakiecie 02 DETAIL + CERAMIC 1 990 zł (przekreślone 2 990 zł), razem z detailingiem",
+   "rynek": {
+    "n": 10,
+    "min": 1999,
+    "mediana": 2950,
+    "max": 4299,
+    "uwaga": "raport: min Wrocławska Kopalnia Połysku (elastomer), max Diamond Shine (z korektą)"
+   },
+   "ceny": [
+    {
+     "firma": "Wrocławska Kopalnia Połysku",
+     "cena_od": 1999,
+     "netto": false,
+     "uwaga": "elastomer 5 lat"
+    },
+    {
+     "firma": "GT Studio",
+     "cena_od": 2460,
+     "netto": true,
+     "uwaga": "netto 2 000 zł; ceramika 2 000 netto, trwałość 5 lat"
+    },
+    {
+     "firma": "Auto na Glanc",
+     "cena_od": 2500,
+     "netto": false,
+     "uwaga": "ceramika 5 lat od 2 500"
+    },
+    {
+     "firma": "Lux Detailing Studio",
+     "cena_od": 3200,
+     "netto": false,
+     "uwaga": "ceramika 1-5 lat 1 800-3 200"
+    },
+    {
+     "firma": "Diamond Shine",
+     "cena_od": 4299,
+     "netto": false,
+     "uwaga": "Ultracoat 5 lat z korektą"
+    }
+   ]
+  },
+  {
+   "usluga": "PPF front (maska, zderzak, lampy)",
+   "nasza_cena": null,
+   "nasza_uwaga": "brak ceny dla klienta; B2B SPOT 790 zł netto",
+   "rynek": {
+    "n": 8,
+    "min": 1500,
+    "mediana": 2500,
+    "max": 4305,
+    "uwaga": "raport: min Lux (pakiet miejski), max VisionCarSpa 3 500 netto"
+   },
+   "ceny": [
+    {
+     "firma": "Lux Detailing Studio",
+     "cena_od": 1500,
+     "netto": false,
+     "uwaga": "pakiet miejski"
+    },
+    {
+     "firma": "Dwa Wiadra",
+     "cena_od": 1900,
+     "netto": false,
+     "uwaga": "PPF FRONT"
+    },
+    {
+     "firma": "Ultra Detailing",
+     "cena_od": 3500,
+     "netto": false,
+     "uwaga": "PPF Front"
+    },
+    {
+     "firma": "WILCZYNSKY Auto Detailing",
+     "cena_od": 3813,
+     "netto": true,
+     "uwaga": "netto 3 100 zł; front PPF 3 100-3 700 netto"
+    },
+    {
+     "firma": "VisionCarSpa",
+     "cena_od": 4305,
+     "netto": true,
+     "uwaga": "netto 3 500 zł; PPF front 3 500-4 200 netto, 3 rozmiary"
+    }
+   ]
+  },
+  {
+   "usluga": "PPF Full Front",
+   "nasza_cena": null,
+   "nasza_uwaga": "brak ceny",
+   "rynek": {
+    "n": 11,
+    "min": 3500,
+    "mediana": 4920,
+    "max": 6200,
+    "uwaga": "raport: min Car Protect KW i Auto na Glanc, max Wypolerowany (klasa A)"
+   },
+   "ceny": [
+    {
+     "firma": "Car Protect KW",
+     "cena_od": 3500,
+     "netto": false,
+     "uwaga": "ADBL, gwarancja 10 lat"
+    },
+    {
+     "firma": "Auto na Glanc",
+     "cena_od": 3500,
+     "netto": false,
+     "uwaga": "Full Front od 3 500"
+    },
+    {
+     "firma": "Dwa Wiadra",
+     "cena_od": 4500,
+     "netto": false,
+     "uwaga": "Full Front"
+    },
+    {
+     "firma": "WrapLab",
+     "cena_od": 4920,
+     "netto": true,
+     "uwaga": "netto 4 000 zł; blog 25.11.2026, od 4 000 netto"
+    },
+    {
+     "firma": "Lux Detailing Studio",
+     "cena_od": 5000,
+     "netto": false,
+     "uwaga": "Full Front"
+    },
+    {
+     "firma": "Ultra Detailing",
+     "cena_od": 5000,
+     "netto": false,
+     "uwaga": "Full Front"
+    },
+    {
+     "firma": "Diamond Shine",
+     "cena_od": 5150,
+     "netto": false,
+     "uwaga": "Full Front od 5 150"
+    },
+    {
+     "firma": "VisionCarSpa",
+     "cena_od": 6150,
+     "netto": true,
+     "uwaga": "netto 5 000 zł; Full Front 5 000-5 800 netto"
+    },
+    {
+     "firma": "Wypolerowany",
+     "cena_od": 6200,
+     "netto": false,
+     "uwaga": "matryca A-E, 6 200-8 200"
+    }
+   ]
+  },
+  {
+   "usluga": "PPF Full Body",
+   "nasza_cena": null,
+   "nasza_uwaga": "brak ceny",
+   "rynek": {
+    "n": 11,
+    "min": 11900,
+    "mediana": 12300,
+    "max": 15990,
+    "uwaga": "raport: min Dwa Wiadra, max VisionCarSpa 13 000 netto"
+   },
+   "ceny": [
+    {
+     "firma": "Dwa Wiadra",
+     "cena_od": 11900,
+     "netto": false,
+     "uwaga": "Full Body 11 900-11 990"
+    },
+    {
+     "firma": "Auto na Glanc",
+     "cena_od": 12000,
+     "netto": false,
+     "uwaga": "Full Body od 12 000"
+    },
+    {
+     "firma": "Car Protect KW",
+     "cena_od": 12000,
+     "netto": false,
+     "uwaga": "Full Body od 12 000"
+    },
+    {
+     "firma": "Lux Detailing Studio",
+     "cena_od": 12000,
+     "netto": false,
+     "uwaga": "Full Body"
+    },
+    {
+     "firma": "WrapLab",
+     "cena_od": 12300,
+     "netto": true,
+     "uwaga": "netto 10 000 zł; blog 25.11.2026, od 10 000 netto"
+    },
+    {
+     "firma": "FCD Cars",
+     "cena_od": 14000,
+     "netto": false,
+     "uwaga": "Full Body 14 000-30 000"
+    },
+    {
+     "firma": "WILCZYNSKY Auto Detailing",
+     "cena_od": 14760,
+     "netto": true,
+     "uwaga": "netto 12 000 zł; PPF całe auto od 12 000 netto"
+    },
+    {
+     "firma": "Ultra Detailing",
+     "cena_od": 15000,
+     "netto": false,
+     "uwaga": "Full Body"
+    },
+    {
+     "firma": "VisionCarSpa",
+     "cena_od": 15990,
+     "netto": true,
+     "uwaga": "netto 13 000 zł; Full Body od 13 000 netto"
+    }
+   ]
+  },
+  {
+   "usluga": "Wygłuszanie: drzwi przód",
+   "nasza_cena": 1590,
+   "nasza_uwaga": "z kodem ŚWIĘTA 1 430 zł (do 31.12.2026)",
+   "rynek": {
+    "n": 3,
+    "min": 1150,
+    "mediana": 1500,
+    "max": 1600,
+    "uwaga": "raport: Ciche Auto ok. 1 930 (wyliczone) poza medianą"
+   },
+   "ceny": [
+    {
+     "firma": "Decybel Solution",
+     "cena_od": 1150,
+     "netto": false,
+     "uwaga": "drzwi przód od 1 150"
+    },
+    {
+     "firma": "TOP Auto Wrocław",
+     "cena_od": 1500,
+     "netto": false,
+     "uwaga": "drzwi para od 1 500"
+    },
+    {
+     "firma": "Sound LAB",
+     "cena_od": 1600,
+     "netto": false,
+     "uwaga": "drzwi od 1 600"
+    },
+    {
+     "firma": "Ciche Auto (ECA Group)",
+     "cena_od": 1930,
+     "netto": false,
+     "uwaga": "ok. 1 930, wyliczone w raporcie, poza medianą",
+     "szacunek": true
+    }
+   ]
+  },
+  {
+   "usluga": "Wygłuszanie: nadkola przód",
+   "nasza_cena": 1290,
+   "nasza_uwaga": "z kodem ŚWIĘTA 1 160 zł",
+   "rynek": {
+    "n": 3,
+    "min": 1100,
+    "mediana": 1600,
+    "max": 3000,
+    "uwaga": "raport: min Decybel, max TOP Auto"
+   },
+   "ceny": [
+    {
+     "firma": "Decybel Solution",
+     "cena_od": 1100,
+     "netto": false,
+     "uwaga": "nadkola od 1 100"
+    },
+    {
+     "firma": "Sound LAB",
+     "cena_od": 1600,
+     "netto": false,
+     "uwaga": "nadkola od 1 600"
+    },
+    {
+     "firma": "TOP Auto Wrocław",
+     "cena_od": 3000,
+     "netto": false,
+     "uwaga": "nadkola od 3 000"
+    }
+   ]
+  },
+  {
+   "usluga": "Wygłuszanie: drzwi + nadkola przód",
+   "nasza_cena": 2790,
+   "nasza_uwaga": "z kodem ŚWIĘTA 2 510 zł",
+   "rynek": {
+    "n": 3,
+    "min": 2250,
+    "mediana": 3200,
+    "max": 4500,
+    "uwaga": "raport: min Decybel (suma pozycji), max TOP Minimum 4 500-4 900"
+   },
+   "ceny": [
+    {
+     "firma": "Decybel Solution",
+     "cena_od": 2250,
+     "netto": false,
+     "uwaga": "ok. 2 250, suma pozycji drzwi i nadkola"
+    },
+    {
+     "firma": "Sound LAB",
+     "cena_od": 3200,
+     "netto": false,
+     "uwaga": "suma pozycji drzwi i nadkola"
+    },
+    {
+     "firma": "TOP Auto Wrocław",
+     "cena_od": 4500,
+     "netto": false,
+     "uwaga": "pakiet Minimum 4 500-4 900"
+    }
+   ]
+  },
+  {
+   "usluga": "Wygłuszanie: duży zakres",
+   "nasza_cena": 5290,
+   "nasza_uwaga": "pakiet rozszerzony bez podłogi i dachu (z kodem ŚWIĘTA 4 760 zł); inny zakres, porównanie niepełne",
+   "rynek": {
+    "n": 4,
+    "min": 7900,
+    "mediana": null,
+    "max": 29900,
+    "uwaga": "raport: mediana ok. 9 700-11 700 (suma pozycji Sound LAB i Decybel); TOP Max 17 900-29 900, Ciche Auto całe auto 16 900"
+   },
+   "porownywalne": false,
+   "ceny": [
+    {
+     "firma": "Ciche Auto (ECA Group)",
+     "cena_od": 7900,
+     "netto": false,
+     "uwaga": "komplet od 7 900"
+    },
+    {
+     "firma": "Ciche Auto (ECA Group)",
+     "cena_od": 16900,
+     "netto": false,
+     "uwaga": "całe auto 16 900"
+    },
+    {
+     "firma": "TOP Auto Wrocław",
+     "cena_od": 17900,
+     "netto": false,
+     "uwaga": "pakiet Max 17 900, kabinowe do 29 900"
+    }
+   ]
+  },
+  {
+   "usluga": "Zmiana koloru folią (całe auto)",
+   "nasza_cena": null,
+   "nasza_uwaga": "brak",
+   "rynek": {
+    "n": 7,
+    "min": 4000,
+    "mediana": 9000,
+    "max": 12300,
+    "uwaga": "raport: min ZmianaKoloruAuta.pl (stara strona), max RS Car Design 10 000 netto; FCD Cars do 17 000"
+   },
+   "ceny": [
+    {
+     "firma": "ZmianaKoloruAuta.pl",
+     "cena_od": 4000,
+     "netto": false,
+     "uwaga": "zmiana koloru 4 000-15 000, stara strona"
+    },
+    {
+     "firma": "Elite Studio / Elite Car Design",
+     "cena_od": 6000,
+     "netto": false,
+     "uwaga": "zmiana koloru od 6 000"
+    },
+    {
+     "firma": "VisionCarSpa",
+     "cena_od": 8610,
+     "netto": true,
+     "uwaga": "netto 7 000 zł; zmiana koloru od 7 000 netto"
+    },
+    {
+     "firma": "FCD Cars",
+     "cena_od": 9000,
+     "netto": false,
+     "uwaga": "zmiana koloru 9 000-17 000"
+    },
+    {
+     "firma": "WrapMania",
+     "cena_od": 9963,
+     "netto": true,
+     "uwaga": "netto 8 100 zł; zmiana koloru od 8 100 netto"
+    },
+    {
+     "firma": "Wrapster",
+     "cena_od": 11070,
+     "netto": true,
+     "uwaga": "netto 9 000 zł; zmiana koloru od 9 000 netto"
+    },
+    {
+     "firma": "RS Car Design",
+     "cena_od": 12300,
+     "netto": true,
+     "uwaga": "netto 10 000 zł; zmiana koloru od 10 000 netto, SUV od 12 000"
+    }
+   ]
+  },
+  {
+   "usluga": "Pełny detailing wnętrza / pranie",
+   "nasza_cena": null,
+   "nasza_uwaga": "tylko w pakietach (BASIC / PREMIUM); B2B od 400 zł netto",
+   "rynek": {
+    "n": 14,
+    "min": 400,
+    "mediana": 500,
+    "max": 850,
+    "uwaga": "raport: min 400 (kilka firm), max Crystal (www)"
+   },
+   "ceny": [
+    {
+     "firma": "Crystal Detailing",
+     "cena_od": 850,
+     "netto": false,
+     "uwaga": "www, wnętrze"
+    }
+   ]
+  }
+ ],
+ "slabe": [
+  {
+   "obszar": "Opinie Google",
+   "my": "0",
+   "rynek": "konkurenci w reklamach i Mapach: 28-375, Ecoshine 1 041; próg zaufania 20",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Gwarancja na stronie",
+   "my": "brak",
+   "rynek": "TOP Auto dożywotnia, Ciche Auto bezterminowa, PPF 10 lat u kilku firm",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Marka materiału",
+   "my": "brak na stronie",
+   "rynek": "NoiseCut, Dynamat, SGM, STP, XPEL, LLumar",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Twarz i studio",
+   "my": "brak w treściach",
+   "rynek": "WrapLab, Wilczynsky rosną na twarzach",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Dowód wygłuszania",
+   "my": "1 prawdziwa rolka („Dwie takie same blachy”), reszta grafik AI; animacja „Korek trąbi”: 27% zostaje po 3 s",
+   "rynek": "TOP Auto: case study na prawdziwych autach",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Domykanie",
+   "my": "0 z 12 rozmów z terminem (stan 9.12), 0 klientów z ok. 620 zł reklam (Google 270, wiadomości 159, formularz ok. 112, bon ok. 84)",
+   "rynek": "cel: 40-60% zapytań do oględzin",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Follow-up",
+   "my": "szkice A-E czekają od 14-15.12; leady #4 i #5 bez odpowiedzi 6 dni",
+   "rynek": "6 prób, rytm 1/3/7/14 dni",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Meta: dopływ",
+   "my": "wiadomości wyłączone 10.12 21:30 - 15.12 16:30, w tym czasie 0 nowych kontaktów (przy 12 zł dziennie ok. 5 utraconych rozmów, szac.)",
+   "rynek": null,
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Meta: formularz",
+   "my": "ok. 112 zł, 1 zgłoszenie od 9.12; 13-15.12: 54 zł, 26 kliknięć, 0 zgłoszeń; Meta: „Niskie wyniki”",
+   "rynek": "cel był 25 zł za zgłoszenie",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Meta: rozproszenie",
+   "my": "4 włączone kampanie i 3 przekazy (cisza, bony, elastomer), suma budżetów 66 zł dziennie, po 19.12 57 zł",
+   "rynek": "reguła: 1 kampania, 1 przekaz",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Google",
+   "my": "reklamy wstrzymane 7.12 (270 zł, 67 kliknięć, 4,03 zł, 0 klientów); wizytówka „Wymagana weryfikacja” od zmiany adresu 8.12; brak w pakietach lokalnych 7 fraz 15.12",
+   "rynek": "Ciche Auto i TOP Auto w pakiecie lokalnym dla „wygłuszanie”",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Lokalizacja w Mapach",
+   "my": "Piława, ok. 20 min od Wrocławia",
+   "rynek": "odległość to czynnik nr 2, adres w mieście nr 4: w Mapach na „Wrocław” jesteśmy słabsi; Mapy zrobią okolicę studia, Wrocław trzeba brać reklamą",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Facebook",
+   "my": "7 obserwujących, posty ze zdjęciem 0 wyświetleń",
+   "rynek": "na Facebooku działają tylko rolki",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  },
+  {
+   "obszar": "Ceny poza wygłuszaniem",
+   "my": "brak cen korekty, ceramiki i PPF dla klienta; ceramika 5 lat w pakiecie 02 za 1 990 zł przy medianie 2 950 zł; przekreślenia bez daty",
+   "rynek": "Omnibus: ryzyko prawne (audyt, 01)",
+   "zrodlo": "dokumenty/rynek/00-OCENA-RYNKU.md, sekcja 6.2"
+  }
+ ]
+}

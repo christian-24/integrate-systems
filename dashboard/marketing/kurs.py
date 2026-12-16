@@ -20,6 +20,11 @@ DOMYSLNE_PROGI = {
 
 
 ETAP_SPOTKANIA = "oględziny"
+AUTONOMIA = ("weto", "zgoda")       # weto: silnik decyduje w granicach zasad, właściciel może zawetować
+KLIENCI_Z_OGLEDZIN = 0.5            # plan leadów: klienci = oględziny × 50% (umowa, runda 6 B)
+WIDELKI = 0.25                      # plan leadów: widełki ±25%
+CELE_PLANU = {"rozmowy": ("rozmowy_zapytania", "rozmowy", "kontakty"), "ogledziny": ("ogledziny",),
+              "klienci": ("klienci_zadatek", "klienci")}
 
 
 def _profil():
@@ -257,6 +262,8 @@ def waliduj_kurs(d):
                 raise ValueError(f"{pole}.od: data późniejsza niż {pole}.do")
             if not _typ(wpis.setdefault("nazwa", "martwy okres"), str, pole + ".nazwa").strip():
                 raise ValueError(f"{pole}.nazwa: wymagany niepusty tekst")
+        if kurs.get("autonomia") is not None and kurs["autonomia"] not in AUTONOMIA:
+            raise ValueError("autonomia: weto albo zgoda")
         etap = kurs.get("etap_spotkania")
         if etap is None:
             kurs["etap_spotkania"] = ETAP_SPOTKANIA
@@ -359,3 +366,161 @@ def zapisz(folder, co, dane, wersja):
     plik.parent.mkdir(parents=True, exist_ok=True)
     _zapis_atomowy(plik, tekst)
     return 200, None, _wersja(tekst)
+
+
+def autonomia(kurs):
+    """Tryb decyzji silnika: „weto” (domyślnie) albo „zgoda”."""
+    t = _slownik(kurs).get("autonomia")
+    return t if t in AUTONOMIA else "weto"
+
+
+# ---------- plan dostaw leadów (runda 6 B) ----------
+
+def _dzien(x):
+    d = _chwila(x)
+    return d.date() if d else None
+
+
+def _kampanie_kontaktowe(dane, teraz):
+    """(suma budżetów dziennych włączonych kampanii kontaktowych, nazwy kontaktowych) albo (None, nazwy) bez kampanii."""
+    kampanie = [k for k in _slownik(dane).get("kampanie") or [] if isinstance(k, dict)]
+    nazwy = {k.get("nazwa") for k in kampanie if k.get("daje_kontakty") or k.get("cel") in ("rozmowy", "zgloszenia",
+                                                                                              "polaczenia")}
+    if not kampanie:
+        return None, nazwy
+    try:
+        from . import rejestr as _rej
+        stan = _rej.stan_kampanii(dane, teraz)
+    except Exception:  # noqa: BLE001  (bez odtworzenia stanu: stan z wpisów kampanii)
+        stan = {k.get("nazwa"): k for k in kampanie}
+    suma = 0.0
+    for nazwa, s in stan.items():
+        if nazwa in nazwy and s.get("stan") == "wl" and _czy_liczba(s.get("budzet_dzienny")):
+            suma += s["budzet_dzienny"]
+    return suma, nazwy
+
+
+def _koszt_rozmowy(dane, nazwy, teraz, dni=14):
+    """Koszt rozmowy z ostatnich `dni`: wydane z migawek kampanii kontaktowych (bez narastających, bez nakładania
+    się okresów) przez leady z pierwszym kontaktem w tym czasie. None, gdy nie da się policzyć."""
+    od = teraz - timedelta(days=dni)
+    po_obiekcie = {}
+    for m in _slownik(dane).get("wskazniki") or []:
+        if not isinstance(m, dict) or m.get("narastajaco") or m.get("poziom") != "kampania" \
+                or m.get("obiekt") not in nazwy or not _czy_liczba(m.get("wydane")):
+            continue
+        a, b = _chwila(m.get("od")), _chwila(m.get("do"))
+        if a is None or b is None or a < od or a > teraz:
+            continue
+        po_obiekcie.setdefault(m["obiekt"], []).append((a, b, m["wydane"]))
+    wydane = 0.0
+    for lista in po_obiekcie.values():
+        koniec = None
+        for a, b, w in sorted(lista, key=lambda x: (x[0], -(x[1] - x[0]).total_seconds())):
+            if koniec is None or a >= koniec:
+                wydane += w
+                koniec = b
+    leady = sum(1 for l in _slownik(dane).get("leady") or [] if isinstance(l, dict)
+                and od <= (_chwila(l.get("pierwszy_kontakt")) or datetime.min) <= teraz)
+    if wydane <= 0 or leady <= 0:
+        return None
+    return wydane / leady
+
+
+def _doszedl_kiedy(lead, etapy):
+    """Najwcześniejsza chwila, gdy lead osiągnął któryś z etapów (z historii etapy)."""
+    chwile = [_chwila(e.get("kiedy")) for e in lead.get("etapy") or [] if isinstance(e, dict) and e.get("etap") in etapy]
+    chwile = [c for c in chwile if c is not None]
+    return min(chwile) if chwile else None
+
+
+def _odm(n, jedna, kilka, wiele):
+    n = abs(int(n))
+    if n == 1:
+        return jedna
+    return kilka if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else wiele
+
+
+def _widelki(x):
+    a, b = max(0, int(round(x * (1 - WIDELKI)))), int(round(x * (1 + WIDELKI)))
+    return a, max(a, b)
+
+
+def _zakres_tekst(a, b, formy):
+    liczba = "%d" % a if a == b else "%d-%d" % (a, b)
+    return "%s %s" % (liczba, _odm(b, *formy))
+
+
+def _formy_spotkania(nazwa):
+    return ("oględziny", "oględziny", "oględzin") if nazwa == ETAP_SPOTKANIA else (nazwa, nazwa, nazwa)
+
+
+def plan_leadow(kurs, dane, teraz=None):
+    """Plan dostaw leadów tydzień po tygodniu w okresie kursu:
+    [{"od","do","dni","stan":"przeszly|biezacy|przyszly","rozmowy":{"plan","od","do","jest"},"ogledziny":{...},
+    "klienci":{...},"swiatlo","zdanie"}]. Plan rozmów: cel kursu (kpi rozmowy_zapytania) rozłożony na dni, inaczej
+    budżet włączonych kampanii kontaktowych / koszt rozmowy z 14 dni (inaczej próg koszt_rozmowy); oględziny = rozmowy
+    × zapytanie_ogledziny_proc, klienci = oględziny × 50% (cele kursu mają pierwszeństwo). „Jest” z rejestru
+    (pierwszy kontakt, etapy). Światło: przeszły tydzień jest/plan rozmów (≥ 100% zielone, ≥ 50% żółte), bieżący
+    wobec planu do dziś, przyszły brak_danych. Bez okresu kursu: []."""
+    kurs, dane = _slownik(kurs), _slownik(dane)
+    teraz = _chwila(teraz) or datetime.now().replace(second=0, microsecond=0)
+    okres = _slownik(kurs.get("okres"))
+    od, do = _dzien(okres.get("od")), _dzien(okres.get("do"))
+    if od is None or do is None or do < od:
+        return []
+    dni_okresu = (do - od).days + 1
+    pr = progi(kurs)
+    budzet, nazwy = _kampanie_kontaktowe(dane, teraz)
+    if budzet is None:
+        budzet = limit_dzienny({}, kurs) or 0
+    koszt = _koszt_rozmowy(dane, nazwy, teraz) or pr.get("koszt_rozmowy") or None
+    na_dzien = {"rozmowy": (budzet / koszt) if koszt else 0.0}
+    na_dzien["ogledziny"] = na_dzien["rozmowy"] * pr.get("zapytanie_ogledziny_proc", 40) / 100.0
+    na_dzien["klienci"] = na_dzien["ogledziny"] * KLIENCI_Z_OGLEDZIN
+    for co, kpi in CELE_PLANU.items():        # cel kursu wyznacza sumę okresu
+        cel = next((c for c in kurs.get("cele") or [] if isinstance(c, dict) and c.get("kpi") in kpi
+                    and c.get("kierunek", "min") == "min" and _czy_liczba(c.get("cel"))), None)
+        if cel is not None:
+            na_dzien[co] = cel["cel"] / dni_okresu
+    leady = [l for l in dane.get("leady") or [] if isinstance(l, dict)]
+    zdarzenia = {"rozmowy": [_chwila(l.get("pierwszy_kontakt")) for l in leady],
+                 "ogledziny": [_doszedl_kiedy(l, ("ogledziny", "zadatek", "klient")) for l in leady],
+                 "klienci": [_doszedl_kiedy(l, ("zadatek", "klient")) for l in leady]}
+    spotkanie = _formy_spotkania(kurs.get("etap_spotkania") or ETAP_SPOTKANIA)
+    out = []
+    start = od
+    while start <= do:
+        koniec = min(start + timedelta(days=6), do)
+        dni = (koniec - start).days + 1
+        a, b = datetime(start.year, start.month, start.day), datetime(koniec.year, koniec.month, koniec.day) + \
+            timedelta(days=1)
+        stan = "przeszly" if teraz >= b else "przyszly" if teraz < a else "biezacy"
+        w = {"od": start.isoformat(), "do": koniec.isoformat(), "dni": dni, "stan": stan}
+        for co in ("rozmowy", "ogledziny", "klienci"):
+            plan = na_dzien[co] * dni
+            lo, hi = _widelki(plan)
+            jest = sum(1 for t in zdarzenia[co] if t is not None and a <= t < b and t <= teraz)
+            w[co] = {"plan": round(plan, 1), "od": lo, "do": hi, "jest": jest if stan != "przyszly" else None}
+        plan_r = w["rozmowy"]["plan"]
+        if stan == "przyszly" or plan_r <= 0:
+            w["swiatlo"] = "brak_danych"
+        else:
+            oczek = plan_r if stan == "przeszly" else plan_r * min(1.0, (teraz - a).total_seconds() / (b - a).total_seconds())
+            jest = w["rozmowy"]["jest"]
+            w["swiatlo"] = "zielone" if jest >= oczek else "zolte" if jest >= oczek / 2 else "czerwone"
+        tekst = "Do %s: %s, %s" % (_dzien_krotko(koniec), _zakres_tekst(w["rozmowy"]["od"], w["rozmowy"]["do"],
+                                                                          ("rozmowa", "rozmowy", "rozmów")),
+                                   _zakres_tekst(w["ogledziny"]["od"], w["ogledziny"]["do"], spotkanie))
+        if stan != "przyszly":
+            tekst += "; jest %d %s, %d %s" % (w["rozmowy"]["jest"], _odm(w["rozmowy"]["jest"], "rozmowa", "rozmowy",
+                                                                       "rozmów"),
+                                              w["ogledziny"]["jest"], _odm(w["ogledziny"]["jest"], *spotkanie))
+        w["zdanie"] = tekst + "."
+        out.append(w)
+        start = koniec + timedelta(days=1)
+    return out
+
+
+def _dzien_krotko(d):
+    return "%d.%02d" % (d.day, d.month)
