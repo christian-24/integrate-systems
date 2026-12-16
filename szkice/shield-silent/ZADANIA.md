@@ -212,46 +212,69 @@ termin: 2026-12-20
   materiał: pakiety-do-auta/02-warianty.md
   materiał: pakiety-do-auta/oceny.csv
   wynik: 03-iteracja-1.md, warianty.json i oceny.csv zapisane 17:39 (Codex); usunięto 7 pozycji, najlepszy V3 „Cisza w kabinie”; zadanie zamknął Claude z Maca, bo Codex nie miał prawa zapisu w ZADANIA.md
-- [ ] Pakiet do auta, krok 04: iteracja 2, klient po ceramice i PPF | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 03
+- [x] Pakiet do auta, krok 04: iteracja 2, klient po ceramice i PPF | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 03
   cel: iteracja 2 z perspektywy z BRIEF.md: chemia bezpieczna dla ceramiki i PPF (także matowej), to, co realnie utrzymuje efekt i warunki gwarancji, sensowne pojemności; dodaj brakującą pielęgnację, usuń szkodliwe
   gotowe gdy: jest pakiety-do-auta/04-iteracja-2.md; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-03.json; w oceny.csv wiersze kroku 04
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/warianty.json
   materiał: pakiety-do-auta/03-iteracja-1.md
-- [ ] Pakiet do auta, krok 05: iteracja 3, właściciel: koszt, czas, logistyka | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 04
+  wynik: pakiety-do-auta/04-iteracja-2.md, pakiety-do-auta/warianty.json, pakiety-do-auta/historia/warianty-po-kroku-03.json, pakiety-do-auta/oceny.csv (wiersze 04). V2 (po ceramice) dostaje szampon pH neutralny 500 ml i certyfikat powłoki, V4 (07/08) szampon, detailer 500 ml w wersji połysk albo mat i mikrofibrę premium; chemia tylko do domu; obie POLECANE; odrzucone wosk w sprayu, szampony z woskiem lub SiO2, małe 100 ml
+  zostało: ceny chemii to szacunek bez sprawdzenia u dostawców; certyfikat i instrukcja wymagają nazwy powłoki i folii studia oraz warunków gwarancji z kart producentów, których nie ma w plikach projektu; V2 kosztuje 3,85% ceny 02, ocenę zostawiam krokowi 05
+- [x] Pakiet do auta, krok 05: iteracja 3, właściciel: koszt, czas, logistyka | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 04
   cel: iteracja 3 z perspektywy właściciela z BRIEF.md: % ceny zlecenia, minuty kompletowania, magazyn, ważność chemii, rytm zamówień przy 30 autach miesięcznie, wartość dla opinii Google, poleceń, powrotu i sprzedaży uzupełnień; przypisz warianty do pakietów usług, obetnij to, co kosztuje a nie zarabia
   gotowe gdy: jest pakiety-do-auta/05-iteracja-3.md z tabelą: wariant, pakiety usług, koszt przy 50 i 200 szt., % zlecenia, minuty kompletowania; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-04.json; w oceny.csv wiersze kroku 05
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/warianty.json
   materiał: Strategia-zysku.md
-- [ ] Pakiet do auta, krok 06: iteracja 4, spójność liczb i dostawców | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 05
+  materiał: pakiety-do-auta/04-iteracja-2.md
+  materiał: pakiety-do-auta/historia/warianty-po-kroku-03.json
+  materiał: pakiety-do-auta/oceny.csv
+  wynik: Analiza 8 wariantów i kosztów dla 30 aut w pakiety-do-auta/05-iteracja-3.md, pakiety-do-auta/warianty.json, pakiety-do-auta/historia/warianty-po-kroku-04.json i pakiety-do-auta/oceny.csv.
+- [!] Pakiet do auta, krok 06: iteracja 4, spójność liczb i dostawców | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 05 | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
   cel: iteracja 4 z BRIEF.md: przelicz każdy koszt od nowa, sprawdź min. ilości i stosunek ceny hurtowej do detalicznej, ogranicz dostawców do 3-5 firm na całość, oznacz najbardziej niepewne ceny
   gotowe gdy: jest pakiety-do-auta/06-iteracja-4.md z listą poprawek „stara liczba -> nowa” i listą dostawców; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-05.json; w oceny.csv wiersze kroku 06
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/warianty.json
-- [ ] Pakiet do auta, krok 07: iteracja 5, marka i styl Shield & Silent | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 06
+  materiał: pakiety-do-auta/05-iteracja-3.md
+  materiał: pakiety-do-auta/historia/warianty-po-kroku-04.json
+  materiał: pakiety-do-auta/oceny.csv
+- [!] Pakiet do auta, krok 07: iteracja 5, marka i styl Shield & Silent | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 06 | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
   cel: iteracja 5 z BRIEF.md: jeden system wizualny dla wszystkich wariantów (pudełko, kolor, materiał, znakowanie, karta z QR do opinii, ułożenie w aucie) zgodny ze STYL.md i marketing/wyglad-grafik.md; odrzuć elementy niezgodne (drewno, beż, złoto, kursywy, kokardy, kicz)
   gotowe gdy: jest pakiety-do-auta/07-iteracja-5.md z opisem systemu wizualnego i zmian; warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-06.json; w oceny.csv wiersze kroku 07
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/warianty.json
   materiał: STYL.md
   materiał: marketing/wyglad-grafik.md
-- [ ] Pakiet do auta, krok 08: iteracja 6, ryzyka: zima, grzechotanie, zapach, prawo | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 07
+- [!] Pakiet do auta, krok 08: iteracja 6, ryzyka: zima, grzechotanie, zapach, prawo | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 07 | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
   cel: iteracja 6 z BRIEF.md: zamarzanie płynów, grzechotanie po wygłuszeniu, zapachy i alergie, etykiety CLP przy chemii pod własną marką, żywność, luźne przedmioty w kabinie; żadne ryzyko bez rozwiązania
   gotowe gdy: jest pakiety-do-auta/08-iteracja-6.md (ryzyko, wariant, rozwiązanie); warianty.json zaktualizowany, poprzednia wersja w pakiety-do-auta/historia/warianty-po-kroku-07.json; w oceny.csv wiersze kroku 08
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/warianty.json
-- [ ] Pakiet do auta, krok 09: iteracja 7, werdykt końcowy | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 08
+- [!] Pakiet do auta, krok 09: iteracja 7, werdykt końcowy | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 30 | po: krok 08 | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
   cel: iteracja 7 z BRIEF.md: 7-8 dopracowanych wariantów, przy każdym POLECANY, WARUNKOWO albo NIE POLECANY z powodem; rekomendacja: które 2-3 wdrożyć najpierw, do których pakietów usług, pierwsze zamówienie (ilości, kwota) i u kogo; oceny spójne po wszystkich iteracjach
   gotowe gdy: jest pakiety-do-auta/09-iteracja-7.md z rekomendacją; warianty.json w wersji końcowej, poprzednia w pakiety-do-auta/historia/warianty-po-kroku-08.json; w oceny.csv wiersze kroku 09
   materiał: pakiety-do-auta/BRIEF.md
   materiał: pakiety-do-auta/warianty.json
   materiał: pakiety-do-auta/oceny.csv
-- [ ] Pakiet do auta, sprawdzenie cen w sieci (robi Claude na Macu, zamknie sam) | kto: ty | kiedy: 2026-12-16 | czas: 5 | po: krok 09
-  cel: agenci w panelu nie mają internetu, więc Claude z sesji na Macu sprawdza w sieci ceny, minimalne ilości i dostawców z końcowego warianty.json; nic nie zamawia; Ty nic tu nie robisz, zadanie zamknie Claude
+- [!] Pakiet do auta, combo dla każdego pakietu usług i koszty znakowania grawerem | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: krok 09 | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
+  cel: według sekcji „Combo, grawer i realny wygląd” w BRIEF.md: gotowe combo dla każdego pakietu usług (mycie, Sell Ready, 01-02, 03-05, 06, 07-08) z końcowych wariantów, z dodatkami do usług i podziałem „w aucie / do domu”; dla każdego produktu metoda znakowania (grawer laserowy, tłoczenie, hot-stamping, haft, nadruk UV, etykieta) z kosztem przy 50 i 200 szt. i kosztem przygotowania; koszt każdego combo bez logo i z logo, % ceny pakietu
+  gotowe gdy: są pakiety-do-auta/combo.md (tabela pakiet usług, combo, koszt bez logo i z logo przy 50 i 200 szt., % ceny, opis każdego combo), pakiety-do-auta/combo.json i pakiety-do-auta/znakowanie.csv w formacie z BRIEF.md; ceny z polem źródła; nic nie zamówiono
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/warianty.json
+  materiał: pakiety-do-auta/09-iteracja-7.md
+  materiał: pakiety-do-auta/01-research.md
+- [!] Pakiet do auta, realny wygląd zestawów (wizualizacje) | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: combo dla każdego pakietu usług | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
+  cel: 4-6 realistycznych wizualizacji najważniejszych combo z combo.md przez $imagegen: zestaw na fotelu pasażera, w schowku, w bagażniku, w ręce przy wydaniu; czarne opakowania, biel, czerwony akcent, minimalizm premium; bez napisów i logo z generatora, logo nałożone z pakiety-do-auta/logo.png; bez tablic rejestracyjnych, twarzy i znaczków marek aut; to wizualizacja do decyzji właściciela, nie do reklam
+  gotowe gdy: w pakiety-do-auta/wizualizacje/ są pliki combo-<pakiet>.png (1600×1200) i pakiety-do-auta/wizualizacje/opis.md (który plik to które combo, co widać, co jest uproszczone względem realnego produktu); nic nie opublikowano
+  materiał: pakiety-do-auta/BRIEF.md
+  materiał: pakiety-do-auta/combo.md
+  materiał: STYL.md
+  materiał: marketing/wyglad-grafik.md
+- [!] Pakiet do auta, sprawdzenie cen w sieci (robi Claude na Macu, zamknie sam) | kto: ty | kiedy: 2026-12-16 | czas: 5 | po: realny wygląd zestawów | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
+  cel: agenci w panelu nie mają internetu, więc Claude z sesji na Macu sprawdza w sieci ceny, minimalne ilości i dostawców z końcowego warianty.json; sprawdza też ceny znakowania ze znakowanie.csv i przelicza combo.json; nic nie zamawia; Ty nic tu nie robisz, zadanie zamknie Claude
   gotowe gdy: jest pakiety-do-auta/ceny-sprawdzone.md (produkt, cena szacowana, cena sprawdzona, źródło z adresem, data sprawdzenia) i warianty.json ma przeliczone koszty
   materiał: pakiety-do-auta/warianty.json
-- [ ] Pakiet do auta, krok 10: widok porównania wariantów dla właściciela | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: krok 09, sprawdzenie cen w sieci | wymaga: odbiór
+- [!] Pakiet do auta, krok 10: widok porównania wariantów dla właściciela | kto: claude | gdzie: chmura | kiedy: 2026-12-16 | czas: 40 | po: krok 09, sprawdzenie cen w sieci | wymaga: odbiór | blokada: wstrzymane: właściciel kazał stanąć, 2026-12-16
   cel: jedna strona do przejrzenia w stylu marki (czarne tło, biel, czerwony akcent): rekomendacja na górze, karty 7-8 wariantów (co jest w środku, koszt przy 50 i 200 szt., % zlecenia, do których pakietów, gdzie zamówić, werdykt), tabela porównawcza, wykres zmian ocen przez 7 iteracji z oceny.csv, lista zakupów pierwszego zamówienia i lista cen do sprawdzenia przez właściciela (wszystkie ze źródłem „szacunek”); render do PDF i PNG przez html-do-pdf.py
   gotowe gdy: są pakiety-do-auta/widok.html, widok.pdf (A4) i widok.png; tekst bez długich myślników; nic nie zamówiono; w decyzja: które warianty właściciel ma zatwierdzić do pierwszego zamówienia
   materiał: pakiety-do-auta/BRIEF.md
@@ -259,7 +282,11 @@ termin: 2026-12-20
   materiał: pakiety-do-auta/oceny.csv
   materiał: pakiety-do-auta/09-iteracja-7.md
   materiał: pakiety-do-auta/ceny-sprawdzone.md
+  materiał: pakiety-do-auta/combo.md
+  materiał: pakiety-do-auta/znakowanie.csv
+  materiał: pakiety-do-auta/wizualizacje/opis.md
   materiał: STYL.md
+  dodatkowo: sekcja combo (pakiet usług, co w środku, koszt bez logo i z logo), tabela znakowania z grawerem i galeria wizualizacji z wizualizacje/ obok combo, którego dotyczą
   ceny: bierz z ceny-sprawdzone.md (sprawdzone w sieci); na liście do sprawdzenia przez właściciela zostaw tylko to, czego nie udało się sprawdzić
 
 ## Do rozplanowania

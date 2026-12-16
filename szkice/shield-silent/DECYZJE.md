@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-16: Pakiet do auta: chemia po ceramice i PPF tylko do domu, 500 ml, osobno połysk i mat
+
+- Kontekst: krok 03 usunął szampon z V2, bo w kabinie stuka, cieknie i pachnie. W efekcie klient po ceramice (02) i po PPF (07, 08) nie dostawał nic do mycia. BRIEF ostrzega, że zła chemia szkodzi ceramice i matowemu PPF.
+- Decyzja: V2 i V4 mają szampon pH neutralny bez wosku (500 ml, butelka producenta). V4 ma też detailer 500 ml w wersji POŁYSK albo MAT. Chemia jedzie w kartonie do domu, nigdy w kabinie. Certyfikat przepisuje warunki gwarancji z karty producenta. Odrzucone: wosk w sprayu, szampony z woskiem lub SiO2, małe 100 ml pod własną etykietą.
+- Skutki: V2 kosztuje 115 zł przy 50 szt. (3,85% ceny 02), V4 179 zł (2,56% ceny 07). Krok 05 oceni koszt, krok 06 dobierze markę chemii pod powłokę i folię studia. Szczegóły w pakiety-do-auta/04-iteracja-2.md.
+- Kto: agent
+
 ## 2026-12-16: Pakiet do auta w kolorach z BRIEF-u, nie z grafik postów
 
 - Kontekst: pakiety-do-auta/BRIEF.md podaje styl pakietu: prawie czarny #080909, biel #f6f4ef, czerwony akcent #ff2638, bez złota, beżu i kursyw szeryfowych. marketing/wyglad-grafik.md (grafiki postów) używa kości słoniowej #F5F3EF, złota #9A7B4F i Playfair Display.

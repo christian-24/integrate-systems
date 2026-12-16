@@ -52,7 +52,7 @@
       "przydatnosc": 8,
       "styl": 8,
       "wartosc_biznesowa": 7,
-      "ryzyka": "Brudna tkanina rysuje ekran. Nie używać do suchego lakieru.",
+      "ryzyka": "Brudna tkanina rysuje ekran. Nie używać na sucho do lakieru ani folii PPF: na matowej folii tarcie zostawia błyszczące plamy. Na karcie jedno zdanie: ta tkanina tylko do wnętrza.",
       "werdykt": "WARUNKOWO",
       "uzasadnienie": "Dwie tkaniny przydadzą się często, ale karta 01 nie opisuje wygłuszenia.",
       "zrodlo_ceny": "szacunek"
@@ -60,13 +60,13 @@
     {
       "id": "V2",
       "nazwa": "Pierwsze mycie",
-      "haslo": "Mycie ręczne i osuszanie.",
+      "haslo": "Myj tak, żeby powłoka trzymała.",
       "dla_pakietow": "02",
-      "koncepcja": "Dla osób myjących ręcznie. Wpisz datę pierwszego mycia według instrukcji powłoki. Wydaj do domu.",
+      "koncepcja": "Przy odbiorze 2 minuty: czas utwardzania, czym myć, czego unikać, data przeglądu. Na certyfikacie wpisz powłokę, datę nałożenia i termin przeglądu. Karton wydaj do domu, nie zostawiaj w aucie: szampon zamarza i może wyciec.",
       "produkty": [
         {
-          "nazwa": "Instrukcja A6",
-          "po_co": "Pierwsza pielęgnacja i termin kontroli",
+          "nazwa": "Instrukcja ceramiki A6",
+          "po_co": "Czas utwardzania według producenta powłoki, potem mycie szamponem pH neutralnym bez wosku, osuszanie ręcznikiem, myjnia bezdotykowa bez programu z woskiem, bez myjni szczotkowych i past",
           "cena_detal_zl": null,
           "cena_hurt_zl": 2,
           "min_ilosc": 200,
@@ -75,6 +75,29 @@
           "znakowanie": "Logo w druku",
           "zrodlo_ceny": "szacunek",
           "druk_50_zl": 6
+        },
+        {
+          "nazwa": "Certyfikat powłoki A6",
+          "po_co": "Nazwa powłoki, data, okres i warunki gwarancji przepisane z karty producenta, termin przeglądu",
+          "cena_detal_zl": null,
+          "cena_hurt_zl": 8,
+          "min_ilosc": 100,
+          "dostawca": "Saxoprint",
+          "adres_dostawcy": "https://www.saxoprint.pl/",
+          "znakowanie": "Logo w druku",
+          "zrodlo_ceny": "szacunek",
+          "druk_50_zl": 12
+        },
+        {
+          "nazwa": "Szampon pH neutralny bez wosku 500 ml (np. ADBL, Good Stuff, Gyeon Bathe)",
+          "po_co": "Mycie powłoki bez osłabiania jej; 500 ml to ok. 15-25 myć, czyli kilka miesięcy do pierwszego przeglądu",
+          "cena_detal_zl": 55,
+          "cena_hurt_zl": 32,
+          "min_ilosc": 12,
+          "dostawca": "Hurtownia detailingowa lub dystrybutor marki",
+          "adres_dostawcy": "https://adbl.eu/",
+          "znakowanie": "Bez znakowania produktu, butelka producenta",
+          "zrodlo_ceny": "szacunek"
         },
         {
           "nazwa": "Rękawica z mikrofibry",
@@ -99,19 +122,19 @@
           "zrodlo_ceny": "szacunek"
         }
       ],
-      "opakowanie": "Czarny karton z uchwytem bez przegrody, do domu",
+      "opakowanie": "Czarny karton z uchwytem, butelka stojąca w rogu z zakrętką zabezpieczoną taśmą, do domu",
       "koszt_opakowania_50_zl": 16,
       "koszt_opakowania_200_zl": 12,
-      "koszt_szt_przy_50": 71.0,
-      "koszt_szt_przy_200": 63.0,
+      "koszt_szt_przy_50": 115.0,
+      "koszt_szt_przy_200": 103.0,
       "koszt_jednorazowy_zl": 0,
-      "proc_zlecenia": "02 (2990 zł) 2,37% / 2,11%",
-      "przydatnosc": 5,
+      "proc_zlecenia": "02 (2990 zł) 3,85% / 3,44%",
+      "przydatnosc": 8,
       "styl": 7,
-      "wartosc_biznesowa": 6,
-      "ryzyka": "Potwierdzić własne mycie i dobór środka do ochrony. Nie pakować wilgotnych tkanin.",
-      "werdykt": "WARUNKOWO",
-      "uzasadnienie": "Tylko dla osób myjących ręcznie własnym zgodnym środkiem. Przy myjni obsługowej zestaw zostanie w domu.",
+      "wartosc_biznesowa": 8,
+      "ryzyka": "Szampon tylko pH neutralny, bez wosku i bez dodatku SiO2 (wersje „plus” zostawiają nalot na matowych elementach). Chemia do domu, nie do kabiny: zimą zamarza, latem może wyciec i pachnieć. Na kartonie data ważności szamponu. Warunki gwarancji przepisać z karty producenta powłoki, nie dopisywać własnych. Klient myjący tylko na myjni bezdotykowej może nie użyć rękawicy. Mokrych tkanin nie pakować.",
+      "werdykt": "POLECANY",
+      "uzasadnienie": "Po ceramice to jedyny komplet, który pokrywa całe mycie: czym, czym osuszać, czego unikać i kiedy wrócić na przegląd. Koszt 3,85% ceny 02 do oceny w kroku 05.",
       "zrodlo_ceny": "szacunek"
     },
     {
@@ -176,7 +199,7 @@
       "nazwa": "Historia ochrony",
       "haslo": "Dokumenty i pielęgnacja w jednym miejscu.",
       "dla_pakietow": "07 / 08",
-      "koncepcja": "Wpisz zabezpieczenie i datę przeglądu. Dokumenty w miękkim etui bez okuć wręcz do domu.",
+      "koncepcja": "Wpisz zabezpieczenie, folię, datę i przegląd. Przed spakowaniem zaznacz na kartonie POŁYSK albo MAT i włóż detailer z tej samej półki. Dokumenty w miękkim etui, chemia w przegrodzie, całość do domu.",
       "produkty": [
         {
           "nazwa": "Czarne etui A6",
@@ -190,8 +213,8 @@
           "zrodlo_ceny": "szacunek"
         },
         {
-          "nazwa": "Certyfikat A6",
-          "po_co": "Produkt, data i warunki przeglądów",
+          "nazwa": "Certyfikat ochrony A6",
+          "po_co": "Folia lub powłoka, strefy, data, okres i warunki gwarancji przepisane z karty producenta, termin przeglądu",
           "cena_detal_zl": null,
           "cena_hurt_zl": 8,
           "min_ilosc": 100,
@@ -202,8 +225,8 @@
           "druk_50_zl": 12
         },
         {
-          "nazwa": "Instrukcja A6",
-          "po_co": "Pierwsza pielęgnacja i termin kontroli",
+          "nazwa": "Instrukcja PPF i powłoki A6 (wersja połysk albo mat)",
+          "po_co": "Pierwsze dni bez mycia według producenta folii, lanca myjki min. 30 cm od krawędzi folii i nigdy w krawędź, bez myjni szczotkowych, past i polerek; na mat bez wosków i środków nabłyszczających; ptasie odchody i owady usuwać od razu detailerem",
           "cena_detal_zl": null,
           "cena_hurt_zl": 2,
           "min_ilosc": 200,
@@ -212,21 +235,54 @@
           "znakowanie": "Logo w druku",
           "zrodlo_ceny": "szacunek",
           "druk_50_zl": 6
+        },
+        {
+          "nazwa": "Szampon pH neutralny bez wosku 500 ml, bezpieczny dla matowej folii (np. Gyeon Bathe, ADBL)",
+          "po_co": "Mycie folii i powłoki bez nabłyszczania; 500 ml to ok. 15-25 myć",
+          "cena_detal_zl": 55,
+          "cena_hurt_zl": 32,
+          "min_ilosc": 12,
+          "dostawca": "Hurtownia detailingowa lub dystrybutor marki",
+          "adres_dostawcy": "https://adbl.eu/",
+          "znakowanie": "Bez znakowania produktu, butelka producenta",
+          "zrodlo_ceny": "szacunek"
+        },
+        {
+          "nazwa": "Detailer 500 ml: SiO2 do połysku albo detailer do matu (np. Gyeon Q²M QuickDetailer albo linia Matte)",
+          "po_co": "Szybkie usunięcie odchodów i owadów oraz podtrzymanie hydrofobowości między przeglądami; 500 ml to ok. 8-12 aplikacji na całe auto",
+          "cena_detal_zl": 110,
+          "cena_hurt_zl": 65,
+          "min_ilosc": 6,
+          "dostawca": "Dystrybutor marki powłoki lub hurtownia detailingowa",
+          "adres_dostawcy": "https://adbl.eu/",
+          "znakowanie": "Bez znakowania produktu; na kartonie naklejka POŁYSK albo MAT",
+          "zrodlo_ceny": "szacunek"
+        },
+        {
+          "nazwa": "Mikrofibra premium 40 × 40, 600 g/m², bez obszycia",
+          "po_co": "Do detailera na lakier i folię, osobno od tkanin do wnętrza",
+          "cena_detal_zl": 28,
+          "cena_hurt_zl": 12,
+          "min_ilosc": 100,
+          "dostawca": "ADBL przez dystrybutora",
+          "adres_dostawcy": "https://adbl.eu/",
+          "znakowanie": "Bez znakowania produktu",
+          "zrodlo_ceny": "szacunek"
         }
       ],
-      "opakowanie": "Czarny karton z białym logo na etui A6",
-      "koszt_opakowania_50_zl": 14,
-      "koszt_opakowania_200_zl": 10,
-      "koszt_szt_przy_50": 54.0,
-      "koszt_szt_przy_200": 42.0,
+      "opakowanie": "Czarny karton z białym logo i przegrodą na dwie butelki 500 ml stojące oraz etui A6, do domu",
+      "koszt_opakowania_50_zl": 18,
+      "koszt_opakowania_200_zl": 13,
+      "koszt_szt_przy_50": 179.0,
+      "koszt_szt_przy_200": 154.0,
       "koszt_jednorazowy_zl": 0,
-      "proc_zlecenia": "07 (6990 zł) 0,77% / 0,60%, 08 (12490 zł) 0,43% / 0,34%",
-      "przydatnosc": 7,
-      "styl": 9,
-      "wartosc_biznesowa": 9,
-      "ryzyka": "Tylko dla udokumentowanej ochrony. Nie rozszerzać gwarancji. Sprawdzić światło kieszeni A6 i rozmiar kartonu.",
-      "werdykt": "WARUNKOWO",
-      "uzasadnienie": "Dokumentacja ma wartość przy ochronie, po samym Sound wystarczy karta V3.",
+      "proc_zlecenia": "07 (6990 zł) 2,56% / 2,20%, 08 (12490 zł) 1,43% / 1,23%",
+      "przydatnosc": 9,
+      "styl": 8,
+      "wartosc_biznesowa": 10,
+      "ryzyka": "Pomyłka połysk/mat to reklamacja: osobna półka, naklejka na kartonie, sprawdzenie przy wydaniu. Detailer do połysku i wosk na matowej folii zostawiają błyszczące plamy. Przed zakupem potwierdzić w karcie produktu, że szampon i detailer są dopuszczone na folię PPF użytą w studiu. Chemia do domu, nie do kabiny: zamarza i może wyciec. Pilnować terminu ważności. Nie rozszerzać gwarancji ponad kartę producenta. Butelki mają cudze etykiety, styl studia niesie tylko karton i karty.",
+      "werdykt": "POLECANY",
+      "uzasadnienie": "Klient po PPF dostaje to, czym realnie utrzyma folię i powłokę do przeglądu, plus dokument z warunkami gwarancji. Najmocniejszy powód do powrotu na przegląd i do dokupienia uzupełnień.",
       "zrodlo_ceny": "szacunek"
     },
     {
@@ -327,7 +383,7 @@
       "przydatnosc": 6,
       "styl": 7,
       "wartosc_biznesowa": 5,
-      "ryzyka": "Sprawdzić rozmiar szyby i mocowanie. Mokrej maty nie składać z czystym waflem. Zapasy poza sezonem.",
+      "ryzyka": "Sprawdzić rozmiar szyby i mocowanie. Mokrej maty nie składać z czystym waflem. Zapasy poza sezonem. Klapy osłony przy brudnym lakierze trą słupki i krawędzie drzwi: na auta z PPF, zwłaszcza matowym, nie wydawać bez sprawdzenia, czy osłona nie dotyka folii.",
       "werdykt": "WARUNKOWO",
       "uzasadnienie": "Zysk tylko podczas mrozów przy parkowaniu na zewnątrz i dopasowanej osłonie.",
       "zrodlo_ceny": "szacunek"
@@ -404,12 +460,12 @@
       "koszt_szt_przy_200": 23.75,
       "koszt_jednorazowy_zl": 250,
       "proc_zlecenia": "08 (12490 zł) 0,31% / 0,19%",
-      "przydatnosc": 5,
+      "przydatnosc": 4,
       "styl": 8,
       "wartosc_biznesowa": 4,
-      "ryzyka": "Pudełko może przesuwać się w aucie. Sprawdzić zapach kleju i koszt opaski.",
+      "ryzyka": "Pudełko może przesuwać się w aucie. Sprawdzić zapach kleju i koszt opaski. Zwykła mikrofibra 350 g obok premium z V4 myli klienta: użyta na sucho na matową folię zostawi błyszczące plamy.",
       "werdykt": "NIE POLECANY",
-      "uzasadnienie": "Po usunięciu twardych dodatków pudełko i tłoczenie kosztują więcej niż zawartość przy obu nakładach.",
+      "uzasadnienie": "Przy 08 pielęgnację po ochronie daje już V4. Tu zostaje pudełko i jedna tkanina do wnętrza, która dubluje V4. Ewentualnie samo pudełko jako opakowanie V4 do oceny w kroku 07.",
       "zrodlo_ceny": "szacunek"
     }
   ]

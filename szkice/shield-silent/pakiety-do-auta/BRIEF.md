@@ -55,3 +55,22 @@ Oceny 1-10. `id` wariantu nie zmienia się między krokami; wariant wymieniony n
 5. Marka i styl: jeden system wizualny dla wszystkich wariantów (pudełko, kolor, materiał, znakowanie: tłoczenie, biały nadruk, srebrny lub biały hot-stamping, wypukły lakier UV; karta z QR do opinii; jak to leży w aucie). Odrzucić elementy niezgodne ze stylem.
 6. Ryzyka: zima (co zostawić w aucie, co w pudełku do domu), grzechotanie po wygłuszeniu, zapachy i alergie, etykiety CLP przy chemii pod własną marką, żywność (termin, temperatura), luźne przedmioty w kabinie przy hamowaniu.
 7. Werdykt: 7-8 dopracowanych wariantów, przy każdym POLECANY, WARUNKOWO albo NIE POLECANY z powodem; rekomendacja: które 2-3 wdrożyć najpierw, do których pakietów, jakie pierwsze zamówienie (ilości, kwota) i u kogo.
+
+## Combo, grawer i realny wygląd (prośba właściciela 16.12.2026 wieczorem)
+
+Właściciel obejrzał stan po kroku 03 i chce do końcowego widoku trzy rzeczy.
+
+**1. Combo dla każdego pakietu usług.** Dla mycia (150-250 zł), Sell Ready, 01 i 02, 03-05, 06, 07 i 08 jeden gotowy zestaw z produktów z końcowych wariantów. Dla każdego zestawu: co wchodzi, co dokładamy przy dodatkach do usługi (np. ceramika felg, powłoka na szyby, PPF reflektorów), co zostaje w aucie, a co klient zabiera do domu, i czego nie łączymy (np. chemii z papierem w jednej kieszeni). Tabela: pakiet usług, combo, koszt przy 50 i 200 szt., % ceny pakietu. Combo mogą się powtarzać między pakietami, jeśli to ma sens.
+
+**2. Znakowanie, w tym grawer.** Dla każdego produktu: czy da się oznakować logo i czym. Grawer laserowy na metalu albo skórze (drewno odpada, bo nie pasuje do stylu). Tłoczenie albo hot-stamping na kartonie, papierze i ekoskórze. Haft albo tłoczenie na mikrofibrze. Nadruk UV na twardym tworzywie. Etykieta na butelce. Do tego minimalna ilość, koszt znakowania za sztukę przy 50 i 200 szt., koszt przygotowania (matryca, projekt) i czas realizacji. Każde combo liczymy w dwóch wersjach: bez logo i z logo. Można zaproponować 1-2 grawerowane drobiazgi, jeśli spełniają zasady z tego briefu (używane na co dzień, nie grzechoczą, nie są kiczem), np. metalowa zawieszka lub skórzane etui na kluczyk.
+
+**3. Realny wygląd.** 4-6 realistycznych wizualizacji najważniejszych combo w prawdziwej scenie: zestaw na fotelu pasażera, w schowku, w bagażniku, w ręce przy wydaniu auta. Styl marki: czarne opakowania, biel, czerwony akcent, minimalizm. Logo nie rysujemy przez $imagegen, tylko nakładamy z pliku: `pakiety-do-auta/logo-biale.png` (białe, przezroczyste tło) na czarne opakowania, `pakiety-do-auta/logo.png` (czarne) na jasne. To wizualizacja do decyzji właściciela, nie do reklam ani postów.
+
+Pliki:
+
+| Plik | Kto pisze |
+|---|---|
+| `combo.md`, `combo.json`, `znakowanie.csv` | zadanie „combo dla każdego pakietu usług” |
+| `wizualizacje/combo-<pakiet>.png` (1600×1200), `wizualizacje/opis.md` | zadanie „realny wygląd zestawów” |
+
+`znakowanie.csv`: `produkt,metoda,min_ilosc,koszt_szt_50,koszt_szt_200,koszt_przygotowania,dni_realizacji,dostawca,adres,zrodlo_ceny`.

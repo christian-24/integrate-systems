@@ -1,353 +1,360 @@
 {
- "okres": {
-  "od": "2026-12-16",
-  "do": "2027-01-15"
- },
- "budzet": {
-  "dzienny_limit": 50,
-  "miesieczny_limit": 1500
- },
- "progi": {
-  "koszt_rozmowy": 15,
-  "koszt_zgloszenia": 25,
-  "koszt_kontaktu": 25,
-  "koszt_klienta": 200,
-  "czas_odpowiedzi_min": 15,
-  "strona_docelowa_proc": 50,
-  "przerwa_tresci_dni": 3,
-  "dni_bez_kontaktu": 2,
-  "mnoznik_kosztu": 2,
-  "min_wydatki_oceny": 50,
-  "termin_w_odpowiedzi_proc": 100,
-  "zapytanie_ogledziny_proc": 40
- },
- "martwe_okresy": [
-  {
-   "od": "2026-12-24",
-   "do": "2026-12-27",
-   "nazwa": "święta"
-  }
- ],
- "cele": [
-  {
-   "id": "c1",
-   "nazwa": "Rozmowy i zapytania (cel 25-35)",
-   "kpi": "rozmowy_zapytania",
-   "cel": 25,
-   "jednostka": "szt.",
-   "kierunek": "min",
-   "do_dnia": "2027-01-15"
+  "okres": {
+    "od": "2026-12-16",
+    "do": "2027-01-15"
   },
-  {
-   "id": "c2",
-   "nazwa": "Oględziny (cel 8-12)",
-   "kpi": "ogledziny",
-   "cel": 8,
-   "jednostka": "szt.",
-   "kierunek": "min",
-   "do_dnia": "2027-01-15"
+  "budzet": {
+    "dzienny_limit": 50,
+    "miesieczny_limit": 1500
   },
-  {
-   "id": "c3",
-   "nazwa": "Klienci z zadatkiem (cel 3-5)",
-   "kpi": "klienci_zadatek",
-   "cel": 3,
-   "jednostka": "szt.",
-   "kierunek": "min",
-   "do_dnia": "2027-01-15"
+  "progi": {
+    "koszt_rozmowy": 15,
+    "koszt_zgloszenia": 25,
+    "koszt_kontaktu": 25,
+    "koszt_klienta": 200,
+    "czas_odpowiedzi_min": 15,
+    "strona_docelowa_proc": 50,
+    "przerwa_tresci_dni": 3,
+    "dni_bez_kontaktu": 2,
+    "mnoznik_kosztu": 2,
+    "min_wydatki_oceny": 50,
+    "termin_w_odpowiedzi_proc": 100,
+    "zapytanie_ogledziny_proc": 40
   },
-  {
-   "id": "c4",
-   "nazwa": "Opinie Google",
-   "kpi": "opinie_google",
-   "cel": 5,
-   "jednostka": "szt.",
-   "kierunek": "min",
-   "do_dnia": "2027-01-15"
-  },
-  {
-   "id": "c5",
-   "nazwa": "Mediana czasu pierwszej odpowiedzi",
-   "kpi": "czas_odpowiedzi_min",
-   "cel": 15,
-   "jednostka": "min",
-   "kierunek": "max",
-   "do_dnia": "2027-01-15"
-  },
-  {
-   "id": "c6",
-   "nazwa": "Odpowiedzi z terminem oględzin",
-   "kpi": "termin_w_odpowiedzi_proc",
-   "cel": 100,
-   "jednostka": "%",
-   "kierunek": "min",
-   "do_dnia": "2027-01-15"
-  },
-  {
-   "id": "c7",
-   "nazwa": "Zapytania zamienione w oględziny",
-   "kpi": "zapytanie_ogledziny_proc",
-   "cel": 40,
-   "jednostka": "%",
-   "kierunek": "min",
-   "do_dnia": "2027-01-15"
-  },
-  {
-   "id": "c8",
-   "nazwa": "Koszt rozmowy z reklamy Wiadomości - Cisza",
-   "kpi": "koszt_rozmowy",
-   "cel": 15,
-   "jednostka": "zł",
-   "kierunek": "max",
-   "do_dnia": "2027-01-15"
-  }
- ],
- "kamienie": [
-  {
-   "id": "m1",
-   "nazwa": "Szkice A-E wysłane",
-   "termin": "2026-12-16",
-   "kryterium": "11 wiadomości wysłanych przez właściciela, potem 3-5 odpowiedzi",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m2",
-   "nazwa": "Oględziny przed świętami",
-   "termin": "2026-12-23",
-   "kryterium": "1-2 oględziny przed 23.12",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m3",
-   "nazwa": "Pierwszy klient z zadatkiem (oględziny leada #1)",
-   "termin": "2026-12-23",
-   "kryterium": "zadatek przyjęty: tak",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m4",
-   "nazwa": "Wizytówka Google zweryfikowana",
-   "termin": "2026-12-23",
-   "kryterium": "stan wizytówki: zweryfikowana",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m5",
-   "nazwa": "Formularz: drugie zgłoszenie albo wyłączenie",
-   "termin": "2026-12-21",
-   "kryterium": "2. zgłoszenie z formularza do 21.12, inaczej wyłączyć",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m6",
-   "nazwa": "Wiadomości - Cisza bez edycji, ocena tygodnia",
-   "termin": "2026-12-22",
-   "kryterium": "6-8 rozmów tygodniowo przy ok. 12 zł za rozmowę; potem 14 zł dziennie",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m7",
-   "nazwa": "Pierwsze opinie Google",
-   "termin": "2027-01-06",
-   "kryterium": "3-5 opinii w panelu wizytówki",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m8",
-   "nazwa": "Google Ads na wygłuszanie uruchomione",
-   "termin": "2027-01-04",
-   "kryterium": "1 kampania w sieci wyszukiwania, 15 zł dziennie",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m9",
-   "nazwa": "Oględziny na początku stycznia",
-   "termin": "2027-01-06",
-   "kryterium": "2-3 oględziny w pierwszym tygodniu stycznia",
-   "stan": "otwarty"
-  },
-  {
-   "id": "m10",
-   "nazwa": "Decyzja o kanałach na danych",
-   "termin": "2027-01-15",
-   "kryterium": "raport 15.01: który kanał zwiększyć (wiadomości czy Google), który zostawić",
-   "stan": "otwarty"
-  }
- ],
- "plan": [
-  {
-   "nr": 1,
-   "co": "Wysłać szkice A-E z leady.md (A, B, C z terminem 17.12 17:00 albo 19.12 10:00; D i E z filmem blach), potem przypomnienia 24 h i 18.12; lead #3 kontakt 2.01",
-   "kto": "właściciel wysyła; Claude aktualizuje szkice i rejestr",
-   "koszt": 0,
-   "efekt": "11 wysłanych, 3-5 odpowiedzi, 1-2 oględziny przed 23.12 (szac.)",
-   "miernik": "kolumny Etap i Ostatnia wiadomość w leady.md",
-   "termin": "2026-12-16",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 2,
-   "co": "Standard obsługi zapytania: powiadomienia na telefon, odpowiedź w 15 min w godz. 8-20, zawsze cena dla auta i 2 terminy; rytm 24 h, dzień 3, 7, 14",
-   "kto": "właściciel; Claude dopisuje kolumny i gotowe odpowiedzi",
-   "koszt": 0,
-   "efekt": "czas odpowiedzi poniżej 15 min, 100% odpowiedzi z terminem, zapytanie do oględzin min. 40%",
-   "miernik": "mediana czasu odpowiedzi i % z terminem, co tydzień",
-   "termin": "2026-12-23",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 3,
-   "co": "Meta: Wiadomości - Cisza jako główny kanał, 12 zł bez edycji do 22.12, potem 14 zł; formularz wyłączyć, jeśli do 21.12 brak 2. zgłoszenia; B1 kończy się 19.12, sprawdzić sprzedaż bonu; elastomer zostaje (decyzja właściciela)",
-   "kto": "Claude ustawia na prośbę właściciela",
-   "koszt": null,
-   "koszt_opis": "wiadomości ok. 12-14 zł dziennie",
-   "efekt": "6-8 rozmów tygodniowo przy ok. 12 zł za rozmowę",
-   "miernik": "rozmowy liczone w skrzynce; koszt rozmowy tydzień do tygodnia",
-   "termin": "2026-12-23",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 4,
-   "co": "Oględziny leada #1 jako pierwsza sprzedaż: pomiar dB przed, 3 pakiety od najdroższego, termin realizacji i zadatek na miejscu",
-   "kto": "właściciel; Claude przygotowuje kartkę oferty i kartę pomiaru",
-   "koszt": 0,
-   "efekt": "1 klient (1 430-4 760 zł)",
-   "miernik": "zadatek przyjęty: tak / nie",
-   "termin": "2026-12-23",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 5,
-   "co": "Weryfikacja wizytówki Google filmem, potem prośby o opinię do dotychczasowych płacących klientów, bez nagród",
-   "kto": "właściciel",
-   "koszt": 0,
-   "efekt": "wizytówka zweryfikowana do 23.12; 3-5 opinii do 6.01",
-   "miernik": "liczba opinii w panelu wizytówki",
-   "termin": "2026-12-23",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 6,
-   "co": "Strona: gwarancja na piśmie, marka maty, zdjęcie właściciela i studia, 20 min od Wrocławia; usunąć przekreślenia bez daty",
-   "kto": "właściciel podaje gwarancję i markę; Claude wdraża",
-   "koszt": 0,
-   "efekt": "wyższa konwersja wejść w kontakt (brak bazy do porównania)",
-   "miernik": "wejścia na /wygluszanie i kontakty z niej, przed i po",
-   "termin": "2026-12-23",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 7,
-   "co": "Pierwszy prawdziwy pomiar dB na aucie (50, 90, 120 km/h), z tego rolka i nowa reklama zamiast grafik AI w S1 i S4",
-   "kto": "właściciel nagrywa; montaż Claude",
-   "koszt": 0,
-   "koszt_opis": "0 zł (miernik ok. 100-200 zł, szac.)",
-   "efekt": "koszt rozmowy niższy niż 12 zł, więcej rozmów z modelem auta",
-   "miernik": "koszt rozmowy i % rozmów z podanym autem, tydzień do tygodnia",
-   "termin": "2026-12-23",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 8,
-   "co": "Google Ads tylko na wygłuszanie: 1 kampania w sieci wyszukiwania, ustawienia 28-30.12, start 4.01",
-   "kto": "Claude przygotowuje, właściciel zatwierdza",
-   "koszt": 450,
-   "koszt_opis": "15 zł dziennie, ok. 450 zł miesięcznie",
-   "efekt": "model: 4-9 kliknięć dziennie, 6-26 zapytań miesięcznie",
-   "miernik": "konwersje główne, koszt zapytania, raport haseł co tydzień",
-   "termin": "2027-01-04",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 9,
-   "co": "Nowe kreacje Meta w jednym zestawie, wymiana 2-5.01: pomiar dB, właściciel do kamery, Dwie takie same blachy, cena w filmie; bez AI",
-   "kto": "właściciel nagrywa; Claude montuje i ustawia na prośbę",
-   "koszt": 0,
-   "koszt_opis": "0 zł poza budżetem",
-   "efekt": "koszt rozmowy 10-15 zł, więcej rozmów z konkretem",
-   "miernik": "koszt rozmowy z konkretem (auto + zakres)",
-   "termin": "2027-01-05",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 10,
-   "co": "Odezwać się do leadów po nowym roku: #3 2.01 z terminem, #4-#7 4-5.01 z nowym filmem i wolnymi terminami",
-   "kto": "właściciel; Claude szkice",
-   "koszt": 0,
-   "efekt": "2-3 oględziny w pierwszym tygodniu stycznia",
-   "miernik": "leady.md",
-   "termin": "2027-01-05",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 11,
-   "co": "Przedsprzedaż wiosny bez rabatu: pakiety 03, 04, 07 i ceramika na marzec-kwiecień, prawdziwa liczba terminów, zadatek przy oględzinach",
-   "kto": "właściciel decyduje o terminach; Claude tekst i grafika",
-   "koszt": 0,
-   "efekt": "2-4 rezerwacje z zadatkiem do 15.01 (szac.)",
-   "miernik": "liczba zadatków i kwota",
-   "termin": "2027-01-15",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 12,
-   "co": "Wizytówka po weryfikacji: godziny, usługi z cenami od, opis z odpowiedziami, 2-3 zdjęcia tygodniowo, odpowiedź na opinię w 48 h",
-   "kto": "Claude w panelu na prośbę; właściciel odpowiada na opinie",
-   "koszt": 0,
-   "efekt": "wyświetlenia profilu rosną z poziomu 29 (30.11); pierwsze połączenia z Map",
-   "miernik": "statystyki wizytówki: wyświetlenia, połączenia, trasy",
-   "termin": "2027-01-06",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 13,
-   "co": "Partnerzy B2B: 10 telefonów do komisów i importerów oraz 5 studiów PPF i detailingu bez wyciszania; 10% od zapłaconego zlecenia, bez gratisów",
-   "kto": "właściciel dzwoni; Claude listę i skrypt",
-   "koszt": 0,
-   "koszt_opis": "0 zł stałych, 10% od sprzedaży",
-   "efekt": "3-5 firm chętnych, 1-2 auta miesięcznie od lutego (szac.)",
-   "miernik": "kolumna partner w rejestrze zleceń",
-   "termin": "2027-01-15",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 14,
-   "co": "Ceny i porządek po 31.12: usunąć kod ŚWIĘTA z reklam i stron, pakiet 02 w cenie z cennika, osobne ceny od dla korekty i ceramiki",
-   "kto": "właściciel decyduje; Claude wdraża",
-   "koszt": 0,
-   "efekt": "pakiet 02: +50% przychodu przy tych samych godzinach; zgodność z Omnibusem",
-   "miernik": "przychód netto na godzinę studia (cel min. 180 zł)",
-   "termin": "2027-01-15",
-   "stan": "otwarty"
-  },
-  {
-   "nr": 15,
-   "co": "Tygodniowy pomiar 5 liczb (czas odpowiedzi, zapytanie do oględzin, oględziny do zadatku, średni bilet, źródło) i decyzja 15.01",
-   "kto": "Claude w raporcie meta-analiza; właściciel pyta o źródło",
-   "koszt": 0,
-   "efekt": "decyzja na danych zamiast wrażenia",
-   "miernik": "raport z 15.01",
-   "termin": "2027-01-15",
-   "stan": "otwarty"
-  }
- ],
- "harmonogram": {
-  "kontrola": [
-   "07:00",
-   "15:00"
+  "cele": [
+    {
+      "id": "c1",
+      "nazwa": "Rozmowy i zapytania (cel 25-35)",
+      "kpi": "rozmowy_zapytania",
+      "cel": 25,
+      "jednostka": "szt.",
+      "kierunek": "min",
+      "do_dnia": "2027-01-15"
+    },
+    {
+      "id": "c2",
+      "nazwa": "Oględziny (cel 8-12)",
+      "kpi": "ogledziny",
+      "cel": 8,
+      "jednostka": "szt.",
+      "kierunek": "min",
+      "do_dnia": "2027-01-15"
+    },
+    {
+      "id": "c3",
+      "nazwa": "Klienci z zadatkiem (cel 3-5)",
+      "kpi": "klienci_zadatek",
+      "cel": 3,
+      "jednostka": "szt.",
+      "kierunek": "min",
+      "do_dnia": "2027-01-15"
+    },
+    {
+      "id": "c4",
+      "nazwa": "Opinie Google",
+      "kpi": "opinie_google",
+      "cel": 5,
+      "jednostka": "szt.",
+      "kierunek": "min",
+      "do_dnia": "2027-01-15"
+    },
+    {
+      "id": "c5",
+      "nazwa": "Mediana czasu pierwszej odpowiedzi",
+      "kpi": "czas_odpowiedzi_min",
+      "cel": 15,
+      "jednostka": "min",
+      "kierunek": "max",
+      "do_dnia": "2027-01-15"
+    },
+    {
+      "id": "c6",
+      "nazwa": "Odpowiedzi z terminem oględzin",
+      "kpi": "termin_w_odpowiedzi_proc",
+      "cel": 100,
+      "jednostka": "%",
+      "kierunek": "min",
+      "do_dnia": "2027-01-15"
+    },
+    {
+      "id": "c7",
+      "nazwa": "Zapytania zamienione w oględziny",
+      "kpi": "zapytanie_ogledziny_proc",
+      "cel": 40,
+      "jednostka": "%",
+      "kierunek": "min",
+      "do_dnia": "2027-01-15"
+    },
+    {
+      "id": "c8",
+      "nazwa": "Koszt rozmowy z reklamy Wiadomości - Cisza",
+      "kpi": "koszt_rozmowy",
+      "cel": 15,
+      "jednostka": "zł",
+      "kierunek": "max",
+      "do_dnia": "2027-01-15"
+    }
   ],
-  "analiza": "07:15",
-  "konkurencja": {
-   "dzien": "pon",
-   "godzina": "06:00"
+  "kamienie": [
+    {
+      "id": "m1",
+      "nazwa": "Szkice A-E wysłane",
+      "termin": "2026-12-16",
+      "kryterium": "11 wiadomości wysłanych przez właściciela, potem 3-5 odpowiedzi",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m2",
+      "nazwa": "Oględziny przed świętami",
+      "termin": "2026-12-23",
+      "kryterium": "1-2 oględziny przed 23.12",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m3",
+      "nazwa": "Pierwszy klient z zadatkiem (oględziny leada #1)",
+      "termin": "2026-12-23",
+      "kryterium": "zadatek przyjęty: tak",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m4",
+      "nazwa": "Wizytówka Google zweryfikowana",
+      "termin": "2026-12-23",
+      "kryterium": "stan wizytówki: zweryfikowana",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m5",
+      "nazwa": "Formularz: drugie zgłoszenie albo wyłączenie",
+      "termin": "2026-12-21",
+      "kryterium": "2. zgłoszenie z formularza do 21.12, inaczej wyłączyć",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m6",
+      "nazwa": "Wiadomości - Cisza bez edycji, ocena tygodnia",
+      "termin": "2026-12-22",
+      "kryterium": "6-8 rozmów tygodniowo przy ok. 12 zł za rozmowę; potem 14 zł dziennie",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m7",
+      "nazwa": "Pierwsze opinie Google",
+      "termin": "2027-01-06",
+      "kryterium": "3-5 opinii w panelu wizytówki",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m8",
+      "nazwa": "Google Ads na wygłuszanie uruchomione",
+      "termin": "2027-01-04",
+      "kryterium": "1 kampania w sieci wyszukiwania, 15 zł dziennie",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m9",
+      "nazwa": "Oględziny na początku stycznia",
+      "termin": "2027-01-06",
+      "kryterium": "2-3 oględziny w pierwszym tygodniu stycznia",
+      "stan": "otwarty"
+    },
+    {
+      "id": "m10",
+      "nazwa": "Decyzja o kanałach na danych",
+      "termin": "2027-01-15",
+      "kryterium": "raport 15.01: który kanał zwiększyć (wiadomości czy Google), który zostawić",
+      "stan": "otwarty"
+    }
+  ],
+  "plan": [
+    {
+      "nr": 1,
+      "co": "Wysłać szkice A-E z leady.md (A, B, C z terminem 17.12 17:00 albo 19.12 10:00; D i E z filmem blach), potem przypomnienia 24 h i 18.12; lead #3 kontakt 2.01",
+      "kto": "właściciel wysyła; Claude aktualizuje szkice i rejestr",
+      "koszt": 0,
+      "efekt": "11 wysłanych, 3-5 odpowiedzi, 1-2 oględziny przed 23.12 (szac.)",
+      "miernik": "kolumny Etap i Ostatnia wiadomość w leady.md",
+      "termin": "2026-12-16",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 2,
+      "co": "Standard obsługi zapytania: powiadomienia na telefon, odpowiedź w 15 min w godz. 8-20, zawsze cena dla auta i 2 terminy; rytm 24 h, dzień 3, 7, 14",
+      "kto": "właściciel; Claude dopisuje kolumny i gotowe odpowiedzi",
+      "koszt": 0,
+      "efekt": "czas odpowiedzi poniżej 15 min, 100% odpowiedzi z terminem, zapytanie do oględzin min. 40%",
+      "miernik": "mediana czasu odpowiedzi i % z terminem, co tydzień",
+      "termin": "2026-12-23",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 3,
+      "co": "Meta: Wiadomości - Cisza jako główny kanał, 12 zł bez edycji do 22.12, potem 14 zł; formularz wyłączyć, jeśli do 21.12 brak 2. zgłoszenia; B1 kończy się 19.12, sprawdzić sprzedaż bonu; elastomer zostaje (decyzja właściciela)",
+      "kto": "Claude ustawia na prośbę właściciela",
+      "koszt": null,
+      "koszt_opis": "wiadomości ok. 12-14 zł dziennie",
+      "efekt": "6-8 rozmów tygodniowo przy ok. 12 zł za rozmowę",
+      "miernik": "rozmowy liczone w skrzynce; koszt rozmowy tydzień do tygodnia",
+      "termin": "2026-12-23",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 4,
+      "co": "Oględziny leada #1 jako pierwsza sprzedaż: pomiar dB przed, 3 pakiety od najdroższego, termin realizacji i zadatek na miejscu",
+      "kto": "właściciel; Claude przygotowuje kartkę oferty i kartę pomiaru",
+      "koszt": 0,
+      "efekt": "1 klient (1 430-4 760 zł)",
+      "miernik": "zadatek przyjęty: tak / nie",
+      "termin": "2026-12-23",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 5,
+      "co": "Weryfikacja wizytówki Google filmem, potem prośby o opinię do dotychczasowych płacących klientów, bez nagród",
+      "kto": "właściciel",
+      "koszt": 0,
+      "efekt": "wizytówka zweryfikowana do 23.12; 3-5 opinii do 6.01",
+      "miernik": "liczba opinii w panelu wizytówki",
+      "termin": "2026-12-23",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 6,
+      "co": "Strona: gwarancja na piśmie, marka maty, zdjęcie właściciela i studia, 20 min od Wrocławia; usunąć przekreślenia bez daty",
+      "kto": "właściciel podaje gwarancję i markę; Claude wdraża",
+      "koszt": 0,
+      "efekt": "wyższa konwersja wejść w kontakt (brak bazy do porównania)",
+      "miernik": "wejścia na /wygluszanie i kontakty z niej, przed i po",
+      "termin": "2026-12-23",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 7,
+      "co": "Pierwszy prawdziwy pomiar dB na aucie (50, 90, 120 km/h), z tego rolka i nowa reklama zamiast grafik AI w S1 i S4",
+      "kto": "właściciel nagrywa; montaż Claude",
+      "koszt": 0,
+      "koszt_opis": "0 zł (miernik ok. 100-200 zł, szac.)",
+      "efekt": "koszt rozmowy niższy niż 12 zł, więcej rozmów z modelem auta",
+      "miernik": "koszt rozmowy i % rozmów z podanym autem, tydzień do tygodnia",
+      "termin": "2026-12-23",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 8,
+      "co": "Google Ads tylko na wygłuszanie: 1 kampania w sieci wyszukiwania, ustawienia 28-30.12, start 4.01",
+      "kto": "Claude przygotowuje, właściciel zatwierdza",
+      "koszt": 450,
+      "koszt_opis": "15 zł dziennie, ok. 450 zł miesięcznie",
+      "efekt": "model: 4-9 kliknięć dziennie, 6-26 zapytań miesięcznie",
+      "miernik": "konwersje główne, koszt zapytania, raport haseł co tydzień",
+      "termin": "2027-01-04",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 9,
+      "co": "Nowe kreacje Meta w jednym zestawie, wymiana 2-5.01: pomiar dB, właściciel do kamery, Dwie takie same blachy, cena w filmie; bez AI",
+      "kto": "właściciel nagrywa; Claude montuje i ustawia na prośbę",
+      "koszt": 0,
+      "koszt_opis": "0 zł poza budżetem",
+      "efekt": "koszt rozmowy 10-15 zł, więcej rozmów z konkretem",
+      "miernik": "koszt rozmowy z konkretem (auto + zakres)",
+      "termin": "2027-01-05",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 10,
+      "co": "Odezwać się do leadów po nowym roku: #3 2.01 z terminem, #4-#7 4-5.01 z nowym filmem i wolnymi terminami",
+      "kto": "właściciel; Claude szkice",
+      "koszt": 0,
+      "efekt": "2-3 oględziny w pierwszym tygodniu stycznia",
+      "miernik": "leady.md",
+      "termin": "2027-01-05",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 11,
+      "co": "Przedsprzedaż wiosny bez rabatu: pakiety 03, 04, 07 i ceramika na marzec-kwiecień, prawdziwa liczba terminów, zadatek przy oględzinach",
+      "kto": "właściciel decyduje o terminach; Claude tekst i grafika",
+      "koszt": 0,
+      "efekt": "2-4 rezerwacje z zadatkiem do 15.01 (szac.)",
+      "miernik": "liczba zadatków i kwota",
+      "termin": "2027-01-15",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 12,
+      "co": "Wizytówka po weryfikacji: godziny, usługi z cenami od, opis z odpowiedziami, 2-3 zdjęcia tygodniowo, odpowiedź na opinię w 48 h",
+      "kto": "Claude w panelu na prośbę; właściciel odpowiada na opinie",
+      "koszt": 0,
+      "efekt": "wyświetlenia profilu rosną z poziomu 29 (30.11); pierwsze połączenia z Map",
+      "miernik": "statystyki wizytówki: wyświetlenia, połączenia, trasy",
+      "termin": "2027-01-06",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 13,
+      "co": "Partnerzy B2B: 10 telefonów do komisów i importerów oraz 5 studiów PPF i detailingu bez wyciszania; 10% od zapłaconego zlecenia, bez gratisów",
+      "kto": "właściciel dzwoni; Claude listę i skrypt",
+      "koszt": 0,
+      "koszt_opis": "0 zł stałych, 10% od sprzedaży",
+      "efekt": "3-5 firm chętnych, 1-2 auta miesięcznie od lutego (szac.)",
+      "miernik": "kolumna partner w rejestrze zleceń",
+      "termin": "2027-01-15",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 14,
+      "co": "Ceny i porządek po 31.12: usunąć kod ŚWIĘTA z reklam i stron, pakiet 02 w cenie z cennika, osobne ceny od dla korekty i ceramiki",
+      "kto": "właściciel decyduje; Claude wdraża",
+      "koszt": 0,
+      "efekt": "pakiet 02: +50% przychodu przy tych samych godzinach; zgodność z Omnibusem",
+      "miernik": "przychód netto na godzinę studia (cel min. 180 zł)",
+      "termin": "2027-01-15",
+      "stan": "otwarty"
+    },
+    {
+      "nr": 15,
+      "co": "Tygodniowy pomiar 5 liczb (czas odpowiedzi, zapytanie do oględzin, oględziny do zadatku, średni bilet, źródło) i decyzja 15.01",
+      "kto": "Claude w raporcie meta-analiza; właściciel pyta o źródło",
+      "koszt": 0,
+      "efekt": "decyzja na danych zamiast wrażenia",
+      "miernik": "raport z 15.01",
+      "termin": "2027-01-15",
+      "stan": "otwarty"
+    }
+  ],
+  "martwe_okresy": [
+    {
+      "od": "2026-12-24",
+      "do": "2026-12-27",
+      "nazwa": "święta"
+    }
+  ],
+  "etap_spotkania": "oględziny",
+  "harmonogram": {
+    "kontrola": [
+      "07:00",
+      "09:00",
+      "11:00",
+      "13:00",
+      "15:00",
+      "17:00",
+      "19:00",
+      "21:00"
+    ],
+    "analiza": "07:15",
+    "konkurencja": {
+      "dzien": "pon",
+      "godzina": "06:00"
+    },
+    "powiadomienia": true
   },
-  "powiadomienia": true
- },
- "viral": {
-  "mnoznik": 3,
-  "okno_dni": 30,
-  "min_punktow": 5,
-  "min_wartosc": 500
- },
- "zrodlo": "~/MarketingShield/rynek-wroclaw/00-OCENA-RYNKU.md, sekcja 8 (plan 30 dni i cel na 15.01.2027); progi i ich uzasadnienie: dashboard/marketing/dane_zrodla.md"
+  "viral": {
+    "mnoznik": 3,
+    "okno_dni": 30,
+    "min_punktow": 5,
+    "min_wartosc": 500
+  },
+  "zrodlo": "~/MarketingShield/rynek-wroclaw/00-OCENA-RYNKU.md, sekcja 8 (plan 30 dni i cel na 15.01.2027); progi i ich uzasadnienie: dashboard/marketing/dane_zrodla.md"
 }
