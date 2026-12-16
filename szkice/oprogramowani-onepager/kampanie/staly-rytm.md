@@ -69,7 +69,7 @@ Kontrast, który wolno pokazać: wdrożenie nowego, dużego systemu albo integra
 - [-] Opublikuj post „Stan magazynu aktualny po sprzedaży” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-11 | czas: 10 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   cel: post tekstowy o połączeniu programu magazynowego ze sklepem internetowym. Gdy ostatnia sztuka schodzi z magazynu, sklep aktualizuje dostępność, co pomaga uniknąć przyjęcia zamówienia na towar, którego już nie ma.
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
-- [ ] Opublikuj post „Numer przesyłki trafia do zamówienia” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-14 | czas: 10
+- [-] Opublikuj post „Numer przesyłki trafia do zamówienia” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-14 | czas: 10 | anulowano: 2026-12-17 | powód: termin minął, nieopublikowane
   cel: post tekstowy o połączeniu narzędzia do nadawania paczek z programem sprzedaży firmy. Po utworzeniu etykiety numer przesyłki trafia do właściwego zamówienia, więc obsługa może go znaleźć bez szukania w panelu przewoźnika.
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie adres oprogramowani.com
 - [ ] Opublikuj post „Faktura gotowa, gdy klient zapłaci” | kto: ty | kanał: facebook, linkedin | kiedy: 2026-12-17 | czas: 10

@@ -67,3 +67,9 @@ Kolejność cięcia przy obsunięciu: motto dnia, grupy i ogłoszenia grupowe, o
 - Cena: wariant B, 499 zł miesięcznie przez 24 miesiące, potem 149 zł; faktury od stycznia 2027 (`docs/06-faktura-umowa.md`).
 - Hosting: Hetzner (konto jest), serwer w UE; koszt ok. 30–40 zł miesięcznie.
 - Kod zostaje przy Krystianie (licencja), żeby sprzedawać kolejnym parafiom; jedna instalacja obsłuży wiele parafii (ParishId w każdej tabeli).
+
+## Pytania do właściciela
+1. Pod jakim adresem będzie aplikacja (subdomena strony parafii)? Ten adres trafi do kodu QR na plakacie i do instrukcji dla księdza; teraz jest tam adres testowy z paskiem „WZÓR”.
+   termin: 2026-12-18
+   propozycja: aplikacja.<domena strony parafii>, np. aplikacja.parafia-konopnica.pl, jeśli tak brzmi domena parafii
+   skutek: nowe: - [ ] Wstaw subdomenę parafii do plakatu i instrukcji i wygeneruj PDF | kto: agent | kiedy: 2026-12-18 | czas: 15 | po: Przygotuj plakat z kodem QR

@@ -175,10 +175,16 @@ termin: 2026-12-17
 ## Etap: Oddanie
 termin: 2026-12-18
 
-- [ ] Przygotuj plakat z kodem QR i jednostronicową instrukcję PDF dla księdza | kto: agent | kiedy: 2026-12-17 | czas: 15 | po: Połącz projekt w panelu
+- [!] Przygotuj plakat z kodem QR i jednostronicową instrukcję PDF dla księdza | kto: agent | gdzie: chmura | kiedy: 2026-12-17 | czas: 15 | po: Połącz projekt w panelu | blokada: adres subdomeny parafii nie jest jeszcze znany (czeka na D1), więc kod QR prowadzi na adres testowy
   gotowe gdy: plakat z kodem QR do subdomeny i instrukcja PDF na jedną stronę są w repozytorium
+  wynik: plakat A4 z kodem QR i 3 krokami instalacji (docs/oddanie/plakat.pdf) oraz instrukcja dla księdza na jedną stronę A4 z kodem QR do panelu (docs/oddanie/instrukcja.pdf), podglądy PNG obok; adres wpisuje się w jednym miejscu (docs/oddanie/adres.js), opis w docs/oddanie/README.md
+  zostało: oba pliki mają adres testowy i czerwony pasek „WZÓR, nie drukować”; po podaniu subdomeny trzeba je wygenerować jeszcze raz; kodów nikt jeszcze nie zeskanował telefonem (na serwerze nie było czym ich odczytać), warto to zrobić na adresie testowym już teraz
+  następne: Wstaw subdomenę parafii do plakatu i instrukcji i wygeneruj PDF | kto: agent | kiedy: 2026-12-18
 - [ ] Przekaż księdzu link, plakat i instrukcję | kto: ty | kiedy: 2026-12-18 | czas: 30 | po: Przetestuj na Androidzie i iPhonie, Przygotuj plakat
   gotowe gdy: plakat z kodem QR do subdomeny i instrukcja PDF na jedną stronę są w repozytorium
+  materiał: docs/oddanie/plakat.pdf
+  materiał: docs/oddanie/instrukcja.pdf
+  materiał: docs/oddanie/README.md
 
 ## Etap: Testy z księdzem
 termin: 2026-12-23

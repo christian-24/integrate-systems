@@ -953,8 +953,19 @@ termin: 2026-12-20
   materiał: posty/2026-12-17-post-dnia/post.md
   wynik: IMG_6065.DNG pokazuje rysy na błyszczącym elemencie oklejonym taśmą. Zdjęcie nie pasuje do żadnego z trzech tematów w posty/2026-12-17-post-dnia/post.md. Wszystkie sześć istniejących grafik przeszło kontrolę bez uwag. Nic nie opublikowano.
   zostało: Pominięto nowy podpis i oba kadry z powodu niedopasowania zdjęcia.
-- [ ] Nowe zdjęcie z Drive: IMG_6058.DNG → post 2026-12-17 | kto: codex | gdzie: chmura | kiedy: 2026-12-16
+- [!] Nowe zdjęcie z Drive: IMG_6058.DNG → post 2026-12-17 | kto: codex | gdzie: chmura | kiedy: 2026-12-16 | blokada: to uruchomienie nie mogło otworzyć zdjęcia ani zrobić grafik
   cel: nowe zdjęcie z Drive media/drive/Audi q7/Przed /IMG_6058.DNG: dołóż do posta 2026-12-17 (posty/2026-12-17-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Przed)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
   gotowe gdy: w posty/2026-12-17-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Przed)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
   materiał: marketing/wyglad-grafik.md
   materiał: posty/2026-12-17-post-dnia/post.md
+  wynik: nic nie powstało. Zdjęcia IMG_6058.DNG nie udało się obejrzeć, więc nie wiadomo, czy pasuje do któregoś tematu posta z 17.12 (grzechot w schowku, silnik w kabinie, szum opon). post.md i warianty 1–3 bez zmian. Nic nie opublikowano.
+  zostało: obejrzeć zdjęcie i ocenić, czy pasuje do tematu; gdy pasuje, dodać wariant 4 (podpis i obie grafiki) i przejść kontrolę jakości. Folder „Audi q7/Przed” to raczej zdjęcia sprzed detailingu, więc możliwe, że i tak nie pasuje (jak IMG_6065 z „Polerki”).
+- [x] Przygotuj posty dnia na 24.12 (po 3 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-17
+  cel: posty dnia na 24.12: po 3 warianty na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem (Automat pilnuje, żeby posty dnia były gotowe 7 dni do przodu, pole karty „posty dnia”); grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela
+  gotowe gdy: na każdy z tych dni jest folder (posty/2026-12-24-post-dnia/) z wariant-1…3.png (1080×1350), wariant-N-story.png (1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 3” (jeśli go nie ma); nic nie opublikowano; obraz wariantu według zasady trzech propozycji z polecenia, rodzaj w nagłówku („### Wariant 2 · Zimowa porada · Zdjęcie z Drive (Cupra)”); kontrola z --warianty bez „UWAGA”
+  materiał: KARTA.md
+  materiał: DECYZJE.md
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: marketing/wyglad-grafik.md
+  materiał: STYL.md
+  materiał: marketing/recenzje.md

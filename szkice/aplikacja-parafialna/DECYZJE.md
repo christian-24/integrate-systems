@@ -3,6 +3,12 @@
 Każda decyzja to osobny wpis, najnowsze na górze. Nagłówek wpisu: `## RRRR-MM-DD: krótki tytuł`.
 Decyzje otwarte są pytaniami w `KARTA.md` („Pytania do właściciela”); po odpowiedzi trafiają tutaj. Decyzje techniczne kodu: `docs/02-architektura.md` w repozytorium `christian-24/parafia-app`.
 
+## 2026-12-17: Plakat i instrukcja dla księdza na adresie testowym
+- Kontekst: plakat ma mieć kod QR do subdomeny parafii, ale subdomeny jeszcze nie ma (D1 czeka na dane od księdza); nazwy parafii i kontaktu do pomocy też nie ma w dokumentach.
+- Decyzja: plakat i instrukcja powstały w `docs/oddanie/` z adresem testowym i czerwonym paskiem „WZÓR, nie drukować”, a adres i kontakt wpisuje się w jednym pliku `adres.js`; kod na plakacie prowadzi na start aplikacji (nie na ekran instalacji), kod w instrukcji na panel księdza; na plakacie bez nazwy parafii („Aplikacja naszej parafii”), a w instrukcji pomoc to „Krystian” bez numeru.
+- Skutki: po podaniu subdomeny wystarczy zmienić `adres.js` i wygenerować PDF jeszcze raz; numer do pomocy można dopisać w `POMOC`; drugie możliwości są w `docs/07-do-potwierdzenia.md` repozytorium.
+- Kto: agent
+
 ## 2026-12-07: Zasady ochrony danych w aplikacji (R1)
 - Kontekst: `docs/01-produkt.md` wymaga klauzuli, usunięcia konta i eksportu danych, ale nie podaje treści, okresów przechowywania ani tego, co zapisuje historia dostępu.
 - Decyzja: klauzula opiera się na zgodzie i Dekrecie ogólnym KEP, bez numerów artykułów; pełną nazwę i adres parafii wpisuje ksiądz w panelu; historia dostępu trwa 12 miesięcy i nie zawiera imion, numerów ani treści; numer bez zaznaczonej zgody znika po 30 dniach (osoby dodane do grupy zostają); kopie zapasowe najwyżej 30 dni.

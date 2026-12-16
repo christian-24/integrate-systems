@@ -1,5 +1,12 @@
 # Decyzje: Shield & Silent – marketing
 
+## 2026-12-17: Post dnia 24.12 (Wigilia) jako opcjonalny, życzenia bez oferty
+
+- Kontekst: plan kampanii miał na 24.12 „Wigilia · przerwa świąteczna, bez publikacji organicznej” (decyzja agenta z 16.12). Karta wymaga postów dnia 7 dni do przodu, a zadanie z 17.12 prosi o 3 warianty na 24.12 i wpis publikacji. Przerwa dotyczy reklam (KARTA.md, pytanie 1).
+- Decyzja: 24.12 dostaje post dnia do wyboru, publikacja opcjonalna. Wszystkie 3 warianty to życzenia bez bonów i cen, każdy z innym tematem niż 23.12: 1) „Barszcz w kubku na trasę?” na zdjęciu z Drive (Mercedess A220/Po/08_uchwyty_na_kubki_po.jpg, kadr bez breloka z napisem); 2) „Cicha noc? W aucie raczej szum opon”: co daje wygłuszenie (komfort jazdy, jak w recenzji z 13.12) na zdjęciu drzwi z matą (media/2026-11-22-wygluszenie-od-srodka-3.jpg, kadr bez napisu marki audio); 3) „Życzenia dla fury: zero brzęczeń” do oznaczania kumpla, rysunek SVG. Wpis „Wigilia · przerwa świąteczna” w kampanii zastąpiony wpisem „Opublikuj post „Post dnia”: wybierz 1 z 3”, przerwa reklamowa bez zmian.
+- Skutki: posty/2026-12-24-post-dnia/; jeśli właściciel nie chce publikacji w Wigilię, pomija wpis w oknie publikacji.
+- Kto: agent
+
 ## 2026-12-16: Pakiet do auta: chemia po ceramice i PPF tylko do domu, 500 ml, osobno połysk i mat
 
 - Kontekst: krok 03 usunął szampon z V2, bo w kabinie stuka, cieknie i pachnie. W efekcie klient po ceramice (02) i po PPF (07, 08) nie dostawał nic do mycia. BRIEF ostrzega, że zła chemia szkodzi ceramice i matowemu PPF.

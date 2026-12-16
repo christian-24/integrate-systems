@@ -57,7 +57,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
 - [-] Opublikuj film Luźno o wygłuszaniu i audio: „Cisza absolutna w trzech kliknięciach” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-11 | czas: 15 | anulowano: 2026-12-14 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-11-film-cisza-absolutna/scenariusz.md
   Odcinek 2/6 · dla beki.
-- [ ] Opublikuj film Wygłuszanie: „Co wkładamy w drzwi za 1 590 zł?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-14 | czas: 15
+- [-] Opublikuj film Wygłuszanie: „Co wkładamy w drzwi za 1 590 zł?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-14 | czas: 15 | anulowano: 2026-12-17 | powód: termin minął, nieopublikowane
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-16 | czas: 15
   materiał: Plan-filmow-do-28-stycznia.md#6
@@ -167,7 +167,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   kliknięcia: 0
   link: https://www.instagram.com/p/Dg5QiPEioiJ/
   wynik: opublikowane 13.12 17:00: instagram https://www.instagram.com/p/Dg5QiPEioiJ/, facebook https://www.facebook.com/1370101546190686_122132526987502924
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-14 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-14 | czas: 10 | anulowano: 2026-12-17 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-14-post-dnia/post.md
   Zakresy wygłuszenia i przypomnienie: tydzień do końca sprzedaży bonów.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 10
@@ -198,8 +198,10 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   materiał: posty/2026-12-23-post-dnia/post.md
   Spokojny post z życzeniami i pytaniem o ulubioną trasę na święta, bez oferty bonów. Publikacja organiczna przed przerwą reklamową. Do wyboru: kanapa gotowa na prezenty i ciotki z pytaniem „Dokąd jedziesz na Wigilię?” (zdjęcie z Drive), „Ile km do Wigilii?” do komentarzy (drugie zdjęcie z Drive) albo wujek przy stole pyta, czemu ci szumi w aucie, do oznaczania kumpla (rysunek).
   Przerwa reklamowa Google i Meta: wstrzymanie wieczorem 23.12, wznowienie rano 27.12.
-- [ ] Wigilia · przerwa świąteczna | kiedy: 2026-12-24
-  Bez publikacji organicznej. Przerwa reklamowa trwa.
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-24 | czas: 10
+  materiał: posty/2026-12-24-post-dnia/post.md
+  Wigilia: krótkie życzenia bez oferty, publikacja opcjonalna (możesz pominąć). Do wyboru: „Barszcz w kubku na trasę?” na czystych uchwytach na kubki (zdjęcie z Drive), „Cicha noc? W aucie raczej szum opon” o komforcie jazdy po wygłuszeniu (prawdziwe zdjęcie drzwi z matą) albo życzenia dla fury „zero brzęczeń” do oznaczania kumpla (rysunek).
+  Przerwa reklamowa Google i Meta trwa (wstrzymanie wieczorem 23.12, wznowienie rano 27.12).
 
 ### Animacje · pętle z rysunków marki
 
@@ -283,7 +285,7 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
 - [-] Opublikuj post „Bon dnia”: Blask na Nowy Rok, DETAIL 1 290 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-12 | czas: 10 | anulowano: 2026-12-15 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-12-bon-dnia/post.md
   Publikacja o 8:00. Link shieldnsilent.pl/bon?usluga=d-detail.
-- [ ] Opublikuj post „Bon dnia”: 10 dni do Wigilii, bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł) | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-14 | czas: 10
+- [-] Opublikuj post „Bon dnia”: 10 dni do Wigilii, bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł) | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-14 | czas: 10 | anulowano: 2026-12-17 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-14-bon-dnia/post.md
   Publikacja o 8:00. Link shieldnsilent.pl/bon?kategoria=kwota.
 - [ ] Opublikuj post „Bon dnia”: ceramika na zimę, 3 lata od 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-16 | czas: 10
