@@ -65,7 +65,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   materiał: posty/2026-12-15-film-nie-jestesmy-najtansi/post.md
   Film pod bit z muzyką z Meta Sound Collection (IG, FB). Okładka: pierwsza klatka. TikTok: wersja bez muzyki.
   Pierwsza wysyłka 15.12 16:25 usunięta z IG i FB (właściciel chciał sprawdzić inną muzykę); zostaje „Forever”, wysłane ponownie.
-  wyświetlenia: 461
+  wyświetlenia: 490
   link: https://www.instagram.com/reel/Dg-c946g8s3/
   wynik: opublikowane 15.12 17:26: instagram https://www.instagram.com/reel/Dg-c946g8s3/, reels https://www.facebook.com/reel/1472315207792136
 - [ ] Opublikuj film Luźno o wygłuszaniu i audio: „Który głośnik brzęczy?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-18 | czas: 15
@@ -127,7 +127,7 @@ Po 3 warianty na dzień (zasada trzech propozycji z 1.12; tematy wygłuszania i 
 - [x] Opublikuj post i story „Rusza promocja -10% na wygłuszenia” | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-04 | czas: 10
   materiał: posty/2026-12-04-promocja-10/post.md
   Publikacja dziś do 21:30. Grafika 9:16 (post, Reels, story), wariant 2 w 4:5.
-  wyświetlenia: 452
+  wyświetlenia: 454
   kliknięcia: 1
   link: https://www.instagram.com/p/DgimU7uCsBg/
   wynik: opublikowane 04.12 21:48: instagram https://www.instagram.com/p/DgimU7uCsBg/, facebook https://www.facebook.com/1370101546190686_122129781489502924
