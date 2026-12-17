@@ -716,6 +716,9 @@ body.ed-open{overflow:hidden}
 .meter .track{flex:1;height:10px}
 .rs{display:grid;gap:10px}
 .mk-bar{margin:0 0 12px}
+/* Marketing: wybór projektu i zakładki przyklejone u góry, oś czasu i reszta przewijają się pod nimi */
+.mk-stick{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:-24px 0 0 var(--bg),24px 0 0 var(--bg);margin:0 0 var(--g-m);padding:max(8px,env(safe-area-inset-top,0px)) 0 8px;border-bottom:1px solid var(--line)}
+.mk-stick .mk-bar{margin:0 0 8px}.mk-stick .mk-sub{margin:0}
 .mk-rec{display:grid;gap:4px}
 .mk-rh{font-size:13px;margin:6px 0 2px}
 .mk-rl{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
@@ -7232,7 +7235,7 @@ function wyTab(p){
   const sb=OS.sub['p:'+p.id];
   const mk=pids.filter(id=>(D.campaigns||[]).some(c=>c.project===id)||D.tasks.some(t=>t.project===id&&t.kind==='publikacja'));
   const ma=maPids(p);
-  return mkSub('p:'+p.id,ma.length>0)+(mkIs(sb)?mkView(sb,[p.id]):sb==='ma'&&ma.length?maView(ma):sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):sb==='od'?odbView(mk.length?mk:[p.id]):osView(pids));
+  return '<div class="mk-stick">'+mkSub('p:'+p.id,ma.length>0)+'</div>'+(mkIs(sb)?mkView(sb,[p.id]):sb==='ma'&&ma.length?maView(ma):sb==='st'?stView(pids):sb==='sg'?sgView(mk.length?mk:[p.id]):sb==='od'?odbView(mk.length?mk:[p.id]):osView(pids));
 }
 /* Marketing: zakładki Oś czasu, Statystyki (decyzja właściciela 26.11) i Strategia (2.12) */
 function mkSub(key,ma){
@@ -12196,9 +12199,9 @@ function recPanel(fp){
 function vMarketing(){
   const fp=PF.mkp&&D.allP.some(p=>p.id===PF.mkp)?PF.mkp:'';
   const pids=[...new Set(D.tasks.filter(t=>t.state!=='cancelled'&&(t.kind==='publikacja'||mkRow(t)==='reklama')).map(t=>t.project))];
-  let h='<div class="pagehead"><div class="ph-main"><h1 title="'+esc(VDESC.marketing)+'">Marketing</h1></div></div>'+
+  let h='<div class="pagehead"><div class="ph-main"><h1 title="'+esc(VDESC.marketing)+'">Marketing</h1></div></div><div class="mk-stick">'+
     (pids.length>1||fp?'<div class="row mk-bar"><select class="fi md-sel" data-mkp aria-label="Projekt">'+opt([['','Wszystkie projekty']].concat(D.allP.filter(p=>pids.includes(p.id)||p.id===fp).map(p=>[p.id,pShort(p)])),fp)+'</select></div>':'');
-  const key='all',sk=OS.sub[key];h+=mkSub(key)+(mkIs(sk)?mkView(sk,fp?[fp]:[...new Set(Object.keys(D.marketing||{}).concat(pids))]):sk==='st'?stView(fp?[fp]:pids):sk==='od'?odbView(fp?[fp]:pids.filter(id=>P(id))):sk==='sg'?sgView(fp?[fp]:[...new Set(pids.concat((D.campaigns||[]).map(c=>c.project)))].filter(id=>P(id))):osView(fp?[fp]:pids));
+  const key='all',sk=OS.sub[key];h+=mkSub(key)+'</div>'+(mkIs(sk)?mkView(sk,fp?[fp]:[...new Set(Object.keys(D.marketing||{}).concat(pids))]):sk==='st'?stView(fp?[fp]:pids):sk==='od'?odbView(fp?[fp]:pids.filter(id=>P(id))):sk==='sg'?sgView(fp?[fp]:[...new Set(pids.concat((D.campaigns||[]).map(c=>c.project)))].filter(id=>P(id))):osView(fp?[fp]:pids));
   const days=[...Array(7)].map((_,i)=>addK(D.todayKey,i));
   return h+'<details class="pj-fold mk-more" data-pvdet="mk-more"'+(PF.more['mk-more']?' open':'')+'><summary>Kanały i studio</summary>'+pubPanel()+studioHead(days)+'</details>';
 }
