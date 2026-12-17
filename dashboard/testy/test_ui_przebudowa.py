@@ -168,7 +168,7 @@ class Przebudowa(Duzy):
             self.assertEqual(o["cov-drawer"]["floating"], 0, w)                           # nad szufladą bez pływającego
             self.assertEqual(o["drawer"], 1, w)
             self.assertEqual(o["oldPlan"], ["#p-portal-tablica", "Zadania"], w)          # stary adres Planu → Zadania
-            self.assertEqual(o["tabs"], ["Zadania", "Strona", "Marketing", "Etapy", "Wskaźniki", "Księga", "Połączenia"], w)
+            self.assertEqual(o["tabs"], ["Zadania", "Strona", "Marketing", "Etapy", "Wskaźniki", "Księga", "Pliki", "Połączenia"], w)
             self.assertEqual(o["first"], "pjx-dec", w)                                    # Decyzje na górze Zadań
             self.assertTrue(o["dec0"], w)
             self.assertFalse(o["decAfterReload"], w)                                      # stan zwinięcia zapamiętany

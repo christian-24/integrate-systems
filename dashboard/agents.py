@@ -38,6 +38,7 @@ import grafiki  # noqa: E402  (grafiki do postów przez Codex)
 import karty  # noqa: E402  (karty asystenta: katalog, sprawdzenie, biblioteka)
 import kopie  # noqa: E402  (kopia projektu a GitHub: klon na start)
 import naprawy  # noqa: E402  (jednorazowe naprawy po starcie panelu)
+import pliki  # noqa: E402  (podgląd plików: nazwy sekretów)
 import pola  # noqa: E402  (pola formularza zadań właściciela: propozycja modelu)
 import scalanie  # noqa: E402  (scalanie automatyczne gałęzi agentów i wysyłanie na GitHub)
 import scenariusz  # noqa: E402  (scenariusz nagrania filmu właściciela)
@@ -127,7 +128,9 @@ VERSION_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg
                  ".mp4": "video/mp4", ".mov": "video/quicktime", ".webm": "video/webm",
                  ".zip": "application/zip", ".csv": "text/csv", ".json": "application/json", ".docx": "application/octet-stream",
                  ".xlsx": "application/octet-stream", ".pptx": "application/octet-stream",
-                 ".odt": "application/octet-stream", ".tiff": "application/octet-stream", ".mp3": "audio/mpeg", ".wav": "audio/wav"}
+                 ".odt": "application/octet-stream", ".tiff": "application/octet-stream", ".mp3": "audio/mpeg", ".wav": "audio/wav",
+                 ".m4a": "audio/mp4", ".html": "text/html", ".htm": "text/html", ".jsonl": "application/json",
+                 ".log": "text/plain; charset=utf-8", ".tsv": "text/plain; charset=utf-8"}
 VERSION_KINDS = {ext: (mime.split("/")[0] if mime.startswith(("image/", "video/")) else "other")
                  for ext, mime in VERSION_TYPES.items()}
 VERSION_KINDS.update({".pdf": "pdf", ".md": "text", ".txt": "text"})
@@ -4023,7 +4026,7 @@ class Manager:
     @staticmethod
     def _review_path(path):
         return (path and not any(c in path for c in ("\\", ":", "\x00", "\ufffd"))
-                and all(part and not part.startswith(".") for part in path.split("/"))
+                and all(part and not part.startswith(".") and not pliki.is_secret(part) for part in path.split("/"))
                 and posixpath.basename(path).lower() not in {"karta.md", "zadania.md", "decyzje.md", "kampania.md"}
                 and os.path.splitext(path.lower())[1] in VERSION_TYPES)
 

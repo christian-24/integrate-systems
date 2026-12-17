@@ -3425,6 +3425,96 @@ details.mk-harm .mk-done,details.mk-harm>details{padding:0 var(--g-p) var(--g-s)
 .os-pi:hover{border-color:var(--accent)}
 .os-pi img,.os-pn{width:56px;height:56px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
 .os-pi span{display:grid;min-width:0}.os-pi small{color:var(--ink-3);overflow-wrap:anywhere}
+/* ---------- podgląd pliku (fvOpen) i zakładka Pliki ---------- */
+html.fv-lock,html.fv-lock body{overflow:hidden}
+.fv-ov{position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-end}
+.fv-bg{position:absolute;inset:0;background:var(--scrim)}
+.fv-win{position:relative;display:flex;flex-direction:column;gap:var(--g-s);width:min(980px,66vw);height:100%;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow-2);padding:var(--g-m) var(--g-p);padding-top:max(var(--g-m),env(safe-area-inset-top,0px));padding-bottom:max(var(--g-m),env(safe-area-inset-bottom,0px));min-width:0;overflow:hidden}
+.fv-h{display:flex;align-items:flex-start;gap:var(--g-s);min-width:0}
+.fv-tt{min-width:0;flex:1}
+.fv-tt h2{margin:0;font-size:var(--fs-md);font-weight:650;overflow-wrap:anywhere}
+.fv-tt small{display:block;color:var(--ink-2);font-size:var(--fs-xs);overflow-wrap:anywhere}
+.fv-acts{display:flex;flex-wrap:wrap;gap:var(--g-s);align-items:center}
+.fv-q{flex:1 1 220px;min-width:0}.fv-q input{width:100%}
+.fv-zb{display:inline-flex;gap:var(--g-xs)}
+.fv-warn{margin:0}
+.fv-body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.fv-body>.note,.fv-body>.warn,.fv-body>p{margin:var(--g-s) var(--g-m)}
+.fv-code{font:12.5px/1.55 var(--mono);padding:var(--g-s) 0;min-width:max-content}
+.fv-code.wrap{min-width:0}
+.fv-l{display:flex}
+.fv-n{flex:none;width:calc(var(--fv-gw,3ch) + 2ch);padding-right:1ch;text-align:right;color:var(--ink-3);user-select:none;-webkit-user-select:none}
+.fv-c{white-space:pre;padding-right:var(--g-m)}
+.fv-code.wrap .fv-c{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.fv-json,.fv-jsonl{font:12.5px/1.6 var(--mono);padding:var(--g-s) var(--g-m)}
+.fv-jd>summary{cursor:pointer;list-style-position:outside;overflow-wrap:anywhere}
+.fv-jk{padding-left:2ch;border-left:1px dotted var(--line-2);margin-left:.4ch}
+.fv-jl{overflow-wrap:anywhere;padding-left:1.2ch}
+.fv-k{color:var(--ink)}
+.fv-p{color:var(--ink-3)}
+.fv-js{color:var(--l-green)}
+.fv-jn{color:var(--l-blue)}
+.fv-jb{color:var(--l-purple)}
+.fv-row{border-bottom:1px solid var(--line);padding:2px 0}
+.fv-row .fv-n{display:inline-block;width:auto;min-width:3ch}
+.fv-bad{color:var(--l-red)}
+.fv-body mark{background:var(--accent-soft);color:inherit;border-radius:2px}
+.fv-body .fv-md{padding:var(--g-m) var(--g-p);max-width:80ch;max-height:none;overflow:visible;font-size:14px;line-height:1.55;color:var(--ink)}
+.fv-md h3{font-size:15px;margin:16px 0 6px}
+.fv-md img.fv-mdimg{max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.fv-tab{overflow:auto;max-height:100%}
+.fv-body.fv-csv,.fv-body.fv-tsv{display:flex;flex-direction:column}
+.fv-body.fv-csv .fv-tab,.fv-body.fv-tsv .fv-tab{flex:1;min-height:0}
+.fv-tab table{border-collapse:separate;border-spacing:0;font-size:var(--fs-xs);min-width:100%}
+.fv-tab th,.fv-tab td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap;max-width:40ch;overflow:hidden;text-overflow:ellipsis}
+.fv-tab th{position:sticky;top:0;background:var(--sunk);font-weight:650;z-index:1}
+.fv-body.fv-image,.fv-body.fv-svg{display:flex;flex-direction:column;background:var(--sunk)}
+.fv-zoom{flex:1;min-height:240px;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:zoom-in}
+.fv-zoom img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fv-hint{font-size:var(--fs-xs)}
+.fv-frame{display:block;width:100%;height:100%;min-height:60vh;border:0;background:var(--surface)}
+.fv-body.fv-pdf,.fv-body.fv-html{display:flex;flex-direction:column}
+.fv-body.fv-pdf .fv-frame,.fv-body.fv-html .fv-frame{flex:1}
+.fv-pdfm,.fv-other{padding:var(--g-p);display:grid;gap:var(--g-m);justify-items:start}
+.fv-other dl{display:grid;grid-template-columns:auto 1fr;gap:var(--g-xs) var(--g-m);margin:0}
+.fv-other dt{color:var(--ink-2)}.fv-other dd{margin:0;overflow-wrap:anywhere}
+.fv-media{display:block;width:100%;max-height:100%;background:var(--sunk)}
+.fv-audio{width:calc(100% - 2*var(--g-p));margin:var(--g-p)}
+.fv-body.fv-video{display:flex;align-items:center;background:var(--sunk)}
+a.fv-lk{overflow-wrap:anywhere}
+@media (max-width:820px){
+  .fv-win{width:100%;border-left:0;padding-left:max(var(--g-m),env(safe-area-inset-left,0px));padding-right:max(var(--g-m),env(safe-area-inset-right,0px))}
+  .fv-bg{display:none}
+  .fv-acts .btn,.fv-back{min-height:44px}
+  .fv-tab th,.fv-tab td{max-width:28ch}
+}
+/* Pliki projektu: lista i podgląd obok (komputer), sama lista (telefon; podgląd na pełnym ekranie) */
+.pf{display:grid;gap:var(--g-m);grid-template-columns:minmax(0,1fr)}
+.pf-view{display:none}
+@media (min-width:1100px){
+  .pf{grid-template-columns:minmax(300px,380px) minmax(0,1fr);align-items:start}
+  .pf-view{display:flex;flex-direction:column;gap:var(--g-s);padding:var(--g-m) var(--g-p);position:sticky;top:var(--g-m);height:calc(100vh - 2*var(--g-m));min-width:0}
+  .pf-view .fv-none{margin:auto}
+}
+.pf-list{padding:var(--g-m) var(--g-p);display:grid;gap:var(--g-s);min-width:0;align-content:start}
+.pf-top{display:flex;flex-wrap:wrap;gap:var(--g-s);align-items:center}
+.pf-crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--g-xs);font-size:var(--fs-xs);color:var(--ink-2)}
+.pf-crumbs li{display:flex;align-items:center;gap:var(--g-xs)}
+.pf-crumbs li+li::before{content:"/";margin-right:var(--g-xs);color:var(--ink-3)}
+.pf-crumbs .linkbtn{font-size:var(--fs-xs)}
+.pf-l{list-style:none;margin:0;padding:0;display:grid}
+.pf-l li+li{border-top:1px solid var(--line)}
+.pf-i{display:flex;gap:var(--g-s);align-items:center;width:100%;min-height:44px;padding:var(--g-s) var(--g-xs);background:none;border:0;border-radius:6px;text-align:left;color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+.pf-i:hover{background:var(--hover)}
+.pf-i.on{background:var(--hover);box-shadow:inset 3px 0 0 var(--bar-rev)}
+.pf-ic{flex:none;width:20px;height:20px;color:var(--ink-2)}
+.pf-ic-dir{color:var(--bar-warn)}
+.pf-n{min-width:0;display:grid}
+.pf-n b{font-weight:500;font-size:var(--fs-md);overflow-wrap:anywhere}
+.pf-n small{font-size:var(--fs-xs);color:var(--ink-2)}
+.od-file-acts{display:inline-flex;gap:var(--g-s);flex-wrap:wrap}
+.pf-seg{display:inline-flex;gap:var(--g-xs);flex-wrap:wrap}
+@media (max-width:820px){.pf-seg .seg,.pf-top>.btn,.fv-acts .seg,.pf-crumbs .linkbtn{min-height:44px}}
 </style>
 
 <div class="app">
@@ -3537,7 +3627,7 @@ const BNAV=['asystent','marketing','media','agenci'];
 /* menu boczne: wszystkie widoki */
 const MAINV=VIEWS;
 /* grupa projekt: bez zakładki Plan (Decyzje są na górze Zadań, domyślnej zakładki); wszystkie zakładki widoczne, Połączenia na końcu */
-const PTABS=[['tablica','Zadania'],['marketing','Marketing'],['etapy','Etapy'],['wskazniki','Wskaźniki'],['ksiega','Księga'],['polaczenia','Połączenia']];
+const PTABS=[['tablica','Zadania'],['marketing','Marketing'],['etapy','Etapy'],['wskazniki','Wskaźniki'],['ksiega','Księga'],['pliki','Pliki'],['polaczenia','Połączenia']];
 const PTMAIN=PTABS.length;
 /* strony (pole karty strona:) widoczne z widoku p: „Całość” projektu z częściami ma strony swoich części (własnej części
    projektu głównego i części z polem strona:); część i projekt bez części: tylko własną */
@@ -4929,8 +5019,12 @@ const lgNeed=()=>{const a=D.agents;return !!a&&(a.needsLogin||(a.tools.claude.fo
 const calProb=()=>LIVE&&!!D&&calStatus().dot!=='ok'&&D.cal.status!=='unsupported';
 /* markdown z plików i notatek: nagłówki, listy (także numerowane), tabele w przewijanym kontenerze, kod, cytaty, linki http(s) */
 const MDSEP=/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+/* MD_REL (podgląd pliku, fvMd): obrazy ![](…) i odnośniki [](…) względne do pliku, przez adres panelu */
+var MD_REL=null;
 function mdInl(s){
-  return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+  let r=esc(s);
+  if(typeof MD_REL!=='undefined'&&MD_REL)r=r.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,u)=>MD_REL.img(a,u)).replace(/\[([^\]]+)\]\((?!https?:)([^)\s]+)\)/g,(m,t,u)=>MD_REL.link(t,u));
+  return r.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/(^|[\s(])(https?:\/\/[^\s<]*[^\s<.,;:!?)])/g,'$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
 }
@@ -5729,6 +5823,7 @@ function mkDay(day){
 const PTD={polaczenia:'GitHub, Google Drive i Meta Business projektu: stan połączenia i działania.',tablica:'Zadania projektu według stanu. Kliknij zadanie, aby zobaczyć szczegóły.',
   wskazniki:'Postęp projektu i tempo pracy.',etapy:'Etapy projektu na osi czasu i ich terminy.',
   ksiega:'Księga to dokumenty, które każdy projekt powinien mieć. Poniżej widać, czego brakuje.',
+  pliki:'Pliki z folderu projektu i karty. Kliknij plik, aby zobaczyć podgląd.',
   strona:'Podgląd strony WWW projektu. Wskaż element, opisz zmianę, a agent poprawi stronę.'};
 /* GitHub projektu (p.git z serwera): link w nowej karcie albo „Brak GitHuba”, plus niewypchnięte commity */
 function gitTag(p){
@@ -5751,6 +5846,7 @@ function vProjekt(p,tab){
   else if(tab==='etapy')body=stagesView(p);
   else if(tab==='ksiega')body=bookView(p);
   else if(tab==='strona')body=wwView(p);
+  else if(tab==='pliki')body=pfView(p);
   else body=wyTab(p);
   const sLate=s&&isDay(s.date)&&s.date<D.todayKey&&!s.done;
   /* WYGLAD.md: jedna linia faktów pod nazwą (faza · postęp · etap); GitHub i szczegóły techniczne pod „Szczegóły” */
@@ -10258,19 +10354,357 @@ async function loadChat(id){
   c.loading=false;
   if(c.messages.length&&DR&&DR.kind==='task'&&DR.id===id)renderDrawer();
 }
+/* ---------- podgląd pliku: jeden komponent dla szuflady zadania (materiały, wynik), odbioru i zakładki Pliki projektu ----------
+   fvOpen(f): f={name, path?, project?, root?, br?, url?, dl?, size?, mtime?}. Bez url adres składa fvUrl (GET /api/pliki/plik:
+   folder projektu albo karty, z branch= plik z nie scalonej gałęzi agenta). Rodzaj z nazwy jak pliki.kind_of na serwerze.
+   Tekst (JSON, JSONL, Markdown, CSV/TSV, logi, kod) czytany z Range: pierwsze 2 MB, większy plik z ostrzeżeniem i „Wczytaj
+   całość” (do 20 MB). Obraz i SVG zawsze jako <img> (powiększanie palcami albo przyciskami), PDF w ramce na komputerze,
+   na telefonie przycisk „Otwórz PDF” (Safari pokazuje wtedy wszystkie strony), HTML w <iframe sandbox="allow-scripts">
+   (serwer dodaje CSP sandbox bez sieci), film i dźwięk z Range. Zawsze „Pobierz” i „Otwórz w nowej karcie”.
+   Telefon: pełny ekran, gest wstecz zamyka podgląd (history.pushState). Komputer: panel po prawej, a w zakładce Pliki
+   podgląd obok listy (#fv-in). */
+const FV_LIM=2*1048576,FV_FULL=20*1048576,FV_NODES=20000,FV_LINES=20000,FV_ROWS=2000;
+const FV={f:null,txt:null,total:0,trunc:false,err:'',wrap:true,q:'',seq:0,pushed:false,closing:false,inl:false,ret:null,full:false,z:null,loading:false};
+const FVR={};let FVN=0;
+const FV_K={};
+[['json','json geojson webmanifest har'],['jsonl','jsonl ndjson'],['md','md markdown'],['csv','csv'],['tsv','tsv tab'],
+ ['text','txt log py js mjs cjs ts tsx jsx css scss yml yaml sh bash zsh toml ini cfg conf xml sql swift go rs java kt c h cpp hpp rb php ics srt vtt plist bat ps1 przyklad diff patch rst tex gitignore service timer path r lua pl vue svelte dockerfile mk'],
+ ['image','png jpg jpeg webp gif avif bmp ico'],['svg','svg'],['pdf','pdf'],['video','mp4 mov webm m4v'],['audio','m4a mp3 wav ogg oga aac flac opus'],['html','html htm']]
+ .forEach(([k,e])=>e.split(' ').forEach(x=>{FV_K[x]=k}));
+const fvKind=n=>{const b=String(n||'').split('/').pop().toLowerCase(),m=/\.([a-z0-9]+)$/.exec(b);
+  if(m&&FV_K[m[1]])return FV_K[m[1]];return /^(makefile|dockerfile|procfile|readme|license|changelog)/.test(b)?'text':'other'};
+const FV_TXT={json:1,jsonl:1,md:1,csv:1,tsv:1,text:1};
+const FV_LBL={json:'JSON',jsonl:'JSONL',md:'Markdown',csv:'tabela CSV',tsv:'tabela TSV',text:'tekst',image:'obraz',svg:'obraz SVG',pdf:'PDF',video:'film',audio:'dźwięk',html:'strona HTML',other:'plik',dir:'folder'};
+const fvSize=n=>n==null||n===''||isNaN(n)?'':n>=1048576?(n/1048576).toLocaleString('pl-PL',{maximumFractionDigits:1})+' MB':n>=1024?Math.round(n/1024)+' KB':n+' B';
+const fvDate=s=>{if(!s)return '';const d=new Date(s*1000),p=x=>String(x).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())};
+const fvAdd=(u,q)=>u+(u.indexOf('?')>=0?'&':'?')+q;
+function fvUrl(f,dl){
+  return '/api/pliki/plik?project='+encodeURIComponent(f.project||'')+(f.root?'&root='+encodeURIComponent(f.root):'')+'&path='+encodeURIComponent(f.path||'')+
+    (f.br?'&branch='+encodeURIComponent(f.br):'')+(dl?'&pobierz=1':'');
+}
+/* plik do otwarcia z atrybutu data-fvo (id w FVR); fvReg zapisuje opis i zwraca id */
+function fvReg(f){const id='f'+(++FVN);FVR[id]=f;return id}
+const fvPhone=()=>matchMedia('(max-width:820px)').matches;
+const fvWide=()=>matchMedia('(min-width:1100px)').matches;
+/* ścieżka względna od folderu pliku (Markdown: obrazy i odnośniki); null, gdy wychodzi poza folder główny */
+function fvJoin(base,rel){
+  rel=String(rel||'').replace(/&amp;/g,'&').split('#')[0].split('?')[0];
+  try{rel=decodeURIComponent(rel)}catch(e){}
+  if(!rel||/^[a-z][a-z0-9+.-]*:/i.test(rel)||rel[0]==='/')return null;
+  const out=String(base||'').split('/').slice(0,-1).filter(Boolean);
+  for(const p of rel.split('/')){if(!p||p==='.')continue;if(p==='..'){if(!out.length)return null;out.pop()}else out.push(p)}
+  return out.join('/');
+}
+function fvOpen(f,inl){
+  if(!f)return;
+  if(!f.name)f.name=String(f.path||'plik').split('/').pop();
+  if(!f.url)f.url=fvUrl(f);
+  if(!f.dl)f.dl=/^\/api\/pliki\/plik\?/.test(f.url)?fvUrl(f,true):fvAdd(f.url,'pobierz=1');
+  const was=!!FV.f,wasInl=FV.inl;
+  Object.assign(FV,{f:f,txt:null,total:0,trunc:false,err:'',q:'',full:false,z:{s:1,x:0,y:0},loading:false,inl:!!inl&&fvWide()&&!!document.getElementById('fv-in')});
+  if(!was)FV.ret=document.activeElement;
+  FV.kind=fvKind(f.name);
+  if(FV_TXT[FV.kind])fvLoad(false);
+  if(FV.inl&&was&&!wasInl)fvTeardown();
+  if(!FV.inl&&!FV.pushed){try{history.pushState({fv:1},'',location.href);FV.pushed=true}catch(e){}}
+  fvRender(true);
+}
+async function fvLoad(full){
+  const f=FV.f,seq=++FV.seq,lim=full?FV_FULL:FV_LIM;FV.loading=true;
+  try{
+    const r=await fetch(f.url,{cache:'no-store',headers:{Range:'bytes=0-'+(lim-1)}});
+    if(r.status===401){location.assign('/wejscie');return}
+    if(!r.ok){let t='';try{t=await r.text()}catch(e){}if(seq!==FV.seq)return;FV.err=/^\s*[{<]/.test(t)?'Nie udało się otworzyć pliku (błąd '+r.status+').':(t.slice(0,300)||'Nie udało się otworzyć pliku (błąd '+r.status+').')}
+    else{const buf=await r.arrayBuffer();if(seq!==FV.seq)return;
+      const m=/\/(\d+)\s*$/.exec(r.headers.get('Content-Range')||'');
+      FV.total=m?+m[1]:buf.byteLength;FV.trunc=FV.total>buf.byteLength;FV.full=!!full;
+      FV.txt=new TextDecoder('utf-8').decode(buf).replace(/^﻿/,'')}
+  }catch(e){if(seq!==FV.seq)return;FV.err='Brak połączenia z serwerem.'}
+  FV.loading=false;FV.parsed=undefined;
+  fvRender();
+}
+function fvHost(){
+  if(FV.inl){const el=document.getElementById('fv-in');if(el)return el}
+  let ov=document.getElementById('fv');
+  if(!ov){ov=document.createElement('div');ov.id='fv';ov.className='fv-ov';
+    ov.innerHTML='<div class="fv-bg" data-fvx="1" aria-hidden="true"></div><div class="fv-win" role="dialog" aria-modal="true" aria-labelledby="fv-t"></div>';
+    document.body.appendChild(ov);document.documentElement.classList.add('fv-lock')}
+  return ov.querySelector('.fv-win');
+}
+function fvTeardown(){const ov=document.getElementById('fv');if(ov)ov.remove();document.documentElement.classList.remove('fv-lock')}
+function fvRender(focus){
+  if(!FV.f)return;const host=fvHost();
+  host.innerHTML=fvInner();
+  if(FV.inl){const pf=host.closest('.pf');if(pf)pf.classList.add('pf-open');document.querySelectorAll('.pf .pf-i').forEach(a=>{const f=FVR[a.dataset.fvo];const on=!!f&&f.project===FV.f.project&&f.path===FV.f.path&&(f.root||'')===(FV.f.root||'');a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  if(focus){const b=host.querySelector('[data-fvx]');if(b)b.focus({preventScroll:true})}
+}
+/* odświeżenie samej treści (wyszukiwanie, zawijanie) bez przerysowania nagłówka i pola szukania */
+function fvBodyOnly(){const b=document.querySelector('#fv .fv-body,#fv-in .fv-body');if(b)b.innerHTML=fvBody()}
+function fvClose(fromPop){
+  if(!FV.f)return;
+  const ret=FV.ret,inl=FV.inl;
+  FV.f=null;FV.seq++;FV.inl=false;
+  if(FV.pushed&&!fromPop){FV.pushed=false;FV.closing=true;try{history.back()}catch(e){FV.closing=false}}
+  FV.pushed=fromPop?false:FV.pushed;
+  fvTeardown();
+  const el=document.getElementById('fv-in');if(el)el.innerHTML=fvEmpty();
+  if(inl)document.querySelectorAll('.pf').forEach(x=>x.classList.remove('pf-open'));
+  if(ret&&ret.isConnected&&ret.focus)ret.focus({preventScroll:true});
+}
+const fvEmpty=()=>'<p class="note fv-none">Wybierz plik z listy, aby zobaczyć podgląd.</p>';
+addEventListener('popstate',()=>{if(FV.closing){FV.closing=false;return}if(FV.f&&FV.pushed){FV.pushed=false;fvClose(true)}});
+function fvInner(){
+  const f=FV.f,k=FV.kind,txt=!!FV_TXT[k];
+  const meta=[FV_LBL[k]||'plik',fvSize(FV.total||f.size),fvDate(f.mtime)].filter(Boolean).join(' · ');
+  let acts='<a class="btn sec sm" href="'+esc(f.dl)+'" download="'+esc(f.name)+'">Pobierz</a>'+
+    '<a class="btn sec sm" href="'+esc(f.url)+'" target="_blank" rel="noopener">Otwórz w nowej karcie</a>';
+  if(txt&&FV.txt!=null)acts='<button type="button" class="btn sec sm" data-fvcopy="1">Kopiuj</button>'+acts;
+  let tools='';
+  if((k==='json'||k==='jsonl')&&FV.txt!=null)tools+='<label class="fv-q"><span class="sr-only">Szukaj w pliku</span><input type="search" class="fi" data-fvq="1" placeholder="Szukaj klucza albo wartości" value="'+esc(FV.q)+'" autocomplete="off" spellcheck="false"></label>';
+  if(k==='text')tools+='<button type="button" class="seg" data-fvwrap="1" aria-pressed="'+FV.wrap+'">Zawijaj wiersze</button>';
+  if(k==='image'||k==='svg')tools+='<span class="fv-zb" role="group" aria-label="Powiększenie"><button type="button" class="btn sec sm" data-fvz="-" aria-label="Pomniejsz">−</button><button type="button" class="btn sec sm" data-fvz="0">Dopasuj</button><button type="button" class="btn sec sm" data-fvz="+" aria-label="Powiększ">+</button></span>';
+  return '<div class="fv-h"><button type="button" class="btn sec sm fv-back" data-fvx="1">'+(FV.inl?'Zamknij':'← Wróć')+'</button>'+
+    '<div class="fv-tt"><h2 id="fv-t" title="'+esc(f.path||f.name)+'">'+esc(f.name)+'</h2><small>'+esc(meta)+(f.path&&f.path!==f.name?' · '+esc(f.path):'')+'</small></div></div>'+
+    '<div class="fv-acts">'+acts+tools+'</div>'+fvWarn()+'<div class="fv-body fv-'+k+'">'+fvBody()+'</div>';
+}
+function fvWarn(){
+  if(!FV.trunc)return '';
+  const canAll=!FV.full&&FV.total<=FV_FULL;
+  return '<p class="note fv-warn" role="status">Plik ma '+fvSize(FV.total)+'. Pokazuję początek ('+fvSize(FV.full?FV_FULL:FV_LIM)+').'+
+    (canAll?' <button type="button" class="linkbtn" data-fvall="1">Wczytaj całość</button>':' Całość: Pobierz.')+'</p>';
+}
+function fvBody(){
+  const f=FV.f,k=FV.kind;
+  if(FV.err)return '<p class="warn" role="alert">'+esc(FV.err)+'</p>';
+  if(FV_TXT[k]){
+    if(FV.txt==null)return '<p class="note" role="status">Wczytuję…</p>';
+    if(!FV.txt.trim())return '<p class="note">Plik jest pusty.</p>';
+    if(k==='json')return fvJson();
+    if(k==='jsonl')return fvJsonl();
+    if(k==='md')return fvMd();
+    if(k==='csv'||k==='tsv')return fvTable();
+    return fvText(FV.txt);
+  }
+  if(k==='image'||k==='svg'){const z=FV.z||{s:1,x:0,y:0};
+    return '<div class="fv-zoom" data-fvzoom="1"><img src="'+esc(f.url)+'" alt="'+esc(f.name)+'" draggable="false" style="transform:translate('+z.x+'px,'+z.y+'px) scale('+z.s+')"></div>'+
+      '<p class="note fv-hint">'+(fvPhone()?'Rozsuń palce, aby powiększyć. Dwa stuknięcia: powiększenie albo dopasowanie.':'Kółko myszy albo + i −: powiększenie. Przeciągnij powiększony obraz.')+'</p>'}
+  if(k==='pdf'){
+    if(fvPhone())return '<div class="fv-pdfm"><p>PDF otworzy się w nowej karcie ze wszystkimi stronami.</p><a class="btn" href="'+esc(f.url)+'" target="_blank" rel="noopener">Otwórz PDF</a></div>';
+    return '<iframe class="fv-frame fv-pdf" src="'+esc(f.url)+'" title="'+esc('PDF: '+f.name)+'"></iframe>'}
+  if(k==='video')return '<video class="fv-media" controls playsinline preload="metadata" src="'+esc(f.url)+'"></video>';
+  if(k==='audio')return '<audio class="fv-audio" controls preload="metadata" src="'+esc(f.url)+'"></audio>';
+  if(k==='html')return '<iframe class="fv-frame fv-site" sandbox="allow-scripts" referrerpolicy="no-referrer" src="'+esc(f.url)+'" title="'+esc('Strona: '+f.name)+'"></iframe>'+
+    '<p class="note fv-hint">Strona działa w osobnym, zamkniętym oknie: bez dostępu do panelu i do internetu.</p>';
+  return '<div class="fv-other"><dl><dt>Nazwa</dt><dd>'+esc(f.name)+'</dd>'+(f.size!=null&&f.size!==''?'<dt>Rozmiar</dt><dd>'+fvSize(f.size)+'</dd>':'')+
+    (f.mtime?'<dt>Zmieniony</dt><dd>'+fvDate(f.mtime)+'</dd>':'')+'</dl><p class="note">Panel nie pokazuje tego rodzaju pliku. Pobierz go i otwórz w aplikacji.</p>'+
+    '<a class="btn" href="'+esc(f.dl)+'" download="'+esc(f.name)+'">Pobierz</a></div>';
+}
+/* tekst, logi, kod: numery wierszy, zawijanie do wyboru */
+function fvText(s){
+  const L=String(s).replace(/\r\n?/g,'\n').split('\n');if(L.length>1&&L[L.length-1]==='')L.pop();
+  const n=Math.min(L.length,FV_LINES);
+  let h='<div class="fv-code'+(FV.wrap?' wrap':'')+'" style="--fv-gw:'+String(n).length+'ch">';
+  for(let i=0;i<n;i++)h+='<div class="fv-l"><span class="fv-n" aria-hidden="true">'+(i+1)+'</span><span class="fv-c">'+(esc(L[i])||' ')+'</span></div>';
+  return h+'</div>'+(L.length>n?'<p class="note">Pokazane pierwsze '+n.toLocaleString('pl-PL')+' wierszy z '+L.length.toLocaleString('pl-PL')+'.</p>':'');
+}
+/* JSON: drzewo do zwijania, wyszukiwanie po kluczu i wartości (pokazuje tylko gałęzie z trafieniem) */
+function fvParsed(){
+  if(FV.parsed===undefined){try{FV.parsed={v:JSON.parse(FV.txt)}}catch(e){FV.parsed={e:String(e.message||e)}}}
+  return FV.parsed;
+}
+const fvMark=(s,q)=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);if(i<0)return e;
+  return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+let FVJ=0;
+function fvJ(v,k,depth,q){
+  if(FVJ++>FV_NODES)return '';
+  const kh=k==null?'':'<span class="fv-k">'+fvMark(String(k),q)+'</span><span class="fv-p">: </span>';
+  if(v&&typeof v==='object'){
+    const arr=Array.isArray(v),ks=arr?v.map((x,i)=>i):Object.keys(v);
+    const hitK=q&&k!=null&&String(k).toLowerCase().indexOf(q)>=0;
+    if(!ks.length)return q&&!hitK?'':'<div class="fv-jl">'+kh+'<span class="fv-p">'+(arr?'[]':'{}')+'</span></div>';
+    const kids=ks.map(i=>fvJ(v[i],i,depth+1,hitK?'':q)).join('');
+    if(q&&!hitK&&!kids)return '';
+    return '<details class="fv-jd"'+(depth<2||q?' open':'')+'><summary>'+kh+'<span class="fv-p">'+(arr?'[ '+ks.length+' ]':'{ '+ks.length+' }')+'</span></summary><div class="fv-jk">'+kids+'</div></details>';
+  }
+  const s=v===null?'null':typeof v==='string'?JSON.stringify(v):String(v);
+  if(q&&!(k!=null&&String(k).toLowerCase().indexOf(q)>=0)&&s.toLowerCase().indexOf(q)<0)return '';
+  const cl=v===null||typeof v==='boolean'?'fv-jb':typeof v==='number'?'fv-jn':'fv-js';
+  return '<div class="fv-jl">'+kh+'<span class="'+cl+'">'+(typeof v==='string'&&/^https?:\/\/\S+$/.test(v)?'"<a href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">'+fvMark(v,q)+'</a>"':fvMark(s,q))+'</span></div>';
+}
+function fvJson(){
+  if(FV.trunc)return '<p class="note">Początek pliku jako tekst (drzewo wymaga całego pliku).</p>'+fvText(FV.txt);
+  const p=fvParsed();
+  if(p.e)return '<p class="warn">To nie jest poprawny JSON: '+esc(p.e)+'</p>'+fvText(FV.txt);
+  const q=FV.q.trim().toLowerCase();FVJ=0;
+  const h=fvJ(p.v,null,0,q);
+  return (h||'<p class="note">Brak trafień dla „'+esc(FV.q)+'”.</p>')+(FVJ>FV_NODES?'<p class="note">Pokazane pierwsze '+FV_NODES.toLocaleString('pl-PL')+' pozycji. Zawęź wyszukiwaniem.</p>':'');
+}
+/* JSONL i stream-json: wiersz po wierszu, każdy rozwijany do drzewa */
+function fvJsonl(){
+  const q=FV.q.trim().toLowerCase(),L=FV.txt.split(/\r?\n/);let h='',n=0,shown=0;FVJ=0;
+  for(let i=0;i<L.length&&shown<FV_ROWS;i++){const line=L[i];if(!line.trim())continue;n++;
+    if(q&&line.toLowerCase().indexOf(q)<0)continue;shown++;
+    let v,ok=true;try{v=JSON.parse(line)}catch(e){ok=false}
+    const head=ok&&v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).slice(0,3).map(k=>k+': '+shortT(typeof v[k]==='object'?JSON.stringify(v[k]):String(v[k]),40)).join(' · '):shortT(line,140);
+    h+=ok?'<details class="fv-jd fv-row"><summary><span class="fv-n">'+(i+1)+'</span> '+fvMark(head,q)+'</summary><div class="fv-jk">'+fvJ(v,null,1,'')+'</div></details>':
+      '<div class="fv-row fv-bad"><span class="fv-n">'+(i+1)+'</span> '+esc(shortT(line,300))+'</div>'}
+  return (h||'<p class="note">Brak trafień.</p>')+(shown>=FV_ROWS?'<p class="note">Pokazane pierwsze '+FV_ROWS+' wierszy.</p>':'');
+}
+/* Markdown: md() z obrazami i odnośnikami względnymi do plików z tego samego folderu (adres panelu, nie dysk) */
+function fvMd(){
+  const f=FV.f,base=f.path||f.name;
+  MD_REL={img:(a,u)=>{const p=fvJoin(base,u);if(p==null||!f.project)return a||u;
+      return '<img class="fv-mdimg" loading="lazy" src="'+esc(fvUrl({project:f.project,root:f.root,path:p,br:f.br}))+'" alt="'+a+'">'},
+    link:(t,u)=>{if(/^#/.test(u))return t;const p=fvJoin(base,u);if(p==null||!f.project)return t;
+      const id=fvReg({project:f.project,root:f.root,path:p,br:f.br});return '<a href="'+esc(fvUrl({project:f.project,root:f.root,path:p,br:f.br}))+'" data-fvo="'+id+'">'+t+'</a>'}};
+  let h;try{h=md(FV.txt)}finally{MD_REL=null}
+  return '<div class="mdx fv-md">'+h+'</div>';
+}
+function fvTable(){
+  const tsv=FV.kind==='tsv';
+  const R=tsv?FV.txt.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split('\t')):csvParse(FV.txt);
+  if(!R.length)return '<p class="note">Plik jest pusty.</p>';
+  const head=R[0],body=R.slice(1,FV_ROWS+1),n=Math.max(...R.slice(0,FV_ROWS+1).map(r=>r.length));
+  const c=(r,i)=>r[i]==null?'':r[i];
+  return '<p class="note">'+(R.length-1)+' '+pl(R.length-1,'wiersz','wiersze','wierszy')+(R.length-1>body.length?' (pokazane pierwsze '+FV_ROWS+')':'')+'</p>'+
+    '<div class="fv-tab" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr>'+Array.from({length:n},(x,i)=>'<th scope="col">'+esc(c(head,i))+'</th>').join('')+'</tr></thead><tbody>'+
+    body.map(r=>'<tr>'+Array.from({length:n},(x,i)=>'<td>'+moVal(c(r,i))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+async function fvCopy(){
+  let t=FV.txt;if(t==null)return;
+  if(FV.kind==='json'&&!FV.trunc){const p=fvParsed();if(!p.e)t=JSON.stringify(p.v,null,2)}
+  say(await copyText(t)?'Skopiowano.':'Nie udało się skopiować. Zaznacz tekst ręcznie.');
+}
+/* powiększanie obrazu: dwa palce (pinch), przeciąganie, dwa stuknięcia, kółko myszy, + i − */
+function fvZoomSet(s,x,y){const z=FV.z;z.s=Math.min(8,Math.max(1,s));if(z.s===1){z.x=0;z.y=0}else{z.x=x;z.y=y}
+  const im=document.querySelector('.fv-zoom img');if(im)im.style.transform='translate('+z.x+'px,'+z.y+'px) scale('+z.s+')'}
+const FVP={pts:{},d0:0,s0:1,x0:0,y0:0,last:0};
+document.addEventListener('pointerdown',ev=>{const box=ev.target.closest&&ev.target.closest('[data-fvzoom]');if(!box||!FV.z)return;
+  FVP.pts[ev.pointerId]={x:ev.clientX,y:ev.clientY};try{box.setPointerCapture(ev.pointerId)}catch(e){}
+  const P=Object.values(FVP.pts);
+  if(P.length===2){FVP.d0=Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y)||1;FVP.s0=FV.z.s}
+  FVP.x0=ev.clientX-FV.z.x;FVP.y0=ev.clientY-FV.z.y;
+  if(P.length===1&&ev.pointerType!=='mouse'){const now=Date.now();if(now-FVP.last<300){fvZoomSet(FV.z.s>1?1:2.5,0,0);FVP.last=0}else FVP.last=now}});
+document.addEventListener('pointermove',ev=>{if(!FVP.pts[ev.pointerId]||!FV.z)return;FVP.pts[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+  const P=Object.values(FVP.pts);
+  if(P.length===2){const d=Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y);fvZoomSet(FVP.s0*d/FVP.d0,FV.z.x,FV.z.y)}
+  else if(P.length===1&&FV.z.s>1)fvZoomSet(FV.z.s,ev.clientX-FVP.x0,ev.clientY-FVP.y0)});
+const fvUp=ev=>{if(FVP.pts[ev.pointerId]){delete FVP.pts[ev.pointerId];const P=Object.values(FVP.pts);if(P.length===1&&FV.z){FVP.x0=P[0].x-FV.z.x;FVP.y0=P[0].y-FV.z.y}}};
+document.addEventListener('pointerup',fvUp);document.addEventListener('pointercancel',fvUp);
+document.addEventListener('wheel',ev=>{const box=ev.target.closest&&ev.target.closest('[data-fvzoom]');if(!box||!FV.z)return;ev.preventDefault();
+  fvZoomSet(FV.z.s*(ev.deltaY<0?1.15:1/1.15),FV.z.x,FV.z.y)},{passive:false});
+document.addEventListener('dblclick',ev=>{const box=ev.target.closest&&ev.target.closest('[data-fvzoom]');if(!box||!FV.z)return;fvZoomSet(FV.z.s>1?1:2.5,0,0)});
+/* kliknięcia: otwarcie (data-fvo), zamknięcie, kopiowanie, zawijanie, powiększenie, całość */
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest&&ev.target.closest('[data-fvo],[data-fvx],[data-fvcopy],[data-fvwrap],[data-fvz],[data-fvall]');if(!t)return;
+  if(t.dataset.fvo){const f=FVR[t.dataset.fvo];if(!f)return;if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();ev.stopPropagation();
+    fvOpen(Object.assign({},f),!!t.closest('.pf')||(FV.inl&&!!t.closest('#fv-in')));return}
+  ev.preventDefault();
+  if(t.dataset.fvx)fvClose();
+  else if(t.dataset.fvcopy)fvCopy();
+  else if(t.dataset.fvwrap){FV.wrap=!FV.wrap;t.setAttribute('aria-pressed',FV.wrap);fvBodyOnly()}
+  else if(t.dataset.fvz){const z=FV.z;fvZoomSet(t.dataset.fvz==='0'?1:z.s*(t.dataset.fvz==='+'?1.5:1/1.5),z.x,z.y)}
+  else if(t.dataset.fvall){FV.txt=null;fvRender();fvLoad(true)}
+},true);
+let fvQT=0;
+document.addEventListener('input',ev=>{if(!ev.target.dataset||!ev.target.dataset.fvq)return;FV.q=ev.target.value;clearTimeout(fvQT);fvQT=setTimeout(fvBodyOnly,200)});
+/* Esc zamyka podgląd; Tab nie wychodzi z okna podglądu (okno modalne) */
+document.addEventListener('keydown',ev=>{
+  if(!FV.f)return;
+  if(ev.key==='Escape'){if(ev.target&&ev.target.dataset&&ev.target.dataset.fvq&&FV.q){return}ev.preventDefault();ev.stopImmediatePropagation();fvClose();return}
+  if(ev.key==='Tab'&&!FV.inl){const w=document.querySelector('#fv .fv-win');if(!w)return;
+    const F=[...w.querySelectorAll('a[href],button,input,iframe,video,audio,summary,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!F.length)return;
+    if(ev.shiftKey&&document.activeElement===F[0]){ev.preventDefault();F[F.length-1].focus()}
+    else if(!ev.shiftKey&&document.activeElement===F[F.length-1]){ev.preventDefault();F[0].focus()}
+    else if(!w.contains(document.activeElement)){ev.preventDefault();F[0].focus()}}
+},true);
+/* ścieżki plików w tekście (wynik:, gotowe gdy:, zostało:) jako odnośniki do podglądu; tekst już bez HTML */
+const FV_PATH=/(^|[\s(„"'`:])((?:[\w.\-]+\/)*[\w\-][\w.\-]*\.(?:md|txt|csv|tsv|json|jsonl|ndjson|log|html?|png|jpe?g|webp|gif|svg|pdf|mp4|mov|webm|m4a|mp3|wav|ya?ml|py|js|css|sh))(?=$|[\s),.;:"'`”])/gi;
+function fvPaths(text,t){
+  const s=String(text==null?'':text);if(!t||!t.project)return esc(s);
+  const br=typeof readBranch==='function'&&LIVE?readBranch(t):'';
+  let out='',last=0,m;FV_PATH.lastIndex=0;
+  while((m=FV_PATH.exec(s))){const p=m[2].replace(/^\.\//,''),at=m.index+m[1].length;
+    if(/(^|\/)\.\.(\/|$)/.test(p)||/(^|\/)\./.test(p))continue;
+    const f={project:t.project,path:p,br:br},id=fvReg(f);
+    out+=esc(s.slice(last,at))+'<a class="fv-lk" href="'+esc(fvUrl(f))+'" data-fvo="'+id+'" title="Podgląd pliku">'+esc(m[2])+'</a>';last=at+m[2].length}
+  return out+esc(s.slice(last));
+}
+/* ---------- zakładka Pliki projektu: drzewo folderu projektu i folderu karty, sortowanie, ścieżka okruszkowa ----------
+   GET /api/pliki?project=&root=&path= (bez ukrytych i sekretów), kliknięcie otwiera podgląd obok listy (komputer) albo
+   na pełnym ekranie (telefon). „Pobierz folder”: GET /api/pliki/zip. */
+const PFS={};
+const pfSt=pid=>PFS[pid]||(PFS[pid]={root:'',path:'',sort:'date',data:undefined,err:'',seq:0});
+async function pfLoad(pid){
+  const S=pfSt(pid),seq=++S.seq;
+  try{const r=await fetch('/api/pliki?project='+encodeURIComponent(pid)+(S.root?'&root='+encodeURIComponent(S.root):'')+'&path='+encodeURIComponent(S.path),{cache:'no-store'});
+    if(r.status===401){location.assign('/wejscie');return}
+    let j=null;try{j=await r.json()}catch(e){}
+    if(seq!==S.seq)return;
+    if(r.ok&&j&&j.ok){S.data=j;S.err='';if(!S.root)S.root=j.root}
+    else{S.data=null;S.err=(j&&j.error)||'Nie udało się wczytać folderu (błąd '+r.status+').'}
+  }catch(e){if(seq!==S.seq)return;S.data=null;S.err='Brak połączenia z serwerem.'}
+  pfPaint(pid);
+}
+function pfPaint(pid){const el=document.querySelector('.pf[data-pf="'+CSS.escape(pid)+'"] .pf-list');if(el)el.innerHTML=pfList(pid)}
+const PF_IC={dir:'<path d="M2 4.5h4l1.5 1.5H14v7H2z"/>',image:'<rect x="2.5" y="3" width="11" height="10" rx="1"/><path d="M3 11l3.5-3.5 2.5 2.5 2-2 2.5 2.5"/>',
+  svg:'<rect x="2.5" y="3" width="11" height="10" rx="1"/><path d="M3 11l3.5-3.5 2.5 2.5 2-2 2.5 2.5"/>',video:'<rect x="2" y="4" width="9" height="8" rx="1"/><path d="M11 7l3-2v6l-3-2"/>',
+  audio:'<path d="M6 11V4l7-1.5v7"/><circle cx="4.5" cy="11" r="1.5"/><circle cx="11.5" cy="9.5" r="1.5"/>',pdf:'<path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3M6 9h5M6 11.5h3"/>',
+  html:'<circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c2 2 2 9 0 11M8 2.5c-2 2-2 9 0 11"/>',json:'<path d="M6 3c-2 0-1.5 2.5-1.5 3.5S3 8 3 8s1.5.5 1.5 1.5S4 13 6 13M10 3c2 0 1.5 2.5 1.5 3.5S13 8 13 8s-1.5.5-1.5 1.5S12 13 10 13"/>',
+  csv:'<rect x="2.5" y="3" width="11" height="10" rx="1"/><path d="M2.5 6.5h11M2.5 9.5h11M6.5 3v10"/>',text:'<path d="M4 2h6l3 3v9H4z"/><path d="M6 7h5M6 9.5h5M6 12h3"/>',
+  other:'<path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/>'};
+PF_IC.jsonl=PF_IC.json;PF_IC.tsv=PF_IC.csv;PF_IC.md=PF_IC.text;
+const pfIcon=k=>'<svg class="pf-ic pf-ic-'+k+'" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">'+(PF_IC[k]||PF_IC.other)+'</svg>';
+function pfList(pid){
+  const S=pfSt(pid),d=S.data;
+  if(S.err)return '<p class="warn" role="alert">'+esc(S.err)+'</p>'+(S.path?'<button type="button" class="btn sec sm" data-pfd="" data-pfp="'+esc(pid)+'">Folder główny</button>':'');
+  if(!d)return '<p class="note" role="status">Wczytuję…</p>';
+  const roots=d.roots||[],segs=S.path?S.path.split('/'):[];
+  let h='<div class="pf-top">';
+  if(roots.length>1)h+='<div class="pf-seg" role="group" aria-label="Folder">'+roots.map(r=>'<button type="button" class="seg" data-pfr="'+esc(r.id)+'" data-pfp="'+esc(pid)+'" aria-pressed="'+(r.id===d.root)+'">'+esc(r.label)+'</button>').join('')+'</div>';
+  h+='<div class="pf-seg" role="group" aria-label="Kolejność"><button type="button" class="seg" data-pfs="date" data-pfp="'+esc(pid)+'" aria-pressed="'+(S.sort==='date')+'">Najnowsze</button><button type="button" class="seg" data-pfs="name" data-pfp="'+esc(pid)+'" aria-pressed="'+(S.sort==='name')+'">Nazwa</button></div>'+
+    '<a class="btn sec sm" href="'+esc('/api/pliki/zip?project='+encodeURIComponent(pid)+'&root='+encodeURIComponent(d.root)+'&path='+encodeURIComponent(S.path))+'" download>Pobierz folder</a></div>';
+  const rl=(roots.find(r=>r.id===d.root)||{label:'Folder'}).label;
+  h+='<nav class="pf-crumbs" aria-label="Ścieżka"><ol><li>'+(segs.length?'<button type="button" class="linkbtn" data-pfd="" data-pfp="'+esc(pid)+'">'+esc(rl)+'</button>':'<span aria-current="page">'+esc(rl)+'</span>')+'</li>'+
+    segs.map((s,i)=>'<li>'+(i<segs.length-1?'<button type="button" class="linkbtn" data-pfd="'+esc(segs.slice(0,i+1).join('/'))+'" data-pfp="'+esc(pid)+'">'+esc(s)+'</button>':'<span aria-current="page">'+esc(s)+'</span>')+'</li>').join('')+'</ol></nav>';
+  const it=(d.items||[]).slice().sort((a,b)=>(b.dir?1:0)-(a.dir?1:0)||(S.sort==='date'?(b.mtime||0)-(a.mtime||0):0)||a.name.localeCompare(b.name,'pl'));
+  if(!it.length)return h+'<p class="note">Folder jest pusty.</p>';
+  h+='<ul class="pf-l">'+(segs.length?'<li><button type="button" class="pf-i" data-pfd="'+esc(segs.slice(0,-1).join('/'))+'" data-pfp="'+esc(pid)+'">'+pfIcon('dir')+'<span class="pf-n"><b>..</b><small>folder wyżej</small></span></button></li>':'')+
+    it.map(x=>{
+      if(x.dir)return '<li><button type="button" class="pf-i" data-pfd="'+esc(x.path)+'" data-pfp="'+esc(pid)+'">'+pfIcon('dir')+'<span class="pf-n"><b>'+esc(x.name)+'</b><small>folder · '+esc(fvDate(x.mtime))+'</small></span></button></li>';
+      const f={project:pid,root:d.root,path:x.path,name:x.name,size:x.size,mtime:x.mtime},id=fvReg(f),on=FV.f&&FV.f.project===pid&&FV.f.path===x.path&&(FV.f.root||'')===d.root;
+      return '<li><a class="pf-i'+(on?' on':'')+'" href="'+esc(fvUrl(f))+'" data-fvo="'+id+'"'+(on?' aria-current="true"':'')+'>'+pfIcon(x.kind)+'<span class="pf-n"><b>'+esc(x.name)+'</b><small>'+esc([FV_LBL[x.kind]||'plik',fvSize(x.size),fvDate(x.mtime)].join(' · '))+'</small></span></a></li>'}).join('')+'</ul>';
+  if(d.more)h+='<p class="note">Folder ma więcej pozycji; pokazane pierwsze '+it.length+'.</p>';
+  return h;
+}
+function pfView(p){
+  if(!LIVE)return '<section class="panel pad"><p class="note">Przeglądanie plików działa w panelu na serwerze.</p></section>';
+  const pid=p.id,S=pfSt(pid);
+  if(S.data===undefined&&!S.err){S.data=null;pfLoad(pid)}
+  const open=FV.f&&FV.inl;
+  return '<div class="pf'+(open?' pf-open':'')+'" data-pf="'+esc(pid)+'"><section class="panel pf-list" aria-label="Pliki">'+pfList(pid)+'</section>'+
+    '<section class="panel pf-view" id="fv-in" aria-label="Podgląd pliku">'+(open?fvInner():fvEmpty())+'</section></div>';
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest&&ev.target.closest('[data-pfd],[data-pfr],[data-pfs]');if(!t||!t.dataset.pfp)return;
+  ev.preventDefault();const pid=t.dataset.pfp,S=pfSt(pid);
+  if(t.dataset.pfs){S.sort=t.dataset.pfs;pfPaint(pid);const b=document.querySelector('.pf[data-pf="'+CSS.escape(pid)+'"] [data-pfs="'+S.sort+'"]');if(b)b.focus();return}
+  if(t.dataset.pfr!=null){S.root=t.dataset.pfr;S.path=''}else S.path=t.dataset.pfd;
+  S.data=null;S.err='';pfPaint(pid);pfLoad(pid).then(()=>{const b=document.querySelector('.pf[data-pf="'+CSS.escape(pid)+'"] .pf-l .pf-i,.pf[data-pf="'+CSS.escape(pid)+'"] .pf-crumbs button');if(b)b.focus({preventScroll:true})});
+});
 /* ---------- materiały zadania właściciela: lista na górze „Twój ruch”, podgląd pliku w szufladzie ----------
    Lista: pliki poprzedników (po:) z wynik: i materiał: (to, co przygotował agent), potem materiał: tego zadania.
    „Otwórz” pokazuje plik w szufladzie (DR.view): .md sekcjami z „Kopiuj” (szkic wiadomości: treść, temat, e-mail),
    .csv tabelą (na wąskim ekranie kartami) z „Pobierz”, obraz i film jak w Media. Kotwica (#Sekcja) przewija do sekcji.
    Odczyt: GET /api/plik (.md, .txt, .csv; pobierz=1) i /api/plik/surowy (obraz, PDF, film), tylko w folderze projektu. */
-const MO_EXT=/\.(md|txt|csv|png|jpe?g|webp|pdf|mp4|mov)$/i;
+const MO_EXT=/\.(md|txt|csv|tsv|json|jsonl|ndjson|log|html?|png|jpe?g|webp|gif|svg|pdf|mp4|mov|webm|m4a|mp3|wav|ya?ml|py|js|css|sh)$/i;
 /* materiał jako adres pliku na GitHubie: serwer czyta go z kopii repozytorium projektu, a bez niej daje link (pole github) */
 const moGh=p=>{p=String(p||'');return /^https:\/\/(www\.)?github\.com\/[^\s"'<>]+$/i.test(p)?p:''};
 const moGhLabel=p=>{const m=/^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\/[^/]+\/(.+)$/i.exec(p);let f=m?m[2]:p;try{f=decodeURIComponent(f)}catch(e){}return m?m[1]+' · '+f:p};
 const moGhBtn=(u,sec)=>'<a class="btn '+(sec?'sec ':'')+'sm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Otwórz na GitHubie</a>';
 const MO_TAG={csv:'tabela',txt:'tekst',img:'obraz',vid:'film',pdf:'PDF'};
 const MO_NAMES={'karta.md':'Karta projektu','strategia.md':'Strategia','readme.md':'Opis projektu','decyzje.md':'Decyzje'};
-const moKind=p=>/\.csv$/i.test(p)?'csv':/\.(md|txt)$/i.test(p)?'txt':/\.(png|jpe?g|webp)$/i.test(p)?'img':/\.(mp4|mov)$/i.test(p)?'vid':'pdf';
+const moKind=p=>/\.csv$/i.test(p)?'csv':/\.(md|txt)$/i.test(p)?'txt':/\.(png|jpe?g|webp)$/i.test(p)?'img':/\.(mp4|mov)$/i.test(p)?'vid':/\.pdf$/i.test(p)?'pdf':'fv';
 const moKey=(t,r)=>t.project+'|'+r.path+'#';
 function ownMatList(t){
   const out=[],seen={};
@@ -10305,7 +10739,7 @@ function moBox(t){
     const k=moKey(t,r),kind=moKind(r.path);
     if(kind==='txt'&&LIVE&&MV[k]===undefined){MV[k]=null;loadMat(t.project,{path:r.path,anchor:''},r.br)}
     const nm=moName(t,r);
-    h+='<li class="mo-i"><span class="mo-n"><b'+(r.anchor?'':' data-mok="'+esc(k)+'" data-moi="'+i+'"')+'>'+esc(nm)+'</b><small>'+MO_TAG[kind]+' · '+esc(r.path.split('/').pop())+(moGh(r.path)?' · GitHub':'')+'</small></span>'+
+    h+='<li class="mo-i"><span class="mo-n"><b'+(r.anchor?'':' data-mok="'+esc(k)+'" data-moi="'+i+'"')+'>'+esc(nm)+'</b><small>'+(MO_TAG[kind]||FV_LBL[fvKind(r.path)])+' · '+esc(r.path.split('/').pop())+(moGh(r.path)?' · GitHub':'')+'</small></span>'+
       '<button type="button" class="btn sm" data-mopen="'+i+'" data-k="mo:'+i+'" aria-label="'+esc('Otwórz: '+nm)+'">Otwórz</button></li>';
   });
   return h+'</ul></div>';
@@ -10319,6 +10753,8 @@ function moLoaded(k){
 }
 function moOpen(i){
   if(!DR||DR.kind!=='task')return;const t=findTask(DR.ref,true),r=t?ownMatList(t)[+i]:null;if(!r)return;
+  /* obraz, PDF, film i pliki innych rodzajów: wspólny podgląd pliku (fvOpen); .md, .txt i .csv zostają w szufladzie z „Kopiuj” sekcji */
+  if(LIVE&&!moGh(r.path)&&!/^(txt|csv)$/.test(moKind(r.path))){fvOpen({project:t.project,path:r.path,br:r.br||''});return}
   DR.view=Object.assign({},r,{i:+i,k:moKey(t,r),kind:moKind(r.path),scrolled:false});
   if(MV[DR.view.k]&&!MV[DR.view.k].ok)delete MV[DR.view.k];
   renderDrawer(true);const dw=$('#drawer');if(dw)dw.scrollTop=0;
@@ -10470,7 +10906,7 @@ function planBlock(t,noSteps){
   let h='<div class="dbox"><h3><span>Co zrobić</span>'+(d.steps.length?'<small class="num">kroki '+nd+' z '+d.steps.length+'</small>':'')+'</h3>';
   if(d.goal)h+='<p>'+esc(d.goal)+'</p>';
   if(d.steps.length&&!noSteps)h+='<ul class="steps-ro">'+d.steps.map(x=>'<li><label><input type="checkbox" data-step="'+x.i+'" data-k="step:'+x.i+'"'+(x.done?' checked':'')+'><span'+(x.done?' class="ok"':'')+'>'+esc(x.text)+'</span></label></li>').join('')+'</ul>';
-  if(d.doneWhen)h+='<div class="sub">Gotowe, gdy</div><p>'+esc(d.doneWhen)+'</p>';
+  if(d.doneWhen)h+='<div class="sub">Gotowe, gdy</div><p>'+fvPaths(d.doneWhen,t)+'</p>';
   if(d.refs.length)h+='<div class="sub">Materiały</div>'+matButtons(t,'p');
   if(d.notes.length)h+='<div class="sub">Notatki</div><ul class="notes">'+d.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   return h+editBlock(t)+'</div>';
@@ -10491,8 +10927,8 @@ function resFiles(t,media){
   const txt=[d.result,d.left].filter(Boolean).join('\n'),out=[],seen={};
   d.refs.forEach(r=>{seen[r.path+'#'+r.anchor]=1});
   /* media: także filmy (strona odbioru) */
-  const re=media?/(^|[\s(„"'`:])((?:[\w.\-]+\/)*[\w\-][\w.\-]*\.(?:md|txt|png|jpe?g|webp|pdf|mp4|mov))(?:#([\w\-]+))?(?=$|[\s),.;:"'`”])/gi:
-    /(^|[\s(„"'`:])((?:[\w.\-]+\/)*[\w\-][\w.\-]*\.(?:md|txt|png|jpe?g|webp|pdf))(?:#([\w\-]+))?(?=$|[\s),.;:"'`”])/gi;
+  const re=media?/(^|[\s(„"'`:])((?:[\w.\-]+\/)*[\w\-][\w.\-]*\.(?:md|txt|png|jpe?g|webp|pdf|mp4|mov|gif|svg|json|jsonl|csv|tsv|log|html?|webm|m4a|mp3|wav))(?:#([\w\-]+))?(?=$|[\s),.;:"'`”])/gi:
+    /(^|[\s(„"'`:])((?:[\w.\-]+\/)*[\w\-][\w.\-]*\.(?:md|txt|png|jpe?g|webp|pdf|gif|svg|json|jsonl|csv|tsv|log|html?|mp4|mov|webm|m4a|mp3|wav))(?:#([\w\-]+))?(?=$|[\s),.;:"'`”])/gi;
   let m;
   while((m=re.exec(txt))){
     const path=m[2].replace(/^\.\//,''),anchor=m[3]||'',k=path+'#'+anchor;
@@ -10802,11 +11238,13 @@ function readItem(t,r,i){
 function readBlock(t){
   const L=resFiles(t);if(!L.length)return '';
   const im=L.filter(isImg),pf=L.filter(isPdf),tx=L.map((r,i)=>[r,i]).filter(x=>isTxt(x[0])),nm=r=>r.path.split('/').pop();
+  const ot=L.filter(r=>!isImg(r)&&!isPdf(r)&&!isTxt(r)),fo=r=>LIVE?' data-fvo="'+fvReg({project:t.project,path:r.path,br:readBranch(t)})+'"':'';
   let h='<div class="rd"><div class="sub">'+(im.length||pf.length?'Wynik do obejrzenia':'Do przeczytania')+(L.length>1?' · '+L.length+' '+pl(L.length,'plik','pliki','plików'):'')+'</div>';
   if(im.length)h+=!LIVE?'<p class="note">Podgląd obrazów działa w panelu na serwerze.</p>':
-    '<div class="rd-imgs">'+im.slice(0,6).map(r=>'<a class="rd-img" href="'+esc(assetUrl(t,r))+'" target="_blank" rel="noopener" title="Otwórz w pełnym rozmiarze: '+esc(r.path)+'">'+
+    '<div class="rd-imgs">'+im.slice(0,6).map(r=>'<a class="rd-img" href="'+esc(assetUrl(t,r))+'" target="_blank" rel="noopener"'+fo(r)+' title="Podgląd: '+esc(r.path)+'">'+
       '<img src="'+esc(assetUrl(t,r))+'" alt="'+esc(nm(r))+'" loading="lazy"><span>'+esc(nm(r))+'</span></a>').join('')+'</div>';
-  if(pf.length)h+='<div class="rd-pdf">'+pf.map(r=>'<a class="btn sec sm" href="'+esc(assetUrl(t,r))+'" target="_blank" rel="noopener" title="'+esc(r.path)+'">Otwórz PDF: '+esc(nm(r).replace(/\.pdf$/i,''))+'</a>').join('')+'</div>';
+  if(pf.length)h+='<div class="rd-pdf">'+pf.map(r=>'<a class="btn sec sm" href="'+esc(assetUrl(t,r))+'" target="_blank" rel="noopener"'+fo(r)+' title="'+esc(r.path)+'">Otwórz PDF: '+esc(nm(r).replace(/\.pdf$/i,''))+'</a>').join('')+'</div>';
+  if(ot.length&&LIVE)h+='<div class="rd-pdf">'+ot.map(r=>'<a class="btn sec sm" href="'+esc(fvUrl({project:t.project,path:r.path,br:readBranch(t)}))+'"'+fo(r)+' title="'+esc(r.path)+'">Podgląd: '+esc(nm(r))+'</a>').join('')+'</div>';
   return h+tx.map(([r,i])=>'<div class="mat" data-rdk="'+esc(matKey(t,r))+'" data-rdi="'+i+'">'+readItem(t,r,i)+'</div>').join('')+'</div>';
 }
 function toggleRead(i){
@@ -10822,6 +11260,7 @@ function openMat(code){
   if(!DR||DR.kind!=='task')return;
   const loc=String(code).slice(0,1),i=+String(code).slice(2);
   const t=findTask(DR.ref,true),r=t&&t.detail?matList(t,loc)[i]:null;if(!r)return;
+  if(LIVE&&!moGh(r.path)&&!/\.(md|txt)$/i.test(r.path)){fvOpen({project:t.project,path:r.path,br:readBranch(t)});return}
   const k=matKey(t,r),dk=loc+'|'+k;
   if(DR.mat===dk)DR.mat='';else{DR.mat=dk;delete MV[k]}
   renderDrawer(true);focusK('mat:'+code);
@@ -10834,8 +11273,8 @@ async function copyMat(){
 function wynBlock(t,d,decIn,leftIn,own,readUp){
   if(!hasWyn(d))return '';
   const all=readUp?[]:resFiles(t),rf=all.filter(isTxt),ra=all.filter(r=>!isTxt(r));
-  return '<div class="dbox wyn"><h3>'+(own?'Wynik':'Wynik agenta')+'</h3>'+(d.result?'<p>'+esc(d.result)+'</p>':'')+(!decIn&&d.decision?'<p><b>Do zatwierdzenia:</b> '+esc(d.decision)+'</p>':'')+
-    (!leftIn&&d.left?'<p class="warn">Zostało: '+esc(d.left)+'</p>':'')+(d.next?'<p><b>Następne:</b> '+nextText(d.next)+'</p>':'')+
+  return '<div class="dbox wyn"><h3>'+(own?'Wynik':'Wynik agenta')+'</h3>'+(d.result?'<p>'+fvPaths(d.result,t)+'</p>':'')+(!decIn&&d.decision?'<p><b>Do zatwierdzenia:</b> '+esc(d.decision)+'</p>':'')+
+    (!leftIn&&d.left?'<p class="warn">Zostało: '+fvPaths(d.left,t)+'</p>':'')+(d.next?'<p><b>Następne:</b> '+nextText(d.next)+'</p>':'')+
     (rf.length||ra.length?'<div class="sub">Pliki z wyniku</div>'+(rf.length?matButtons(t,'w'):'')+
       (ra.length?'<div class="mats">'+ra.map(r=>'<a class="btn sec sm" href="'+esc(assetUrl(t,r))+'" target="_blank" rel="noopener">'+esc(r.path.split('/').pop())+'</a>').join('')+'</div>':''):'')+'</div>';
 }
@@ -10850,7 +11289,7 @@ function accBox(t,d,db,dec){
   const rf=!prepDay(t)&&resFiles(t).length;
   const ym=yourMove(t);
   const noRes=!rf&&!d.result&&!lastGitRun(t);
-  let h='<div class="abox you"><b>Odbierz pracę agenta</b>'+(ym?'<p class="move">'+ym+'</p>':'')+(!rf?(d.result?'<p class="move">'+esc(d.result)+'</p>':!lastGitRun(t)?'<p class="move muted">Agent nie opisał wyniku. Zapytaj Claude poniżej albo odeślij do poprawy.</p>':''):'')+(d.doneWhen?'<p class="move">Sprawdź: '+esc(d.doneWhen)+'</p>':'')+dec+chgBlock(lastGitRun(t),false,t);
+  let h='<div class="abox you"><b>Odbierz pracę agenta</b>'+(ym?'<p class="move">'+ym+'</p>':'')+(!rf?(d.result?'<p class="move">'+fvPaths(d.result,t)+'</p>':!lastGitRun(t)?'<p class="move muted">Agent nie opisał wyniku. Zapytaj Claude poniżej albo odeślij do poprawy.</p>':''):'')+(d.doneWhen?'<p class="move">Sprawdź: '+fvPaths(d.doneWhen,t)+'</p>':'')+dec+chgBlock(lastGitRun(t),false,t);
   dec=d.left?'<p class="dcap">Agent nie zrobił: '+esc(d.left)+'</p>':'';
   if(dForm(t,'accept'))h+='<form class="dform" data-dform="accept"><p class="dcap">Nowe zadanie po odbiorze'+(d.next?' (propozycja agenta)':'')+'</p>'+
     '<label class="fl"><span>Tytuł</span><input class="fi" data-fv="title" data-k="fv:title" maxlength="120" value="'+esc(fvv('title'))+'" autocomplete="off"></label>'+
@@ -13874,7 +14313,8 @@ const OD={id:'',m:null,err:'',busy:false,seq:0,poll:0,on:false,back:null,view:0,
   fix:null,ov:null,sent:null,wait:0,blob:{},txt:{},vt:{},act:false,nv:0,noApi:false,live:'',ovFocus:false,details:false};
 const ODR={};                                       /* wersje do pobrania w szczegółach zadania */
 const OD_MAXPINS=12;
-const odKind=p=>/\.(png|jpe?g|webp|gif|svg)$/i.test(p)?'image':/\.(mp4|mov)$/i.test(p)?'video':/\.pdf$/i.test(p)?'pdf':/\.(md|txt)$/i.test(p)?'text':'';
+const odKind=p=>/\.(png|jpe?g|webp|gif|svg)$/i.test(p)?'image':/\.(mp4|mov)$/i.test(p)?'video':/\.pdf$/i.test(p)?'pdf':/\.(md|txt)$/i.test(p)?'text':
+  /\.(json|jsonl|csv|tsv|log|html?|webm|m4a|mp3|wav)$/i.test(p)?'other':'';
 const odHref=id=>'#odbior?z='+encodeURIComponent(id);
 const odRouteId=()=>{const m=/[?&]z=([^&]*)/.exec(location.hash||'');if(!m)return '';try{return decodeURIComponent(m[1])}catch(e){return ''}};
 const odTm=t=>{t=Math.max(0,Math.round(+t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -13917,7 +14357,8 @@ function odFromTask(t){
   const d=t.detail||normDetail(null),br=LIVE?readBranch(t):'',r=D.agents?(runOf(t)||lastRunOf(t)):null,s=stageOf(t.stage);
   const files=resFiles(t,true).map(x=>{const k=odKind(x.path);
     return {path:x.path,name:x.path.split('/').pop(),kind:k,json:k==='text',
-      url:k==='text'?'/api/plik?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent(x.path)+(br?'&branch='+encodeURIComponent(br):''):assetUrl(t,x)}}).filter(f=>f.kind);
+      url:k==='text'?'/api/plik?project='+encodeURIComponent(t.project)+'&path='+encodeURIComponent(x.path)+(br?'&branch='+encodeURIComponent(br):''):
+        k==='other'?fvUrl({project:t.project,path:x.path,br:br}):assetUrl(t,x)}}).filter(f=>f.kind);
   return {api:false,task:{id:t.id,title:t.title,project:t.project,projectName:projName(t.project),stage:s?s.title:(t.group||''),state:t.state,needsYou:t.needsYou||'',
       executor:t.executor||'',goal:d.goal,doneWhen:d.doneWhen,decision:d.decision,left:d.left,fix:d.fix,pins:(d.pins||[]).map(odPinN).filter(Boolean)},
     versions:[{n:1,at:'',saved:false,result:d.result,decision:d.decision,left:d.left,changes:d.changes||[],fixes:[],files:files,skipped:[]}],accepted:[],
@@ -13980,13 +14421,16 @@ function odResults(v){
   const add=(url,q)=>url+(url.includes('?')?'&':'?')+q;
   return '<section class="od-results" aria-label="Pliki wyniku">'+
     '<ul class="od-files">'+v.files.map(f=>{
-      const img=f.kind==='image',pdf=f.kind==='pdf';
-      const thumb=img||pdf?'<a class="od-thumb" href="'+esc(f.url)+'" target="_blank" rel="noopener" aria-label="'+esc('Podgląd '+f.name)+'">'+
+      const img=f.kind==='image',pdf=f.kind==='pdf',pid=OD.m&&OD.m.task?OD.m.task.project:'';
+      /* podgląd pliku (fvOpen): bajty z /api/odbior/plik, bez niego (dane z zadania) z /api/pliki/plik */
+      const raw=/^\/api\/odbior\/plik\?/.test(f.url),fo=LIVE?' data-fvo="'+fvReg({name:f.name,path:f.path,project:pid,size:f.size,url:raw?f.url:'',dl:raw?add(f.url,'pobierz=1'):''})+'"':'';
+      const thumb=img||pdf?'<a class="od-thumb" href="'+esc(f.url)+'" target="_blank" rel="noopener"'+fo+' aria-label="'+esc('Podgląd '+f.name)+'">'+
         (pdf?'<small>PDF</small>':'')+'<img loading="lazy" src="'+esc(pdf?add(f.url,'miniatura=1'):f.url)+'" alt="" onerror="this.hidden=true"></a>':'';
-      return '<li><div class="od-file-info">'+thumb+'<span>'+esc(f.name)+'<small>'+esc(fmt(f.size))+'</small></span></div>'+
-        '<a class="btn sec sm" href="'+esc(add(f.url,'pobierz=1'))+'" download="'+esc(f.name)+'" aria-label="'+esc('Pobierz '+f.name)+'">Pobierz</a></li>';
+      return '<li><div class="od-file-info">'+thumb+'<span>'+(fo?'<a href="'+esc(f.url)+'"'+fo+'>'+esc(f.name)+'</a>':esc(f.name))+'<small>'+esc(fmt(f.size))+'</small></span></div>'+
+        '<span class="od-file-acts">'+(fo?'<a class="btn sm" href="'+esc(f.url)+'"'+fo+' aria-label="'+esc('Podgląd '+f.name)+'">Podgląd</a>':'')+
+        '<a class="btn sec sm" href="'+esc(add(f.url,'pobierz=1'))+'" download="'+esc(f.name)+'" aria-label="'+esc('Pobierz '+f.name)+'">Pobierz</a></span></li>';
     }).join('')+v.skipped.map(f=>'<li><span>'+esc(f.name)+'</span><small>'+esc(f.why)+'</small></li>').join('')+'</ul>'+
-    (v.zip&&v.files.length?'<div><a class="btn sec sm" href="'+esc(v.zip)+'" download>Pobierz wszystko (ZIP)</a></div>':'')+'</section>';
+    (v.zip&&v.files.length?'<div><a class="btn sec sm" href="'+esc(v.zip)+'" download>Pobierz wszystkie pliki (ZIP)</a></div>':'')+'</section>';
 }
 function odDrawerData(t){
   if(LIVE&&!(t.id in ODR)){ODR[t.id]=null;odDrawerLoad(t.id)}
@@ -14381,7 +14825,7 @@ function route(){
   /* #koszty?k=projekty|kalendarz: Serwer przewinięty do sekcji */
   if(h==='koszty'){const m=/(?:^|&)k=([^&]*)/.exec(qs);if(m)return {v:'koszty',go:m[1]}}
   if(h.slice(0,2)==='p-'&&D){const rest=h.slice(2);let p=P(rest),tab='tablica';
-    if(!p){const m=/^(.*)-(plan|tablica|wskazniki|etapy|ksiega|marketing|strona|polaczenia)$/.exec(rest);if(m){p=P(m[1]);tab=m[2]}}
+    if(!p){const m=/^(.*)-(plan|tablica|wskazniki|etapy|ksiega|marketing|strona|pliki|polaczenia)$/.exec(rest);if(m){p=P(m[1]);tab=m[2]}}
     /* grupa projekt: stary adres zakładki Plan (#p-<id>-plan) prowadzi do Zadań */
     if(tab==='plan'){tab='tablica';if(p&&!p.partOf){try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/-plan(?=\?|$)/,'-tablica'))}catch(e){}}}
     /* część projektu: stary adres (#p-<część>…) przechodzi na stronę projektu głównego z wybraną częścią */
