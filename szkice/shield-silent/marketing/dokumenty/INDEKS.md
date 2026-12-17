@@ -24,6 +24,8 @@ Dane Meta w grupie `meta/` to migawka stanu na 15.12.2026 wieczór. Dane na żyw
 | [meta/raporty/2026-12-14-wieczor.md](meta/raporty/2026-12-14-wieczor.md) | Raport Meta 14.12 wieczór. | 2026-12-14 | `~/MarketingShield/meta-analiza/raporty/2026-12-14-wieczor.md` |
 | [meta/raporty/2026-12-15-poludnie.md](meta/raporty/2026-12-15-poludnie.md) | Raport Meta 15.12 południe. | 2026-12-15 | `~/MarketingShield/meta-analiza/raporty/2026-12-15-poludnie.md` |
 | [meta/raporty/2026-12-15-wieczor.md](meta/raporty/2026-12-15-wieczor.md) | Raport Meta 15.12 wieczór. | 2026-12-15 | `~/MarketingShield/meta-analiza/raporty/2026-12-15-wieczor.md` |
+| [wiedza-silnika/CZYTAJ.md](wiedza-silnika/CZYTAJ.md) | Kopia wiedzy ogólnej silnika (Meta, sprzedaż, rynek, Google) do czytania w panelu. | 2026-12-15 | `dashboard/marketing/wiedza/` |
+| [plany/Analiza-2026-12-17-brak-leadow.md](plany/Analiza-2026-12-17-brak-leadow.md) | Dlaczego od 10.12 nie ma leadów: oś zdarzeń, przyczyny, lekcje i plan na 17-21.12. | 2026-12-17 | analiza w panelu |
 | [plany/Ocena-marketingu-2026-12-09.md](plany/Ocena-marketingu-2026-12-09.md) | Pięć niezależnych ocen marketingu po pierwszych dwóch tygodniach reklam. | 2026-12-09 | `~/MarketingShield/Ocena-marketingu-2026-12-09.md` |
 | [plany/Plan-pierwszy-klient.md](plany/Plan-pierwszy-klient.md) | Plan zdobycia pierwszego klienta z rozmów, które już są w skrzynce. | 2026-12-10 | `~/MarketingShield/Plan-pierwszy-klient.md` |
 | [plany/Strategia-zysku.md](plany/Strategia-zysku.md) | Strategia zysku kampanii „Zima bez kompromisów”. | 2026-11-25 | `~/MarketingShield/Strategia-zysku.md` |
