@@ -270,6 +270,26 @@ class Synchronizacja(Wspolne):
         api._SYNC.clear()
         self.assertIsNone(api.synchronizuj_wskazniki(PID))      # serwer bez Analizy Meta: nic
 
+    def test_kontrola_pobiera_wskazniki(self):
+        """Kontrola z harmonogramu bierze świeże wskazniki.csv, także gdy nikt nie otworzył widoku Marketing."""
+        folder = os.path.join(self.tmp, "meta-analiza", PID)
+        os.makedirs(folder)
+        with open(os.path.join(folder, "wskazniki.csv"), "w", encoding="utf-8") as f:
+            f.write(CSV)
+
+        class Atrapa:
+            def folder(self, pid):
+                return folder if pid == PID else None
+        stare = api._S["szukaj"]
+        api._S["szukaj"] = lambda name: (lambda: Atrapa()) if name == "get_meta_analiza" else None
+        api._SYNC[PID] = time.time()             # przed chwilą zsynchronizowane: bez wymuszenia nic by nie weszło
+        try:
+            self.assertEqual(self.post("/api/marketing/kontrola", {"project": PID})[0], 200)
+        finally:
+            api._S["szukaj"] = stare
+            api._SYNC.clear()
+        self.assertEqual(len(self.get("/api/marketing/rejestr?project=" + PID)[1]["wskazniki"]), 2)
+
 
 class PierwszeZasilenie(Wspolne):
     def test_rejestr_start_raz(self):

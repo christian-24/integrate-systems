@@ -135,11 +135,12 @@ def dodaj_migawki(pid, migawki):
     return kod, blad, {"dodane": (licz or {}).get("dodane", 0), "zmienione": (licz or {}).get("zmienione", 0)}
 
 
-def synchronizuj_wskazniki(pid, teraz=None):
+def synchronizuj_wskazniki(pid, teraz=None, wymus=False):
     """wskazniki.csv z folderu Analizy Meta projektu (server.get_meta_analiza().folder(pid)) do rejestru, najwyżej raz
-    na SYNC_CO s na projekt. Bez modułu Analizy Meta, folderu albo pliku: nic. Zwraca liczby albo None."""
+    na SYNC_CO s na projekt (wymus=True: zawsze, np. przed kontrolą). Bez modułu Analizy Meta, folderu albo pliku: nic.
+    Zwraca liczby albo None."""
     t = time.time() if teraz is None else teraz
-    if t - _SYNC.get(pid, -1e9) < SYNC_CO:
+    if not wymus and t - _SYNC.get(pid, -1e9) < SYNC_CO:
         return None
     _SYNC[pid] = t
     szukaj = _S.get("szukaj")
@@ -743,6 +744,7 @@ def _kontrola(p, teraz, tryb=None):
     panelu). tryb="reczna": wpis w harmonogram.json ostatnie.kontrola. Błąd zapisu raportu: OSError do wołającego."""
     rej = _rejestr()
     zasil_start(p)   # nowy projekt: dane startowe przed pierwszą kontrolą (kontrola zakłada rejestr)
+    synchronizuj_wskazniki(p["pid"], wymus=True)   # świeże liczby Meta (8:00/14:00/20:00, Mac) przed liczeniem
     try:
         import_cen_rynku(p)   # runda 6 D: ceny z raportu rynku jako obserwacje (raz), firmy do listy konkurentów
     except Exception:  # noqa: BLE001  (import nie blokuje kontroli)
