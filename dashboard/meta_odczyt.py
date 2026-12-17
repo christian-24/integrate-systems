@@ -1000,9 +1000,11 @@ def zakoncz(pid, st, manager=None, meta_dir=None, magazyn=None, teraz=None, powo
 
 
 # ---------------------------------------------------------------- harmonogram
-def cykl(teraz=None, pid=PROJEKTY[0], manager=None, http=None, pub_dir=None, meta_dir=None, magazyn=None):
+def cykl(teraz=None, pid=PROJEKTY[0], manager=None, http=None, pub_dir=None, meta_dir=None, magazyn=None,
+         wymus=False):
     """Jeden krok harmonogramu (wątek co minutę). Bez tokenu nic nie robi. Najwyżej raz na porę rano/poludnie/wieczor
-    (8:00, 14:00, 20:00 Warszawa). {"stan": …} opisuje, co się stało."""
+    (8:00, 14:00, 20:00 Warszawa). wymus=True („Odczytaj teraz”): odczyt od razu, także drugi raz w tej samej porze,
+    po raporcie z Maca i przed 8:00 (wtedy pora „rano”). {"stan": …} opisuje, co się stało."""
     t = _teraz(teraz)
     if not PID_RE.match(pid or ""):
         return {"stan": "zły projekt"}
@@ -1025,27 +1027,33 @@ def cykl(teraz=None, pid=PROJEKTY[0], manager=None, http=None, pub_dir=None, met
     if not token:
         return {"stan": "brak tokenu"}
     pora, start = pora_dla(t)
+    if not pora and wymus:
+        pora = "rano"
     if not pora:
         return {"stan": "przed 8:00"}
     klucz = "%s-%s" % (t.date().isoformat(), pora)
     st = st if st is not None else stan(pid, meta_dir)
-    if st.get("ostatnia") == klucz:
+    if st.get("ostatnia") == klucz and not wymus:
         return {"stan": "zrobione"}
     mag = _json_pliku(os.path.join(katalog_meta(meta_dir), pid, "stan.json"))
-    if mag.get("zrodlo") == "mac" and _po(mag.get("wyslano"), start):
-        st.update(ostatnia=klucz, wynik="raport z Maca w tej porze")
+    if not wymus and start is not None and mag.get("zrodlo") == "mac" and _po(mag.get("wyslano"), start):
+        st.update(ostatnia=klucz, wynik="raport z Maca w tej porze", proba=t.isoformat(timespec="seconds"))
         _zapisz_stan(pid, st, meta_dir)
         return {"stan": "z maca"}
     st["ostatnia"] = klucz
+    st["proba"] = t.isoformat(timespec="seconds")
     od = _iso(st.get("odczyt")) or (t - datetime.timedelta(days=1))
     try:
         dane = zbierz(pid, t, http=http, token=token, pub_dir=pub_dir, od_zmian=od, pora=pora)
     except BladMeta as e:
         st["blad"] = maskuj(e, token)
+        st["wynik"] = "błąd odczytu"
         _zapisz_stan(pid, st, meta_dir)
         return {"stan": "błąd", "blad": st["blad"]}
     st.pop("blad", None)
     st["odczyt"] = t.isoformat(timespec="seconds")
+    st["braki"] = [maskuj(b, token)[:300] for b in (dane.get("braki") or [])][:12]
+    st["reklam"] = len(dane.get("reklamy_dzis") or []) + len(dane.get("kampanie") or [])
     folder = os.path.join(katalog_meta(meta_dir), pid)
     csv_text = _czytaj(os.path.join(folder, "wskazniki.csv")) or ""
     if not csv_text.strip():
@@ -1053,6 +1061,7 @@ def cykl(teraz=None, pid=PROJEKTY[0], manager=None, http=None, pub_dir=None, met
     z_wczoraj = pora == "rano" or not any(
         line.startswith(dane["data"] + ";") and ";reklama_wczoraj;" in line for line in csv_text.splitlines())
     rows = wiersze_csv(dane, csv_text, z_wczoraj)
+    st["wierszy"] = len(rows)
     zapisz_magazyn(pid, {"wskazniki.csv": csv_text.rstrip("\n") + "\n" + "".join(r + "\n" for r in rows)},
                    meta_dir, magazyn, t)
     praca = przygotuj_prace(pid, dane, meta_dir, getattr(manager, "agent_user", "") if manager else "")
@@ -1070,20 +1079,99 @@ def cykl(teraz=None, pid=PROJEKTY[0], manager=None, http=None, pub_dir=None, met
     return {"stan": "bez agenta", "powod": powod, "wierszy": len(rows)}
 
 
+_BIEG = {"agenci": None, "magazyn": None, "projekty": (), "wlaczony": False, "teraz": set()}
+_CYKL_LOCK = threading.Lock()       # harmonogram i „Odczytaj teraz” nie czytają naraz
+
+
+def _cykl_z(pid, wymus=False):
+    agenci, magazyn = _BIEG["agenci"], _BIEG["magazyn"]
+    m = agenci() if callable(agenci) else agenci
+    g = magazyn() if callable(magazyn) else magazyn
+    with _CYKL_LOCK:
+        return cykl(None, pid, manager=m, magazyn=g, wymus=wymus)
+
+
 def start(agenci=None, projekty=PROJEKTY, co=60, magazyn=None):
     """Wątek w tle: cykl co `co` s dla każdego projektu. agenci: agents.Manager albo funkcja, która go zwraca
     (get_agents w server.py); magazyn: meta_analiza.MetaAnaliza albo funkcja. Zwraca Event zatrzymania."""
     stop = threading.Event()
+    _BIEG.update(agenci=agenci, magazyn=magazyn, projekty=tuple(projekty), wlaczony=True)
 
     def petla():
         while not stop.wait(co):
             for pid in projekty:
+                if pid in _BIEG["teraz"]:
+                    continue
                 try:
-                    m = agenci() if callable(agenci) else agenci
-                    g = magazyn() if callable(magazyn) else magazyn
-                    cykl(None, pid, manager=m, magazyn=g)
+                    _cykl_z(pid)
                 except Exception:  # noqa: BLE001  (wątek w tle nie może zatrzymać panelu)
                     pass
 
     threading.Thread(target=petla, daemon=True, name="meta-odczyt").start()
     return stop
+
+
+# ---------------------------------------------------------------- stan dla panelu i „Odczytaj teraz”
+def odczytaj_teraz(pid):
+    """Przycisk „Odczytaj teraz” (/api/meta-analiza/odczyt w server.py): odczyt w tle od razu. (kod, błąd)."""
+    if not _BIEG["wlaczony"]:
+        return 409, "Odczyt Meta nie działa na tym komputerze (tylko serwer; PANEL_META_ODCZYT)."
+    if pid not in _BIEG["projekty"]:
+        return 404, "Ten projekt nie ma odczytu Meta z serwera."
+    if pid in _BIEG["teraz"]:
+        return 409, "Odczyt już trwa."
+    _BIEG["teraz"].add(pid)
+
+    def bieg():
+        try:
+            wynik = _cykl_z(pid, wymus=True)
+        except Exception as e:  # noqa: BLE001  (wynik trafia do stanu, nie do wyjątku wątku)
+            wynik = {"stan": "błąd", "blad": "nieoczekiwany błąd (%s)" % type(e).__name__}
+        finally:
+            _BIEG["teraz"].discard(pid)
+        if wynik.get("stan") in ("brak tokenu", "odmowa", "trwa"):
+            g = _BIEG["magazyn"]
+            g = g() if callable(g) else g
+            md = g.root() if g is not None and hasattr(g, "root") else None
+            st = stan(pid, md)
+            st.update(proba=_teraz().isoformat(timespec="seconds"), wynik={
+                "brak tokenu": "brak tokenu Meta", "odmowa": "odmowa: zły plik tokenu",
+                "trwa": "poprzedni raport agenta jeszcze trwa"}[wynik["stan"]])
+            _zapisz_stan(pid, st, md)
+
+    threading.Thread(target=bieg, daemon=True, name="meta-odczyt-teraz").start()
+    return 202, ""
+
+
+def stan_odczytu(pid, pub_dir=None, meta_dir=None, teraz=None):
+    """Stan odczytu dla panelu, bez tokenu: włączony, token (jest/brak/błąd pliku), konto i strona projektu,
+    ostatnia próba, ostatni udany odczyt, wynik, błąd, braki, liczba wierszy, następna pora."""
+    out = {"wlaczony": bool(_BIEG["wlaczony"] and pid in _BIEG["projekty"]), "trwa": pid in _BIEG["teraz"]}
+    if not PID_RE.match(pid or "") or pid not in PROJEKTY:
+        out["dotyczy"] = False
+        return out
+    out["dotyczy"] = True
+    try:
+        out["token"] = "jest" if czytaj_token(pub_dir) else "brak"
+    except ZlyPlikTokenu as e:
+        out["token"] = "zły plik"
+        out["token_blad"] = str(e)
+    cfg = konfiguracja(pid, pub_dir)
+    out["konto"], out["strona"] = bool(cfg["konto"]), bool(cfg["strona"])
+    if meta_dir is None:
+        g = _BIEG["magazyn"]
+        g = g() if callable(g) else g
+        meta_dir = g.root() if g is not None and hasattr(g, "root") else None
+    st = stan(pid, meta_dir)
+    for k in ("ostatnia", "proba", "odczyt", "wynik", "blad", "wierszy", "reklam"):
+        if st.get(k) not in (None, ""):
+            out[k] = st[k]
+    out["braki"] = list(st.get("braki") or [])[:12]
+    out["agent"] = bool(st.get("rid") or st.get("praca"))
+    t = _teraz(teraz)
+    nast = next((t.replace(hour=h, minute=0, second=0, microsecond=0) for _, h in PORY
+                 if t < t.replace(hour=h, minute=0, second=0, microsecond=0)), None)
+    if nast is None:
+        nast = (t + datetime.timedelta(days=1)).replace(hour=PORY[0][1], minute=0, second=0, microsecond=0)
+    out["nastepna"] = nast.isoformat(timespec="minutes")
+    return out

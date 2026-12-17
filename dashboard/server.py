@@ -3064,6 +3064,18 @@ marketing_api.polacz(load_projects, _write_lock, projekt.write_atomic, project_f
 WRITES.update(marketing_api.writes())
 
 
+def meta_odczyt_teraz(body):
+    """POST /api/meta-analiza/odczyt {project}: odczyt Meta z serwera od razu (wariant B), w tle."""
+    pid = str((body or {}).get("project") or "")
+    _, known = get_meta_analiza()._source()
+    if pid not in known:
+        return 404, "Nie ma takiego projektu."
+    return meta_odczyt.odczytaj_teraz(pid)
+
+
+WRITES["/api/meta-analiza/odczyt"] = meta_odczyt_teraz
+
+
 def pm_note(sample):
     """Najnowsza notatka PM z ../raporty/RRRR-MM-DD.md; przy danych przykładowych notatka przykładowa."""
     if not sample:
@@ -5258,6 +5270,11 @@ class Handler(BaseHTTPRequestHandler):
         hit = get_wyniki().api_get(path, parse_qs(url.query)) if path.startswith("/api/") else None
         if not hit and path.startswith("/api/meta-analiza"):
             hit = get_meta_analiza().api_get(path, parse_qs(url.query))
+            if hit and path == "/api/meta-analiza" and hit[0] == 200 and isinstance(hit[1], dict):
+                try:                            # stan odczytu Meta z serwera (wariant B), bez tokenu
+                    hit[1]["odczyt"] = meta_odczyt.stan_odczytu(hit[1].get("project") or "")
+                except Exception:  # noqa: BLE001  (stan odczytu nie może zablokować widoku)
+                    pass
         if hit:
             return self._send(hit[0], json.dumps(hit[1], ensure_ascii=False), "application/json; charset=utf-8")
         if path == "/api/strona":

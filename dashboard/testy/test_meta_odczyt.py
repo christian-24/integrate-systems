@@ -384,3 +384,71 @@ class Harmonogram(Baza):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StanIOdczytTeraz(Baza):
+    """Stan odczytu dla panelu (bez tokenu) i wymuszony odczyt („Odczytaj teraz”)."""
+
+    def test_stan_bez_tokenu(self):
+        st = mo.stan_odczytu("shield-silent", pub_dir=self.pub, meta_dir=self.meta, teraz=chwila(15, 5))
+        self.assertTrue(st["dotyczy"])
+        self.assertEqual(st["token"], "brak")
+        self.assertTrue(st["konto"] and st["strona"])
+        self.assertTrue(st["nastepna"].startswith("2026-12-15T20:00"), st)
+        self.assertFalse(mo.stan_odczytu("inny-projekt", pub_dir=self.pub, meta_dir=self.meta)["dotyczy"])
+
+    def test_stan_zly_plik_i_bez_tokenu_w_odpowiedzi(self):
+        self.token(0o644)
+        st = mo.stan_odczytu("shield-silent", pub_dir=self.pub, meta_dir=self.meta)
+        self.assertEqual(st["token"], "zły plik")
+        self.assertIn("0600", st["token_blad"])
+        self.token()
+        st = mo.stan_odczytu("shield-silent", pub_dir=self.pub, meta_dir=self.meta)
+        self.assertEqual(st["token"], "jest")
+        self.assertNotIn(TOKEN, json.dumps(st))
+
+    def test_po_odczycie_proba_wiersze_i_wymus(self):
+        self.token()
+        self.assertEqual(self.cykl(chwila(14, 5))["stan"], "bez agenta")
+        self.assertEqual(self.cykl(chwila(14, 30))["stan"], "zrobione")
+        st = mo.stan_odczytu("shield-silent", pub_dir=self.pub, meta_dir=self.meta)
+        self.assertEqual(st["proba"][:16], "2026-12-15T14:05")
+        self.assertGreater(st["wierszy"], 0)
+        self.assertNotIn(TOKEN, json.dumps(st))
+        out = mo.cykl(chwila(14, 30), "shield-silent", http=self.http, pub_dir=self.pub, meta_dir=self.meta,
+                      wymus=True)
+        self.assertEqual(out["stan"], "bez agenta", out)
+        st = mo.stan_odczytu("shield-silent", pub_dir=self.pub, meta_dir=self.meta)
+        self.assertEqual(st["proba"][:16], "2026-12-15T14:30")
+
+    def test_wymus_przed_8_i_po_raporcie_z_maca(self):
+        self.token()
+        out = mo.cykl(chwila(7, 0), "shield-silent", http=self.http, pub_dir=self.pub, meta_dir=self.meta, wymus=True)
+        self.assertEqual(out["stan"], "bez agenta", out)
+        folder = os.path.join(self.meta, "shield-silent")
+        with open(os.path.join(folder, "stan.json"), "w") as f:
+            json.dump({"zrodlo": "mac", "wyslano": "2026-12-15T14:03:00"}, f)
+        out = mo.cykl(chwila(14, 10), "shield-silent", http=self.http, pub_dir=self.pub, meta_dir=self.meta,
+                      wymus=True)
+        self.assertEqual(out["stan"], "bez agenta", out)
+
+    def test_blad_odczytu_w_stanie(self):
+        self.token()
+
+        def wygasly(method, url, headers=None, body=None, timeout=60):
+            return 400, {}, json.dumps({"error": {"code": 190, "message": "Error validating access token"}}).encode()
+        mo.cykl(chwila(14, 5), "shield-silent", http=wygasly, pub_dir=self.pub, meta_dir=self.meta)
+        st = mo.stan_odczytu("shield-silent", pub_dir=self.pub, meta_dir=self.meta)
+        self.assertIn("token", st["blad"])
+        self.assertEqual(st["wynik"], "błąd odczytu")
+
+    def test_odczytaj_teraz_wylaczony(self):
+        stare = dict(mo._BIEG)
+        try:
+            mo._BIEG.update(wlaczony=False)
+            self.assertEqual(mo.odczytaj_teraz("shield-silent")[0], 409)
+            mo._BIEG.update(wlaczony=True, projekty=("shield-silent",))
+            self.assertEqual(mo.odczytaj_teraz("inny")[0], 404)
+        finally:
+            mo._BIEG.clear()
+            mo._BIEG.update(stare)

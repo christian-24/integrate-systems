@@ -7413,7 +7413,7 @@ function odbOne(pid,multi){
    Układ: wiersz stanu (wysyłka, wiek, błąd, Odśwież), najnowszy raport, wykres dzienny z dni (wydane i kontakty jako
    dwa osobne wykresy słupkowe z jedną osią każdy; dzień niepełny kreskowany; 30 dni, na telefonie 14), leady jako karty,
    historia raportów po dniach (raport otwiera się pod swoim dniem). Prefiks ma. */
-const MA={d:{},r:{},sel:{}};
+const MA={d:{},r:{},sel:{},od:{},oe:{}};
 const MA_PORA={rano:'rano',poludnie:'południe',wieczor:'wieczór'},MA_PO=['rano','poludnie','wieczor'],MA_WD=['nd','pn','wt','śr','cz','pt','sb'];
 const maPora=x=>MA_PORA[x]||x||'';
 const maPids=p=>(p.mem?[...p.mem]:[p.id]).filter(id=>(D.metaAnaliza||[]).indexOf(id)>=0);
@@ -7441,6 +7441,29 @@ function maStan(pid,X){
   if(X.wiek_h!=null&&+X.wiek_h>8)h+='<p class="banner warn">Brak nowego raportu od '+Math.round(+X.wiek_h)+' h.</p>';
   if(X.blad)h+='<p class="banner bad">Błąd ostatniej wysyłki: '+esc(shortT(String(X.blad),200))+'</p>';
   if(X.lerr)h+='<p class="banner warn">'+esc(X.lerr)+'</p>';
+  return h+maOdczyt(pid,X.odczyt)}
+/* stan odczytu Meta z serwera (wariant B, meta_odczyt.stan_odczytu): czy działa, ostatnia próba, wynik, błąd,
+   czego Meta nie podała; „Odczytaj teraz” = POST /api/meta-analiza/odczyt. Bez tokenu w odpowiedzi. */
+const maT=x=>{x=String(x||'');return x?dd(x.slice(0,10))+', '+x.slice(11,16):''};
+function maOdczyt(pid,O){
+  if(!O||!O.dotyczy)return '';
+  const busy=!!(O.trwa||MA.od[pid]),warn=[],bad=[];
+  if(!O.wlaczony)warn.push('Odczyt z serwera nie działa w tym panelu (działa tylko na serwerze).');
+  if(O.token==='brak')bad.push('Brak tokenu Meta. Wklej go w Marketing → Kanały publikacji → Konto reklamowe Meta.');
+  if(O.token==='zły plik')bad.push('Plik tokenu odrzucony: '+(O.token_blad||'złe prawa pliku')+'.');
+  if(O.token==='jest'&&!O.konto)bad.push('Projekt nie ma przypisanego konta reklamowego: bez liczb reklam.');
+  if(O.token==='jest'&&!O.strona)warn.push('Projekt nie ma przypisanej strony Facebook: bez postów, skrzynki i leadów.');
+  if(O.blad)bad.push('Błąd ostatniego odczytu: '+shortT(String(O.blad),200));
+  if(O.odczyt&&O.reklam===0)warn.push('Ostatni odczyt nie zwrócił żadnej reklamy ani kampanii.');
+  let h='<div class="row ma-st"><span>Odczyt z serwera (8:00, 14:00, 20:00): '+
+    (O.proba?'ostatnia próba '+esc(maT(O.proba))+(O.wynik?' ('+esc(O.wynik)+')':''):'jeszcze nie było próby')+
+    (O.odczyt?' · ostatni udany '+esc(maT(O.odczyt))+(O.wierszy!=null?', '+(+O.wierszy)+' '+pl(+O.wierszy,'wiersz','wiersze','wierszy'):''):' · nie było udanego odczytu')+
+    ' · następny '+esc(maT(O.nastepna))+'</span>'+
+    (O.wlaczony?'<button type="button" class="btn sec sm" data-maodczyt="'+esc(pid)+'" data-k="maodczyt:'+esc(pid)+'" aria-busy="'+busy+'"'+(busy?' disabled':'')+'>'+(busy?'Odczytuję…':'Odczytaj teraz')+'</button>':'')+'</div>';
+  bad.forEach(x=>h+='<p class="banner bad">'+esc(x)+'</p>');
+  warn.forEach(x=>h+='<p class="banner warn">'+esc(x)+'</p>');
+  if(MA.oe[pid])h+='<p class="banner bad">'+esc(MA.oe[pid])+'</p>';
+  if(O.braki&&O.braki.length)h+='<details class="sg-more"><summary>Czego Meta nie podała w ostatnim odczycie ('+O.braki.length+')</summary><ul class="sg-l">'+O.braki.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>';
   return h}
 /* górna granica osi: pieniądze 1/2/4/5/6/8/10 × 10^n, kontakty liczba parzysta (połowa = linia pomocnicza z etykietą) */
 function maNice(v,cnt){
@@ -7537,7 +7560,14 @@ function maView(pids){
   pids.forEach(pid=>maLoad(pid));return pids.map(pid=>maOne(pid,pids.length>1)).join('');
 }
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest&&ev.target.closest('[data-maref],[data-marap],[data-maclose]');if(!b)return;
+  const b=ev.target.closest&&ev.target.closest('[data-maref],[data-marap],[data-maclose],[data-maodczyt]');if(!b)return;
+  if(b.dataset.maodczyt!=null){const pid=b.dataset.maodczyt;if(MA.od[pid])return;MA.od[pid]=true;MA.oe[pid]='';render(true);focusK('maodczyt:'+pid);
+    post('/api/meta-analiza/odczyt',{project:pid}).then(r=>{
+      if(!r.ok){MA.od[pid]=false;MA.oe[pid]=r.error||'Nie uruchomiono odczytu.';render(true);return}
+      /* odczyt trwa zwykle kilkanaście sekund: odśwież stan po 20 s i po 60 s */
+      setTimeout(()=>{maLoad(pid,true)},20000);setTimeout(()=>{MA.od[pid]=false;maLoad(pid,true)},60000)})
+      .catch(()=>{MA.od[pid]=false;MA.oe[pid]='Nie uruchomiono odczytu (brak połączenia).';render(true)});
+    return}
   if(b.dataset.maref!=null){const pid=b.dataset.maref;Object.keys(MA.r).forEach(k=>{if(k.indexOf(pid+'|')===0)delete MA.r[k]});
     maLoad(pid,true);render(true);focusK('maref:'+pid);return}
   if(b.dataset.marap!=null){const v=b.dataset.marap,i=v.indexOf('|'),pid=v.slice(0,i),f=v.slice(i+1);
