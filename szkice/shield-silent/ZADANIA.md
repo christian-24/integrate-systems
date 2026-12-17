@@ -108,7 +108,7 @@ termin: 2026-12-20
   cel: 14 gru: w reklamie Meta podmienić film na ten, który ma najwięcej wyświetleń organicznie
   wynik: zastąpione kampanią kampanie/meta-statyczne.md (decyzja 25.11: reklamy statyczne)
 - [ ] Bony: ostatnie zamówienia do 21 gru | kto: ty | kiedy: 2026-12-20 | czas: 10
-- [ ] Wygeneruj dostęp Meta tylko do odczytu dla panelu (użytkownik systemowy) | kto: ty | kiedy: 2026-12-19 | czas: 15
+- [x] Wygeneruj dostęp Meta tylko do odczytu dla panelu (użytkownik systemowy) | kto: ty | kiedy: 2026-12-19 | czas: 15
   cel: Panel sam czyta reklamy, posty, skrzynkę i leady o 8:00, 14:00 i 20:00 i pisze raport bez Chrome na Macu. Instrukcja krok po kroku: dashboard/META-TOKEN.md w repozytorium panelu. Token wklejasz sam w Marketing → Kanały publikacji → Konto reklamowe Meta. Po Twojej odpowiedzi odczyt na serwerze zostanie włączony osobną zmianą.
   pyta: Połączenie Meta w panelu zielone [tak/nie]; Konto reklamowe przypisane do Shield & Silent [tak/nie]; Uprawnienia niedostępne przy generowaniu [tekst, np. pages_messaging albo brak]; Uwagi [tekst, np. nie widzę aplikacji w Business Managerze]
 - [ ] Nagraj filmy tygodnia 14 gru – 20 gru | kto: ty | kiedy: 2026-12-20 | czas: 90
