@@ -95,7 +95,7 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: marketing/linkedin/drafts/2026-07-20-cechy-vs-korzysci-ten-sam-mebel.md
   materiał: posty/2026-12-12-film-pierwsze-zdanie-opisu-decyduje-czy/scenariusz.md
   Film 4 z 6. Proponowany sposób: ai (film z gotowych poleceń, plansze i sceny ilustracyjne; przykład zdania własny, nie z cudzej oferty).
-- [ ] Opublikuj film „Od miarki do opisu: prawdziwy mebel w 60 sekund” | kto: ty | kanał: reels, facebook, linkedin | kiedy: 2026-12-15 | czas: 15
+- [-] Opublikuj film „Od miarki do opisu: prawdziwy mebel w 60 sekund” | kto: ty | kanał: reels, facebook, linkedin | kiedy: 2026-12-15 | czas: 15 | anulowano: 2026-12-18 | powód: termin minął, nieopublikowane
   cel: pokazać na prawdziwym meblu drogę od zmierzenia go miarką do gotowego opisu po polsku i po niemiecku
   gotowe gdy: film opublikowany w kanałach z wiersza, opis pod filmem z linkiem opisarnia.pl
   materiał: marketing/linkedin/drafts/2026-06-29-wymiary-mebel-nie-wjedzie.md
@@ -175,6 +175,12 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   materiał: KARTA.md#Zakres
   materiał: posty/2026-12-21-post-wszystkie-twoje-opisy-w-jednym-miej/scenariusz.md
   Plan 14–21.12 (produkt 2 z 2). Agent przy przygotowaniu sprawdza na koncie Free, czy Centrum opisów jest dostępne w tym planie i jak się nazywa w menu; gdy nie jest, post pokazuje kopiowanie i eksport CSV zamiast historii. Kanał reels: film panelu (szablon objaśnienie albo krótki pokaz listy opisów, bez danych prawdziwych użytkowników). Ostatni post przed decyzją go/no-go 23.12.
+- [ ] Opublikuj post „Opis pod Allegro: wybierasz profil, zanim klikniesz Generuj” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-22 | czas: 10
+  cel: produkt: pokazać profil marketplace w formularzu Opisarni (ogólny albo Allegro): ten sam mebel i te same atrybuty dają opis PL i DE ułożony pod wybrany profil, gotowy do skopiowania do oferty; konto Free: 10 opisów miesięcznie, bez karty
+  gotowe gdy: post opublikowany w kanałach z wiersza, na LinkedInie link opisarnia.pl w pierwszym komentarzu
+  materiał: KARTA.md#Zakres
+  materiał: STYL.md
+  Plan 18–23.12 według pola „rytm:” (produkt 2 z 2; produkt 1 z 2 to post z 21.12). 22.12 to pierwszy dzień w zakresie bez publikacji; 23.12 zostaje wolny (decyzja go/no-go). Agent przy przygotowaniu sprawdza na koncie Free, jak profil nazywa się w formularzu i czym różnią się oba wyniki; pokazuje tylko różnice widoczne na ekranie, bez obietnic zgodności z regulaminem Allegro i bez logo Allegro na grafice. Kanał reels: film panelu (szablon pokaz-generatora, inny mebel niż komoda, krzesło, szafka RTV i łóżko z wcześniejszych filmów, np. witryna).
 
 ## Wyniki i wnioski
 Liczniki z zadań w ZADANIA.md (zaproszenia, przyjęte, rozmowy, linki, konta) dopisuje panel przy zamknięciu zadania.

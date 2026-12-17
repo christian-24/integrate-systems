@@ -170,7 +170,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [-] Opublikuj post „Post dnia”: wybierz 1 z 4 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-14 | czas: 10 | anulowano: 2026-12-17 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-14-post-dnia/post.md
   Zakresy wygłuszenia i przypomnienie: tydzień do końca sprzedaży bonów.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 10 | anulowano: 2026-12-18 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-15-post-dnia/post.md
   Test uszczelki kartką, stuk spod podłogi bagażnika albo zimowe mycie progów.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-16 | czas: 10
@@ -202,6 +202,10 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
   materiał: posty/2026-12-24-post-dnia/post.md
   Wigilia: krótkie życzenia bez oferty, publikacja opcjonalna (możesz pominąć). Do wyboru: „Barszcz w kubku na trasę?” na czystych uchwytach na kubki (zdjęcie z Drive), „Cicha noc? W aucie raczej szum opon” o komforcie jazdy po wygłuszeniu (prawdziwe zdjęcie drzwi z matą) albo życzenia dla fury „zero brzęczeń” do oznaczania kumpla (rysunek).
   Przerwa reklamowa Google i Meta trwa (wstrzymanie wieczorem 23.12, wznowienie rano 27.12).
+
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-25 | czas: 10
+  materiał: posty/2026-12-25-post-dnia/post.md
+  Pierwszy dzień świąt · makowiec na jasnej kanapie, tylne nawiewy lub rozmowa bez przekrzykiwania szumu opon.
 
 ### Animacje · pętle z rysunków marki
 

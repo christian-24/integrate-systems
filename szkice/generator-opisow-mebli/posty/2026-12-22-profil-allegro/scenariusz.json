@@ -1,0 +1,17 @@
+{
+  "szablon": "pokaz-generatora",
+  "parametry": {
+    "hak": "Opis na Allegro? Najpierw profil.",
+    "typ_mebla": "Niski regał na książki",
+    "kategoria": "regał",
+    "material": "drewno dębowe",
+    "kolor": "naturalny dąb",
+    "napis_start": "Gdzie wystawiasz regał?",
+    "napis_typ": "Zacznij od nazwy mebla",
+    "napis_wymiary": "Dodaj wymiary, materiał i kolor",
+    "napis_generuj": "Wybierz Allegro, potem „Generuj opis”",
+    "napis_czekaj": "Powstaje opis regału",
+    "napis_pl": "Sprawdź dane regału w opisie",
+    "napis_de": "Tu znajdziesz wersję niemiecką"
+  }
+}

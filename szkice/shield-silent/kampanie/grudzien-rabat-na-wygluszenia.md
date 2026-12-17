@@ -148,7 +148,7 @@ Napisz model auta, a podamy wolne terminy.
 - [ ] Przegląd kodów za tydzień do 7.12 | kto: ty | kiedy: 2026-12-07 | czas: 10 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
   cel: ile zapytań o promocję i ile zleceń umówionych z kodem (licznik), z jakiego źródła; sprawdź, czy w odpowiedziach podajesz kod i cenę
 - [ ] Przegląd kodów za tydzień do 14.12 | kto: ty | kiedy: 2026-12-14 | czas: 10 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
-- [ ] Opublikuj story „Bon do 21.12, kod do 31.12” | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 5
+- [-] Opublikuj story „Bon do 21.12, kod do 31.12” | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 5 | anulowano: 2026-12-18 | powód: termin minął, nieopublikowane
 - [ ] Przegląd kodów za tydzień do 21.12 | kto: ty | kiedy: 2026-12-21 | czas: 10 | licznik: oferty | kampania: grudzien-rabat-na-wygluszenia
   Tego dnia kończy się kampania bonów (21.12 23:59, bez rabatu); kod działa dalej.
 - [ ] Opublikuj story o przerwie świątecznej i ważności kodu | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-22 | czas: 5

@@ -980,3 +980,13 @@ termin: 2026-12-20
   - [ ] Letica: 10 czarnych kopert C6 z logo (logo-biale.png, poproś o biały nadruk)
   - [ ] jednoslady.sklep.pl: 10 ręczników waflowych 40x60 Amio
   - [ ] Allegro: zestaw 10 czarnych ściereczek do ekranu
+- [x] Przygotuj posty dnia na 25.12 (po 3 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-18
+  wynik: posty/2026-12-25-post-dnia/ (post.md, wariant-1.png, wariant-2.png, wariant-3.png i ich wersje -story.png, grafika.png, grafika-story.png, zrodla/prompt.txt). Dwa zdjęcia z Drive i rysunek nadkoli. Kontrola 6/6 bez ostrzeżeń. Wpis w kampanie/zima-bez-kompromisow.md. Nic nie opublikowano.
+  cel: posty dnia na 25.12: po 3 warianty na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem (Automat pilnuje, żeby posty dnia były gotowe 7 dni do przodu, pole karty „posty dnia”); grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela
+  gotowe gdy: na każdy z tych dni jest folder (posty/2026-12-25-post-dnia/) z wariant-1…3.png (1080×1350), wariant-N-story.png (1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 3” (jeśli go nie ma); nic nie opublikowano; obraz wariantu według zasady trzech propozycji z polecenia, rodzaj w nagłówku („### Wariant 2 · Zimowa porada · Zdjęcie z Drive (Cupra)”); kontrola z --warianty bez „UWAGA”
+  materiał: KARTA.md
+  materiał: DECYZJE.md
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: marketing/wyglad-grafik.md
+  materiał: STYL.md
+  materiał: marketing/recenzje.md

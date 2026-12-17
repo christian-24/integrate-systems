@@ -574,3 +574,30 @@ termin: 2026-11-30
   materiał: marketing/plan-10-kont.md
   wynik: posty/2026-12-21-post-wszystkie-twoje-opisy-w-jednym-miej/scenariusz.md: pionowy film 9:16, ok. 31 s, 6 scen. Sceny 1, 2 i 6 to gotowe polecenia dla Kling/Runway: płaska grafika, w której rozrzucone kartki układają się w jedną teczkę, bez ludzi, napisów i logo. Sceny 3–5 to „zrzut ekranu” zakładki „Opisy”: lista, wyszukiwanie „regał” z filtrem DE, przycisk „Kopiuj”. Do tego tekst lektora, napisy, muzyka z CapCut i wezwanie opisarnia.pl; treść zgodna z post.md (90 dni, 10 opisów za darmo)
   zostało: zrzutów z zakładki „Opisy” nie zrobiono, trzeba je zrobić 20.12 na własnym koncie z przykładowymi opisami (bez danych klientów); informacja „wkrótce wygasa” pokazuje się tylko przy opisach starszych niż ok. 76 dni, więc 90 dni w filmie jest tylko w napisie i w tekście lektora
+- [x] Zaplanuj publikacje na 2026-12-18–2026-12-23 | kto: claude | gdzie: chmura | kiedy: 2026-12-18
+  cel: Brakuje: produkt 2. plan publikacji na 2026-12-18–2026-12-23 w kampanie/staly-rytm.md według pola „rytm:” (memy 2, przeróbki 1, produkt 2 w tygodniu; w zakresie jest już 3): dopisz brakujące wiersze w sekcji Harmonogram tak, żeby w zakresie było tyle postów każdego typu, ile mówi rytm; najpierw dni bez publikacji; istniejących wierszy nie zmieniaj. Typ w tytule: „Opublikuj mem „…””, „Opublikuj przeróbkę „…”” albo „Opublikuj post „…”” (produkt). Mem: grafika z krótkim, lekkim tekstem dla grupy docelowej, bez prawdziwych osób i bez cudzych znaków towarowych. Przeróbka: przed i po (słaby stan przerobiony na dobry według przekazu kampanii) albo znany format memu przerobiony na temat projektu. Produkt: konkretna funkcja, korzyść albo film z panelu. Tematy bierz z KARTA.md, STYL.md, DECYZJE.md, marketing/ i wcześniejszych postów (posty/), bez powtórek; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się kierunku z recenzji. Bez wymyślonych cen, liczb klientów i opinii. Nie 
+  gotowe gdy: w kampanie/staly-rytm.md każdy nowy wiersz ma format „- [ ] Opublikuj <typ> „<tytuł>” / kto: ty / kanał: facebook, linkedin, reels / kiedy: RRRR-MM-DD / czas: 10” (kanały z nagłówka kampanii, po: tylko gdy wiersz czeka na inny), a pod nim wcięte cel: i gotowe gdy:; daty od 2026-12-18 do 2026-12-23; liczba postów każdego typu w zakresie zgadza się z rytmem
+  materiał: kampanie/staly-rytm.md
+  materiał: KARTA.md
+  materiał: STYL.md
+  materiał: DECYZJE.md
+  materiał: marketing/plan-10-kont.md
+  materiał: marketing/
+  materiał: posty/
+  wynik: kampanie/staly-rytm.md: nowy wiersz na 22.12, post produktowy „Opis pod Allegro: wybierasz profil, zanim klikniesz Generuj” (profil marketplace w formularzu, film panelu na reels). W zakresie 18–23.12 są teraz: przeróbka 1 (18.12), memy 2 (19 i 20.12) i produkt 2 (21 i 22.12), zgodnie z rytmem. 23.12 zostaje wolny na decyzję go/no-go. Uzasadnienie w DECYZJE.md (2026-12-18)
+  zostało: panel podał „brakuje: produkt 2”, bo post z kanałem reels liczy jako film, a nie produkt. Dlatego licznik panelu nadal pokaże za mało produktów, choć według tytułów tydzień jest pełny. Nie ma pliku marketing/recenzje.md, więc kierunku z recenzji właściciela nie sprawdzono
+- [x] Przygotować post na 2026-12-22: Opublikuj post „Opis pod Allegro: wybierasz profil, zanim klikniesz Generuj” | kto: claude | gdzie: chmura | kiedy: 2026-12-18 | czas: 5
+  cel: post na 2026-12-22 (facebook, linkedin, reels): Opublikuj post „Opis pod Allegro: wybierasz profil, zanim klikniesz Generuj”, do zatwierdzenia przez właściciela; przeczytaj marketing/recenzje.md (recenzje właściciela) i trzymaj się kierunku z recenzji, nie powtarzaj tego, co odrzucił; obraz to rysunek albo płaska grafika, nigdy obraz udający prawdziwe zdjęcie; grafika.png jest zawsze (wariant-1.png jej nie zastępuje); kontrola.md: oceń tekst i grafikę według STYL.md, KARTA.md i marketing/recenzje.md: literówki, zgodność z kierunkiem z recenzji właściciela, czytelność napisu na grafice na telefonie, ostrość, czy kadr 4:5 i story 9:16 nie ucinają treści, czy nie ma wymyślonych danych (ceny, liczby, opinie spoza KARTA.md i materiałów)
+  gotowe gdy: obok KARTA.md jest folder posty/2026-12-22-<krótka-nazwa>/ z post.md (sekcje ## Facebook, ## LinkedIn, ## Alt) i grafika.png 1080×1350 (grafiki według zasady trzech propozycji (pełna w poleceniu i w marketing/wyglad-grafik.md): 1) Zdjęcie z Drive, 2) Inne prawdziwe zdjęcie, 3) Rysunek; bez fotorealistycznych obrazów z generatora AI; każda jako wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), w post.md „### Wariant N · <rodzaj> (…)”, grafika.png = pierwsza; obraz pokazuje temat posta, a gdy żadne zdjęcie z Drive nie pasuje, napisz to w wyniku); grafika-story.png 1080×1920 (treść poza górnymi 250 i dolnymi 340 px); grafika przechodzi twardą kontrolę: python3 /home/panel/IntegrateSystems/dashboard/kontrola.py <folder posta> "facebook, linkedin, reels" kończy się bez „UWAGA” (ostra, krótszy bok co najmniej 1080 px, kadr 4:5 nie ucina treści; inaczej grafika w wyższej rozdzielczości; warianty: z --warianty); na końcu kontrola.md w folderze posta (zakres oceny w celu): jest pierw
+  materiał: kampanie/staly-rytm.md
+  materiał: STYL.md
+  materiał: marketing/plan-10-kont.md
+  materiał: studio/szablony/lista-kontrolna.json
+  materiał: studio/szablony/objasnienie-bledy.json
+  materiał: studio/szablony/opinia-klienta.json
+  materiał: studio/szablony/pokaz-generatora.json
+  materiał: studio/szablony/pokaz-problem-de.json
+  materiał: studio/szablony/zdjecie-i-opis.json
+  materiał: studio/marka.json
+  wynik: posty/2026-12-22-profil-allegro/ (post.md, grafika.png, grafika-story.png, wariant-1.png, wariant-1-story.png, scenariusz.json, kontrola.md). W dostępnych materiałach nie było pasującego zdjęcia z Drive, więc przygotowano rysunek.
+  zostało: Bez dostępu do Drive i plików marketing/recenzje.md oraz marketing/wyglad-grafik.md nie można było sprawdzić pełnej biblioteki ani porównać materiałów z recenzjami. Pokaz bez muzyki. Lokalny zapis zmian w Git pozostaje po stronie panelu z powodu braku uprawnień.
