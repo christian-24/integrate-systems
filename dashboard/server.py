@@ -150,6 +150,7 @@ import koszty  # noqa: E402  (koszty Hetznera z API Hetzner Cloud)
 import publikacja  # noqa: E402  (publikacja postów: Facebook, LinkedIn)
 import wyniki  # noqa: E402  (wyniki marketingu: klienci, posty, reklamy; wyniki.py)
 import meta_analiza  # noqa: E402  (analiza Meta i leadów: raporty z Maca albo z serwera, poza /api/data)
+import meta_odczyt  # noqa: E402  (analiza Meta wariant B: odczyt Graph API tylko GET, 8:00/14:00/20:00)
 import konta  # noqa: E402  (logowanie Meta, Google Ads, LinkedIn przez OAuth; konta.py)
 import film  # noqa: E402  (nagrywanie filmów ze scenariusza)
 import scenariusz  # noqa: E402  (scenariusz nagrania filmu właściciela: scenariusz.md w folderze posta)
@@ -5987,6 +5988,9 @@ if __name__ == "__main__":
     threading.Thread(target=migrate_sent, daemon=True).start()   # wysłane posty: warianty do stare/ (wyslane.py)
     get_wyniki().start()
     get_meta_analiza().start()                  # skrzynka wysyłek analizy Meta, co minutę
+    _ml = os.environ.get("PANEL_META_ODCZYT", "").strip()
+    if _ml == "1" or (_ml != "0" and os.environ.get("PANEL_MACHINE", "").strip().lower() == "cloud"):
+        meta_odczyt.start(get_agents, magazyn=get_meta_analiza)   # tylko serwer; PANEL_META_ODCZYT=0 wyłącza
     marketing_api.start_harmonogram()           # Marketing: silnik: kontrola o stałych porach, powiadomienia (PANEL_MARKETING_HARMONOGRAM=0 wyłącza)
     get_versions().start()                      # numer wersji i zmiany z historii git, w tle
     kopie_robocze.start(DEV_REPO)               # kopie wt-* po scaleniu i co 15 min; tylko proces z prawem zapisu w repozytorium
