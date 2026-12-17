@@ -55,7 +55,7 @@ miejsca; cel dotyku 44 px.
 2. Jedna linia faktów: faza · postęp · bieżący etap.
 3. Wybór części (gdy są) jako mała lista „Część” przy nazwie, domyślnie „Całość”.
 4. Zakładki w jednym wierszu (wszystkie, bez „Więcej”): Zadania (domyślna, Decyzje na górze), Strona, Marketing,
-   Etapy, Wskaźniki, Księga, Połączenia.
+   Etapy, Wskaźniki, Księga, Pliki, Połączenia.
 
 Szczegóły techniczne (GitHub, gałąź, pliki) nie są na wierzchu: są pod „Szczegóły” i w zakładce Połączenia, zwykłymi
 słowami („nie połączono z GitHubem”, „3 zmiany do wysłania”), bez „origin”, „commit”, „pole github:”.

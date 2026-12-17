@@ -8,10 +8,15 @@ bezterminowo, wyłączony; bez spraw dla Ciebie, więc liczby się nie zmieniaj�
 (28 Twoich zadań i 2 zgody), 7 na dziś, 4 w ciągu 7 dni, 3 później; tytuły do 150 znaków; 12 publikacji w najbliższych
 7 dniach; pytania z opcjami i propozycją, zgody, odbiory, zadania zablokowane, w toku i zrobione (postęp projektów).
 Liczby są stałe (test_asystent_duzy.py je sprawdza): zmiana zestawu = zmiana testu.
+Pliki każdego rodzaju do podglądu: shield/pakiety-do-auta/ (JSON, JSONL, Markdown z obrazem, CSV, TSV, log, kod,
+HTML ze skryptem, PNG, SVG, PDF, WAV, MP4 gdy jest ffmpeg, plik nieznany, .env i klucz.pem, których panel nie pokazuje),
+materiały pod ostatnim zadaniem właściciela w czesci (te same pliki) i pliki wyniku odbioru w erp.
 """
 import datetime
 import json
 import os
+import shutil
+import subprocess
 import sys
 
 TODAY = datetime.date.today()
@@ -79,6 +84,136 @@ def question(n, text, date, options, proposal, effects=()):
     return out
 
 
+# ---------- pliki każdego rodzaju do podglądu (zakładka Pliki, materiały, odbiór); bez zmiany liczby spraw ----------
+def _png(w, h):
+    """PNG z gradientem i ramką (zlib, bez bibliotek)."""
+    import struct
+    import zlib
+    rows = b""
+    for y in range(h):
+        row = bytearray([0])
+        for x in range(w):
+            edge = x < 4 or y < 4 or x >= w - 4 or y >= h - 4
+            row += bytes((30, 40, 60) if edge else (40 + 180 * x // w, 90 + 120 * y // h, 200 - 100 * x // w))
+        rows += bytes(row)
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) +
+            chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+
+
+def _pdf(pages):
+    """Prosty PDF z kilkoma stronami tekstu (Helvetica), poprawne przesunięcia xref."""
+    objs = ["<< /Type /Catalog /Pages 2 0 R >>", None, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    kids = []
+    for i, text in enumerate(pages):
+        stream = "BT /F1 28 Tf 72 720 Td (%s) Tj ET BT /F1 14 Tf 72 690 Td (Strona %d z %d) Tj ET" % (text, i + 1, len(pages))
+        objs.append("<< /Length %d >>\nstream\n%s\nendstream" % (len(stream), stream))
+        objs.append("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> "
+                    "/Contents %d 0 R >>" % len(objs))
+        kids.append("%d 0 R" % len(objs))
+    objs[1] = "<< /Type /Pages /Kids [%s] /Count %d >>" % (" ".join(kids), len(kids))
+    out, offs = "%PDF-1.4\n", []
+    for n, body in enumerate(objs, 1):
+        offs.append(len(out.encode("latin-1")))
+        out += "%d 0 obj\n%s\nendobj\n" % (n, body)
+    xref = len(out.encode("latin-1"))
+    out += "xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + "".join("%010d 00000 n \n" % o for o in offs)
+    out += "trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, xref)
+    return out.encode("latin-1")
+
+
+def _wav(seconds=1.0, hz=440):
+    import io
+    import math
+    import struct
+    import wave
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes(b"".join(struct.pack("<h", int(8000 * math.sin(2 * math.pi * hz * i / 16000)))
+                               for i in range(int(16000 * seconds))))
+    return buf.getvalue()
+
+
+KOSZYK = """<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koszyk pakietów (przykład)</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;margin:0;padding:16px;background:#f6f7f9;color:#1d2027}
+h1{font-size:20px;margin:0 0 12px}.p{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;
+border:1px solid #dde1e7;border-radius:8px;padding:12px;margin-bottom:8px}button{min-height:44px;min-width:44px;font-size:16px;
+border-radius:8px;border:1px solid #2f6fde;background:#2f6fde;color:#fff}#suma{font-weight:700;font-size:18px;margin-top:12px}
+</style></head><body>
+<h1>Koszyk pakietów (dane przykładowe)</h1>
+<div id="lista"></div><p id="suma">Razem: 0 zł</p><p id="siec"></p>
+<script>
+const P=[["Pakiet podstawowy",1290],["Pakiet rozszerzony",2190],["Pakiet pełny",3490]],K={};
+function rysuj(){document.getElementById('lista').innerHTML=P.map((p,i)=>'<div class="p"><span>'+p[0]+' ('+p[1]+' zł)</span>'+
+ '<span><button data-i="'+i+'" data-d="-1">−</button> '+(K[i]||0)+' <button data-i="'+i+'" data-d="1">+</button></span></div>').join('');
+ document.getElementById('suma').textContent='Razem: '+P.reduce((s,p,i)=>s+p[1]*(K[i]||0),0)+' zł'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;K[i]=Math.max(0,(K[i]||0)+(+b.dataset.d));rysuj()});
+rysuj();
+try{document.cookie;document.getElementById('siec').textContent='Ciasteczka: '+(document.cookie||'brak dostępu')}catch(e){document.getElementById('siec').textContent='Ciasteczka: brak dostępu'}
+</script></body></html>
+"""
+
+
+def sample_files(folder):
+    """Pliki każdego rodzaju w <folder>/pakiety-do-auta/ (i plik ukryty oraz sekret, których panel nie pokazuje)."""
+    d = os.path.join(folder, "pakiety-do-auta")
+    os.makedirs(os.path.join(d, "wizualizacje"), exist_ok=True)
+
+    def put(name, data):
+        mode = "wb" if isinstance(data, bytes) else "w"
+        with open(os.path.join(d, name), mode, **({} if mode == "wb" else {"encoding": "utf-8"})) as f:
+            f.write(data)
+    put("BRIEF.md", "# Pakiety do auta: brief\n\n" + LEGEND + "\n## Cel\n\nTrzy pakiety z ceną i koszykiem na telefonie.\n\n"
+        "## Warianty\n\n| Pakiet | Cena | Dla kogo |\n|---|---:|---|\n| Podstawowy | 1290 zł | auto miejskie |\n"
+        "| Rozszerzony | 2190 zł | rodzina |\n| Pełny | 3490 zł | trasa i miasto |\n\n## Pliki\n\n"
+        "- [Warianty w JSON](warianty.json)\n- [Oceny](oceny.csv) i [ceny rynku](ceny.tsv)\n- [Koszyk](koszyk.html)\n"
+        "- Strona projektu: https://example.com/pakiety\n\n![Karta pakietu](karta.png)\n\n```\nkod: PAKIET-2026\n```\n")
+    put("warianty.json", json.dumps({"projekt": "pakiety", "wersja": 3, "aktywny": True, "uwagi": None,
+                                     "pakiety": [{"nazwa": n, "cena": c, "elementy": e, "zrodlo": "https://example.com/" + k}
+                                                 for k, n, c, e in (("a", "Podstawowy", 1290, ["mata", "folia"]),
+                                                                    ("b", "Rozszerzony", 2190, ["mata", "folia", "wygłuszenie drzwi"]),
+                                                                    ("c", "Pełny", 3490, ["mata", "folia", "drzwi", "podłoga", "bagażnik"]))],
+                                     "ceny_rynku": {"min": 990, "max": 4200, "mediana": 2300}}, ensure_ascii=False, indent=2))
+    put("oceny.csv", "Nazwa;Ocena;Uwagi;Adres\nPodstawowy;7;krótki opis, dobra cena;https://example.com/a\n"
+        "Rozszerzony;9;\"najlepszy wybór; rodziny\";https://example.com/b\nPełny;8;dla wymagających;biuro@example.com\n")
+    put("ceny.tsv", "Sklep\tPakiet\tCena\tData\n" + "".join("Sklep %d\tPakiet %s\t%d\t%s\n" % (i, "ABC"[i % 3], 900 + 137 * i, day(-i))
+                                                          for i in range(1, 40)))
+    put("przebieg.jsonl", "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in (
+        {"type": "system", "subtype": "init", "model": "claude", "cwd": "/praca"},
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": "Czytam BRIEF.md i warianty.json."}]}},
+        {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Write", "input": {"file_path": "koszyk.html"}}]}},
+        {"type": "result", "subtype": "success", "duration_ms": 81234, "result": "Gotowe: koszyk.html"})) + "to nie jest JSON\n")
+    put("agent.log", "".join("2026-12-17 10:%02d:%02d INFO krok %d: %s\n" % (i // 60 % 60, i % 60, i,
+                                                                            "bardzo długi wiersz dziennika " * (6 if i % 25 == 0 else 1))
+                             for i in range(400)))
+    put("konfig.yml", "pakiety:\n  - nazwa: Podstawowy\n    cena: 1290\n  - nazwa: Pełny\n    cena: 3490\nwaluta: PLN\n")
+    put("licz.py", "def razem(koszyk):\n    \"\"\"Suma koszyka.\"\"\"\n    return sum(c * n for c, n in koszyk)\n\n\nprint(razem([(1290, 1), (2190, 2)]))\n")
+    put("koszyk.html", KOSZYK)
+    put("karta.png", _png(320, 200))
+    put("wizualizacje/przod.png", _png(240, 160))
+    put("logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" viewBox="0 0 200 80">'
+        '<rect width="200" height="80" rx="10" fill="#2f6fde"/><text x="100" y="50" font-size="28" text-anchor="middle" '
+        'fill="#fff" font-family="sans-serif">PAKIET</text><script>alert(1)</script></svg>\n')
+    put("oferta.pdf", _pdf(["Oferta pakietow", "Cennik", "Warunki"]))
+    put("dzwiek.wav", _wav())
+    put("archiwum.bin", bytes(range(256)) * 8)
+    ff = shutil.which("ffmpeg")              # film tylko, gdy jest ffmpeg (testy go nie wymagają)
+    if ff:
+        subprocess.run([ff, "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=15:duration=2",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", os.path.join(d, "zapowiedz.mp4")],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
+    put(".env", "TOKEN=nie-pokazywac\n")
+    put("klucz.pem", "-----BEGIN PRIVATE KEY-----\nprzyklad\n-----END PRIVATE KEY-----\n")
+
+
 def build(root):
     os.makedirs(root, exist_ok=True)
     tasks = {pid: {"late": [], "now": [], "week": [], "later": [], "agent": [], "done": []} for pid, *_ in PROJECTS}
@@ -103,10 +238,13 @@ def build(root):
     # 7 dni: 2 Twoje zadania, odbiór (pytanie z terminem +2 w karcie)
     tasks["jesien"]["week"].append("- [ ] Zatwierdź budżet reklam na listopad | kto: ty | kiedy: %s | czas: 20" % day(2))
     tasks["niemcy"]["week"].append("- [ ] Umów rozmowy z trzema dystrybutorami | kto: ty | kiedy: %s | czas: 60" % day(5))
-    tasks["erp"]["week"].append("- [ ] Przygotuj raport różnic stanów między ERP a sklepem | kto: claude | kiedy: %s | wymaga: odbiór\n  wynik: raport-roznic.md" % day(3))
+    tasks["erp"]["week"].append("- [ ] Przygotuj raport różnic stanów między ERP a sklepem | kto: claude | kiedy: %s | wymaga: odbiór\n  wynik: raport-roznic.md, roznice.csv, roznice.json i podglad.html" % day(3))
     # później: 2 Twoje zadania (pytanie bez terminu w karcie)
     tasks["portal"]["later"].append("- [ ] Zdecyduj o dostawcy poczty transakcyjnej | kto: ty | kiedy: %s | czas: 30" % day(20))
-    tasks["czesci"]["later"].append("- [ ] Spisz wymagania do programu lojalnościowego | kto: ty | czas: 60")
+    # ostatni wiersz pliku: materiały pod nim nie przesuwają numerów wierszy innych zadań (testy podają id)
+    tasks["czesci"]["later"].append("- [ ] Spisz wymagania do programu lojalnościowego | kto: ty | czas: 60\n"
+                                    "  materiał: pakiety-do-auta/BRIEF.md\n  materiał: pakiety-do-auta/warianty.json\n"
+                                    "  materiał: pakiety-do-auta/koszyk.html\n  materiał: pakiety-do-auta/oferta.pdf")
     # agenci i zrobione: postęp różny w każdym projekcie
     for i, pid in enumerate(ids):
         for j in range(2 + i % 4):
@@ -145,6 +283,20 @@ def build(root):
         for doc in ("DECYZJE.md", "README.md"):
             with open(os.path.join(folder, doc), "w", encoding="utf-8") as f:
                 f.write("# %s\n\n_Do uzupełnienia._\n" % doc[:-3].capitalize())
+        if pid in ("shield", "czesci"):
+            sample_files(folder)
+        if pid == "erp":
+            with open(os.path.join(folder, "raport-roznic.md"), "w", encoding="utf-8") as f:
+                f.write("# Raport różnic\n\n" + LEGEND + "\n| Produkt | ERP | Sklep |\n|---|---:|---:|\n| Filtr | 12 | 10 |\n\n"
+                        "Szczegóły: [roznice.csv](roznice.csv)\n")
+            with open(os.path.join(folder, "roznice.csv"), "w", encoding="utf-8") as f:
+                f.write("Produkt,ERP,Sklep\nFiltr,12,10\nPasek,4,4\nŚwieca,30,27\n")
+            with open(os.path.join(folder, "roznice.json"), "w", encoding="utf-8") as f:
+                json.dump({"roznice": [{"produkt": "Filtr", "erp": 12, "sklep": 10}, {"produkt": "Świeca", "erp": 30, "sklep": 27}]},
+                          f, ensure_ascii=False, indent=2)
+            with open(os.path.join(folder, "podglad.html"), "w", encoding="utf-8") as f:
+                f.write("<!doctype html><meta charset=utf-8><title>Różnice</title><h1>Różnice stanów</h1>"
+                        "<p id=x>skrypt nie działa</p><script>document.getElementById('x').textContent='skrypt działa'</script>")
         paths.append(folder)
     # zatrzymane: tylko zadania agentów (otwarte z datą w przyszłości) i zrobione; bez Twoich spraw i publikacji
     for i, (pid, name, phase, prio, stan, resume) in enumerate(QUIET):

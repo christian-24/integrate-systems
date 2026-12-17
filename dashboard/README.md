@@ -61,7 +61,7 @@ Karta zadania otwiera szufladę: stan, termin, wymaga, blokada, uruchomienie age
   zwykłymi słowami; stan `pj-ov`) i „Rozmowa”. Przy projekcie z częściami przy nazwie mała lista „Część” (Całość,
   <część główna>, <części>; domyślnie Całość). Pod nazwą jedna linia: faza · postęp · bieżący etap. Całość pokazuje
   zadania, etapy i decyzje wszystkich części z etykietą części (np. „Strona WWW”); wybrana część pokazuje tylko swoje
-  i swoje zakładki (np. Strona). Zakładki (Zadania, Strona, Marketing, Etapy, Wskaźniki, Księga, Połączenia) zawsze
+  i swoje zakładki (np. Strona). Zakładki (Zadania, Strona, Marketing, Etapy, Wskaźniki, Księga, Pliki, Połączenia) zawsze
   widoczne w jednym wierszu, na telefonie przewijane w poziomie. Bez zakładki Plan: stary adres `#p-<id>-plan` prowadzi
   do Zadań.
 - Zadania (domyślna zakładka): na górze sekcja **Decyzje** (pytania, zgody, odbiory projektu; rozwijana, stan `pp-dec`),
@@ -524,6 +524,33 @@ i anulowanych poprzedników. „Otwórz” pokazuje plik w szufladzie: `.md` sek
 to szkic wiadomości: „Kopiuj wiadomość” z treścią i wspólnym podpisem, „Kopiuj temat”, „Napisz e-mail” przy
 adresie w `- Do:`), bloki ``` z „Kopiuj blok”, `.csv` tabelą (w wąskiej szufladzie kartami) z „Pobierz CSV”,
 obraz i film jak w Media. Materiał z kotwicą (`KARTA.md#Zasady pracy agentów`) otwiera się na tej sekcji.
+Inne rodzaje (obraz, PDF, film, JSON, HTML, log…) otwiera wspólny podgląd pliku (niżej).
+
+### Podgląd plików i zakładka Pliki
+
+Jeden podgląd (`fvOpen` w `panel.html`) dla materiałów i wyniku w szufladzie zadania, plików wyniku w odbiorze
+(`#odbior?z=`, przycisk „Podgląd” przy każdym pliku, ZIP zostaje jako „Pobierz wszystkie pliki (ZIP)”) i zakładki
+**Pliki** projektu (`#p-<id>-pliki`). Ścieżki plików w `wynik:`, `zostało:` i `gotowe gdy:` są odnośnikami do podglądu.
+
+- Rodzaj z rozszerzenia (jak `pliki.kind_of`): JSON drzewem do zwijania z wyszukiwaniem po kluczu i wartości
+  i „Kopiuj” (sformatowany); JSONL i stream-json wiersz po wierszu; Markdown wyrenderowany, obrazy `![](plik.png)`
+  i odnośniki `[](plik.csv)` względne do folderu pliku przez adres panelu (obrazy z internetu się nie ładują);
+  CSV i TSV tabelą z przyklejonym nagłówkiem i przewijaniem w poziomie (do 2000 wierszy); tekst, logi i kod
+  czcionką stałą z numerami wierszy i „Zawijaj wiersze”; obraz i SVG jako `<img>` z powiększaniem (palce, kółko,
+  + i −); PDF w ramce na komputerze, na telefonie „Otwórz PDF” w nowej karcie (wszystkie strony); film i dźwięk
+  odtwarzaczem (Range); HTML w `<iframe sandbox="allow-scripts">` bez `allow-same-origin`; inne: nazwa, rozmiar,
+  data i „Pobierz”. Zawsze „Pobierz” i „Otwórz w nowej karcie”.
+- Tekst czytany z `Range: bytes=0-2097151`: plik ponad 2 MB z ostrzeżeniem, początkiem i „Wczytaj całość” (do 20 MB).
+- Telefon (do 820 px): podgląd na pełnym ekranie, „← Wróć” i gest wstecz zamykają go (`history.pushState`), cele
+  dotyku 44 px. Komputer: panel po prawej; w zakładce Pliki (od 1100 px) podgląd obok listy. Esc zamyka.
+- Zakładka Pliki: folder projektu i, gdy jest gdzie indziej, folder karty (przełącznik), ścieżka okruszkowa, foldery
+  na górze, sortowanie „Najnowsze” albo „Nazwa”, ikona rodzaju, rozmiar i data; „Pobierz folder” to ZIP.
+
+`GET /api/pliki?project=&root=projekt|karta&path=` → `{"ok", "project", "root", "roots": [{"id", "label"}], "path",
+"items": [{"name", "path", "dir", "size"?, "mtime", "kind"?}], "more"}` (najwyżej 2000 pozycji). `GET /api/pliki/plik`
+(`project`, `root`, `path`, `branch`, `pobierz=1`) oddaje bajty, `GET /api/pliki/info` `{"name", "path", "size", "mtime",
+"kind", "mime"}`, `GET /api/pliki/zip` folder (najwyżej 128 MB i 2000 plików). Zasady bezpieczeństwa: AGENCI.md,
+„Podgląd plików”.
 
 ### Pytania do właściciela
 

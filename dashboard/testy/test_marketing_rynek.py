@@ -731,7 +731,7 @@ class DaneShield(unittest.TestCase):
         self.assertIsNone(blad)
         self.assertIsNone(p["marza_proc"])
         nazwy = [x["nazwa"] for x in p["konkurenci"]]
-        self.assertEqual(len(nazwy), 23)
+        self.assertGreaterEqual(len(nazwy), 23)                 # lista rośnie z danymi z serwera
         self.assertEqual(len(set(map(W.norm, nazwy))), len(nazwy))
         self.assertIn("4ohmy", nazwy)
         self.assertEqual(sorted(x["nazwa"] for x in p["konkurenci"] if x["priorytet"] == "wysoki"),
@@ -745,9 +745,11 @@ class DaneShield(unittest.TestCase):
                 self.assertTrue(x[pole] is None or x[pole].startswith("https://"), (x["nazwa"], pole))
             self.assertFalse(W.ma_telefon(json.dumps(x, ensure_ascii=False)), x["nazwa"])
         self.assertEqual(k["viral"], V.DOMYSLNE)
-        self.assertEqual(k["harmonogram"], {"kontrola": ["07:00", "15:00"], "analiza": "07:15",
-                                            "konkurencja": {"dzien": "pon", "godzina": "06:00"},
-                                            "powiadomienia": True})
+        # godziny kontroli właściciel zmienia w panelu (dane z serwera): pierwsza 07:00, 15:00 zostaje
+        self.assertEqual(k["harmonogram"]["kontrola"][0], "07:00")
+        self.assertIn("15:00", k["harmonogram"]["kontrola"])
+        self.assertEqual({x: k["harmonogram"][x] for x in ("analiza", "konkurencja", "powiadomienia")},
+                         {"analiza": "07:15", "konkurencja": {"dzien": "pon", "godzina": "06:00"}, "powiadomienia": True})
         self.assertIn("Konkurenci", K.prompt_zbierania(p, [], TERAZ))
 
 

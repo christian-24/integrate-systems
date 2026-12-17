@@ -747,8 +747,10 @@ Strona odbioru w panelu (`#odbior?z=<taskId>`) pokazuje wynik zadania w wersjach
   "error", "position"} | null` (bieżące albo ostatnie uruchomienie; `position` w kolejce od 1), `"accepted": [nazwy]}`;
   404 bez zadania.
 - `GET /api/odbior/plik?id=&v=&path=`: bajty pliku wymienionego w wersji `v` (kopia wersji; dla wersji bieżącej albo
-  pliku `skipped` folder projektu lub gałąź agenta), typ jak `/api/plik/surowy` plus `text/plain` (.md, .txt) i
-  `video/mp4`, `video/quicktime`; bez SVG i HTML; `nosniff`, `no-store`, `Range` (206, film w Safari). Inne ścieżki: 404.
+  pliku `skipped` folder projektu lub gałąź agenta), typ i nagłówki jak `GET /api/pliki/plik` („Podgląd plików”):
+  tekst (.md, .txt, .json, .csv, .log…) jako `text/plain`, HTML z CSP `sandbox allow-scripts` bez sieci, SVG w piaskownicy,
+  nieznany typ do pobrania; `nosniff`, `no-store`, `Range` (206, film w Safari). Inne ścieżki: 404. Pliki wyniku to też
+  .html, .json, .jsonl, .csv, .tsv, .log, .m4a, .mp3, .wav; nazwy sekretów (jak niżej) są pomijane.
 - `POST /api/odbior/popraw` `{"id", "title", "text", "pins": [{"file", "x", "y", "t", "note"}]}`: tekst do 1000 znaków,
   najwyżej 12 znaczników, x i y 0–100 (oba albo żaden), t w sekundach, uwaga do 300 znaków, plik obrazu albo filmu
   (bez `..`). Pusty tekst i brak znaczników: 400; sam znacznik: `poprawka: Popraw według znaczników poniżej.`
@@ -757,6 +759,27 @@ Strona odbioru w panelu (`#odbior?z=<taskId>`) pokazuje wynik zadania w wersjach
   Warianty to obrazy ostatniej wersji (nazwa pliku bez rozszerzenia). Gdy podano nie wszystkie: pod zadaniem
   `odpowiedź: odebrane warianty = a, b` (pozostałe odpowiedzi zostają); odpowiedź `{"accepted": [...]}`. 400 przy
   pustej liście albo nieznanym wariancie, 409 przy zmienionym wierszu albo gdy agent jeszcze pracuje.
+
+### Podgląd plików (`pliki.py`, zakładka Pliki, podgląd w szufladzie i odbiorze)
+
+- `GET /api/pliki?project=&root=projekt|karta&path=`: pozycje folderu (bez ukrytych, sekretów, `node_modules`,
+  `__pycache__` i dowiązań wychodzących poza foldery bazowe), `GET /api/pliki/plik` bajty pliku (z `branch=agent/…`:
+  plik z nie scalonej gałęzi, do 15 MB), `GET /api/pliki/info` nazwa, rozmiar, data, rodzaj, `GET /api/pliki/zip` folder.
+- Foldery bazowe: folder projektu i folder karty (gdzie leży `KARTA.md` po `realpath`); bez `root=` plik szukany jak
+  `materiał:` (najpierw folder projektu, potem karty). Pliki Google Drive projektu (`media/drive`) tylko po wybraniu
+  folderu (jak `/api/plik`). Pliki uruchomień (katalog roboczy, gałąź) idą przez odbiór (`/api/odbior/plik`).
+- Ścieżka: bez `..`, ścieżek bezwzględnych, `~`, `C:`, bajtu zero; żadna część nie zaczyna się kropką (`.git`, `.env*`)
+  ani nie jest sekretem (`*.key`, `*.pem`, `*.p12`, `*.pfx`, `*.crt`, `id_*`, `*token*`, `*secret*`, `*sekret*`,
+  `credentials*`, `panel.env`, `*.env`, `*password*`, `*haslo*`, `rclone.conf`…). Po `realpath` plik musi leżeć w folderze
+  bazowym, a jego ścieżka względna znów przejść te reguły (dowiązanie do sekretu też odpada). Inaczej 404.
+- Typ ustawia serwer: tekst (JSON, JSONL, Markdown, CSV, TSV, logi, kod) zawsze `text/plain; charset=utf-8`; obrazy,
+  PDF, film i dźwięk swoim typem; SVG `image/svg+xml` z CSP `sandbox; default-src 'none'`; HTML `text/html` z CSP
+  `sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:;
+  connect-src 'none'; form-action 'none'…` (skrypt strony działa, ale bez pochodzenia panelu: bez ciasteczek i API,
+  bez sieci, także po „Otwórz w nowej karcie”); inne `application/octet-stream` jako załącznik. Zawsze `nosniff`,
+  `no-store`, `Content-Disposition` (`pobierz=1`: załącznik).
+- `Range` (206, 416 poza plikiem); odpowiedź najwyżej 512 MB (większy plik bez Range: 413), wysyłana strumieniem.
+- Dostęp jak reszta `/api/*`: sesja albo połączenie lokalne; zdalnie bez sesji 401.
 
 ### Asystent i głos
 

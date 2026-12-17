@@ -328,7 +328,7 @@ out.view=wwView(top);out.sw=partSw(top,'strona');
 const s2={id:'s2',name:'Oprogramowani · Sklep',partOf:'x',partLabel:'Sklep',site:{dir:'sklep'},partsL:[]};by.s2=s2;top.partsL=[part,s2];
 out.two=wwView(top);WWC.x='s2';out.two2=wwView(top);LIVE=false;out.off=wwView(top);""")
         # grupa projekt: bez Planu, Zadania pierwsze, Strona druga, Połączenia na końcu; wszystkie zakładki główne (bez „Więcej”)
-        self.assertEqual(o["top"], ["tablica", "strona", "marketing", "etapy", "wskazniki", "ksiega", "polaczenia"])
+        self.assertEqual(o["top"], ["tablica", "strona", "marketing", "etapy", "wskazniki", "ksiega", "pliki", "polaczenia"])
         self.assertEqual(o["main"], o["n"])
         self.assertNotIn("strona", o["own"])                                     # część bez strony: bez zakładki
         self.assertIn("strona", o["part"])

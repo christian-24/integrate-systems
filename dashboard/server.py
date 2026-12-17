@@ -69,6 +69,11 @@ Mały serwer, tylko biblioteka standardowa Pythona:
   POST /api/session/logout-all  unieważnia wszystkie sesje (nowy klucz sesji w ../uruchomienia/stan.json)
   GET  /api/plik              tekst pliku .md/.txt/.csv z folderu projektu albo jego karty (?project=&path=&anchor=;
                               pobierz=1: sam plik do pobrania)
+  GET  /api/pliki             folder projektu albo karty do przeglądania (?project=&root=projekt|karta&path=): pozycje bez
+                              ukrytych i sekretów, z rozmiarem, datą i rodzajem podglądu (pliki.py)
+  GET  /api/pliki/plik        bajty pliku do podglądu (?project=&root=&path=&branch=&pobierz=1), typ ustawia serwer,
+                              Range; HTML w piaskownicy CSP bez sieci; GET /api/pliki/info: nazwa, rozmiar, data, rodzaj
+  GET  /api/pliki/zip         „Pobierz folder” (?project=&root=&path=), najwyżej 128 MB
   GET  /api/informacje        pliki opisowe repozytorium dla widoku Informacje: lista albo ?plik=<id> z treścią
   GET  /api/wersje            wersje panelu (wdrożenia) z listą zmian, najnowsza pierwsza (wersje.py)
   GET  /terminy.ics           terminy etapów i publikacje jako kalendarz do subskrypcji (?k=klucz spoza komputera)
@@ -161,6 +166,7 @@ import miniatury  # noqa: E402  (zmniejszone podglądy grafik: okno publikacji, 
 import wyslane  # noqa: E402  (wysłana wersja posta: wyslane.json, archiwum wariantów)
 import kopie  # noqa: E402  (kopia projektu a GitHub: stan, wysłanie, klon, kosz)
 import stan_projektu  # noqa: E402  (projekty wstrzymane i wyłączone: pomijanie i odmowa startu)
+import pliki  # noqa: E402  (podgląd plików: bezpieczne ścieżki, typy, lista folderu; GET /api/pliki*)
 from marketing import api as marketing_api  # noqa: E402  (Marketing: silnik; rejestr, kurs, kontrola, marketing/UMOWA.md)
 SHARES = udostepnij.Shares()
 COSTS = koszty.Costs()
@@ -766,6 +772,69 @@ def read_project_asset(query):
         if data is not None:
             return 200, data, ctype
     return 404, error, ""
+
+
+# ---------- podgląd plików (GET /api/pliki*, pliki.py; AGENCI.md „Podgląd plików”) ----------
+def file_roots(pid):
+    """[(id, etykieta, realpath)] folderów projektu do przeglądania: folder projektu i folder karty (gdy inny)."""
+    _, index = load_projects(resolve=False)
+    folder = index.get(str(pid or ""))
+    if not folder or not os.path.isdir(folder):
+        return []
+    root = os.path.realpath(folder)
+    out = [("projekt", "Folder projektu", root)]
+    card = os.path.dirname(os.path.realpath(os.path.join(folder, "KARTA.md")))
+    if card != root and os.path.isdir(card):
+        out.append(("karta", "Folder karty", card))
+    return out
+
+
+def _file_deny(pid, roots):
+    """Odrzuca pliki Drive projektu bez wybranego folderu (jak project_file)."""
+    drive_roots = [os.path.join(r[2], "media", "drive") for r in roots]
+
+    def deny(path):
+        return any(pliki.inside(d, path) for d in drive_roots) and not get_drive().folder_allowed(pid)
+    return deny
+
+
+def _file_pick(q):
+    """(pid, korzenie, indeks wybranego, ścieżka) z parametrów project, root, path."""
+    pid, root, rel = ((q.get(k) or [""])[0] for k in ("project", "root", "path"))
+    roots = file_roots(pid)
+    idx = next((i for i, r in enumerate(roots) if r[0] == root), 0 if not root else -1)
+    return pid, roots, idx, rel
+
+
+def files_list(query):
+    """GET /api/pliki: (kod, odpowiedź)."""
+    pid, roots, idx, rel = _file_pick(parse_qs(query))
+    if not roots:
+        return 404, {"ok": False, "error": "Nie ma takiego projektu."}
+    if idx < 0:
+        return 404, {"ok": False, "error": "Nie ma takiego folderu."}
+    code, out = pliki.listing([r[2] for r in roots], idx, rel, _file_deny(pid, roots))
+    if code == 200:
+        out.update(project=pid, root=roots[idx][0], roots=[{"id": r[0], "label": r[1]} for r in roots])
+    return code, out
+
+
+def files_find(query):
+    """(pełna ścieżka | None, względna, komunikat) pliku z /api/pliki/plik i /api/pliki/info. Bez root= szuka w folderze
+    projektu, potem w folderze karty (jak materiał:)."""
+    pid, roots, idx, rel = _file_pick(parse_qs(query))
+    if not roots:
+        return None, "", "Nie ma takiego projektu."
+    if idx < 0:
+        return None, "", "Nie ma takiego pliku."
+    bases = [r[2] for r in roots]
+    order = [bases[idx]] + [b for i, b in enumerate(bases) if i != idx]
+    if (parse_qs(query).get("root") or [""])[0]:
+        order = [bases[idx]]
+    path = pliki.resolve(order, rel, deny=_file_deny(pid, roots), allowed=bases)
+    if path:
+        return path, pliki.clean_rel(rel), ""
+    return None, "", "Nie ma takiego pliku."
 
 
 # ---------- widok Informacje: stała lista plików opisowych repozytorium, tylko odczyt ----------
@@ -5305,10 +5374,14 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(404, "Brak miniatury PDF.", "text/plain; charset=utf-8")
                 return self._send(200, preview, "image/png", [("Cache-Control", "private, max-age=60")])
             name = "pliki-wyniku.zip" if full else rel.rsplit("/", 1)[-1]
-            disposition = "attachment; filename*=UTF-8''" + quote(name, safe="") if full or qs.get("pobierz") == ["1"] else "inline"
-            if ctype == "image/svg+xml":
-                return self._send_range(body, ctype, disposition, [("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'")])
-            return self._send_range(body, ctype, disposition)
+            extra = []
+            if not full:                         # typ i piaskownica jak w podglądzie plików (pliki.py): HTML bez sieci
+                ctype, extra = pliki.mime_of(name)
+            download = full or qs.get("pobierz") == ["1"] or ctype == "application/octet-stream"
+            disposition = "attachment; filename*=UTF-8''" + quote(name, safe="") if download else "inline"
+            return self._send_range(body, ctype, disposition, extra)
+        if path in ("/api/pliki", "/api/pliki/info", "/api/pliki/plik", "/api/pliki/zip"):
+            return self._files_get(path, url.query)
         if path == "/api/plik/surowy" and os.path.splitext(str((parse_qs(url.query).get("path") or [""])[0]).lower())[1] in VIDEO_TYPES:
             q = parse_qs(url.query)
             fpath, err = project_file((q.get("project") or [""])[0], (q.get("path") or [""])[0], tuple(VIDEO_TYPES), MEDIA_MAX)
@@ -5692,6 +5765,79 @@ class Handler(BaseHTTPRequestHandler):
         with open(small, "rb") as f:
             self._send(200, f.read(), "image/jpeg", [("Cache-Control", cache), ("ETag", etag)])
         return True
+
+    def _files_get(self, path, query):
+        """GET /api/pliki, /api/pliki/info, /api/pliki/plik, /api/pliki/zip (podgląd plików, pliki.py)."""
+        q = parse_qs(query)
+        js = "application/json; charset=utf-8"
+        if path == "/api/pliki":
+            code, out = files_list(query)
+            return self._send(code, json.dumps(out, ensure_ascii=False), js)
+        if path == "/api/pliki/zip":
+            pid, roots, idx, rel = _file_pick(q)
+            if not roots or idx < 0:
+                return self._send(404, "Nie ma takiego folderu.", "text/plain; charset=utf-8")
+            code, body = pliki.folder_zip([r[2] for r in roots], idx, rel, _file_deny(pid, roots))
+            if code != 200:
+                return self._send(code, body, "text/plain; charset=utf-8")
+            name = (posixpath.basename(pliki.clean_rel(rel) or "") or roots[idx][0]) + ".zip"
+            return self._send(200, body, "application/zip",
+                              [("Content-Disposition", "attachment; filename*=UTF-8''" + quote(name, safe=""))])
+        fpath, rel, err = files_find(query)
+        if path == "/api/pliki/info":
+            if not fpath:
+                return self._send(404, json.dumps({"ok": False, "error": err}, ensure_ascii=False), js)
+            return self._send(200, json.dumps(dict(pliki.info(fpath, rel), ok=True), ensure_ascii=False), js)
+        raw_rel = (q.get("path") or [""])[0]
+        name = posixpath.basename(pliki.clean_rel(raw_rel) or "") or "plik"
+        ctype, extra = pliki.mime_of(name)
+        download = (q.get("pobierz") or [""])[0] == "1" or ctype == "application/octet-stream"
+        disposition = ("attachment" if download else "inline") + "; filename*=UTF-8''" + quote(name, safe="")
+        if not fpath:
+            branch = (q.get("branch") or [""])[0]
+            if branch and pliki.clean_rel(raw_rel) and err == "Nie ma takiego pliku.":
+                data, berr = get_agents().branch_blob((q.get("project") or [""])[0], branch, pliki.clean_rel(raw_rel),
+                                                      tuple(pliki.KINDS), ASSET_MAX)
+                if data is not None:
+                    return self._send_range(data, ctype, disposition, extra)
+                err = berr or err
+            return self._send(404, err, "text/plain; charset=utf-8")
+        return self._send_path(fpath, ctype, disposition, extra)
+
+    def _send_path(self, fpath, ctype, disposition, extra=()):
+        """Plik z dysku strumieniem, z Range; najwyżej pliki.RESPONSE_MAX bajtów w jednej odpowiedzi."""
+        try:
+            f = open(fpath, "rb")
+        except OSError:
+            return self._send(404, "Nie udało się odczytać pliku.", "text/plain; charset=utf-8")
+        with f:
+            size = os.fstat(f.fileno()).st_size
+            rng = pliki.parse_range(self.headers.get("Range"), size)
+            head = [("Content-Disposition", disposition), ("Accept-Ranges", "bytes"), ("Cache-Control", "no-store")] + list(extra)
+            if rng == (-1, -1):
+                return self._send(416, b"", ctype, head + [("Content-Range", "bytes */%d" % size)])
+            if rng is None and size > pliki.RESPONSE_MAX:
+                return self._send(413, "Plik jest za duży na jedną odpowiedź. Pobierz go w częściach (Range).",
+                                  "text/plain; charset=utf-8")
+            start, end = rng if rng else (0, size - 1)
+            length = max(0, end - start + 1)
+            self.send_response(206 if rng else 200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(length))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            for k, v in head:
+                self.send_header(k, v)
+            if rng:
+                self.send_header("Content-Range", "bytes %d-%d/%d" % (start, end, size))
+            self.end_headers()
+            f.seek(start)
+            left = length
+            while left > 0:
+                chunk = f.read(min(1 << 20, left))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                left -= len(chunk)
 
     def _send_file(self, fpath, ctype, download=False, extra=()):
         """Plik z obsługą Range (Safari na iPhonie odtwarza wideo tylko z odpowiedzi 206)."""
