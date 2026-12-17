@@ -272,10 +272,18 @@ class DokumentyShieldSilent(unittest.TestCase):
             indeks = f.read()
         for m in MYSLNIKI:
             self.assertNotIn(m, indeks)
+        czytaj_p = os.path.join(DOKUMENTY_SS, "wiedza-silnika", "CZYTAJ.md")
+        czytaj = open(czytaj_p, encoding="utf-8").read() if os.path.isfile(czytaj_p) else ""
         for x in w[1:]:
+            if x["grupa"] == "wiedza-silnika" and x["nazwa"] != "wiedza-silnika/CZYTAJ.md":
+                # kopia wiedzy silnika: w indeksie jest CZYTAJ.md, a on wymienia każdy plik
+                self.assertIn("`%s`" % x["nazwa"].split("/", 1)[1], czytaj, x["nazwa"])
+                continue
             self.assertIn("](%s)" % x["nazwa"], indeks, x["nazwa"])
             self.assertRegex(x["stan"] or "", r"^\d{4}-\d{2}-\d{2}$", x["nazwa"])
-        self.assertEqual({x["grupa"] for x in w[1:]}, {"rynek", "meta", "plany", "audyt", "partnerstwa"})
+        self.assertLessEqual({x["grupa"] for x in w[1:]} - {"wiedza-silnika"},
+                             {"rynek", "meta", "plany", "audyt", "partnerstwa"})
+        self.assertGreaterEqual({x["grupa"] for x in w[1:]}, {"rynek", "meta", "plany", "audyt", "partnerstwa"})
         nazwy = {x["nazwa"] for x in w}
         self.assertNotIn("meta/leady.md", nazwy)
         self.assertNotIn("partnerstwa/firmy.csv", nazwy)
