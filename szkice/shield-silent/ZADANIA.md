@@ -972,3 +972,11 @@ termin: 2026-12-20
   materiał: STYL.md
   materiał: marketing/recenzje.md
 - [ ] Obniż budżet zestawu „Wrocław 40 km - 25-60” (Wiadomości - Cisza) ze 140 zł na 12 zł dziennie | kto: ty | kiedy: 2026-12-21 | czas: 5
+- [ ] Kup pakiet Start na 10 aut (koszyk w telefonie) | kto: ty | kiedy: 2026-12-18 | czas: 15
+  cel: kupić 4 pozycje według koszyka (karty, koperty, ręczniki waflowe, ściereczki), wgrać logo-biale.png w Letice i PDF karty w Versoprincie
+  materiał: pakiety-do-auta/koszyk.md
+  materiał: pakiety-do-auta/karta-A6-white.pdf
+  - [ ] Versoprint: karta A6 czarna, biały toner 1+1, 270 g Kreativekarton, nakład 50, PDF karty, „Sprawdzanie przez grafika”
+  - [ ] Letica: 10 czarnych kopert C6 z logo (logo-biale.png, poproś o biały nadruk)
+  - [ ] jednoslady.sklep.pl: 10 ręczników waflowych 40x60 Amio
+  - [ ] Allegro: zestaw 10 czarnych ściereczek do ekranu
