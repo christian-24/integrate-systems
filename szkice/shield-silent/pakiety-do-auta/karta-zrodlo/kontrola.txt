@@ -1,0 +1,30 @@
+== A: karta-zrodlo/wynik/karta-wariant-A.pdf
+   Separation White: True
+   brak /Font w pliku: True
+   brak obrazów w pliku: True
+   tylko kolor White: True
+   zasoby stron: ["dict_keys(['/ColorSpace', '/ProcSet'])", "dict_keys(['/ColorSpace', '/ProcSet'])"]
+   brak /Font w zasobach: True
+   brak /XObject w zasobach: True
+   brak rg/k/g w treści: True
+   stron: 2
+   MediaBox mm: [(0.0, 0.0, 111.0, 154.0)]
+   TrimBox mm: [(3.0, 3.0, 108.0, 151.0)]
+   overprint: False
+   QR z podglądu: 'https://g.page/r/CYDUKff9IAXnEBM/review' -> OK
+   QR z PDF do druku: 'https://g.page/r/CYDUKff9IAXnEBM/review' -> OK
+== B: karta-zrodlo/wynik/karta-wariant-B.pdf
+   Separation White: True
+   brak /Font w pliku: True
+   brak obrazów w pliku: True
+   tylko kolor White: True
+   zasoby stron: ["dict_keys(['/ColorSpace', '/ProcSet'])", "dict_keys(['/ColorSpace', '/ProcSet'])"]
+   brak /Font w zasobach: True
+   brak /XObject w zasobach: True
+   brak rg/k/g w treści: True
+   stron: 2
+   MediaBox mm: [(0.0, 0.0, 111.0, 154.0)]
+   TrimBox mm: [(3.0, 3.0, 108.0, 151.0)]
+   overprint: False
+   QR z podglądu: 'https://g.page/r/CYDUKff9IAXnEBM/review' -> OK
+   QR z PDF do druku: 'https://g.page/r/CYDUKff9IAXnEBM/review' -> OK

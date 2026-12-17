@@ -971,3 +971,4 @@ termin: 2026-12-20
   materiał: marketing/wyglad-grafik.md
   materiał: STYL.md
   materiał: marketing/recenzje.md
+- [ ] Obniż budżet zestawu „Wrocław 40 km - 25-60” (Wiadomości - Cisza) ze 140 zł na 12 zł dziennie | kto: ty | kiedy: 2026-12-21 | czas: 5
