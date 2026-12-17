@@ -2644,6 +2644,13 @@ body.ap-on.as-sc-on .content{padding-bottom:0}
 .as-home h2{margin:0;font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .as-home p{margin:0;color:var(--ink-3);font-size:var(--fs-lg)}
 .as-sc.as-play .as-home{opacity:0;pointer-events:none;visibility:hidden}
+/* telefon: lista publikacji, kula i pytanie bywają wyższe niż ekran; wtedy przewijamy od góry zamiast chować początek pod nagłówkiem */
+.as-home{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.as-home::before,.as-home::after{content:'';flex:1 0 0}
+.as-home::before{margin-bottom:-18px}.as-home::after{margin-top:-18px}
+.as-home>*{flex-shrink:0}
+@media (max-width:820px){.as-home{gap:12px}.as-home::before{margin-bottom:-12px}.as-home::after{margin-top:-12px}
+  .as-home .as-orb{width:min(140px,34vw,15vh);height:min(140px,34vw,15vh)}.as-home .pt{max-height:none;overflow:visible}.as-home .as-pub{width:100%}}
 /* początek strony Asystent: jeden cichy wiersz pod datą (startHtml), klik uruchamia sceny „Dziś” */
 .as-start:empty{display:none}
 .as-today{min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink-3);font:inherit;font-size:var(--fs-md);cursor:pointer;border-radius:var(--r-pill)}
@@ -7814,7 +7821,7 @@ function mkWykonuje(pid,Q){
     otw=D.filter(d=>d.wykonanie.stan!=='wykonana'),zr=D.filter(d=>d.wykonanie.stan==='wykonana').slice(0,Math.max(0,5-otw.length)),L=otw.concat(zr);
   if(!L.length)return '';
   return '<h3 class="sg-sub">Claude wykonuje <span class="muted">'+otw.length+'</span></h3><ul class="mke-kl">'+L.map(d=>{const W=d.wykonanie;
-    return '<li><div class="mke-kt">'+mkTag(MK_WYK,W.stan)+' <b>'+esc(d.co||'')+'</b></div><small class="muted">'+esc([d.przyjeta_auto?'decyzja silnika bez weta':d.kto==='silnik'?'decyzja silnika':'Twoja decyzja '+mkDt(d.kiedy),
+    return '<li><div class="mke-kt">'+mkTag(MK_WYK,W.stan)+' <b>'+esc(d.co||'')+'</b></div><small class="muted mke-kd">'+esc([d.przyjeta_auto?'decyzja silnika bez weta':d.kto==='silnik'?'decyzja silnika':'Twoja decyzja '+mkDt(d.kiedy),
       W.stan==='czeka'?'wykonawca jeszcze niewłączony: silnik tylko czyta Meta i Google':'',W.kiedy&&W.stan!=='czeka'?mkDt(W.kiedy):'',d.wynik||''].filter(Boolean).join(' · '))+'</small></li>'}).join('')+'</ul>';
 }
 /* runda 6 B: plan dostaw leadów tydzień po tygodniu (kurs.plan_leadow) */
