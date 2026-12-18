@@ -5,7 +5,7 @@
    "kind": "reels",
    "id": "18120007430027572",
    "reels": true,
-   "at": "2026-12-18T14:01:15",
+   "at": "2026-12-18T16:01:29",
    "liczby": {
     "zasieg": 379,
     "wyswietlenia": 532,
@@ -271,19 +271,30 @@
      "interakcje": 22,
      "czasOgladania": 6440,
      "at": "2026-12-18T14:01:15"
+    },
+    {
+     "zasieg": 379,
+     "wyswietlenia": 532,
+     "reakcje": 15,
+     "komentarze": 0,
+     "udostepnienia": 1,
+     "zapisania": 1,
+     "interakcje": 22,
+     "czasOgladania": 6440,
+     "at": "2026-12-18T16:01:29"
     }
    ],
    "postep": {
-    "przyrost": 1,
+    "przyrost": 0,
     "stan": "stoi",
-    "od": "2026-12-18T12:01:00"
+    "od": "2026-12-18T14:01:15"
    }
   },
   "facebook": {
    "link": "https://www.facebook.com/reel/1472315207792136",
    "kind": "video",
    "id": "1472315207792136",
-   "at": "2026-12-18T14:01:15",
+   "at": "2026-12-18T16:01:29",
    "liczby": {
     "wyswietlenia": 8
    },
@@ -381,12 +392,16 @@
     {
      "wyswietlenia": 8,
      "at": "2026-12-18T14:01:15"
+    },
+    {
+     "wyswietlenia": 8,
+     "at": "2026-12-18T16:01:29"
     }
    ],
    "postep": {
     "przyrost": 0,
     "stan": "stoi",
-    "od": "2026-12-18T12:01:00"
+    "od": "2026-12-18T14:01:15"
    },
    "postepAlarm": "2026-12-16T08:05:44"
   }
