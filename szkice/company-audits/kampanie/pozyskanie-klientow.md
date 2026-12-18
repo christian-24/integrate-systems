@@ -51,7 +51,7 @@ Filmy na grudzień (dopisane 2026-11-24): 6 publikacji, podział z karty „nagr
 - [-] Opublikuj post „300 tys. zł zapłacone przed zobaczeniem efektu” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-14 | czas: 10 | anulowano: 2026-12-17 | powód: termin minął, nieopublikowane
   cel: właściciel, który ma przed sobą ofertę dużego wdrożenia, widzi różnicę między płaceniem przed efektem a „Najpierw demo. Potem płacisz.”
   Temat: przypadek 1 z marketing/STRATEGIA.md, trzeci wpis (zastępuje post „Jedna kartka po przeglądzie: co zostaje w firmie”, 2.12). Post statyczny: posty/2026-12-14-przypadek-1-demo/ (post.md i grafika.png).
-- [ ] Opublikuj post „300 tys., 1000 portali, 30 tys.: trzy oferty, trzy pytania” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-16 | czas: 10
+- [-] Opublikuj post „300 tys., 1000 portali, 30 tys.: trzy oferty, trzy pytania” | kto: ty | kanał: linkedin, facebook | kiedy: 2026-12-16 | czas: 10 | anulowano: 2026-12-19 | powód: termin minął, nieopublikowane
   cel: przed końcem roku odbiorca dostaje trzy przypadki w jednym miejscu i jedno zaproszenie: demo jeszcze przed świętami
   Temat: wszystkie trzy przypadki z marketing/STRATEGIA.md (zastępuje post „Najlepiej sprzedający się mebel bywa najmniej opłacalny”, 2.12). Post statyczny: posty/2026-12-16-trzy-przypadki/ (post.md i grafika.png).
 

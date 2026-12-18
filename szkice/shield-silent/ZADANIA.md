@@ -990,3 +990,52 @@ termin: 2026-12-20
   materiał: marketing/wyglad-grafik.md
   materiał: STYL.md
   materiał: marketing/recenzje.md
+- [x] Przygotuj posty dnia na 26.12 (po 3 warianty) | kto: agent | gdzie: chmura | kiedy: 2026-12-19
+  wynik: posty/2026-12-26-post-dnia/ — post.md, wariant-1.png, wariant-2.png, wariant-3.png, wariant-1-story.png, wariant-2-story.png, wariant-3-story.png, grafika.png i grafika-story.png. Dwa zdjęcia z Drive i rysunek, kontrola 6/6 OK. Wpis w kampanie/zima-bez-kompromisow.md. Bez publikacji.
+  cel: posty dnia na 26.12: po 3 warianty na dzień do wyboru przez właściciela, każdy z innym tematem i hookiem (Automat pilnuje, żeby posty dnia były gotowe 7 dni do przodu, pole karty „posty dnia”); grafiki, zasady i tematy według najnowszych decyzji w DECYZJE.md i researchu w materiale; przeczytaj marketing/recenzje.md i trzymaj się kierunku z recenzji właściciela
+  gotowe gdy: na każdy z tych dni jest folder (posty/2026-12-26-post-dnia/) z wariant-1…3.png (1080×1350), wariant-N-story.png (1080×1920), grafika.png (= wariant-1), grafika-story.png i post.md z „# …”, „## Post” (podpis wariantu 1) i „### Wariant N · <temat>” (1–3 zdania, CTA, maks. 5 hashtagów); w harmonogramie bieżącej kampanii w kampanie/ jest na każdy z tych dni wpis „Opublikuj post „Post dnia”: wybierz 1 z 3” (jeśli go nie ma); nic nie opublikowano; obraz wariantu według zasady trzech propozycji z polecenia, rodzaj w nagłówku („### Wariant 2 · Zimowa porada · Zdjęcie z Drive (Cupra)”); kontrola z --warianty bez „UWAGA”
+  materiał: KARTA.md
+  materiał: DECYZJE.md
+  materiał: marketing/research-instagram-2026-11-30.md
+  materiał: marketing/wyglad-grafik.md
+  materiał: STYL.md
+  materiał: marketing/recenzje.md
+- [ ] Nowe zdjęcie z Drive: IMG_4609.HEIC → post 2026-12-20 | kto: codex | gdzie: chmura | kiedy: 2026-12-19
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Nałożenie elastomera/IMG_4609.HEIC: dołóż do posta 2026-12-20 (posty/2026-12-20-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-20-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-20-post-dnia/post.md
+- [!] Nowe zdjęcie z Drive: IMG_4610.HEIC → post 2026-12-20 | kto: codex | gdzie: chmura | kiedy: 2026-12-19 | blokada: zdjęcie nie pasuje do tematów posta
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Nałożenie elastomera/IMG_4610.HEIC: dołóż do posta 2026-12-20 (posty/2026-12-20-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-20-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-20-post-dnia/post.md
+  wynik: IMG_4610.HEIC pokazuje czyste srebrne auto w studiu. Nie widać zacieków po soli, zmatowienia reflektorów ani prac przy wygłuszaniu. W posty/2026-12-20-post-dnia/ pozostawiono trzy warianty bez zmian. Kontrola wszystkich sześciu grafik bez ostrzeżeń. Nic nie opublikowano.
+  zostało: Nie dodano podpisu ani grafik 4:5 i 9:16 z tego ujęcia.
+- [!] Nowe zdjęcie z Drive: IMG_4611.HEIC → post 2026-12-20 | kto: codex | gdzie: chmura | kiedy: 2026-12-19 | blokada: zdjęcie wnętrza nie pokazuje żadnego z tematów posta
+  wynik: IMG_4611.HEIC pokazuje kabinę z widocznym logo Audi. Nie widać zimowych zacieków, reflektorów ani wyciszenia drzwi lub nadkoli. Post i trzy warianty pozostały bez zmian. Nic nie opublikowano.
+  zostało: Nie dodano podpisu ani grafik 4:5 i 9:16, bo zdjęcie nie pasuje do posta.
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Nałożenie elastomera/IMG_4611.HEIC: dołóż do posta 2026-12-20 (posty/2026-12-20-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-20-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-20-post-dnia/post.md
+- [~] Nowe zdjęcie z Drive: IMG_4612.HEIC → post 2026-12-20 | kto: codex | gdzie: chmura | kiedy: 2026-12-19
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Nałożenie elastomera/IMG_4612.HEIC: dołóż do posta 2026-12-20 (posty/2026-12-20-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-20-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-20-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: IMG_4613.HEIC → post 2026-12-20 | kto: codex | gdzie: chmura | kiedy: 2026-12-19
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Nałożenie elastomera/IMG_4613.HEIC: dołóż do posta 2026-12-20 (posty/2026-12-20-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-20-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-20-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: IMG_4614.HEIC → post 2026-12-20 | kto: codex | gdzie: chmura | kiedy: 2026-12-19
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Nałożenie elastomera/IMG_4614.HEIC: dołóż do posta 2026-12-20 (posty/2026-12-20-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-20-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-20-post-dnia/post.md
+- [ ] Nowe zdjęcie z Drive: IMG_4615.HEIC → post 2026-12-20 | kto: codex | gdzie: chmura | kiedy: 2026-12-19
+  cel: nowe zdjęcie z Drive media/drive/Audi q7/Nałożenie elastomera/IMG_4615.HEIC: dołóż do posta 2026-12-20 (posty/2026-12-20-post-dnia) wariant „Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” według zasady „1. Zdjęcie z Drive” z marketing/wyglad-grafik.md (tylko lekka poprawka, kadr 4:5 i 9:16, skład marketing/uklad/sklad.py); gdy zdjęcie nie pasuje do tematu posta, napisz to w wyniku i nie naciągaj; istniejących wariantów nie zmieniaj
+  gotowe gdy: w posty/2026-12-20-post-dnia/post.md jest nagłówek „### Wariant N · <temat> · Nowe zdjęcie z Drive (Audi q7/Nałożenie elastomera)” z podpisem, w folderze są wariant-N.png (1080×1350) i wariant-N-story.png (1080×1920), kontrola dashboard/kontrola.py z --warianty bez „UWAGA”; nic nie opublikowano
+  materiał: marketing/wyglad-grafik.md
+  materiał: posty/2026-12-20-post-dnia/post.md

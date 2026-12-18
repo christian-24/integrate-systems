@@ -147,7 +147,7 @@ Opis mebla po polsku i niemiecku w 10 sekund; 10 opisów miesięcznie za darmo, 
   gotowe gdy: post opublikowany w kanałach z wiersza, w podpisie opisarnia.pl
   materiał: posty/2026-12-11-przerobke-stol-rozkladany-opis-przed-i-p/scenariusz.md
   Plan 5–12.12 według pola „rytm:” (przeróbka 1 z 1); 11.12 to jedyny dzień w zakresie bez publikacji. Przykład własny, nie cudza oferta; inny mebel niż komoda z 4.12 i szafa z 7.12. Opis „po” z Opisarni dla tych samych atrybutów, bez dopisanych cech. Kanał reels: zgodnie ze STYL.md post potrzebuje krótkiego filmu (przejście grafiki „przed” w „po”).
-- [ ] Opublikuj post „Poprawiasz opis, zanim go skopiujesz” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-16 | czas: 10
+- [-] Opublikuj post „Poprawiasz opis, zanim go skopiujesz” | kto: ty | kanał: facebook, linkedin, reels | kiedy: 2026-12-16 | czas: 10 | anulowano: 2026-12-19 | powód: termin minął, nieopublikowane
   cel: produkt: pokazać edycję wyniku: opis PL i DE z Opisarni poprawiasz w polu wyniku (np. dopisujesz nazwę kolekcji albo skracasz zdanie) i dopiero wtedy kopiujesz do oferty; konto Free: 10 opisów miesięcznie, bez karty
   gotowe gdy: post opublikowany w kanałach z wiersza, na LinkedInie link opisarnia.pl w pierwszym komentarzu
   materiał: KARTA.md#Zakres

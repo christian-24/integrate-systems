@@ -59,7 +59,7 @@ Luźno i krótko, dla młodszych kierowców: „Chcesz mieć cicho?”. To samo 
   Odcinek 2/6 · dla beki.
 - [-] Opublikuj film Wygłuszanie: „Co wkładamy w drzwi za 1 590 zł?” | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-14 | czas: 15 | anulowano: 2026-12-17 | powód: termin minął, nieopublikowane
   materiał: Plan-filmow-do-28-stycznia.md#6
-- [ ] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-16 | czas: 15
+- [-] Opublikuj film Auto klienta | kto: ty | kanał: reels, tiktok, youtube | kiedy: 2026-12-16 | czas: 15 | anulowano: 2026-12-19 | powód: termin minął, nieopublikowane
   materiał: Plan-filmow-do-28-stycznia.md#6
 - [x] Opublikuj film „Nie jesteśmy najtańsi.” (Forever) | kto: ty | kanał: instagram, reels | kiedy: 2026-12-15 | czas: 10
   materiał: posty/2026-12-15-film-nie-jestesmy-najtansi/post.md
@@ -173,7 +173,7 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [-] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-15 | czas: 10 | anulowano: 2026-12-18 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-15-post-dnia/post.md
   Test uszczelki kartką, stuk spod podłogi bagażnika albo zimowe mycie progów.
-- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-16 | czas: 10
+- [-] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-16 | czas: 10 | anulowano: 2026-12-19 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-16-post-dnia/post.md
   Deszcz na dachu, woda na dywaniku albo rozmowa w trasie.
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-17 | czas: 10
@@ -206,6 +206,10 @@ Bony komunikujemy do 21.12 włącznie. Od 22.12 treści bez oferty bonów. Wpisy
 - [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook | kiedy: 2026-12-25 | czas: 10
   materiał: posty/2026-12-25-post-dnia/post.md
   Pierwszy dzień świąt · makowiec na jasnej kanapie, tylne nawiewy lub rozmowa bez przekrzykiwania szumu opon.
+
+- [ ] Opublikuj post „Post dnia”: wybierz 1 z 3 | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-26 | czas: 10
+  materiał: posty/2026-12-26-post-dnia/post.md
+  Drugi dzień świąt · test kieszeni w drzwiach, archiwum paragonów lub bas bez dudnienia.
 
 ### Animacje · pętle z rysunków marki
 
@@ -292,7 +296,7 @@ Seria „Bon dnia” (decyzja właściciela 4.12): co 2 dni o 8:00 post na Insta
 - [-] Opublikuj post „Bon dnia”: 10 dni do Wigilii, bon kwotowy od 400 zł (np. 500, 1 000, 1 500, 2 000 zł) | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-14 | czas: 10 | anulowano: 2026-12-17 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-14-bon-dnia/post.md
   Publikacja o 8:00. Link shieldnsilent.pl/bon?kategoria=kwota.
-- [ ] Opublikuj post „Bon dnia”: ceramika na zimę, 3 lata od 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-16 | czas: 10
+- [-] Opublikuj post „Bon dnia”: ceramika na zimę, 3 lata od 1 590 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-16 | czas: 10 | anulowano: 2026-12-19 | powód: termin minął, nieopublikowane
   materiał: posty/2026-12-16-bon-dnia/post.md
   Publikacja o 8:00. Link shieldnsilent.pl/bon?usluga=l-cer3.
 - [ ] Opublikuj post „Bon dnia”: mały prezent, folia na reflektory 500 zł | kto: ty | kanał: instagram, facebook, instagram story | kiedy: 2026-12-18 | czas: 10
